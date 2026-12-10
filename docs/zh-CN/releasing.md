@@ -28,7 +28,12 @@
 
 * **PyPI**：为 `gausstang/vRSI`、工作流 `release.yml`、环境 `pypi` 创建带
   [Trusted Publisher](https://docs.pypi.org/trusted-publishers/) 的项目。GitHub 里不保存任何 API 令牌。
-  一共有两个项目：`vrsi` 和 `vrsi-center`，各自都要配置。
+  一共有两个项目：`vrsi` 和 `vrsi-center`，各自都要配置。两个项目的四项值（所有者、仓库、工作流、环境）必须逐字相同：
+  工作流用一个令牌上传两个项目，只有两边的发布者完全相同时，PyPI 才签发对两个项目都有效的令牌。“待定”发布者
+  （项目还不存在时登记的）每次运行只创建一个项目，所以首次发布要每个项目运行一次：第一次运行在上传时失败后，
+  重跑失败的那一项即可。失败的运行不会上传任何文件。（0.1.0a1 发布时的经验：第一次运行报
+  “Non-user identities cannot create new projects”；两个发布者不一致时报
+  “OIDC scoped token is not valid for project”。）
 * **npm**：用同一个仓库和工作流为包 `vrsi` 配置 npm 可信发布，或者把自动化令牌添加为 `npm` 环境的 `NPM_TOKEN`
   密钥。发布时使用 `--provenance`。
 * 在仓库设置里创建 `pypi` 和 `npm` 两个环境，并把 “Required reviewers” 设为维护者。

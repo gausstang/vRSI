@@ -5,6 +5,10 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 
 ## [Unreleased]
 
+### Changed
+- `docs/releasing.md` (English and Simplified Chinese): what the first PyPI release taught about trusted
+  publishers. Both projects need identical publisher values, and a pending publisher creates one project per run.
+
 ## [0.1.0a1] - 2026-12-10
 
 First public version (alpha), for Linux first. Tested on the hosted test run of 2026-12-10 on Linux (x86-64 and

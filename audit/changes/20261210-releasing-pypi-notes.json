@@ -1,0 +1,56 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "778 passed, 1 skipped in 55.09s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 75 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "547eeee24749dd43d2b877d1ce3d0289c7245ff7163f299ebb4f0d00068bda6b",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "unchanged: a maintainer guide only; nothing on the card changes"
+  },
+  "created": "2026-12-10T05:47:19Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "72c983282f3902dd8be8229876791e722504512c5ab303483f59de42b3e718e7",
+      "before": "a3cdcd76f0b06d248e2e0621d380068ed9102f1e0cdcd3e2cad5a9715e97e38f"
+    },
+    "docs/releasing.md": {
+      "after": "2e98fb425b2b6359b9a377cc7db395a386889c41b45a82ceefbd1d3bb2055996",
+      "before": "168d3afe174eeee8df801e97b1edf52b6bb84f305bcf77cf2848add9167e3bc9"
+    },
+    "docs/zh-CN/releasing.md": {
+      "after": "763e8e1b96797b08fff773a5033e78ead3bbe4b7faf75462baa788cbe9c8eef4",
+      "before": "73a11f834835d610d5ba66a2495d66a2ccd3bcc4711ebac42da6b2e63fe16c8c"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261210-releasing-pypi-notes",
+  "kind": "docs",
+  "reason": "The first PyPI release (0.1.0a1, 2026-12-10) failed twice at the upload before it passed, both times because of how PyPI handles pending and differing trusted publishers. The guide now says so. English and Simplified Chinese only, as between releases.",
+  "review": null,
+  "title": "Releasing guide: PyPI trusted publishers for two projects"
+}

@@ -30,7 +30,13 @@
 
 * **PyPI**: create the project with a [Trusted Publisher](https://docs.pypi.org/trusted-publishers/) for
   `gausstang/vRSI`, workflow `release.yml`, environment `pypi`. No API token is stored in GitHub. There are two
-  projects, `vrsi` and `vrsi-center`; each needs its publisher.
+  projects, `vrsi` and `vrsi-center`; each needs its publisher. The four values (owner, repository, workflow,
+  environment) must be the same in both, letter for letter: the workflow uploads both projects with one token, and
+  PyPI issues a token for both only when their publishers are identical. A "pending" publisher (for a project that
+  does not exist yet) creates only one project per run, so the first release needs one run per project: after the
+  first run has failed on the upload, run the failed job again. Nothing is uploaded by a failed run. (Experience of
+  the 0.1.0a1 release: "Non-user identities cannot create new projects" on the first run, "OIDC scoped token is not
+  valid for project" while the two publishers differed.)
 * **npm**: configure npm trusted publishing for the package `vrsi` with the same repository and workflow, or add an
   automation token as the `NPM_TOKEN` secret of the `npm` environment. Publishing uses `--provenance`.
 * In repository settings, create environments `pypi` and `npm` with "Required reviewers" set to the maintainer.
