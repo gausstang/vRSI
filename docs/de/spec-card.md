@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · [简体中文](../zh-CN/spec-card.md) · [日本語](../ja/spec-card.md) · [한국어](../ko/spec-card.md) · [Español](../es/spec-card.md) · **Deutsch** · [Français](../fr/spec-card.md)
 
-**vRSI 0.1.0a1** (Alpha, veröffentlicht am 2026-12-10) · Karte vom 2026-12-10 · wird mit jeder Änderung aktualisiert
+**vRSI 0.1.0a2** (Alpha, veröffentlicht am 2026-12-10) · Karte vom 2026-12-10 · wird mit jeder Änderung aktualisiert
 ([engineering.md](engineering.md), R14) · was sich geändert hat: [CHANGELOG](../../CHANGELOG.md)
 
 „Gemessen“ bedeutet unten: `python tools/audit/footprint.py` auf einem Cloud-Rechner (4 virtuelle Kerne Intel Xeon 2.30 GHz,
@@ -43,7 +43,7 @@
 | Strenger Zero-Trust-Modus | optional, standardmäßig aus |
 | Zentralknoten (`vrsi-center`) | eigenes Paket; TLS 1.3 mit angehefteten Zertifikaten; empfängt nur die Metriktabelle, nie das Rohprotokoll |
 | Audit | Sicherheitsaudit vom 2026-12-08: alle Befunde behoben außer zwei, die offen bleiben: die Standardanmeldung (Entscheidung des Projektverantwortlichen) und Build-Actions, die per Tag statt per Hash festgelegt sind |
-| Bekannte Grenzen | die Herkunft eines Pakets lässt sich nur mit dem signierten Manifest seiner Veröffentlichung prüfen, das nicht im Paket liegt (0.1.0a1: an der Veröffentlichung auf GitHub angehängt); außerhalb des strengen Modus wird ein Neuschreiben des ganzen Stores nicht erkannt; das Manifest `vrsi.json` liegt außerhalb der Hash-Kette |
+| Bekannte Grenzen | die Herkunft eines Pakets lässt sich nur mit dem signierten Manifest seiner Veröffentlichung prüfen, das nicht im Paket liegt (an der Veröffentlichung auf GitHub angehängt); außerhalb des strengen Modus wird ein Neuschreiben des ganzen Stores nicht erkannt; das Manifest `vrsi.json` liegt außerhalb der Hash-Kette |
 
 Einzelheiten: [security.md](security.md), [gdpr.md](gdpr.md), [verify-package.md](verify-package.md).
 

@@ -25,7 +25,7 @@ classifiers = [
 # Only vRSI itself, in exactly this package's version: the two are released together
 # (tests/test_package.py keeps the numbers the same). No third-party dependency. `vrsi-center cert`
 # makes certificates with the optional `vrsi[crypto]`; certificates from OpenSSL work without it.
-dependencies = ["vrsi==0.1.0a1"]
+dependencies = ["vrsi==0.1.0a2"]
 
 [project.scripts]
 vrsi-center = "vrsi_center.cli:main"

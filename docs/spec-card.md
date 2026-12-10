@@ -2,7 +2,7 @@
 
 **English** · [简体中文](zh-CN/spec-card.md) · [日本語](ja/spec-card.md) · [한국어](ko/spec-card.md) · [Español](es/spec-card.md) · [Deutsch](de/spec-card.md) · [Français](fr/spec-card.md)
 
-**vRSI 0.1.0a1** (alpha, released 2026-12-10) · card of 2026-12-10 · updated with every change
+**vRSI 0.1.0a2** (alpha, released 2026-12-10) · card of 2026-12-10 · updated with every change
 ([engineering.md](engineering.md), R14) · what changed: [CHANGELOG](../CHANGELOG.md)
 
 "Measured" below means: `python tools/audit/footprint.py` on one cloud machine (4 virtual cores Intel Xeon 2.30 GHz,
@@ -43,7 +43,7 @@
 | Zero-trust strict mode | optional, off by default |
 | Centre node (`vrsi-center`) | separate package; TLS 1.3 with pinned certificates; receives the metrics table only, never the raw log |
 | Audit | security audit of 2026-12-08: all findings fixed except two, which stay open: the default login (decision of the project owner) and build actions pinned by tag, not by hash |
-| Known limits | the origin of a package can be checked only with the signed manifest of its release, which is not inside the package (0.1.0a1: attached to the release on GitHub); outside strict mode a rewrite of the whole store is not detected; the manifest `vrsi.json` is outside the hash chain |
+| Known limits | the origin of a package can be checked only with the signed manifest of its release, which is not inside the package (attached to the release on GitHub); outside strict mode a rewrite of the whole store is not detected; the manifest `vrsi.json` is outside the hash chain |
 
 Details: [security.md](security.md), [gdpr.md](gdpr.md), [verify-package.md](verify-package.md).
 

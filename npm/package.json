@@ -1,6 +1,6 @@
 {
   "name": "@vrsi/vrsi",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "description": "vRSI (Visible and Verifiable Recursive Self-Improvement) for Node.js: read and verify vRSI hash-chained logs, and run the Python vRSI CLI.",
   "license": "Apache-2.0",
   "author": "vRSI contributors",

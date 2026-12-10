@@ -6,8 +6,8 @@
 
 > 发布密钥已于 2026-12-10 创建。它的指纹是
 > `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`
-> 公钥是源码仓库里的文件 [`vrsi-release.pub`](../../vrsi-release.pub)。0.1.0a1 版已用这把密钥签名：
-> 清单和签名附在 GitHub 的 [v0.1.0a1 发布页](https://github.com/gausstang/vRSI/releases/tag/v0.1.0a1)上。
+> 公钥是源码仓库里的文件 [`vrsi-release.pub`](../../vrsi-release.pub)。从 0.1.0a1 起，每个发布版本都用这把密钥签名：
+> 清单和签名附在 [GitHub](https://github.com/gausstang/vRSI/releases) 上该版本的发布页。
 
 ## 1. 你需要什么
 
@@ -23,14 +23,14 @@
 ## 2. 安装之前
 
 ```bash
-python vrsi_verify.py package vrsi-0.1.0a1.manifest.json vrsi-0.1.0a1-py3-none-any.whl \
+python vrsi_verify.py package vrsi-0.1.0a2.manifest.json vrsi-0.1.0a2-py3-none-any.whl \
     --key vrsi-release.pub --fingerprint <64 位十六进制数字>
 ```
 
 ```
-版本：vrsi 0.1.0a1
+版本：vrsi 0.1.0a2
 通过    清单由指纹为 5f0c... 的密钥签名
-通过    vrsi-0.1.0a1-py3-none-any.whl
+通过    vrsi-0.1.0a2-py3-none-any.whl
 校验通过：完整、未被改动，并由给定密钥签名。
 ```
 
@@ -39,7 +39,7 @@ python vrsi_verify.py package vrsi-0.1.0a1.manifest.json vrsi-0.1.0a1-py3-none-a
 ## 3. 安装之后
 
 ```bash
-python vrsi_verify.py installed vrsi-0.1.0a1.manifest.json --key vrsi-release.pub --fingerprint <64 位十六进制数字>
+python vrsi_verify.py installed vrsi-0.1.0a2.manifest.json --key vrsi-release.pub --fingerprint <64 位十六进制数字>
 ```
 
 会把已安装的 `vrsi` 包里的每个文件与清单中 wheel 的文件列表比对，并指出每个被改动、缺失或多出来的文件。请用安装了 vRSI 的那个 Python 运行，或者用 `--path` 给出包所在的目录。`__pycache__` 里的字节码是在你的机器上生成的，不参与比对。
@@ -74,6 +74,6 @@ python vrsi_verify.py installed vrsi-0.1.0a1.manifest.json --key vrsi-release.pu
 import base64, json
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 key = Ed25519PublicKey.from_public_bytes(base64.b64decode(open("vrsi-release.pub").read().split()[1]))
-sig = base64.b64decode(json.load(open("vrsi-0.1.0a1.manifest.json.sig"))["signature"])
-key.verify(sig, open("vrsi-0.1.0a1.manifest.json", "rb").read())   # 签名不对时抛出 InvalidSignature
+sig = base64.b64decode(json.load(open("vrsi-0.1.0a2.manifest.json.sig"))["signature"])
+key.verify(sig, open("vrsi-0.1.0a2.manifest.json", "rb").read())   # 签名不对时抛出 InvalidSignature
 ```

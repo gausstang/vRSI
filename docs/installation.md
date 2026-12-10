@@ -37,8 +37,8 @@ pip on an older interpreter refuse cleanly instead of failing at import time.
 
 ## 2. From PyPI (once released)
 
-> As of 0.1.0a1 the package is **not yet published**. Publishing to PyPI and npm happens only after the maintainer approves it.
-> Until then use section 3 or 4.
+> vRSI is published on PyPI and npm as an alpha. pip installs a pre-release only when asked to: add `--pre` to the
+> commands below, or name the version (`vrsi==0.1.0a2`).
 
 ```bash
 python -m pip install vrsi              # core
@@ -83,7 +83,7 @@ Build once on a connected machine, copy the files, install without an index:
 ```bash
 # connected machine
 python -m pip install build
-python -m build                      # -> dist/vrsi-0.1.0a1-py3-none-any.whl and dist/vrsi-0.1.0a1.tar.gz
+python -m build                      # -> dist/vrsi-0.1.0a2-py3-none-any.whl and dist/vrsi-0.1.0a2.tar.gz
 # optional extras for the TARGET platform, e.g. an aarch64 board with Python 3.12:
 python -m pip download "cryptography>=49" -d wheelhouse \
     --only-binary=:all: --platform manylinux_2_28_aarch64 --python-version 3.12

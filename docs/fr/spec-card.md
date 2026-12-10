@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · [简体中文](../zh-CN/spec-card.md) · [日本語](../ja/spec-card.md) · [한국어](../ko/spec-card.md) · [Español](../es/spec-card.md) · [Deutsch](../de/spec-card.md) · **Français**
 
-**vRSI 0.1.0a1** (alpha, publié le 2026-12-10) · fiche du 2026-12-10 · mise à jour à chaque modification
+**vRSI 0.1.0a2** (alpha, publié le 2026-12-10) · fiche du 2026-12-10 · mise à jour à chaque modification
 ([engineering.md](engineering.md), R14) · ce qui a changé : [CHANGELOG](../../CHANGELOG.md)
 
 « Mesuré » signifie ci-dessous : `python tools/audit/footprint.py` sur une machine cloud (4 cœurs virtuels Intel Xeon 2.30 GHz,
@@ -43,7 +43,7 @@
 | Mode strict zero trust | facultatif, désactivé par défaut |
 | Nœud central (`vrsi-center`) | paquet séparé ; TLS 1.3 avec certificats épinglés ; ne reçoit que la table des métriques, jamais le journal brut |
 | Audit | audit de sécurité du 2026-12-08 : tous les constats corrigés sauf deux, qui restent ouverts : les identifiants par défaut (décision du responsable du projet) et les actions de build épinglées par tag, pas par hash |
-| Limites connues | l'origine d'un paquet ne peut être vérifiée qu'avec le manifeste signé de sa publication, qui n'est pas dans le paquet (0.1.0a1 : joint à la publication sur GitHub) ; hors mode strict, une réécriture du magasin entier n'est pas détectée ; le manifeste `vrsi.json` est hors de la chaîne de hachage |
+| Limites connues | l'origine d'un paquet ne peut être vérifiée qu'avec le manifeste signé de sa publication, qui n'est pas dans le paquet (joint à la publication sur GitHub) ; hors mode strict, une réécriture du magasin entier n'est pas détectée ; le manifeste `vrsi.json` est hors de la chaîne de hachage |
 
 Détails : [security.md](security.md), [gdpr.md](gdpr.md), [verify-package.md](verify-package.md).
 

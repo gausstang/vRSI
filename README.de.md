@@ -14,7 +14,7 @@
 [Paket prüfen](docs/de/verify-package.md) · [Engineering](docs/de/engineering.md) ·
 [Produktkarte](docs/de/spec-card.md)
 
-> Status: **0.1.0a1 (Alpha)**. Das Datenformat `vrsi/0.1` ist ein Entwurf; Nebenversionen fügen nur optionale Felder hinzu.
+> Status: **0.1.0a2 (Alpha)**. Das Datenformat `vrsi/0.1` ist ein Entwurf; Nebenversionen fügen nur optionale Felder hinzu.
 
 Eine Schleife zur rekursiven Selbstverbesserung (RSI) schlägt einen Kandidaten vor (einen Prompt, ein Gedächtnis, einen
 Skill, eine Konfiguration, einen Adapter ...), bewertet ihn Element für Element und nimmt ihn an oder lehnt ihn ab. vRSI

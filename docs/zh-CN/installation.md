@@ -31,7 +31,7 @@ Python 3.0 到 3.7 已全部停止维护（3.7 于 2023 年 6 月终止），现
 
 ## 2. 从 PyPI 安装（正式发布后）
 
-> 0.1.0a1 **尚未发布**。发布到 PyPI 和 npm 需要维护者批准后才进行。在此之前请使用第 3 或第 4 节的方法。
+> vRSI 已作为 alpha 版发布到 PyPI 和 npm。pip 只在明确要求时才安装预发布版：在下面的命令里加上 `--pre`，或者写明版本（`vrsi==0.1.0a2`）。
 
 ```bash
 python -m pip install vrsi              # 核心
@@ -75,7 +75,7 @@ python -m pytest
 ```bash
 # 联网机器
 python -m pip install build
-python -m build                      # -> dist/vrsi-0.1.0a1-py3-none-any.whl 和 dist/vrsi-0.1.0a1.tar.gz
+python -m build                      # -> dist/vrsi-0.1.0a2-py3-none-any.whl 和 dist/vrsi-0.1.0a2.tar.gz
 # 为目标平台下载可选依赖，例如 Python 3.12 的 aarch64 板卡：
 python -m pip download "cryptography>=49" -d wheelhouse \
     --only-binary=:all: --platform manylinux_2_28_aarch64 --python-version 3.12

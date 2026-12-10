@@ -8,8 +8,8 @@ not import or run vRSI.
 
 > The release key was created on 2026-12-10. Its fingerprint is
 > `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`
-> and the public key is the file [`vrsi-release.pub`](../vrsi-release.pub) in the source repository. Version 0.1.0a1 is
-> signed with this key: its manifest and signature are attached to the [release v0.1.0a1](https://github.com/gausstang/vRSI/releases/tag/v0.1.0a1) on GitHub.
+> and the public key is the file [`vrsi-release.pub`](../vrsi-release.pub) in the source repository. Releases are signed
+> with this key, starting with 0.1.0a1: the manifest and its signature are attached to the release's page on [GitHub](https://github.com/gausstang/vRSI/releases).
 
 ## 1. What you need
 
@@ -27,14 +27,14 @@ maintainers publish.
 ## 2. Before installing
 
 ```bash
-python vrsi_verify.py package vrsi-0.1.0a1.manifest.json vrsi-0.1.0a1-py3-none-any.whl \
+python vrsi_verify.py package vrsi-0.1.0a2.manifest.json vrsi-0.1.0a2-py3-none-any.whl \
     --key vrsi-release.pub --fingerprint <64 hex digits>
 ```
 
 ```
-Release: vrsi 0.1.0a1
+Release: vrsi 0.1.0a2
 OK      the manifest is signed by the key with fingerprint 5f0c...
-OK      vrsi-0.1.0a1-py3-none-any.whl
+OK      vrsi-0.1.0a2-py3-none-any.whl
 VERIFIED: complete, unchanged, and signed by the given key.
 ```
 
@@ -43,7 +43,7 @@ Several package files can be given at once.
 ## 3. After installing
 
 ```bash
-python vrsi_verify.py installed vrsi-0.1.0a1.manifest.json --key vrsi-release.pub --fingerprint <64 hex digits>
+python vrsi_verify.py installed vrsi-0.1.0a2.manifest.json --key vrsi-release.pub --fingerprint <64 hex digits>
 ```
 
 compares every file of the installed `vrsi` package with the wheel's file list in the manifest and names each file
@@ -89,6 +89,6 @@ A second opinion without the checker: `sha256sum` on a package file gives the `s
 import base64, json
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 key = Ed25519PublicKey.from_public_bytes(base64.b64decode(open("vrsi-release.pub").read().split()[1]))
-sig = base64.b64decode(json.load(open("vrsi-0.1.0a1.manifest.json.sig"))["signature"])
-key.verify(sig, open("vrsi-0.1.0a1.manifest.json", "rb").read())   # raises InvalidSignature when wrong
+sig = base64.b64decode(json.load(open("vrsi-0.1.0a2.manifest.json.sig"))["signature"])
+key.verify(sig, open("vrsi-0.1.0a2.manifest.json", "rb").read())   # raises InvalidSignature when wrong
 ```

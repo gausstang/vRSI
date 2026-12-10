@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · [简体中文](../zh-CN/spec-card.md) · [日本語](../ja/spec-card.md) · [한국어](../ko/spec-card.md) · **Español** · [Deutsch](../de/spec-card.md) · [Français](../fr/spec-card.md)
 
-**vRSI 0.1.0a1** (alfa, publicado el 2026-12-10) · ficha del 2026-12-10 · se actualiza con cada cambio
+**vRSI 0.1.0a2** (alfa, publicado el 2026-12-10) · ficha del 2026-12-10 · se actualiza con cada cambio
 ([engineering.md](engineering.md), R14) · qué cambió: [CHANGELOG](../../CHANGELOG.md)
 
 «Medido» significa abajo: `python tools/audit/footprint.py` en una máquina en la nube (4 núcleos virtuales Intel Xeon 2.30 GHz,
@@ -43,7 +43,7 @@
 | Modo estricto de confianza cero | opcional, desactivado por defecto |
 | Nodo central (`vrsi-center`) | paquete aparte; TLS 1.3 con certificados fijados; recibe solo la tabla de métricas, nunca el registro en bruto |
 | Auditoría | auditoría de seguridad del 2026-12-08: todos los hallazgos corregidos salvo dos, que siguen abiertos: el acceso por defecto (decisión del responsable del proyecto) y las acciones de compilación fijadas por etiqueta, no por hash |
-| Límites conocidos | el origen de un paquete solo se puede comprobar con el manifiesto firmado de su publicación, que no va dentro del paquete (0.1.0a1: adjunto a la publicación en GitHub); fuera del modo estricto no se detecta una reescritura del almacén entero; el manifiesto `vrsi.json` queda fuera de la cadena de hashes |
+| Límites conocidos | el origen de un paquete solo se puede comprobar con el manifiesto firmado de su publicación, que no va dentro del paquete (adjunto a la publicación en GitHub); fuera del modo estricto no se detecta una reescritura del almacén entero; el manifiesto `vrsi.json` queda fuera de la cadena de hashes |
 
 Detalles: [security.md](security.md), [gdpr.md](gdpr.md), [verify-package.md](verify-package.md).
 

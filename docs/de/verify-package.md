@@ -8,8 +8,8 @@ sendet nichts und importiert oder startet vRSI nicht.
 
 > Der Release-Schlüssel wurde am 2026-12-10 erzeugt. Sein Fingerabdruck ist
 > `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`
-> und der öffentliche Schlüssel ist die Datei [`vrsi-release.pub`](../../vrsi-release.pub) im Quell-Repository. Version 0.1.0a1 ist
-> mit diesem Schlüssel signiert: Manifest und Signatur hängen an der [Veröffentlichung v0.1.0a1](https://github.com/gausstang/vRSI/releases/tag/v0.1.0a1) auf GitHub.
+> und der öffentliche Schlüssel ist die Datei [`vrsi-release.pub`](../../vrsi-release.pub) im Quell-Repository. Veröffentlichungen sind
+> ab 0.1.0a1 mit diesem Schlüssel signiert: Manifest und Signatur hängen an der Seite der Veröffentlichung auf [GitHub](https://github.com/gausstang/vRSI/releases).
 
 ## 1. Was Sie brauchen
 
@@ -27,14 +27,14 @@ Fingerabdruck mit dem, den die Maintainer veröffentlichen.
 ## 2. Vor der Installation
 
 ```bash
-python vrsi_verify.py package vrsi-0.1.0a1.manifest.json vrsi-0.1.0a1-py3-none-any.whl \
+python vrsi_verify.py package vrsi-0.1.0a2.manifest.json vrsi-0.1.0a2-py3-none-any.whl \
     --key vrsi-release.pub --fingerprint <64 Hex-Ziffern>
 ```
 
 ```
-Release: vrsi 0.1.0a1
+Release: vrsi 0.1.0a2
 OK      das Manifest ist mit dem Schlüssel mit Fingerabdruck 5f0c... signiert
-OK      vrsi-0.1.0a1-py3-none-any.whl
+OK      vrsi-0.1.0a2-py3-none-any.whl
 VERIFIZIERT: vollständig, unverändert und mit dem angegebenen Schlüssel signiert.
 ```
 
@@ -43,7 +43,7 @@ Es können mehrere Paketdateien auf einmal angegeben werden.
 ## 3. Nach der Installation
 
 ```bash
-python vrsi_verify.py installed vrsi-0.1.0a1.manifest.json --key vrsi-release.pub --fingerprint <64 Hex-Ziffern>
+python vrsi_verify.py installed vrsi-0.1.0a2.manifest.json --key vrsi-release.pub --fingerprint <64 Hex-Ziffern>
 ```
 
 vergleicht jede Datei des installierten Pakets `vrsi` mit der Dateiliste des Wheels im Manifest und nennt jede
@@ -91,6 +91,6 @@ dem Paket `cryptography`:
 import base64, json
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 key = Ed25519PublicKey.from_public_bytes(base64.b64decode(open("vrsi-release.pub").read().split()[1]))
-sig = base64.b64decode(json.load(open("vrsi-0.1.0a1.manifest.json.sig"))["signature"])
-key.verify(sig, open("vrsi-0.1.0a1.manifest.json", "rb").read())   # wirft InvalidSignature, wenn falsch
+sig = base64.b64decode(json.load(open("vrsi-0.1.0a2.manifest.json.sig"))["signature"])
+key.verify(sig, open("vrsi-0.1.0a2.manifest.json", "rb").read())   # wirft InvalidSignature, wenn falsch
 ```

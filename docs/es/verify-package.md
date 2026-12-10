@@ -8,8 +8,8 @@ nada y no importa ni ejecuta vRSI.
 
 > La clave de versión se creó el 2026-12-10. Su huella es
 > `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`
-> y la clave pública es el archivo [`vrsi-release.pub`](../../vrsi-release.pub) del repositorio de código. La versión 0.1.0a1 está
-> firmada con esta clave: su manifiesto y su firma están adjuntos a la [publicación v0.1.0a1](https://github.com/gausstang/vRSI/releases/tag/v0.1.0a1) en GitHub.
+> y la clave pública es el archivo [`vrsi-release.pub`](../../vrsi-release.pub) del repositorio de código. Las publicaciones se firman
+> con esta clave desde la 0.1.0a1: el manifiesto y su firma están adjuntos a la página de la publicación en [GitHub](https://github.com/gausstang/vRSI/releases).
 
 ## 1. Qué necesita
 
@@ -27,14 +27,14 @@ mantenedores.
 ## 2. Antes de instalar
 
 ```bash
-python vrsi_verify.py package vrsi-0.1.0a1.manifest.json vrsi-0.1.0a1-py3-none-any.whl \
+python vrsi_verify.py package vrsi-0.1.0a2.manifest.json vrsi-0.1.0a2-py3-none-any.whl \
     --key vrsi-release.pub --fingerprint <64 dígitos hexadecimales>
 ```
 
 ```
-Versión: vrsi 0.1.0a1
+Versión: vrsi 0.1.0a2
 OK      el manifiesto está firmado por la clave con huella 5f0c...
-OK      vrsi-0.1.0a1-py3-none-any.whl
+OK      vrsi-0.1.0a2-py3-none-any.whl
 VERIFICADO: completo, sin cambios y firmado por la clave indicada.
 ```
 
@@ -43,7 +43,7 @@ Se pueden indicar varios archivos de paquete a la vez.
 ## 3. Después de instalar
 
 ```bash
-python vrsi_verify.py installed vrsi-0.1.0a1.manifest.json --key vrsi-release.pub --fingerprint <64 dígitos hexadecimales>
+python vrsi_verify.py installed vrsi-0.1.0a2.manifest.json --key vrsi-release.pub --fingerprint <64 dígitos hexadecimales>
 ```
 
 compara cada archivo del paquete `vrsi` instalado con la lista de archivos del wheel en el manifiesto y nombra cada
@@ -89,6 +89,6 @@ con el paquete `cryptography`:
 import base64, json
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 key = Ed25519PublicKey.from_public_bytes(base64.b64decode(open("vrsi-release.pub").read().split()[1]))
-sig = base64.b64decode(json.load(open("vrsi-0.1.0a1.manifest.json.sig"))["signature"])
-key.verify(sig, open("vrsi-0.1.0a1.manifest.json", "rb").read())   # lanza InvalidSignature si es incorrecta
+sig = base64.b64decode(json.load(open("vrsi-0.1.0a2.manifest.json.sig"))["signature"])
+key.verify(sig, open("vrsi-0.1.0a2.manifest.json", "rb").read())   # lanza InvalidSignature si es incorrecta
 ```

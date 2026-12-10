@@ -7,5 +7,5 @@
   },
   "segment_max_bytes": 67108864,
   "store": "019b7712-0000-7000-8000-000000000000",
-  "writer": "vrsi/0.1.0a1"
+  "writer": "vrsi/0.1.0a2"
 }

@@ -137,6 +137,12 @@
   "id": "20261210-npm-scoped-name",
   "kind": "change",
   "reason": "Decision of the project owner on 2026-12-10 after the npm registry refused the name vrsi (too similar to an existing package; nothing was published). package.json, npm README, installation and releasing pages and READMEs in seven languages.",
-  "review": null,
+  "review": {
+    "date": "2026-12-10T06:39:26Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 15:38 KST, naming this record; registered by the maintainer on the owner's behalf.",
+    "record_sha256": "49616013a5b0de1c1a1722c729f8c13910a6b1f35812023e89b0db8f4d17e107",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "npm package renamed to @vrsi/vrsi"
 }

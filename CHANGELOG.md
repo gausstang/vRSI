@@ -5,6 +5,12 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 
 ## [Unreleased]
 
+## [0.1.0a2] - 2026-12-10
+
+Second alpha, on the day of the first. The Python code is the same as in 0.1.0a1. The reason for a new version is
+the npm package: it is published for the first time, under its new name `@vrsi/vrsi`, and one signed manifest
+covers the PyPI packages and the npm package of this version. 0.1.0a1 stays on PyPI with its own signed manifest.
+
 ### Changed
 - **The npm package is named `@vrsi/vrsi`** (decision of the project owner, 2026-12-10). The npm registry refused
   the name `vrsi` as too similar to an existing package, so nothing was ever published under that name. Install
@@ -13,7 +19,8 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 - **0.1.0a1 is signed.** The project owner signed the manifest of 0.1.0a1 with the release key on 2026-12-10;
   manifest and signature are attached to the release `v0.1.0a1` on GitHub. `vrsi_verify.py package` with the four
   files from PyPI, the public key and the fingerprint reports "verified" (status 0). `docs/verify-package.md` and
-  the product card (seven languages each) no longer say that nothing is signed.
+  the product card (seven languages each) no longer say that nothing is signed. The installation page (seven languages) says that the packages are
+  published and that pip needs `--pre` or the version for an alpha.
 - `docs/releasing.md` (English and Simplified Chinese): what the first PyPI release taught about trusted
   publishers. Both projects need identical publisher values, and a pending publisher creates one project per run.
 

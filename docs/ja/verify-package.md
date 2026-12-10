@@ -6,8 +6,8 @@
 
 > リリース鍵は 2026-12-10 に作成されました。指紋は
 > `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`
-> で、公開鍵はソースリポジトリのファイル [`vrsi-release.pub`](../../vrsi-release.pub) です。バージョン 0.1.0a1 はこの鍵で署名されています。
-> マニフェストと署名は GitHub の[リリース v0.1.0a1](https://github.com/gausstang/vRSI/releases/tag/v0.1.0a1) に添付されています。
+> で、公開鍵はソースリポジトリのファイル [`vrsi-release.pub`](../../vrsi-release.pub) です。リリースは 0.1.0a1 からこの鍵で署名されています。
+> マニフェストと署名は [GitHub](https://github.com/gausstang/vRSI/releases) の各リリースのページに添付されています。
 
 ## 1. 必要なもの
 
@@ -23,14 +23,14 @@
 ## 2. インストール前
 
 ```bash
-python vrsi_verify.py package vrsi-0.1.0a1.manifest.json vrsi-0.1.0a1-py3-none-any.whl \
+python vrsi_verify.py package vrsi-0.1.0a2.manifest.json vrsi-0.1.0a2-py3-none-any.whl \
     --key vrsi-release.pub --fingerprint <16 進 64 桁>
 ```
 
 ```
-リリース: vrsi 0.1.0a1
+リリース: vrsi 0.1.0a2
 OK      一覧は指紋 5f0c... の鍵で署名されています
-OK      vrsi-0.1.0a1-py3-none-any.whl
+OK      vrsi-0.1.0a2-py3-none-any.whl
 検証済み: 完全で、変更がなく、指定の鍵で署名されています。
 ```
 
@@ -39,7 +39,7 @@ OK      vrsi-0.1.0a1-py3-none-any.whl
 ## 3. インストール後
 
 ```bash
-python vrsi_verify.py installed vrsi-0.1.0a1.manifest.json --key vrsi-release.pub --fingerprint <16 進 64 桁>
+python vrsi_verify.py installed vrsi-0.1.0a2.manifest.json --key vrsi-release.pub --fingerprint <16 進 64 桁>
 ```
 
 インストール済みの `vrsi` パッケージの各ファイルを、一覧にある wheel のファイル一覧と比較し、変更された、欠けている、追加されたファイルをそれぞれ示します。vRSI をインストールした Python で実行するか、`--path` でパッケージのディレクトリを指定します。`__pycache__` のバイトコードはお使いのマシンで作られるため、比較しません。
@@ -74,6 +74,6 @@ python vrsi_verify.py installed vrsi-0.1.0a1.manifest.json --key vrsi-release.pu
 import base64, json
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 key = Ed25519PublicKey.from_public_bytes(base64.b64decode(open("vrsi-release.pub").read().split()[1]))
-sig = base64.b64decode(json.load(open("vrsi-0.1.0a1.manifest.json.sig"))["signature"])
-key.verify(sig, open("vrsi-0.1.0a1.manifest.json", "rb").read())   # 正しくなければ InvalidSignature
+sig = base64.b64decode(json.load(open("vrsi-0.1.0a2.manifest.json.sig"))["signature"])
+key.verify(sig, open("vrsi-0.1.0a2.manifest.json", "rb").read())   # 正しくなければ InvalidSignature
 ```
