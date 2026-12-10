@@ -221,6 +221,12 @@
   "id": "20261210-version-alpha-two",
   "kind": "release",
   "reason": "Decision of the project owner on 2026-12-10 (decision card): the renamed npm package is published as part of a new version, 0.1.0a2, together with PyPI, under one signed manifest; 0.1.0a1 stays as it is. Version files, vrsi-center pin, npm 0.1.0-alpha.2, citation file, READMEs, product card, conformance manifests, changelog section; the installation page no longer says that nothing is published; the checking guide names releases in general.",
-  "review": null,
+  "review": {
+    "date": "2026-12-10T06:46:35Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 15:41 KST, naming this record; registered by the maintainer on the owner's behalf.",
+    "record_sha256": "e9302c9db93ced21799f03b39b535010fb3af28493ce8cfae03a419bd5cb81d2",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Version 0.1.0a2: one release for PyPI and the npm package @vrsi/vrsi"
 }
