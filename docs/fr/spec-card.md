@@ -43,7 +43,7 @@
 | Mode strict zero trust | facultatif, désactivé par défaut |
 | Nœud central (`vrsi-center`) | paquet séparé ; TLS 1.3 avec certificats épinglés ; ne reçoit que la table des métriques, jamais le journal brut |
 | Audit | audit de sécurité du 2026-12-08 : tous les constats corrigés sauf deux, qui restent ouverts : les identifiants par défaut (décision du responsable du projet) et les actions de build épinglées par tag, pas par hash |
-| Limites connues | pas encore de clé de signature des publications, donc un paquet peut être vérifié pour son intégrité mais pas pour son origine ; hors mode strict, une réécriture du magasin entier n'est pas détectée ; le manifeste `vrsi.json` est hors de la chaîne de hachage |
+| Limites connues | la clé de signature des publications existe depuis le 2026-12-10, mais aucun paquet n'a encore été signé avec elle ; d'ici là, un paquet peut être vérifié pour son intégrité mais pas pour son origine ; hors mode strict, une réécriture du magasin entier n'est pas détectée ; le manifeste `vrsi.json` est hors de la chaîne de hachage |
 
 Détails : [security.md](security.md), [gdpr.md](gdpr.md), [verify-package.md](verify-package.md).
 

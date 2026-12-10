@@ -15,6 +15,8 @@
 [Product card](docs/spec-card.md)
 
 > Status: **0.1.0a1 (alpha)**. The data format `vrsi/0.1` is a draft; minor versions only add optional fields.
+>
+> Release key fingerprint: `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a` ([how to check a package](docs/verify-package.md)).
 
 A recursive self-improvement (RSI) loop proposes a candidate (a prompt, memory, skill, config, adapter...), evaluates it
 item by item, and accepts or rejects it. vRSI records that loop as an append-only, hash-chained log and answers two questions

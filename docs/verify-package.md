@@ -6,8 +6,10 @@ How to check that a vRSI package you received is complete, unchanged, and comes 
 checker is one Python file. It needs Python 3.8 or later and nothing else, uses no network, sends nothing, and does
 not import or run vRSI.
 
-> No release key exists yet (2026-12-08) and no package has been published. Until a key fingerprint is published,
-> only the integrity check (status 3 below) is possible.
+> The release key was created on 2026-12-10. Its fingerprint is
+> `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`
+> and the public key is the file [`vrsi-release.pub`](../vrsi-release.pub) in the source repository. No package has been
+> published or signed yet; until a signed manifest comes with a package, only the integrity check (status 3 below) is possible.
 
 ## 1. What you need
 

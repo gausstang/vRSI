@@ -112,8 +112,8 @@ Schritte und Release-Schlüssel: [releasing.md](releasing.md). Was Kunden mit de
 
 ## 7. Bekannte Lücken (2026-12-08)
 
-* Es gibt noch keinen Release-Schlüssel. Bis der Projektverantwortliche einen erzeugt, lässt sich bei Paketen nur
-  die Integrität prüfen.
+* Den Release-Schlüssel gibt es seit dem 2026-12-10 (Fingerabdruck in [verify-package.md](verify-package.md)), aber es wurde noch
+  kein Paket damit signiert. Es ist ein einziger Schlüssel auf dem Rechner des Projektverantwortlichen; es gibt keinen zweiten Unterzeichner und kein Verfahren, ihn zu ersetzen.
 * Namen in Änderungsprotokollen sind getippt, nicht signiert.
 * `pip-audit` (bekannte Sicherheitsmeldungen zu Abhängigkeiten) braucht das Netz und läuft nur in CI.
 * Zwei Funktionen sind weit komplexer als der Rest (`_semantic`, `verify_store`); dort ist R10 schwer zu reviewen.

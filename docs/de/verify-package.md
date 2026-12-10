@@ -6,8 +6,10 @@ So prüfen Sie, dass ein erhaltenes vRSI-Paket vollständig und unverändert ist
 Das Prüfprogramm ist eine einzige Python-Datei. Es braucht Python 3.8 oder neuer und sonst nichts, nutzt kein Netz,
 sendet nichts und importiert oder startet vRSI nicht.
 
-> Es gibt noch keinen Release-Schlüssel (2026-12-08), und es wurde kein Paket veröffentlicht. Bis ein
-> Schlüssel-Fingerabdruck veröffentlicht ist, ist nur die Integritätsprüfung (Status 3 unten) möglich.
+> Der Release-Schlüssel wurde am 2026-12-10 erzeugt. Sein Fingerabdruck ist
+> `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`
+> und der öffentliche Schlüssel ist die Datei [`vrsi-release.pub`](../../vrsi-release.pub) im Quell-Repository. Es wurde noch kein Paket
+> veröffentlicht oder signiert; bis ein Paket mit einem signierten Manifest kommt, ist nur die Integritätsprüfung (Status 3 unten) möglich.
 
 ## 1. Was Sie brauchen
 

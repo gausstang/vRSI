@@ -43,7 +43,7 @@
 | Modo estricto de confianza cero | opcional, desactivado por defecto |
 | Nodo central (`vrsi-center`) | paquete aparte; TLS 1.3 con certificados fijados; recibe solo la tabla de métricas, nunca el registro en bruto |
 | Auditoría | auditoría de seguridad del 2026-12-08: todos los hallazgos corregidos salvo dos, que siguen abiertos: el acceso por defecto (decisión del responsable del proyecto) y las acciones de compilación fijadas por etiqueta, no por hash |
-| Límites conocidos | aún no hay clave de firma de publicaciones, así que de un paquete se puede comprobar la integridad pero no el origen; fuera del modo estricto no se detecta una reescritura del almacén entero; el manifiesto `vrsi.json` queda fuera de la cadena de hashes |
+| Límites conocidos | la clave de firma de publicaciones existe desde el 2026-12-10, pero aún no se ha firmado ningún paquete con ella, así que hasta entonces de un paquete se puede comprobar la integridad pero no el origen; fuera del modo estricto no se detecta una reescritura del almacén entero; el manifiesto `vrsi.json` queda fuera de la cadena de hashes |
 
 Detalles: [security.md](security.md), [gdpr.md](gdpr.md), [verify-package.md](verify-package.md).
 

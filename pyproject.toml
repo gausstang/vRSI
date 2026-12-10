@@ -80,7 +80,7 @@ include = [
   # the tests load the tools, the examples and the centre package and check audit/, npm/ and the workflows:
   # without them the tests of an unpacked sdist cannot start
   "/tools", "/scripts", "/examples", "/packages", "/audit", "/npm", "/.github",
-  "/LICENSE", "/NOTICE", "/CHANGELOG.md", "/SECURITY.md", "/CONTRIBUTING.md", "/CITATION.cff",
+  "/LICENSE", "/NOTICE", "/vrsi-release.pub", "/CHANGELOG.md", "/SECURITY.md", "/CONTRIBUTING.md", "/CITATION.cff",
 ]
 
 [tool.pytest.ini_options]

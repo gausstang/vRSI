@@ -119,7 +119,8 @@ Steps and the release key: [releasing.md](releasing.md). What customers do with 
 
 ## 7. Known gaps (2026-12-08)
 
-* No release key exists yet. Until the project owner creates one, packages can be checked for integrity only.
+* The release key exists since 2026-12-10 (fingerprint in [verify-package.md](verify-package.md)), but no package has been
+  signed with it yet. It is one key on the project owner's machine; there is no second signer and no procedure for replacing it.
 * Names in change records are typed, not signed.
 * `pip-audit` (known advisories in dependencies) needs the network and runs in CI only.
 * Two functions are far more complex than the rest (`_semantic`, `verify_store`); R10 is hard to review there.

@@ -112,8 +112,8 @@ Pasos y clave de versión: [releasing.md](releasing.md). Qué hacen los clientes
 
 ## 7. Carencias conocidas (2026-12-08)
 
-* Todavía no existe una clave de versión. Hasta que el responsable del proyecto la cree, en los paquetes solo se
-  puede comprobar la integridad.
+* La clave de versión existe desde el 2026-12-10 (huella en [verify-package.md](verify-package.md)), pero aún no se ha firmado
+  ningún paquete con ella. Es una sola clave en la máquina del responsable del proyecto; no hay segundo firmante ni procedimiento para sustituirla.
 * Los nombres de los registros de cambio se escriben a mano, no se firman.
 * `pip-audit` (avisos conocidos en las dependencias) necesita la red y solo se ejecuta en CI.
 * Dos funciones son mucho más complejas que el resto (`_semantic`, `verify_store`); ahí R10 es difícil de revisar.

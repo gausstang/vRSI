@@ -6,8 +6,10 @@ Comment vérifier qu'un paquet vRSI que vous avez reçu est complet, inchangé e
 vérificateur est un seul fichier Python. Il lui faut Python 3.8 ou plus récent et rien d'autre ; il n'utilise pas le
 réseau, n'envoie rien et n'importe ni n'exécute vRSI.
 
-> Aucune clé de version n'existe encore (2026-12-08) et aucun paquet n'a été publié. Tant que l'empreinte d'une clé
-> n'est pas publiée, seule la vérification d'intégrité (statut 3 ci-dessous) est possible.
+> La clé de version a été créée le 2026-12-10. Son empreinte est
+> `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`
+> et la clé publique est le fichier [`vrsi-release.pub`](../../vrsi-release.pub) du dépôt de sources. Aucun paquet n'a encore été publié
+> ni signé ; tant qu'un paquet n'est pas accompagné d'un manifeste signé, seule la vérification d'intégrité (statut 3 ci-dessous) est possible.
 
 ## 1. Ce qu'il vous faut
 

@@ -12,6 +12,11 @@ affected. **First improvement planned for the next version:** the dashboard load
 holding everything in memory.
 
 ### Added
+- **Release key.** The project owner created the release key on their own machine on 2026-12-10. The public key is
+  `vrsi-release.pub` in the repository (also in the sdist); its fingerprint,
+  `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`, is in `README.md`, `SECURITY.md` and
+  `docs/verify-package.md`. No package has been signed yet: the manifest of a release is signed after the Release
+  workflow has built the packages.
 - **Product card** (request of the project owner, 2026-12-10): `docs/spec-card.md` (English and Simplified Chinese),
   one page with the systems and processors and how far each was tested, the minimum configuration, security, and
   measured memory, processor and disk use for runs of 1,000, 10,000 and 100,000 candidates. The numbers come from

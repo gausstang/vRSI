@@ -43,7 +43,7 @@
 | Strenger Zero-Trust-Modus | optional, standardmäßig aus |
 | Zentralknoten (`vrsi-center`) | eigenes Paket; TLS 1.3 mit angehefteten Zertifikaten; empfängt nur die Metriktabelle, nie das Rohprotokoll |
 | Audit | Sicherheitsaudit vom 2026-12-08: alle Befunde behoben außer zwei, die offen bleiben: die Standardanmeldung (Entscheidung des Projektverantwortlichen) und Build-Actions, die per Tag statt per Hash festgelegt sind |
-| Bekannte Grenzen | noch kein Signaturschlüssel für Veröffentlichungen, daher lässt sich ein Paket auf Integrität, aber nicht auf Herkunft prüfen; außerhalb des strengen Modus wird ein Neuschreiben des ganzen Stores nicht erkannt; das Manifest `vrsi.json` liegt außerhalb der Hash-Kette |
+| Bekannte Grenzen | den Signaturschlüssel für Veröffentlichungen gibt es seit dem 2026-12-10, aber es wurde noch kein Paket damit signiert; bis dahin lässt sich ein Paket auf Integrität, aber nicht auf Herkunft prüfen; außerhalb des strengen Modus wird ein Neuschreiben des ganzen Stores nicht erkannt; das Manifest `vrsi.json` liegt außerhalb der Hash-Kette |
 
 Einzelheiten: [security.md](security.md), [gdpr.md](gdpr.md), [verify-package.md](verify-package.md).
 

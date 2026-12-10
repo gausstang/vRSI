@@ -1,0 +1,154 @@
+{
+  "author": "Claude (pre-release check)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "778 passed, 1 skipped in 55.42s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 75 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "7a367c0b154ec3ce88d7e2b8d965258766ab24b16469f6cb81fd61d749f6ffeb",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "updated"
+  },
+  "created": "2026-12-10T03:23:32Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "a16a3c4e74e89c86e6596eb39a0f13aff3413da26babb0ab6226638fe200cf31",
+      "before": "9100ddb9dcc344423508233e6be432d0460a857a65142c540c18dc19ade8f830"
+    },
+    "README.md": {
+      "after": "83f94f1678e2896fabbf45c2576305de80fe11027de52a84c64eaf450f680fa9",
+      "before": "c17a9f7b3cca76585ee6a7c6f07d22f4ceb887d385d21dd48d5e1fb951c586cc"
+    },
+    "README.zh-CN.md": {
+      "after": "0c8f3e7e7b1d2a46d2bfd4efdd2520395d69de753eda34d73771f9ad041b8c67",
+      "before": "8ebd10dc838e325780fc7add16481b8aefaadbb9ae9909beec7a0b9bc0101356"
+    },
+    "SECURITY.md": {
+      "after": "2a316348bc99d3fcd965df52f941f22e018bbec3c3595c212b61b6286d7f5cec",
+      "before": "789ca655873e2a556e0e99b9ce25237513e14d6e3727563972b39ddd8c207436"
+    },
+    "docs/de/engineering.md": {
+      "after": "79d2234b937da47181056a335cef65ea9fcc3d61cedcb7f06d208be70755d3ce",
+      "before": "6faf434abdb113c7184ecd81faf64fa99f7c2c58ba4124e64e9f3e605a89321d"
+    },
+    "docs/de/spec-card.md": {
+      "after": "08fd0593a6811212f017d8c9f27a9816eccf661ac0a2ef787cbe09469384c63b",
+      "before": "39deb5f0e4f859b9df2ae54e0f2aa0ffcdcbbe3d9fffd96d6ee4f6aebf5a97db"
+    },
+    "docs/de/verify-package.md": {
+      "after": "c335a8889ae1e5ae841c83f1583e450f40670a03228ff09b76c3bd334fe83269",
+      "before": "0f40725c5800177630237bedc7cfc856597c6cb8c31b8ebf7e75c872618661b1"
+    },
+    "docs/engineering.md": {
+      "after": "994e94a033145920991f2e1f1c31321677c92f7e4597dad94579f9f5a5ec5193",
+      "before": "89b003c07259f19282eb7a9bedb48e289bd89b9ced87d5ca7230cf1a2d274fab"
+    },
+    "docs/es/engineering.md": {
+      "after": "4fdf362ab1e616abd29ec9b24f24f58f2d02c77b021934659d1deae89d34c356",
+      "before": "4369586caf84ac647cb56ea55d9f459f6a6248e6010a707fb0ad8241cb56f001"
+    },
+    "docs/es/spec-card.md": {
+      "after": "6cdb5ac922cce245b2331eb80efec617abe23eb7038ab6cb629e62ab1fb0ad92",
+      "before": "58e495865ca3c136e65cb5f2092b8688bd2f202b621b99370dd6fe9a6981688f"
+    },
+    "docs/es/verify-package.md": {
+      "after": "62f6350713e5e203b87963b029cf964ecac6e65b2f5ca2edd8b7dd4ef62c5632",
+      "before": "58092c9b7178ac7e99128cc7797d3d741164ce6cab9b3de0b5b6c4ae69090127"
+    },
+    "docs/fr/engineering.md": {
+      "after": "362af5daea7ac6a8903352000c7d309fd19a75a2b6935b52dfa10fc1982d03bb",
+      "before": "5eafe1821ba8a9a29beb59ae48dd022da98a3d0c5587026da7a44211ecd466ef"
+    },
+    "docs/fr/spec-card.md": {
+      "after": "a341bc08b4aa64dfbeb2a31435d0f07fbf1de00b7b382820df61e260d3a0496e",
+      "before": "6122d9aff4e18299651fe8916e905939efa3549d9b174f14f78db6af19d68ecd"
+    },
+    "docs/fr/verify-package.md": {
+      "after": "6afba1b2b28bfbe2db989a509e7ee7f5897136d2818d18c1d81f1e2f1aacfcf7",
+      "before": "247fc246ae60a486a1d37529b08ea718a4cf89084851a9b7d5227506cb3bd16b"
+    },
+    "docs/ja/engineering.md": {
+      "after": "5558a868db684c65953b2fc16aa73218bc690a2a99522eb66b076f2a20c8617b",
+      "before": "6f5ddf1234273fb4f03d36a74ac52db689b99f661d8afd7ce8ba0a834185e65d"
+    },
+    "docs/ja/spec-card.md": {
+      "after": "f9768b0c04a4a07353e9177da66bb5e6021c5b0a800c1658123a6d399172d10c",
+      "before": "44ca690f25619f2649163cc008758fe0d974937effeeb794c42cbf57fba82319"
+    },
+    "docs/ja/verify-package.md": {
+      "after": "4bb7033f513b44c8d81231f441a71969a676fe9bec36dc9cabdeb75d0fe3a8fd",
+      "before": "8bb87dea136876f024ee404b8a33a7308095e6da84a5ae190f9a68840c162026"
+    },
+    "docs/ko/engineering.md": {
+      "after": "a8b5c4e54ac7eb00120fe281326817f0219560fa05fa92b6264bb072fced5bcf",
+      "before": "c89a7d3e50113a93828ff8aca8bafe43ef6418aaff35473ac43718daefa6d740"
+    },
+    "docs/ko/spec-card.md": {
+      "after": "58e39a24e6f4692288d158d09afef9486c1d8cfe76c9d595ceb5bf9a989d374e",
+      "before": "02589f3315f111af4cb6bcd4fd87c7c38c7861ecea3d2e3d9095ccce302dd7d7"
+    },
+    "docs/ko/verify-package.md": {
+      "after": "a8af1f8fac5c8fe37efead3578c2cf4fc3becd8488553b430329c0453b650395",
+      "before": "24d2438849f9c5cd482b5343dc90f427ff630dcbc65a346774ce7e3c7195af8c"
+    },
+    "docs/spec-card.md": {
+      "after": "30747159acf5ac548d69dd3e34ec66bcd035638c2e63d250b73e9f2686ea56c1",
+      "before": "099a8108cf4586d93cc69770dea0efbc5fd6bd111b93c748350c0b3a101890e5"
+    },
+    "docs/verify-package.md": {
+      "after": "7235d4b125b08fca960da71dd15dc8fb39ea2e416aa9f6ad6c28dcc40d421a98",
+      "before": "bf169045a812602b01b681bb177789037af38c64de7c6a8a124b89e99a622a78"
+    },
+    "docs/zh-CN/engineering.md": {
+      "after": "a17807235ce491b6e9905d6fcf38f232a69a50816ad2562d1db6488b449a9af1",
+      "before": "39e3ddda93d69572eded4e3d7b08c65e7e326b0e8f7fb0344b5b3bb8ad027d11"
+    },
+    "docs/zh-CN/spec-card.md": {
+      "after": "76ffbd66cc6933651dd66322b2041b660d3ee6e9f8e558d7eb9c6170466e8cf7",
+      "before": "abbe034a1558c9d3022fbbbbb17d68a95dde5658a3e6014deddb94f9e38c61f3"
+    },
+    "docs/zh-CN/verify-package.md": {
+      "after": "b47267c3f512b559e1095812688d7a918c76689a772cd59bc74f5adad306882f",
+      "before": "8c4102d7c532a060f9eee58a094e57f1498fc4281877a90bd815cceb9ee20a0f"
+    },
+    "pyproject.toml": {
+      "after": "23f115f7e87637b2858e5e7bb81f4b4fdc34f254ff4a2476a1aa8ca14411e9be",
+      "before": "4a005374b45271017bd6944b44ca12b5afdd8a4703e077cf0763ddd8de3680f1"
+    },
+    "vrsi-release.pub": {
+      "after": "f3584478652614217036a4bda65004175ea1fad9bf38080daaedb5650b4fdc6c",
+      "before": null
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    "pyproject.toml"
+  ],
+  "id": "20261210-release-key",
+  "kind": "release",
+  "reason": "The project owner created the release key on their own machine (2026-12-10 12:20 KST) and sent the public key line and the fingerprint; the fingerprint computed from the key equals the one their machine printed. docs/releasing.md asks for the public key and the fingerprint to be published; the pages that said no key exists are corrected in all seven languages.",
+  "review": null,
+  "title": "Release key: public key file and fingerprint published in the repository"
+}

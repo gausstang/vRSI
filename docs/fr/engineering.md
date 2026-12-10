@@ -114,8 +114,8 @@ conserve pour rendre compte de ses changements ; un contributeur peut utiliser u
 
 ## 7. Lacunes connues (2026-12-08)
 
-* Aucune clé de version n'existe encore. Tant que le responsable du projet n'en crée pas, seule l'intégrité des
-  paquets peut être vérifiée.
+* La clé de version existe depuis le 2026-12-10 (empreinte dans [verify-package.md](verify-package.md)), mais aucun paquet n'a
+  encore été signé avec elle. C'est une seule clé sur la machine du responsable du projet ; il n'y a ni second signataire ni procédure pour la remplacer.
 * Les noms dans les fiches de changement sont saisis, pas signés.
 * `pip-audit` (avis connus sur les dépendances) a besoin du réseau et ne tourne qu'en CI.
 * Deux fonctions sont bien plus complexes que les autres (`_semantic`, `verify_store`) ; R10 y est difficile à
