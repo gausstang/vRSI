@@ -2,7 +2,7 @@
 
 **English** · [简体中文](zh-CN/spec-card.md) · [日本語](ja/spec-card.md) · [한국어](ko/spec-card.md) · [Español](es/spec-card.md) · [Deutsch](de/spec-card.md) · [Français](fr/spec-card.md)
 
-**vRSI 0.1.0a1** (alpha, not released) · card of 2026-12-10 · updated with every change
+**vRSI 0.1.0a1** (alpha, released 2026-12-10) · card of 2026-12-10 · updated with every change
 ([engineering.md](engineering.md), R14) · what changed: [CHANGELOG](../CHANGELOG.md)
 
 "Measured" below means: `python tools/audit/footprint.py` on one cloud machine (4 virtual cores Intel Xeon 2.30 GHz,
@@ -14,7 +14,7 @@
 |---|---|
 | Linux x86-64, CPython 3.8 to 3.14 | **tested**: whole test suite on 2026-12-10 (3.13 with every change) |
 | CPython 3.15 (pre-release) | core tested on 2026-12-10; encryption **not** (its tests are skipped there: `cryptography` does not load on 3.15) |
-| Linux ARM64, macOS (Apple silicon), Windows, Alpine (musl) | tested by the hosted test run of 2026-12-08 only; the changes since then were **not** run there |
+| Linux ARM64, macOS (Apple silicon), Windows, Alpine (musl) | **tested**: whole test suite in the hosted test run of 2026-12-10 |
 | Windows 11 (one PC) | installed and `vrsi skill install` used on 2026-12-09; test suite not run |
 | 32-bit ARM, RISC-V, other processors, PyPy | **not tested**. No compiled code in `vrsi`, so nothing is known to prevent it |
 | Edge and robot devices | not tested; reserved interfaces only |

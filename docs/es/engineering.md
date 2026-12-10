@@ -120,5 +120,5 @@ Pasos y clave de versión: [releasing.md](releasing.md). Qué hacen los clientes
 * Entre dos publicaciones, la documentación en japonés, coreano, español, alemán y francés puede ir por detrás de las
   páginas en inglés y chino (decisión del responsable del proyecto, 2026-12-08). Ningún control compara el contenido de
   las traducciones; ponerlas al día es un paso de la lista de publicación.
-* Las definiciones de CI existen, pero no hay CI alojado en marcha mientras el proyecto se desarrolla en local. Los
-  controles se ejecutan al registrar un cambio.
+* El CI alojado se ejecuta en cada push al repositorio público solo desde el 2026-12-10. Antes de esa fecha los
+  controles se ejecutaban solo al registrar un cambio.

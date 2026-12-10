@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · [简体中文](../zh-CN/spec-card.md) · [日本語](../ja/spec-card.md) · [한국어](../ko/spec-card.md) · **Español** · [Deutsch](../de/spec-card.md) · [Français](../fr/spec-card.md)
 
-**vRSI 0.1.0a1** (alfa, no publicado) · ficha del 2026-12-10 · se actualiza con cada cambio
+**vRSI 0.1.0a1** (alfa, publicado el 2026-12-10) · ficha del 2026-12-10 · se actualiza con cada cambio
 ([engineering.md](engineering.md), R14) · qué cambió: [CHANGELOG](../../CHANGELOG.md)
 
 «Medido» significa abajo: `python tools/audit/footprint.py` en una máquina en la nube (4 núcleos virtuales Intel Xeon 2.30 GHz,
@@ -14,7 +14,7 @@
 |---|---|
 | Linux x86-64, CPython 3.8 a 3.14 | **probado**: toda la batería de pruebas el 2026-12-10 (3.13 con cada cambio) |
 | CPython 3.15 (versión preliminar) | núcleo probado el 2026-12-10; el cifrado **no** (sus pruebas se omiten allí: `cryptography` no se carga en 3.15) |
-| Linux ARM64, macOS (Apple silicon), Windows, Alpine (musl) | probados solo por la ejecución de pruebas alojada del 2026-12-08; los cambios posteriores **no** se ejecutaron allí |
+| Linux ARM64, macOS (Apple silicon), Windows, Alpine (musl) | **probados**: todo el conjunto de pruebas en la ejecución de pruebas alojada del 2026-12-10 |
 | Windows 11 (un PC) | instalado y `vrsi skill install` usado el 2026-12-09; batería de pruebas no ejecutada |
 | ARM de 32 bits, RISC-V, otros procesadores, PyPy | **no probados**. `vrsi` no tiene código compilado, así que no se conoce nada que lo impida |
 | Dispositivos de borde y robots | no probados; solo interfaces reservadas |

@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 
 ## [Unreleased]
 
+## [0.1.0a1] - 2026-12-10
+
+First public version (alpha), for Linux first. Tested on the hosted test run of 2026-12-10 on Linux (x86-64 and
+ARM64, glibc and musl), Windows and macOS.
+
 **Known limit of 0.1.0a1** (decision of the project owner, 2026-12-10: the alpha is released as it is and says so).
 The dashboard holds the whole store in memory and does not load details on demand: about 35 KB per candidate, about
 3.5 GB at 100,000 candidates ([product card](docs/spec-card.md), section 4). Recording and `vrsi verify` are not
@@ -450,9 +455,8 @@ cross-checks against Node.js, SciPy and statsmodels; scripts in `tools/audit/`).
 ### Removed
 - Unused code: `LogWriter.next_seq`, `Pseudonymizer.generate`, a private JSON helper in the dashboard server.
 
-## [0.1.0] - not yet released
-
-### Added
+### Base
+The state before the changes listed above. It was never released on its own; 0.1.0a1 contains it.
 - Data format `vrsi/0.1`: RFC 8785 canonical JSON lines, segmented SHA-256 hash chain, gap-free sequence numbers,
   checkpoints and sidecars, 12 record types, JSON Schema, normative spec in English and Chinese.
 - `Recorder` API with evaluator wrapper, item indexes with HMAC pseudonyms, artifacts as hashes, LLM usage extraction

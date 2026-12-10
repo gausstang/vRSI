@@ -1,0 +1,104 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "778 passed, 1 skipped in 55.85s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 75 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "5e70d41ed20c2a12b6d1125abaa59f324b59f3e289e1e630b84b9ab22326447e",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "updated"
+  },
+  "created": "2026-12-10T04:55:07Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "a3cdcd76f0b06d248e2e0621d380068ed9102f1e0cdcd3e2cad5a9715e97e38f",
+      "before": "694fac94aa61ba783cdc5221433af770ac2dec17db1af78d9e077893d8be733c"
+    },
+    "docs/de/engineering.md": {
+      "after": "3830231cbbe83af27f5df46ad2ecc4ac3f9a93a0a371d30cc9d103aa0960cb06",
+      "before": "79d2234b937da47181056a335cef65ea9fcc3d61cedcb7f06d208be70755d3ce"
+    },
+    "docs/de/spec-card.md": {
+      "after": "fa8a2c66554ee24b7894d82012ed70e7a08ff71ee9e12774bb7534a1349c4f56",
+      "before": "08fd0593a6811212f017d8c9f27a9816eccf661ac0a2ef787cbe09469384c63b"
+    },
+    "docs/engineering.md": {
+      "after": "9a71999dfb27f17dead93dfbdaa96534df94b69a25c5ca448eb8815d6e263b9f",
+      "before": "994e94a033145920991f2e1f1c31321677c92f7e4597dad94579f9f5a5ec5193"
+    },
+    "docs/es/engineering.md": {
+      "after": "ca46c23bbcdacda78c2dd2ef7820202ec0da6939157ba62c22f2a96154aef843",
+      "before": "4fdf362ab1e616abd29ec9b24f24f58f2d02c77b021934659d1deae89d34c356"
+    },
+    "docs/es/spec-card.md": {
+      "after": "28a4c933a6af1004946dc768e9cf58263ef8311715dc90a484ae00ed18814ddb",
+      "before": "6cdb5ac922cce245b2331eb80efec617abe23eb7038ab6cb629e62ab1fb0ad92"
+    },
+    "docs/fr/engineering.md": {
+      "after": "94dc87736d61369551eec5c38e624b5b1e57d8888b7687bb02182cd7fa1a5778",
+      "before": "362af5daea7ac6a8903352000c7d309fd19a75a2b6935b52dfa10fc1982d03bb"
+    },
+    "docs/fr/spec-card.md": {
+      "after": "349409bc235347b32ae1006bfcdaac4896b838f69af886357bc42293695b0309",
+      "before": "a341bc08b4aa64dfbeb2a31435d0f07fbf1de00b7b382820df61e260d3a0496e"
+    },
+    "docs/ja/engineering.md": {
+      "after": "fce86bba992382ba709f1bb98f8ba6055ca4d5278257368eb331fa8a09e9c0b3",
+      "before": "5558a868db684c65953b2fc16aa73218bc690a2a99522eb66b076f2a20c8617b"
+    },
+    "docs/ja/spec-card.md": {
+      "after": "5e01486bf4ff06a8cfd13b9cff198b167426fa614b8d226b75840b5cfafb224a",
+      "before": "f9768b0c04a4a07353e9177da66bb5e6021c5b0a800c1658123a6d399172d10c"
+    },
+    "docs/ko/engineering.md": {
+      "after": "3d347664e5f8699681ca6adde4ab1ce09be83c1866dd4884aafd00cca4ac45cf",
+      "before": "a8b5c4e54ac7eb00120fe281326817f0219560fa05fa92b6264bb072fced5bcf"
+    },
+    "docs/ko/spec-card.md": {
+      "after": "5e616d3b1b30ab71c927679c74f17db46079b6616eec16e47f1a2a8044b1a0ae",
+      "before": "58e39a24e6f4692288d158d09afef9486c1d8cfe76c9d595ceb5bf9a989d374e"
+    },
+    "docs/spec-card.md": {
+      "after": "08b7364c4aa5164f805b51f5c57a0274e4d23c5800a97865b40789b9f1d4bb4e",
+      "before": "30747159acf5ac548d69dd3e34ec66bcd035638c2e63d250b73e9f2686ea56c1"
+    },
+    "docs/zh-CN/engineering.md": {
+      "after": "f5ec28c59593d96c0df91e24eba6541304149fbc2f58f5553874317e00877d88",
+      "before": "a17807235ce491b6e9905d6fcf38f232a69a50816ad2562d1db6488b449a9af1"
+    },
+    "docs/zh-CN/spec-card.md": {
+      "after": "909fba9371810cf05a71c0a5986f4d4aa42fe8068ecbd04357256824a6d89359",
+      "before": "76ffbd66cc6933651dd66322b2041b660d3ee6e9f8e558d7eb9c6170466e8cf7"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261210-release-alpha-one",
+  "kind": "release",
+  "reason": "Decision of the project owner on 2026-12-10 to publish 0.1.0a1 to PyPI. Step 3 of the release checklist: the Unreleased section becomes 0.1.0a1 with the date; the product card says released and names the hosted test run of 2026-12-10 (30 of 30 jobs) for Windows, macOS, ARM64 and Alpine; the handbook no longer says that no hosted CI runs.",
+  "review": null,
+  "title": "Release 0.1.0a1: changelog dated, card and handbook say what the hosted tests covered"
+}

@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · **简体中文** · [日本語](../ja/spec-card.md) · [한국어](../ko/spec-card.md) · [Español](../es/spec-card.md) · [Deutsch](../de/spec-card.md) · [Français](../fr/spec-card.md)
 
-**vRSI 0.1.0a1**（alpha 版，未发布）· 本卡日期 2026-12-10 · 每次变更都要更新本卡
+**vRSI 0.1.0a1**（alpha 版，2026-12-10 发布）· 本卡日期 2026-12-10 · 每次变更都要更新本卡
 （[engineering.md](engineering.md)，R14）· 改了什么：[CHANGELOG](../../CHANGELOG.md)
 
 下文的“实测”指：在一台云主机上运行 `python tools/audit/footprint.py`（4 个虚拟核 Intel Xeon 2.30 GHz，16 GB，
@@ -14,7 +14,7 @@ Ubuntu 24.04，Python 3.13.18，本地磁盘）。换一台机器数字会不同
 |---|---|
 | Linux x86-64，CPython 3.8 到 3.14 | **已测试**：2026-12-10 跑完整套测试（3.13 随每次变更都跑） |
 | CPython 3.15（预发布版） | 2026-12-10 测过核心；加密**未测**（相关测试在该版本上被跳过：`cryptography` 在 3.15 上加载不了） |
-| Linux ARM64、macOS（Apple 芯片）、Windows、Alpine（musl） | 只在 2026-12-08 的托管测试中测过；此后的变更**没有**在这些系统上运行 |
+| Linux ARM64、macOS（Apple 芯片）、Windows、Alpine（musl） | **已测试**：2026-12-10 的托管测试运行了全部测试 |
 | Windows 11（一台电脑） | 2026-12-09 安装成功并使用过 `vrsi skill install`；没有跑测试套件 |
 | 32 位 ARM、RISC-V、其他处理器、PyPy | **未测试**。`vrsi` 没有编译代码，目前不知道有什么会妨碍运行 |
 | 边缘设备和机器人设备 | 未测试；只预留了接口 |

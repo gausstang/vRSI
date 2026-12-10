@@ -127,5 +127,5 @@ Steps and the release key: [releasing.md](releasing.md). What customers do with 
 * Between releases the documentation in Japanese, Korean, Spanish, German and French may be behind the English and
   Chinese pages (decision of the project owner, 2026-12-08). No check compares the content of the translations;
   bringing them up to date is a step of the release checklist.
-* The CI definitions exist, but no hosted CI runs while the project is developed locally. The gates run when a
-  change is recorded.
+* Hosted CI runs on every push to the public repository only since 2026-12-10. Before that date the gates ran
+  only when a change was recorded.

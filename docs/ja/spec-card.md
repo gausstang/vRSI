@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · [简体中文](../zh-CN/spec-card.md) · **日本語** · [한국어](../ko/spec-card.md) · [Español](../es/spec-card.md) · [Deutsch](../de/spec-card.md) · [Français](../fr/spec-card.md)
 
-**vRSI 0.1.0a1**（アルファ版、未リリース）· 2026-12-10 時点のカード · 変更のたびに更新
+**vRSI 0.1.0a1**（アルファ版、2026-12-10 リリース）· 2026-12-10 時点のカード · 変更のたびに更新
 （[engineering.md](engineering.md)、R14）· 変更点：[CHANGELOG](../../CHANGELOG.md)
 
 以下の「実測」とは、1 台のクラウドマシン（仮想 4 コア Intel Xeon 2.30 GHz、16 GB、Ubuntu 24.04、Python 3.13.18、ローカルディスク）で
@@ -14,7 +14,7 @@
 |---|---|
 | Linux x86-64、CPython 3.8 〜 3.14 | **テスト済み**：2026-12-10 にテストスイート全体（3.13 は変更のたびに） |
 | CPython 3.15（プレリリース） | 2026-12-10 にコアをテスト。暗号化は**未テスト**（そのテストはスキップされます。`cryptography` が 3.15 で読み込めないため） |
-| Linux ARM64、macOS（Apple シリコン）、Windows、Alpine（musl） | 2026-12-08 のホストされたテスト実行でのみテスト。それ以降の変更はそこでは**実行していません** |
+| Linux ARM64、macOS（Apple シリコン）、Windows、Alpine（musl） | **テスト済み**：2026-12-10 のホストされたテスト実行でテスト一式を実行 |
 | Windows 11（PC 1 台） | 2026-12-09 にインストールし、`vrsi skill install` を使用。テストスイートは未実行 |
 | 32 ビット ARM、RISC-V、その他のプロセッサ、PyPy | **未テスト**。`vrsi` にコンパイル済みコードはないため、妨げになるものは知られていません |
 | エッジ機器とロボット機器 | 未テスト。予約済みのインターフェースのみ |

@@ -121,5 +121,5 @@ Schritte und Release-Schlüssel: [releasing.md](releasing.md). Was Kunden mit de
   hinter den englischen und chinesischen Seiten zurückliegen (Entscheidung des Projektverantwortlichen, 2026-12-08).
   Keine Prüfung vergleicht den Inhalt der Übersetzungen; sie auf den Stand zu bringen ist ein Schritt der
   Release-Checkliste.
-* Die CI-Definitionen existieren, aber solange das Projekt lokal entwickelt wird, läuft keine gehostete CI. Die
-  Prüfungen laufen, wenn eine Änderung protokolliert wird.
+* Die gehostete CI läuft erst seit dem 2026-12-10 bei jedem Push in das öffentliche Repository. Davor liefen die
+  Prüfungen nur, wenn eine Änderung protokolliert wurde.

@@ -123,5 +123,5 @@ conserve pour rendre compte de ses changements ; un contributeur peut utiliser u
 * Entre deux publications, la documentation en japonais, coréen, espagnol, allemand et français peut être en retard
   sur les pages anglaises et chinoises (décision du responsable du projet, 2026-12-08). Aucun contrôle ne compare le
   contenu des traductions ; les mettre à jour est une étape de la liste de contrôle de publication.
-* Les définitions de CI existent, mais aucune CI hébergée ne tourne tant que le projet est développé en local. Les
-  contrôles s'exécutent quand un changement est enregistré.
+* La CI hébergée ne tourne à chaque push vers le dépôt public que depuis le 2026-12-10. Avant cette date, les
+  contrôles ne s'exécutaient que lorsqu'un changement était enregistré.

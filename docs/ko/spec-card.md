@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · [简体中文](../zh-CN/spec-card.md) · [日本語](../ja/spec-card.md) · **한국어** · [Español](../es/spec-card.md) · [Deutsch](../de/spec-card.md) · [Français](../fr/spec-card.md)
 
-**vRSI 0.1.0a1**(알파, 미출시) · 2026-12-10 기준 카드 · 변경할 때마다 갱신
+**vRSI 0.1.0a1**(알파, 2026-12-10 출시) · 2026-12-10 기준 카드 · 변경할 때마다 갱신
 ([engineering.md](engineering.md), R14) · 바뀐 내용: [CHANGELOG](../../CHANGELOG.md)
 
 아래의 "측정"은 클라우드 컴퓨터 한 대(가상 코어 4개 Intel Xeon 2.30 GHz, 16 GB, Ubuntu 24.04, Python 3.13.18, 로컬 디스크)에서
@@ -14,7 +14,7 @@
 |---|---|
 | Linux x86-64, CPython 3.8 ~ 3.14 | **테스트함**: 2026-12-10에 전체 테스트 스위트(3.13은 변경할 때마다) |
 | CPython 3.15(사전 릴리스) | 2026-12-10에 코어를 테스트함. 암호화는 **테스트하지 않음**(해당 테스트는 건너뜁니다. `cryptography`가 3.15에서 로드되지 않습니다) |
-| Linux ARM64, macOS(Apple 실리콘), Windows, Alpine(musl) | 2026-12-08의 호스팅된 테스트 실행으로만 테스트함. 그 뒤의 변경은 거기서 실행하지 **않았습니다** |
+| Linux ARM64, macOS(Apple 실리콘), Windows, Alpine(musl) | **테스트함**: 2026-12-10의 호스팅된 테스트 실행에서 전체 테스트를 실행 |
 | Windows 11(PC 한 대) | 2026-12-09에 설치하고 `vrsi skill install`을 사용함. 테스트 스위트는 실행하지 않음 |
 | 32비트 ARM, RISC-V, 그 밖의 프로세서, PyPy | **테스트하지 않음**. `vrsi`에는 컴파일된 코드가 없으므로 막는 요인은 알려진 것이 없습니다 |
 | 엣지 기기와 로봇 기기 | 테스트하지 않음. 예약된 인터페이스만 있음 |
