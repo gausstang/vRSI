@@ -48,7 +48,7 @@ pip install vrsi                  # core: no dependencies
 pip install "vrsi[crypto]"        # + optional at-rest encryption (cryptography)
 pip install "vrsi[parquet]"       # + Parquet export (pyarrow)
 pipx install vrsi                 # or: uv tool install vrsi   (CLI only, isolated)
-npm install -g vrsi               # Node.js verifier + CLI front-end (forwards to Python)
+npm install -g @vrsi/vrsi               # Node.js verifier + CLI front-end (forwards to Python)
 ```
 
 まだ公開されていない場合は、リポジトリからインストールします: `pip install "git+https://github.com/gausstang/vRSI.git"`。

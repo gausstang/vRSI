@@ -118,12 +118,12 @@ python -m pip install --no-index --find-links ./dist --find-links ./wheelhouse "
 
 ## 6. Node.js / npm 패키지
 
-npm 패키지 `vrsi`는 의존성이 없는 작은 JavaScript 보조 패키지입니다. **Python을 설치하지 않으며**, **설치 스크립트도
+npm 패키지 `@vrsi/vrsi`는 의존성이 없는 작은 JavaScript 보조 패키지입니다. **Python을 설치하지 않으며**, **설치 스크립트도
 없습니다**.
 
 ```bash
-npm install vrsi            # library: JCS, store reader, chain verifier, bitsets
-npm install -g vrsi         # CLI
+npm install @vrsi/vrsi            # library: JCS, store reader, chain verifier, bitsets
+npm install -g @vrsi/vrsi         # CLI
 ```
 
 * `vrsi verify|cat|info`는 Node에서 네이티브로 동작합니다(암호화되지 않은 저장소. 암호화된 저장소는 암호문 수준에서 검증됩니다).

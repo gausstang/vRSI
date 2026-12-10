@@ -47,7 +47,7 @@ pip install vrsi                  # core: no dependencies
 pip install "vrsi[crypto]"        # + optional at-rest encryption (cryptography)
 pip install "vrsi[parquet]"       # + Parquet export (pyarrow)
 pipx install vrsi                 # or: uv tool install vrsi   (CLI only, isolated)
-npm install -g vrsi               # Node.js verifier + CLI front-end (forwards to Python)
+npm install -g @vrsi/vrsi               # Node.js verifier + CLI front-end (forwards to Python)
 ```
 
 아직 게시되지 않았다면 저장소에서 설치합니다: `pip install "git+https://github.com/gausstang/vRSI.git"`.

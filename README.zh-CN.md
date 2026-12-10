@@ -39,7 +39,7 @@ pip install vrsi                  # 核心，无任何依赖
 pip install "vrsi[crypto]"        # 加上可选的静态加密（cryptography）
 pip install "vrsi[parquet]"       # 加上 Parquet 导出（pyarrow）
 pipx install vrsi                 # 或 uv tool install vrsi（只装命令行，隔离环境）
-npm install -g vrsi               # Node.js 校验器和命令行前端（其余命令转给 Python）
+npm install -g @vrsi/vrsi               # Node.js 校验器和命令行前端（其余命令转给 Python）
 ```
 
 正式发布前可从仓库安装：`pip install "git+https://github.com/gausstang/vRSI.git"`。离线安装和端侧设备见 [安装说明](docs/zh-CN/installation.md)。

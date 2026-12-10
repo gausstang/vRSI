@@ -30,7 +30,7 @@
 
 * **PyPI**: `gausstang/vRSI`, 워크플로 `release.yml`, 환경 `pypi`에 대한
   [Trusted Publisher](https://docs.pypi.org/trusted-publishers/)와 함께 프로젝트를 만듭니다. API 토큰은 GitHub에 저장되지 않습니다.
-* **npm**: 패키지 `vrsi`에 대해 같은 저장소와 워크플로로 npm trusted publishing을 설정하거나, `npm` 환경의
+* **npm**: 패키지 `@vrsi/vrsi`에 대해 같은 저장소와 워크플로로 npm trusted publishing을 설정하거나, `npm` 환경의
   `NPM_TOKEN` 시크릿으로 자동화 토큰을 추가합니다. 게시에는 `--provenance`를 사용합니다.
 * 저장소 설정에서 "Required reviewers"를 메인테이너로 지정한 환경 `pypi`와 `npm`을 만듭니다.
 * 먼저 TestPyPI에서 시험합니다(`repository-url: https://test.pypi.org/legacy/`).

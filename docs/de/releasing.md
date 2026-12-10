@@ -34,7 +34,7 @@
 
 * **PyPI**: das Projekt mit einem [Trusted Publisher](https://docs.pypi.org/trusted-publishers/) für
   `gausstang/vRSI`, Workflow `release.yml`, Umgebung `pypi` anlegen. In GitHub wird kein API-Token gespeichert.
-* **npm**: npm Trusted Publishing für das Paket `vrsi` mit demselben Repository und Workflow einrichten oder ein
+* **npm**: npm Trusted Publishing für das Paket `@vrsi/vrsi` mit demselben Repository und Workflow einrichten oder ein
   Automations-Token als Secret `NPM_TOKEN` der Umgebung `npm` hinterlegen. Die Veröffentlichung nutzt `--provenance`.
 * In den Repository-Einstellungen die Umgebungen `pypi` und `npm` anlegen und „Required reviewers“ auf den Maintainer
   setzen.

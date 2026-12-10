@@ -122,12 +122,12 @@ Recomendaciones para el uso en el borde:
 
 ## 6. Paquete de Node.js / npm
 
-El paquete npm `vrsi` es un pequeño complemento en JavaScript sin dependencias. **No instala Python** y **no tiene scripts
+El paquete npm `@vrsi/vrsi` es un pequeño complemento en JavaScript sin dependencias. **No instala Python** y **no tiene scripts
 de instalación**.
 
 ```bash
-npm install vrsi            # library: JCS, store reader, chain verifier, bitsets
-npm install -g vrsi         # CLI
+npm install @vrsi/vrsi            # library: JCS, store reader, chain verifier, bitsets
+npm install -g @vrsi/vrsi         # CLI
 ```
 
 * `vrsi verify|cat|info` se ejecutan de forma nativa en Node (almacenes sin cifrar; los almacenes cifrados se verifican a

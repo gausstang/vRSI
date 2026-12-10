@@ -8,8 +8,8 @@ read and verify vRSI stores from Node.js, and run the Python CLI from npm script
 * Does **not** install Python. Commands other than `verify`, `cat` and `info` need `pip install vrsi`.
 
 ```bash
-npm install vrsi          # library
-npm install -g vrsi       # CLI
+npm install @vrsi/vrsi          # library
+npm install -g @vrsi/vrsi       # CLI
 ```
 
 ## CLI
@@ -26,7 +26,7 @@ Set `VRSI_PYTHON=/path/to/python` to choose the interpreter used for forwarded c
 ## Library
 
 ```js
-const vrsi = require("vrsi");
+const vrsi = require("@vrsi/vrsi");
 
 const store = new vrsi.Store("./store");
 const report = store.verify();                 // { ok, errors, records, segments, ... }

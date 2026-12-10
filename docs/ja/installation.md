@@ -118,12 +118,12 @@ python -m pip install --no-index --find-links ./dist --find-links ./wheelhouse "
 
 ## 6. Node.js / npm パッケージ
 
-npm パッケージ `vrsi` は、依存関係のない小さな JavaScript の補助パッケージです。**Python をインストールすることはなく**、
+npm パッケージ `@vrsi/vrsi` は、依存関係のない小さな JavaScript の補助パッケージです。**Python をインストールすることはなく**、
 **インストールスクリプトもありません**。
 
 ```bash
-npm install vrsi            # library: JCS, store reader, chain verifier, bitsets
-npm install -g vrsi         # CLI
+npm install @vrsi/vrsi            # library: JCS, store reader, chain verifier, bitsets
+npm install -g @vrsi/vrsi         # CLI
 ```
 
 * `vrsi verify|cat|info` は Node 上でネイティブに動きます（暗号化されていないストア。暗号化ストアは暗号文のレベルで検証されます）。

@@ -6,6 +6,10 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 ## [Unreleased]
 
 ### Changed
+- **The npm package is named `@vrsi/vrsi`** (decision of the project owner, 2026-12-10). The npm registry refused
+  the name `vrsi` as too similar to an existing package, so nothing was ever published under that name. Install
+  with `npm install @vrsi/vrsi`, load with `require("@vrsi/vrsi")`; the command is still `vrsi`. The Python
+  packages keep their names.
 - **0.1.0a1 is signed.** The project owner signed the manifest of 0.1.0a1 with the release key on 2026-12-10;
   manifest and signature are attached to the release `v0.1.0a1` on GitHub. `vrsi_verify.py package` with the four
   files from PyPI, the public key and the fingerprint reports "verified" (status 0). `docs/verify-package.md` and

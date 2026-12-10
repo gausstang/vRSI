@@ -34,7 +34,7 @@
   重跑失败的那一项即可。失败的运行不会上传任何文件。（0.1.0a1 发布时的经验：第一次运行报
   “Non-user identities cannot create new projects”；两个发布者不一致时报
   “OIDC scoped token is not valid for project”。）
-* **npm**：用同一个仓库和工作流为包 `vrsi` 配置 npm 可信发布，或者把自动化令牌添加为 `npm` 环境的 `NPM_TOKEN`
+* **npm**：用同一个仓库和工作流为包 `@vrsi/vrsi` 配置 npm 可信发布，或者把自动化令牌添加为 `npm` 环境的 `NPM_TOKEN`
   密钥。发布时使用 `--provenance`。
 * 在仓库设置里创建 `pypi` 和 `npm` 两个环境，并把 “Required reviewers” 设为维护者。
 * 先用 TestPyPI 试一次（`repository-url: https://test.pypi.org/legacy/`）。

@@ -37,7 +37,7 @@
   first run has failed on the upload, run the failed job again. Nothing is uploaded by a failed run. (Experience of
   the 0.1.0a1 release: "Non-user identities cannot create new projects" on the first run, "OIDC scoped token is not
   valid for project" while the two publishers differed.)
-* **npm**: configure npm trusted publishing for the package `vrsi` with the same repository and workflow, or add an
+* **npm**: configure npm trusted publishing for the package `@vrsi/vrsi` with the same repository and workflow, or add an
   automation token as the `NPM_TOKEN` secret of the `npm` environment. Publishing uses `--provenance`.
 * In repository settings, create environments `pypi` and `npm` with "Required reviewers" set to the maintainer.
 * Try TestPyPI first (`repository-url: https://test.pypi.org/legacy/`).

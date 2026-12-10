@@ -30,7 +30,7 @@
 
 * **PyPI**: `gausstang/vRSI`、ワークフロー `release.yml`、環境 `pypi` に対する
   [Trusted Publisher](https://docs.pypi.org/trusted-publishers/) を付けてプロジェクトを作成します。API トークンは GitHub に保存されません。
-* **npm**: パッケージ `vrsi` に対して、同じリポジトリとワークフローで npm の trusted publishing を設定するか、`npm` 環境の
+* **npm**: パッケージ `@vrsi/vrsi` に対して、同じリポジトリとワークフローで npm の trusted publishing を設定するか、`npm` 環境の
   `NPM_TOKEN` シークレットとして自動化トークンを追加します。公開には `--provenance` を使います。
 * リポジトリの設定で、"Required reviewers" をメンテナーに設定した環境 `pypi` と `npm` を作成します。
 * 先に TestPyPI で試します（`repository-url: https://test.pypi.org/legacy/`）。

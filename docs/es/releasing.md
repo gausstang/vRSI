@@ -33,7 +33,7 @@
 
 * **PyPI**: cree el proyecto con un [Trusted Publisher](https://docs.pypi.org/trusted-publishers/) para
   `gausstang/vRSI`, flujo de trabajo `release.yml`, entorno `pypi`. No se guarda ningún token de API en GitHub.
-* **npm**: configure la publicación de confianza de npm para el paquete `vrsi` con el mismo repositorio y flujo de
+* **npm**: configure la publicación de confianza de npm para el paquete `@vrsi/vrsi` con el mismo repositorio y flujo de
   trabajo, o añada un token de automatización como secreto `NPM_TOKEN` del entorno `npm`. La publicación usa
   `--provenance`.
 * En la configuración del repositorio, cree los entornos `pypi` y `npm` con «Required reviewers» puesto en el mantenedor.

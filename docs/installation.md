@@ -120,12 +120,12 @@ Recommendations for edge use:
 
 ## 6. Node.js / npm package
 
-The npm package `vrsi` is a small, dependency-free JavaScript companion. It **does not install Python** and has **no install
+The npm package `@vrsi/vrsi` is a small, dependency-free JavaScript companion. It **does not install Python** and has **no install
 scripts**.
 
 ```bash
-npm install vrsi            # library: JCS, store reader, chain verifier, bitsets
-npm install -g vrsi         # CLI
+npm install @vrsi/vrsi            # library: JCS, store reader, chain verifier, bitsets
+npm install -g @vrsi/vrsi         # CLI
 ```
 
 * `vrsi verify|cat|info` run natively in Node (unencrypted stores; encrypted stores are verified at the ciphertext level).

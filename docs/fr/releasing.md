@@ -33,7 +33,7 @@
 
 * **PyPI** : créez le projet avec un [Trusted Publisher](https://docs.pypi.org/trusted-publishers/) pour
   `gausstang/vRSI`, workflow `release.yml`, environnement `pypi`. Aucun jeton d'API n'est stocké dans GitHub.
-* **npm** : configurez la publication de confiance npm pour le paquet `vrsi` avec le même dépôt et le même workflow, ou
+* **npm** : configurez la publication de confiance npm pour le paquet `@vrsi/vrsi` avec le même dépôt et le même workflow, ou
   ajoutez un jeton d'automatisation comme secret `NPM_TOKEN` de l'environnement `npm`. La publication utilise
   `--provenance`.
 * Dans les paramètres du dépôt, créez les environnements `pypi` et `npm` avec « Required reviewers » réglé sur le

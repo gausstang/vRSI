@@ -1,0 +1,142 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "778 passed, 1 skipped in 57.31s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 75 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "84cb5ce4e63763f751f16a289e49e77d44b1d85ed9f5dc39e3818d6a24ef10b5",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "unchanged: the card names the npm reader by its role, not by its package name"
+  },
+  "created": "2026-12-10T06:37:20Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "91cc19c9734b3ea243e9b6c95af90735b53b9018d853d26e5374e059dd8437e4",
+      "before": "3479042529e80d909905831c633a5cca546373d68fbbe12f2e90bca965b0119c"
+    },
+    "README.de.md": {
+      "after": "32ba57443cd592f46ba6e42515f27758f0613bd91992599fb2ec17580e2e071a",
+      "before": "e1496677b0b290f76557c520469773eb75d20eab1382463155871c56b2053339"
+    },
+    "README.es.md": {
+      "after": "871cc47b0b533856648d68d9517cd3319469aac4f07cdfa17cdecc4502462b2f",
+      "before": "6af3825e8b5995e16d96d0297f99c561cc5e63abc4b75deac22b6c95975ba094"
+    },
+    "README.fr.md": {
+      "after": "13e01f470f3b0487c945468d8e8be6a0af48b985f57348cc0f7dc73553f15740",
+      "before": "1ada44c8acd30f66988dd8d71354c45e6da22ef73401a8b71c313c5f9e94e15a"
+    },
+    "README.ja.md": {
+      "after": "10a868f4d58442449bd0b69fa7edb27474e694c6ace1fabf418d4c618473a513",
+      "before": "75beb0cce2b1207017a83cc5b4b13232c6d266321cf96a9a8fa3f842ad3fe9ba"
+    },
+    "README.ko.md": {
+      "after": "ee93af299d835fcc3fb069ed81c27d12772c1f929e505af56c7b28af918a45a4",
+      "before": "ffe771c2c011403c895ac6abb20ad652832929bd01dae0b6e34cd4847fe166b0"
+    },
+    "README.md": {
+      "after": "ee9ef73ecdff97d420930ad9bf9fa2a9fc7fe771eebb5a71aa72c101f8948eca",
+      "before": "83f94f1678e2896fabbf45c2576305de80fe11027de52a84c64eaf450f680fa9"
+    },
+    "README.zh-CN.md": {
+      "after": "85ff3aeff4138fb8ddd7fbb59a547e43d29f15dc5ab3d0c947f5417a2f98b01e",
+      "before": "0c8f3e7e7b1d2a46d2bfd4efdd2520395d69de753eda34d73771f9ad041b8c67"
+    },
+    "docs/de/installation.md": {
+      "after": "a352d128565f37de7a8b7f5de1b50d135789b95884f85ad3380164a28b3048f2",
+      "before": "a8ac4aae96975f20287c1aad893c1f7ae8b3f260d7e616b697322be2aeaca1b1"
+    },
+    "docs/de/releasing.md": {
+      "after": "a90acccdab5cd9aa5997ab5bf69d3986f56d14f4fe43a478c33966b2f4fc8143",
+      "before": "f68b8624747ed8e08f93ad018664993d4dbd4c7d9eda4a8ca82a86eab9e57e98"
+    },
+    "docs/es/installation.md": {
+      "after": "4ee4194e310dabd747796985dc841da32d85f19db650247f99fff6678a3d52fd",
+      "before": "1768105f6bfa5f49e5e723210f6da9fae1cf29c3a512f794aac312bb66b82a5b"
+    },
+    "docs/es/releasing.md": {
+      "after": "4bbf7fb75c1e7c88a84edb67ca1df60f4fe9218c67bf28d8f4228f4e6cc26f45",
+      "before": "91ab0ea75a0afbe011465331d6341e6b75288942e57a77b5ca4f45c9d1c42f3b"
+    },
+    "docs/fr/installation.md": {
+      "after": "48243d22659ef46b7cb5638aa531325f0df41b34d4c2a5fb9b28b7bb260dfded",
+      "before": "e03f0e1abd8b6c4d2526952c7316ce1752d039a65cf1b85531398298c329ce4c"
+    },
+    "docs/fr/releasing.md": {
+      "after": "775d101012eedd11dfc25a73064fce6fe06c18d02447554aad0b080ba725df14",
+      "before": "8e2bcd40223268eaf535d33d8fca02e94ad1d0eda4b570e68d6100b954325ceb"
+    },
+    "docs/installation.md": {
+      "after": "fa9f43e73ead8e4b061357d63ef784a57785ca0967679906101ffc782b256a09",
+      "before": "0960a24e4522de7427519e827bd52674dd63e8a23ab35a8b139e18f3938e942f"
+    },
+    "docs/ja/installation.md": {
+      "after": "3de81e5f018ddeb67bde5c81b88bff6e3d9a81aac72e37fa55c8ad63cf322179",
+      "before": "0be258b826b60e522668406421c63b4c37565a7ca87581fbe9e20f3b3d3e7891"
+    },
+    "docs/ja/releasing.md": {
+      "after": "61a2b65e559bfffc8019016389472c65429d1a025accbc20ff13fdaf25e5a114",
+      "before": "248d1e89aaf86ca2503e5257b1907bc1a3fb9dbe89bc2b429c9674305869f617"
+    },
+    "docs/ko/installation.md": {
+      "after": "bc07f4940142e54030e3868e33f40b809e66ea26222b67046e161b3cbebdd892",
+      "before": "c9f5665d632fda3522ae8e065c0957d10ecce5a1fd248e20a12c60aa6a383a7e"
+    },
+    "docs/ko/releasing.md": {
+      "after": "a46f623391500f80c07ad58497cb610d0ebbbac5e0beda35691666b1da8cf7f3",
+      "before": "d004e72f4de97147275f065fe2d040427be908421760ca4b95a332d0db8982a2"
+    },
+    "docs/releasing.md": {
+      "after": "9e6dba0849c6669b81ae665cfeda4812590be7fc6c7e7722f065671c4b849cba",
+      "before": "2e98fb425b2b6359b9a377cc7db395a386889c41b45a82ceefbd1d3bb2055996"
+    },
+    "docs/zh-CN/installation.md": {
+      "after": "af6db268195c14b30f6f9c2bd4aebafe0474a8829348fcecd0ce8a882ffa1110",
+      "before": "712d959404c0c424d4f5a2e70100bb9b4e4c259f0e28a59484368ba53d54f719"
+    },
+    "docs/zh-CN/releasing.md": {
+      "after": "aa564961f81ef82242da4e6b6802dc85cebf1d134e503ad4487150fa81c460d5",
+      "before": "763e8e1b96797b08fff773a5033e78ead3bbe4b7faf75462baa788cbe9c8eef4"
+    },
+    "npm/README.md": {
+      "after": "1f604b8663d9b8e6ae7ec1b37dc578716e90ac66d07cc8bbc3cea30d246e9a1f",
+      "before": "98439e76c76c0391b5dddff4a7e002a76dc8b66c6e19c734415b25fbe9cdaeaa"
+    },
+    "npm/package.json": {
+      "after": "7707b435bf2f73f89e1e4dbfd3a689a2469bb42d0dfc3b8c9b9ac65c3590a1c8",
+      "before": "bef40d7eab3c5c26ef32d3567bcd42bf4baf1655ded96c3aa711b71d191ad658"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    "npm/package.json"
+  ],
+  "id": "20261210-npm-scoped-name",
+  "kind": "change",
+  "reason": "Decision of the project owner on 2026-12-10 after the npm registry refused the name vrsi (too similar to an existing package; nothing was published). package.json, npm README, installation and releasing pages and READMEs in seven languages.",
+  "review": null,
+  "title": "npm package renamed to @vrsi/vrsi"
+}

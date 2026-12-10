@@ -123,12 +123,12 @@ Empfehlungen für den Edge-Einsatz:
 
 ## 6. Node.js-/npm-Paket
 
-Das npm-Paket `vrsi` ist ein kleiner, abhängigkeitsfreier JavaScript-Begleiter. Es **installiert kein Python** und hat
+Das npm-Paket `@vrsi/vrsi` ist ein kleiner, abhängigkeitsfreier JavaScript-Begleiter. Es **installiert kein Python** und hat
 **keine Installationsskripte**.
 
 ```bash
-npm install vrsi            # library: JCS, store reader, chain verifier, bitsets
-npm install -g vrsi         # CLI
+npm install @vrsi/vrsi            # library: JCS, store reader, chain verifier, bitsets
+npm install -g @vrsi/vrsi         # CLI
 ```
 
 * `vrsi verify|cat|info` laufen nativ in Node (unverschlüsselte Stores; verschlüsselte Stores werden auf

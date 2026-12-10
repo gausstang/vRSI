@@ -107,11 +107,11 @@ python -m pip install --no-index --find-links ./dist --find-links ./wheelhouse "
 
 ## 6. Node.js / npm 包
 
-npm 包 `vrsi` 是一个小型、无依赖的 JavaScript 配套包。它**不会安装 Python**，也**没有安装脚本**。
+npm 包 `@vrsi/vrsi` 是一个小型、无依赖的 JavaScript 配套包。它**不会安装 Python**，也**没有安装脚本**。
 
 ```bash
-npm install vrsi            # 库：JCS、存储读取、哈希链校验、位集
-npm install -g vrsi         # 命令行
+npm install @vrsi/vrsi            # 库：JCS、存储读取、哈希链校验、位集
+npm install -g @vrsi/vrsi         # 命令行
 ```
 
 * `vrsi verify|cat|info` 在 Node 中原生运行（未加密存储；加密存储在密文层面校验）。
