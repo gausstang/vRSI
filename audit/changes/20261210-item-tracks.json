@@ -1,5 +1,5 @@
 {
-  "author": "Claude (thread: 优化单题修正轨迹的汇报)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -119,8 +119,8 @@
   "reason": "Direction of the project owner (2026-12-10 09:39 KST): the core of RSI is checking on-policy data, the course of the same question from a wrong answer to the corrected one; vRSI should report this course well. Built without a format change: recorded per-item results lined up by item (R7 traceable, facts only, no rule).",
   "review": {
     "date": "2026-12-10T01:39:18Z",
-    "notes": "Approved by the project owner in the project chat, 2026-12-10 10:38 KST (\"都批准\"), in answer to the post that listed this record as waiting; registered by Claude on the owner's behalf.",
-    "record_sha256": "8184f50d04a2a51f5dbc34468668561f960e2818de8b036bd52bd163d09de963",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 10:38 KST (\"都批准\"), in answer to the post that listed this record as waiting; registered by the maintainer on the owner's behalf.",
+    "record_sha256": "1ab68f2f36d388e04bda38bd26260eb5af8ca1b88b8625abcd88489c8263b87b",
     "reviewer": "project owner",
     "verdict": "approved"
   },

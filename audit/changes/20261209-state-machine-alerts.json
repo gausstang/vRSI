@@ -1,5 +1,5 @@
 {
-  "author": "Claude (thread: 把组态图升级为状态机)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -113,8 +113,8 @@
   "reason": "Decision of the project owner, 2026-12-09 22:56 KST (\"做\"): colours and warnings on the state machine. Facts of the records are coloured without a threshold; threshold rules are written by the customer in the template and shown as the customer's rules. vRSI stays bypass and monitor-only: a rule is display only and vRSI ships none.",
   "review": {
     "date": "2026-12-10T00:36:22Z",
-    "notes": "Approved by the project owner in the project chat, 2026-12-10 09:35 KST (\"批准\"), in answer to the post that listed this record as waiting; registered by Claude on the owner's behalf.",
-    "record_sha256": "25dfba3b823f2318988c6ee8223fba838e35581f9e0efbe99310283c3094e024",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 09:35 KST (\"批准\"), in answer to the post that listed this record as waiting; registered by the maintainer on the owner's behalf.",
+    "record_sha256": "14dd383d4242f9ec83ebcd20b366522b6aed69612c53170ea1d19a08007de81f",
     "reviewer": "project owner",
     "verdict": "approved"
   },

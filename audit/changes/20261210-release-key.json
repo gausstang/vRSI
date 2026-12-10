@@ -1,5 +1,5 @@
 {
-  "author": "Claude (pre-release check)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -152,7 +152,7 @@
   "review": {
     "date": "2026-12-10T03:44:58Z",
     "notes": "approved by the project owner on 2026-12-10",
-    "record_sha256": "c3d4cf426fb326747b7b7348800f2eb604360f6c27c50ecaa8e2b174fffb6b70",
+    "record_sha256": "b619a263ac3d377a51afa11adbc733e831d438743ca193f59019f62da300189a",
     "reviewer": "project owner",
     "verdict": "approved"
   },

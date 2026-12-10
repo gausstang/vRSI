@@ -1,5 +1,5 @@
 {
-  "author": "Claude (thread: 制定vRSI后端瘦身方案)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -57,8 +57,8 @@
   "reason": "Decision of the project owner (2026-12-08 22:50 KST) on item 5 of the backend slimming plan: between releases only the English and Simplified Chinese documentation is maintained; the other five languages are brought up to date before a release. User interface and command line stay in seven languages.",
   "review": {
     "date": "2026-12-09T01:28:46Z",
-    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by Claude (thread: 建立工程规范与软件包可信校验) after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
-    "record_sha256": "438fab66b1f1f1b043c325bfb499e9ae34697e3ee316c284741f168e8627bff1",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by the maintainer after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
+    "record_sha256": "b870efc240c913dd8396ce87b745e94f20e455ad4dfdac1405a210b95169040f",
     "reviewer": "project owner",
     "verdict": "approved"
   },

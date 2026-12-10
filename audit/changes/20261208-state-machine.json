@@ -1,5 +1,5 @@
 {
-  "author": "Claude (thread: 把组态图升级为状态机)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -101,8 +101,8 @@
   "reason": "Decision of the project owner, 2026-12-08 22:48 KST: upgrade the process diagram to a state machine now (\"现在做\"), in the version that needs no change to the data format. States and moves are read from the log only; moves are compared with the template as facts, without a verdict; no view by round because the format names no round.",
   "review": {
     "date": "2026-12-09T01:28:46Z",
-    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by Claude (thread: 建立工程规范与软件包可信校验) after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
-    "record_sha256": "504be334e3ba565b0bc9df28dcf4e84dbcf4ea2a27ca0a03c0095f5088ec4fab",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by the maintainer after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
+    "record_sha256": "680832ac6ff4fe7bae25f6c5211ab5aa40f08488500f87969d95330484270f10",
     "reviewer": "project owner",
     "verdict": "approved"
   },

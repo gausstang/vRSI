@@ -1,5 +1,5 @@
 {
-  "author": "Claude (thread: Provide skill and plugins for coding tools)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -121,8 +121,8 @@
   "reason": "Request of the project owner (2026-12-09 10:13 KST): provide a SKILL.md and plugins for Codex, Claude Code, WorkBuddy, opencode, VS Code, Trae, Antigravity and Gemini so that developers can conveniently use the Python library. One Agent Skill ships in the package; 'vrsi skill' copies it to each tool's directory or writes a local plugin. No network use, no new dependency, nothing published.",
   "review": {
     "date": "2026-12-09T13:14:02Z",
-    "notes": "Approved by the project owner in the project chat on 2026-12-09 13:13 UTC ('都批准', answering a post that named this record). Entered on the owner's word by Claude (thread: Try the vRSI skill on a real loop). Tests, lint, types and security scan passed at commit 494b60f, which contains this change; the record chain was confirmed with check.",
-    "record_sha256": "a8a5fb111e7cbcfc651e8795a2e4320ebaec9265b60152ffe3dd455888f3d139",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 13:13 UTC ('都批准', answering a post that named this record). Entered on the owner's word by the maintainer. Tests, lint, types and security scan passed at commit 494b60f, which contains this change; the record chain was confirmed with check.",
+    "record_sha256": "e6707edaae3d29e0ade2de82eb13ee77f2f921da25caebf8490f8f20253e6839",
     "reviewer": "project owner",
     "verdict": "approved"
   },

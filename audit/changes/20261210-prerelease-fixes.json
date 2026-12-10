@@ -1,5 +1,5 @@
 {
-  "author": "Claude (pre-release check)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -67,8 +67,8 @@
   "reason": "Pre-release check requested by the project owner (2026-12-10 10:35 KST). Found: the tests of an unpacked sdist could not start because tools/, scripts/, examples/, packages/, audit/, npm/ and .github/ were missing; docs/installation.md contradicted the product card and the real dependency bounds (correction approved by the owner, 10:38 KST); the Unreleased changelog repeated its headings; a test used the owner's name as a user name.",
   "review": {
     "date": "2026-12-10T02:19:54Z",
-    "notes": "Approved by the project owner in the project chat, 2026-12-10 11:14 KST, in answer to the report that listed this record as waiting; registered by Claude on the owner's behalf.",
-    "record_sha256": "1a90a5c7def128f5f26b2ca1b0245a6e7c5872476e80806ee5ff5260f7b81f0a",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 11:14 KST, in answer to the report that listed this record as waiting; registered by the maintainer on the owner's behalf.",
+    "record_sha256": "bbe021795f31a6e063c96befabe7f6b36255780d2dfae0aeab5d8f119f3835a2",
     "reviewer": "project owner",
     "verdict": "approved"
   },

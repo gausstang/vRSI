@@ -1,5 +1,5 @@
 {
-  "author": "Claude (thread: 建立工程规范与软件包可信校验)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -216,8 +216,8 @@
   "reason": "Project owner's request of 2026-12-08: set up software engineering top-down, every code change must be audited, and customers must be able to check the integrity and trustworthiness of a package they receive (requirements R11, R12 in docs/engineering.md).",
   "review": {
     "date": "2026-12-09T01:28:46Z",
-    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by Claude (thread: 建立工程规范与软件包可信校验) after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
-    "record_sha256": "881a8d07a3c4309b4a63e2ea739e6947bf91ad9b45deeacbf1f73fa899acf34d",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by the maintainer after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
+    "record_sha256": "202d347f95e8f21f13f1341ebd74098c5c26e4a6e253e190d21330ebe1c89bf3",
     "reviewer": "project owner",
     "verdict": "approved"
   },

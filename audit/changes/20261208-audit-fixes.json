@@ -1,5 +1,5 @@
 {
-  "author": "Claude (thread: 设计RSI监控中心与模板体系)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -254,8 +254,8 @@
   "reason": "Project owner's request of 2026-12-08 to fix the audit findings except the default password (S2). Findings S1, S3-S13, Q3-Q5, Q7, Q8 of the audit report; batch 2: encrypted writer stops after a failed write, mypy strict, reasons on broad exception handlers. Record written by the thread that set up the change audit, from the two delivered commits.",
   "review": {
     "date": "2026-12-09T01:28:45Z",
-    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by Claude (thread: 建立工程规范与软件包可信校验) after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
-    "record_sha256": "5dd427f22ae43f63c1c1002c0430968fe258463e06e087ba1396675c780f1bd0",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by the maintainer after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
+    "record_sha256": "84fac5f07c3830799f05dcfed67bc7ac29e946d8e5256001117db5081a5a8091",
     "reviewer": "project owner",
     "verdict": "approved"
   },

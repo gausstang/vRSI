@@ -1,5 +1,5 @@
 {
-  "author": "Claude (thread: 优化单题修正轨迹的汇报)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -140,8 +140,8 @@
   "reason": "Decision of the project owner on a decision card (2026-12-10 09:53 KST, option A): record that an evaluation is a later attempt at the same items after feedback, by optional fields on eval (attempt, after, feedback with kind, items and per-item hint hashes). Additive to vrsi/0.1; hint text is never stored (R1); facts reported by the loop, no rule (mission).",
   "review": {
     "date": "2026-12-10T01:39:18Z",
-    "notes": "Approved by the project owner in the project chat, 2026-12-10 10:38 KST (\"都批准\"), in answer to the post that listed this record as waiting; registered by Claude on the owner's behalf.",
-    "record_sha256": "1222394fdaa0956996a2937ffe06e13e93e67514a6314eead70e53d3c083aded",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 10:38 KST (\"都批准\"), in answer to the post that listed this record as waiting; registered by the maintainer on the owner's behalf.",
+    "record_sha256": "fd6eb72ca014f818eb137352600f5fd7bfe985eb650cb9227d70f527684a68a1",
     "reviewer": "project owner",
     "verdict": "approved"
   },

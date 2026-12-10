@@ -1,5 +1,5 @@
 {
-  "author": "Claude (pre-release check)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -84,8 +84,8 @@
   "reason": "Final check before publication, requested by the project owner (2026-12-10 11:28 KST) after creating the new public repository. The workflows could only check out a SHA-256 repository, so every job would fail in a repository with SHA-1 object IDs; the installation page still described a private repository.",
   "review": {
     "date": "2026-12-10T02:57:38Z",
-    "notes": "Approved by the project owner in the project chat, 2026-12-10 11:57 KST, in answer to the report that listed this record as waiting; registered by Claude on the owner's behalf.",
-    "record_sha256": "2a84b610ccf4cb627dab0e5e72df9ce32248bab0764cb7078baf916ced4eea99",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 11:57 KST, in answer to the report that listed this record as waiting; registered by the maintainer on the owner's behalf.",
+    "record_sha256": "3181aae415f3aef6e16e183e521499ab5c11f9d119c8d9774772c6cb681d13f1",
     "reviewer": "project owner",
     "verdict": "approved"
   },

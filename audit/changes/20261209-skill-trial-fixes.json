@@ -1,5 +1,5 @@
 {
-  "author": "Claude (thread: Try the vRSI skill on a real loop)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -97,8 +97,8 @@
   "reason": "Decision of the project owner (2026-12-09 22:03 KST: fix, and explain in the skill how to work around it) after the trial of the skill on toy_loop.py: (1) a decision whose candidate equals its base is refused and stopped the loop; the format rule stays, the skill explains the guard; (2) the skill did not say how rounds become steps (family); (3) vrsi compare gave an empty answer with exit 0 for a shortened id; (4) the skill did not say that vrsi serve runs until stopped, nor the port; (5) nor what repeating a run name does after a run that stopped half way; (6) seed of rec.eval and the propose stage of a loop without a model were unexplained; (7) vrsi cat cut by a pipe printed a traceback. No format change, no new dependency, no network use.",
   "review": {
     "date": "2026-12-09T13:14:02Z",
-    "notes": "Approved by the project owner in the project chat on 2026-12-09 13:13 UTC ('都批准', answering a post that named this record). Entered on the owner's word by Claude (thread: Try the vRSI skill on a real loop). Tests, lint, types and security scan passed at commit 494b60f, which contains this change; the record chain was confirmed with check.",
-    "record_sha256": "d9658c08dca66b4d19591d5918a62971e2078c38c8b39477b1d2f8bb3e23c242",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 13:13 UTC ('都批准', answering a post that named this record). Entered on the owner's word by the maintainer. Tests, lint, types and security scan passed at commit 494b60f, which contains this change; the record chain was confirmed with check.",
+    "record_sha256": "a3820aa2a4b3e44a59dd7f24766ea39cdea14b328470811512b158d3895cd8d8",
     "reviewer": "project owner",
     "verdict": "approved"
   },

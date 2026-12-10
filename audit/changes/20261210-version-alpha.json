@@ -1,5 +1,5 @@
 {
-  "author": "Claude (pre-release check)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -180,8 +180,8 @@
   "reason": "Decision of the project owner (2026-12-10 10:42 KST: \"改成 0.1.0a1\"): the first release is an alpha and carries it in its version. The Release workflow required the Python and the npm version to be the same text, which no pre-release can satisfy; it now compares them in npm's spelling and a test does the same. The conformance manifests name the writer's version and were regenerated (log files unchanged).",
   "review": {
     "date": "2026-12-10T02:19:54Z",
-    "notes": "Approved by the project owner in the project chat, 2026-12-10 11:14 KST, in answer to the report that listed this record as waiting; registered by Claude on the owner's behalf.",
-    "record_sha256": "d8297320d7f13af47aee4dbdc38ab797d15ca532bc5e2e3fd22fd0f567e3674a",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 11:14 KST, in answer to the report that listed this record as waiting; registered by the maintainer on the owner's behalf.",
+    "record_sha256": "88c7913b68cac3f1b8f5d9e41ce2dc3b4de346c35dab270da52771bd256208e9",
     "reviewer": "project owner",
     "verdict": "approved"
   },

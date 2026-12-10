@@ -1,5 +1,5 @@
 {
-  "author": "Claude (thread: 执行vRSI后端瘦身)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -478,8 +478,8 @@
   "reason": "Decision of the project owner (2026-12-08 22:55 KST) on item 2 of the backend slimming plan: the centre node and the uplink are split into a package of their own, so that vrsi itself has no code that listens beyond its machine or connects to another one. Same behaviour; commands are now vrsi-center serve, uplink, cert.",
   "review": {
     "date": "2026-12-09T01:28:46Z",
-    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by Claude (thread: 建立工程规范与软件包可信校验) after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
-    "record_sha256": "0b56d8ce1de81d0419c144e688ec808876abbb2dec4707fc2536d29f0439dc60",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by the maintainer after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
+    "record_sha256": "a461fb5e1108f538cf520a5df953169c526da0635d10205a7c5ca7eccd21340a",
     "reviewer": "project owner",
     "verdict": "approved"
   },

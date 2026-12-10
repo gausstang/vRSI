@@ -1,5 +1,5 @@
 {
-  "author": "Claude (thread: Try the vRSI skill on a real loop)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -101,8 +101,8 @@
   "reason": "Request of the project owner (2026-12-09 22:55 KST: should the adapter SDK also come with a skill and plugin; answered 'do it', an exception to the feature pause made by the owner). The existing skill only named 'vrsi adapter new' in three lines. The new skill ships in the same package; 'vrsi skill install' copies both skills and the one plugin 'vrsi' holds both, so all eight tools get it. vrsi.skill.target() and install() now work on the skills directory. No format change, no new dependency, no network use, nothing published.",
   "review": {
     "date": "2026-12-10T00:36:22Z",
-    "notes": "Approved by the project owner in the project chat, 2026-12-10 09:35 KST (\"批准\"), in answer to the post that listed this record as waiting; registered by Claude on the owner's behalf.",
-    "record_sha256": "f695def3c6b8bb396d938f7608fb37cfb880ef009d9257a2ac3caa8a52d1f07a",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 09:35 KST (\"批准\"), in answer to the post that listed this record as waiting; registered by the maintainer on the owner's behalf.",
+    "record_sha256": "4d4824ec19755620b7013a9fb7ca44b77b37cca4cdf47bf8d6056061da261ba2",
     "reviewer": "project owner",
     "verdict": "approved"
   },

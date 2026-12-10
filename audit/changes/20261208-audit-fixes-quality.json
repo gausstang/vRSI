@@ -1,5 +1,5 @@
 {
-  "author": "Claude (thread: monitoring centre)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -79,8 +79,8 @@
   "reason": "Audit report of 2026-12-08, finding Q1 (five over-complex functions), and three defects found while checking the split: verify raised on a line whose t is not text and on a damaged encrypted line; Recorder(encrypt=True) wrote plaintext into a store created unencrypted. Requirements R2, R10.",
   "review": {
     "date": "2026-12-09T01:28:46Z",
-    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by Claude (thread: 建立工程规范与软件包可信校验) after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
-    "record_sha256": "90d09a8b1b91f480806fd629a8a6c77cb4d150ed2c3450415155e12a2dd10eab",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by the maintainer after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
+    "record_sha256": "98028a969b970950c3bdb98f7e2050778c641a103609933a29126a62af754ec1",
     "reviewer": "project owner",
     "verdict": "approved"
   },

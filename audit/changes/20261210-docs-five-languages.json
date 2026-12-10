@@ -1,5 +1,5 @@
 {
-  "author": "Claude (pre-release check)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -281,8 +281,8 @@
   "reason": "Step 3 of the release checklist (docs/releasing.md): before a release the five other languages are brought up to date with the English pages. Decision of the project owner (2026-12-10 11:00 KST): the alpha is released with the dashboard as it is; the product card and the release notes state the memory limit, and loading details on demand is the first improvement of the next version.",
   "review": {
     "date": "2026-12-10T02:57:38Z",
-    "notes": "Approved by the project owner in the project chat, 2026-12-10 11:57 KST, in answer to the report that listed this record as waiting; registered by Claude on the owner's behalf.",
-    "record_sha256": "2671f72b906e8c58058ff00f00c62dee6d5ef53992585b356b74aabb427a19d2",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 11:57 KST, in answer to the report that listed this record as waiting; registered by the maintainer on the owner's behalf.",
+    "record_sha256": "fadddb98e713ff4786ded7e8c7e6416d6dd120a29ef2c5db5c907d376442a2fd",
     "reviewer": "project owner",
     "verdict": "approved"
   },

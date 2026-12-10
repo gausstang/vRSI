@@ -257,7 +257,7 @@ holding everything in memory.
 - Documentation in Japanese, Korean, Spanish, German and French brought up to date with the English pages for the
   alpha (step 3 of the release checklist): new pages `coding-tools.md` and `spec-card.md`; the state machine, the
   item view and the `[alerts]` rules; attempts and feedback in the data format; the `vrsi-center` package; the
-  corrected installation page. The translations were written by Claude and not reviewed by native speakers.
+  corrected installation page. The translations are machine-generated and not reviewed by native speakers.
 - **The version is now `0.1.0a1`** (decision of the project owner, 2026-12-10): the first release is an alpha and
   says so in its number. `vrsi` and `vrsi-center` are `0.1.0a1`; the npm package is `0.1.0-alpha.1`, which is how
   semantic versioning writes the same thing. The Release workflow compared the Python and the npm number letter by

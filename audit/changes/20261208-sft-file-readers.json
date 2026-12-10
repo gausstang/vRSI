@@ -1,5 +1,5 @@
 {
-  "author": "Claude (thread: post-training log scope)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -233,8 +233,8 @@
   "reason": "Decision of the project owner on 2026-12-08: vRSI reads supervised fine-tuning logs now (phase 1 of the design 'SFT and harness RL log support'). Before, only Hugging Face Trainer callbacks and PEFT adapter directories could be read. No change to the data format. Requirements R1 (no content read into the log), R5 (no new dependency), R9 (seven languages).",
   "review": {
     "date": "2026-12-09T01:28:46Z",
-    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by Claude (thread: 建立工程规范与软件包可信校验) after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
-    "record_sha256": "2b0cd6bc0e2889fd3b338c18f6b0fe7474e06516f03a942b6a7e5cb03d2d7e6d",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by the maintainer after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
+    "record_sha256": "554eeec55da0fe2f19bd84b1cce3329b1bd409062c8f04d5b381fa0d0b6c2b9c",
     "reviewer": "project owner",
     "verdict": "approved"
   },

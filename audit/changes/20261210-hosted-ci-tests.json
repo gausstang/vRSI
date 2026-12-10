@@ -1,5 +1,5 @@
 {
-  "author": "Claude",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -54,7 +54,7 @@
   "review": {
     "date": "2026-12-10T03:44:58Z",
     "notes": "approved by the project owner on 2026-12-10",
-    "record_sha256": "e07d7ed3d9e0dcfc916230a07a877503936de509f9d88cd378a5f8f56dac1e27",
+    "record_sha256": "6dea100a8e87d61fc8212654e95a8e16b61341e8b39795822ad06326bfcf11bf",
     "reviewer": "project owner",
     "verdict": "approved"
   },

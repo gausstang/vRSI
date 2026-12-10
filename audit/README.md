@@ -6,4 +6,7 @@ How it works and what it proves: [docs/engineering.md](../docs/engineering.md), 
 
 **Names.** On 2026-12-10, before the first publication, the personal name of the reviewer was replaced in every
 record by the role ("project owner") at that person's request, and the review hashes were computed again for the
-changed text. Nothing else in the records was changed. Who the project owner is: the maintainer of the repository.
+changed text. On the same day the author of every record was replaced by the role ("maintainer") and the review
+notes were reworded to name that role, again with the review hashes computed again. Nothing else in the records was
+changed. The maintainer is the party that prepared a change; the project owner is the person who owns the
+repository and decides on it. A change is never approved by the party that prepared it.

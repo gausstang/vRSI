@@ -1,5 +1,5 @@
 {
-  "author": "Claude (thread: 制作vRSI产品规格卡)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -143,8 +143,8 @@
   "reason": "Request and rule of the project owner, 2026-12-10: a product card (systems, processors, minimum configuration, security, memory, processor and disk use), and every update must update the card and the release notes. Found on the way: the change audit skipped every directory named audit, so the scripts in tools/audit/ (among them the card's measuring script) were outside it; they are added to the audited state here as they are.",
   "review": {
     "date": "2026-12-10T01:39:18Z",
-    "notes": "Approved by the project owner in the project chat, 2026-12-10 10:38 KST (\"都批准\"), in answer to the post that listed this record as waiting; registered by Claude on the owner's behalf.",
-    "record_sha256": "5d129cee0b43edcb7ce576f054145307ea901e2f6d9fe1654fce34b452676c7d",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 10:38 KST (\"都批准\"), in answer to the post that listed this record as waiting; registered by the maintainer on the owner's behalf.",
+    "record_sha256": "2fd24c11da25b462f43592f713e46bfc1cd67138869984f2acd6cefc768f1104",
     "reviewer": "project owner",
     "verdict": "approved"
   },

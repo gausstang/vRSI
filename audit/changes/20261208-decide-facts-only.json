@@ -1,5 +1,5 @@
 {
-  "author": "Claude (thread: 执行vRSI后端瘦身)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -71,8 +71,8 @@
   "reason": "Decision of the project owner (2026-12-08 23:15 KST): change the return value of Recorder.decide so that recording a decision is fully separate from vRSI's interpretation. Evidence is computed and returned only with interpret=True; otherwise None. Recorded data unchanged.",
   "review": {
     "date": "2026-12-09T01:28:46Z",
-    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by Claude (thread: 建立工程规范与软件包可信校验) after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
-    "record_sha256": "1bdef83707dbaebeb315c5ae72801e7c402434ad434452756c275fe47ad2a7d2",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by the maintainer after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
+    "record_sha256": "f7fe8605edd41027e01cea10b0793a9f0dc9d989d7b5a01c252252610fba70bb",
     "reviewer": "project owner",
     "verdict": "approved"
   },

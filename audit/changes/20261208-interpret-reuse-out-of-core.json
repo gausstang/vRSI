@@ -1,5 +1,5 @@
 {
-  "author": "Claude (thread: 执行vRSI后端瘦身)",
+  "author": "maintainer",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider",
@@ -155,8 +155,8 @@
   "reason": "Decision of the project owner (2026-12-08 22:55 KST) on item 4 of the backend slimming plan: evidence levels (vRSI's interpretation) and reuse mode leave the core package and are loaded only on request. The stats record of a decision is now chosen from the recorded evaluations alone; records written are unchanged (conformance data identical, 400 random runs compared).",
   "review": {
     "date": "2026-12-09T01:28:46Z",
-    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by Claude (thread: 建立工程规范与软件包可信校验) after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
-    "record_sha256": "427a7a2c3ec720f7d15f1ed9c337a0600128f86b22f0f40310e9fb9a69aef0f7",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by the maintainer after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
+    "record_sha256": "71b5ea2e59baef876cad4a04cd7e32e453356329c2a64e4ab91e63eb53a6c3f8",
     "reviewer": "project owner",
     "verdict": "approved"
   },

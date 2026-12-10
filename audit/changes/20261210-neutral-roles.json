@@ -1,0 +1,54 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "778 passed, 1 skipped in 53.83s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 75 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "794f8f39456cb2bb1cd43dc3c2e808d574138e4544f2e0a460f6e2dabd89531b",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "unchanged: wording in the changelog and the audit records only; nothing on the card changes"
+  },
+  "created": "2026-12-10T03:52:35Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "694fac94aa61ba783cdc5221433af770ac2dec17db1af78d9e077893d8be733c",
+      "before": "ba588f38fa978bf9214160381f7a4836fa138f2fa190c1891b4d16fc84c63a6f"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261210-neutral-roles",
+  "kind": "docs",
+  "reason": "Decision of the project owner on 2026-12-10: records name the author by role (maintainer) and the review notes use the same role; the changelog calls the five translations machine-generated. Disclosed in audit/README.md.",
+  "review": {
+    "date": "2026-12-10T03:52:43Z",
+    "notes": "Ordered by the project owner on 2026-12-10 12:51 KST in answer to the proposal that listed exactly these three replacements; registered by the maintainer on the owner's behalf.",
+    "record_sha256": "84c4ad487f9693763c91177071b4ca7c41cacc9278292ef7dd202a94e1de28e0",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "Audit records name roles, not tools; changelog wording"
+}
