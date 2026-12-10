@@ -1,0 +1,56 @@
+{
+  "author": "Claude",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "778 passed, 1 skipped in 56.91s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 75 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "a032e7f7a816ba4d29ca70f402fce96357393f6efd030a2cb8d5535e4b0d8d1e",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "unchanged: tests only; no behaviour, size or number on the card changes"
+  },
+  "created": "2026-12-10T03:35:43Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "ba588f38fa978bf9214160381f7a4836fa138f2fa190c1891b4d16fc84c63a6f",
+      "before": "a16a3c4e74e89c86e6596eb39a0f13aff3413da26babb0ab6226638fe200cf31"
+    },
+    "packages/vrsi-center/tests/test_center.py": {
+      "after": "fe4160f4632140a7783c1b64cd8d2bd75dd9d0eaaded0b13aa83c9407abf134d",
+      "before": "b7e2f19c76f89fce7f51a4529f15826de0ce1fe99a6f75ba312ff4be0467722d"
+    },
+    "tests/icons/test_icons.py": {
+      "after": "6e76072d7cd6b7433791e3b79bc389f481c7ae899ae13687656157355e05ef8c",
+      "before": "015b032a799110161d2d2b5d0aeeecc642301f1df3ab1be0bb09e0dce2b26222"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261210-hosted-ci-tests",
+  "kind": "fix",
+  "reason": "Hosted CI on the first public commit: 27 of 30 jobs passed; macOS py3.10/py3.14 failed in test_only_tls_1_3 (connection reset instead of an empty answer), Windows py3.8 failed in test_user_image_refusals (test name longer than an environment variable may be). Tests only; the product behaved correctly.",
+  "review": null,
+  "title": "Two tests corrected after the first hosted CI run (macOS, Windows py3.8)"
+}

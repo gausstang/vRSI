@@ -34,7 +34,9 @@ def test_user_image_is_read_by_content_not_by_name(tmp_path):
 @pytest.mark.parametrize("raw,why", [
     (b"<svg xmlns='http://www.w3.org/2000/svg'/>", "neither PNG nor JPEG"),
     (b"GIF89a" + b"\x00" * 20, "neither PNG nor JPEG"), (b"", "neither PNG nor JPEG"),
-    (PNG + b"\x00" * icons.MAX_IMAGE_BYTES, "larger than 256 KiB")])
+    (PNG + b"\x00" * icons.MAX_IMAGE_BYTES, "larger than 256 KiB")],
+    # named: pytest puts the test's name in an environment variable, and Windows refuses one over 32,767 characters
+    ids=["svg", "gif", "empty", "too large"])
 def test_user_image_refusals(tmp_path, raw, why):
     path = tmp_path / "icon.png"
     path.write_bytes(raw)

@@ -348,6 +348,10 @@ holding everything in memory.
   Documentation only: schema, code and conformance suite are unchanged.
 
 ### Fixed
+- Two tests failed on the hosted CI of the first public commit although the product behaved correctly: on macOS
+  the centre closes a plaintext connection with a reset, which `test_only_tls_1_3` did not accept as "no HTTP in
+  the clear"; on Windows with Python 3.8 a test case of `test_user_image_refusals` had its 256 KiB input as its
+  name, longer than Windows allows for an environment variable. Both tests corrected; no product code changed.
 - The CI and Release workflows prepared their checkout for a repository with SHA-256 object IDs only
   (`git init --object-format=sha256`); in a repository with SHA-1 IDs, which is what GitHub creates, every job would
   have stopped at the checkout. They now clone, which takes the format from the repository; tried locally against

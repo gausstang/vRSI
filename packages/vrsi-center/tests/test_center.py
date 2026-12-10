@@ -250,7 +250,11 @@ def test_only_tls_1_3(center, files):
     port = center.server_address[1]
     with socket.create_connection(("127.0.0.1", port), timeout=5) as plain:  # no HTTP in the clear
         plain.sendall(b"GET / HTTP/1.1\r\nHost: x\r\n\r\n")
-        assert not plain.recv(100).startswith(b"HTTP/")
+        try:
+            answer = plain.recv(100)
+        except ConnectionResetError:  # macOS: the server closed the socket with our bytes unread
+            answer = b""
+        assert not answer.startswith(b"HTTP/")
     old = _context(files)
     old.maximum_version = ssl.TLSVersion.TLSv1_2
     with pytest.raises(OSError):
