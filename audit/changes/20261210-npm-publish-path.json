@@ -1,0 +1,54 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "778 passed, 1 skipped in 57.35s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 75 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "9bb2225a1770fe249f40d27806983487c9941c95cedac434f1f6794c950d3cdc",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "unchanged: release workflow only; nothing on the card changes"
+  },
+  "created": "2026-12-10T06:18:48Z",
+  "files": {
+    ".github/workflows/release.yml": {
+      "after": "5bdbbb203c81403635946a446048b6ebda5ef3cc293c2cdbe54fef2fd99738e5",
+      "before": "12aba24ce5970bba0b8083edb3d3b789ab8a19ea1e4272294bfe2841c9774073"
+    },
+    "CHANGELOG.md": {
+      "after": "3479042529e80d909905831c633a5cca546373d68fbbe12f2e90bca965b0119c",
+      "before": "875f9a8955398308c92447a48c0665a0cc202f727fa7929e6d06529cc91736f5"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    ".github/workflows/release.yml"
+  ],
+  "id": "20261210-npm-publish-path",
+  "kind": "fix",
+  "reason": "The npm job of the 0.1.0a1 release failed on 2026-12-10: npm read dist/vrsi-0.1.0-alpha.1.tgz as a GitHub repository. Nothing was published to npm. Tried with npm publish --dry-run.",
+  "review": null,
+  "title": "Release workflow: npm publish reads the tarball as a file"
+}

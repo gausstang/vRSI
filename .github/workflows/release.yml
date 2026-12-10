@@ -99,6 +99,6 @@ jobs:
         with:
           node-version: "22"
           registry-url: "https://registry.npmjs.org"
-      - run: npm publish dist/vrsi-*.tgz --provenance --access public
+      - run: npm publish ./dist/vrsi-*.tgz --provenance --access public  # "./": without it npm reads dist/NAME as a GitHub repository
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

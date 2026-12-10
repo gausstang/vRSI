@@ -13,6 +13,10 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 - `docs/releasing.md` (English and Simplified Chinese): what the first PyPI release taught about trusted
   publishers. Both projects need identical publisher values, and a pending publisher creates one project per run.
 
+### Fixed
+- Release workflow: `npm publish dist/vrsi-*.tgz` was read by npm as the GitHub repository `dist/vrsi-...tgz`, so
+  the npm job of the 0.1.0a1 release stopped before anything was published. The path is now `./dist/...`.
+
 ## [0.1.0a1] - 2026-12-10
 
 First public version (alpha), for Linux first. Tested on the hosted test run of 2026-12-10 on Linux (x86-64 and
