@@ -49,6 +49,12 @@
   "id": "20261210-npm-publish-path",
   "kind": "fix",
   "reason": "The npm job of the 0.1.0a1 release failed on 2026-12-10: npm read dist/vrsi-0.1.0-alpha.1.tgz as a GitHub repository. Nothing was published to npm. Tried with npm publish --dry-run.",
-  "review": null,
+  "review": {
+    "date": "2026-12-10T06:22:56Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 15:22 KST, naming this record; registered by the maintainer on the owner's behalf.",
+    "record_sha256": "46f426abbb5327dc107057fd758a0529337830b3a3d68ce77290934a71d6524c",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Release workflow: npm publish reads the tarball as a file"
 }
