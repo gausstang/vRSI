@@ -149,6 +149,12 @@
   "id": "20261210-release-key",
   "kind": "release",
   "reason": "The project owner created the release key on their own machine (2026-12-10 12:20 KST) and sent the public key line and the fingerprint; the fingerprint computed from the key equals the one their machine printed. docs/releasing.md asks for the public key and the fingerprint to be published; the pages that said no key exists are corrected in all seven languages.",
-  "review": null,
+  "review": {
+    "date": "2026-12-10T03:44:58Z",
+    "notes": "approved by the project owner on 2026-12-10",
+    "record_sha256": "c3d4cf426fb326747b7b7348800f2eb604360f6c27c50ecaa8e2b174fffb6b70",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Release key: public key file and fingerprint published in the repository"
 }

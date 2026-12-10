@@ -51,6 +51,12 @@
   "id": "20261210-hosted-ci-tests",
   "kind": "fix",
   "reason": "Hosted CI on the first public commit: 27 of 30 jobs passed; macOS py3.10/py3.14 failed in test_only_tls_1_3 (connection reset instead of an empty answer), Windows py3.8 failed in test_user_image_refusals (test name longer than an environment variable may be). Tests only; the product behaved correctly.",
-  "review": null,
+  "review": {
+    "date": "2026-12-10T03:44:58Z",
+    "notes": "approved by the project owner on 2026-12-10",
+    "record_sha256": "e07d7ed3d9e0dcfc916230a07a877503936de509f9d88cd378a5f8f56dac1e27",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Two tests corrected after the first hosted CI run (macOS, Windows py3.8)"
 }
