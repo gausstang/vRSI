@@ -1,0 +1,66 @@
+{
+  "author": "Claude (thread: 制定vRSI后端瘦身方案)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "650 passed, 3 skipped in 68.33s (0:01:08)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy src",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 65 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file src/vrsi/cli/center.py:86"
+    }
+  ],
+  "commit": "e48a9c40008559b5175deaf127a4844d7da843db5fd56971e653c060cc53865b",
+  "created": "2026-12-08T13:54:00Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "34a8d5f25a511bf5567c43b54e577282e6782ca2cdd224e6e8afbe50f2e17f55",
+      "before": "d55158714b553a5c9f1549fc88bbf8c55fb8aa5a1485e5fe00c33c1484d40eaa"
+    },
+    "docs/engineering.md": {
+      "after": "37e1031a6bc412cab80cf85302779a9a4ae25df2bff4629bb87ff8fe5a222431",
+      "before": "3d5e8e0e162d9e705d972494c2be921acd8bffa3b069cbeb306a48825ca28126"
+    },
+    "docs/releasing.md": {
+      "after": "43b41ca1e1f5bd12940cb8aff148f228ba53d8c40e7799d7f68bcfe90a8a9f04",
+      "before": "8ce6ad9d91fc360f3d43aaa33b319a723104990ad076bdf0e0e3a9ccfffaa143"
+    },
+    "docs/zh-CN/engineering.md": {
+      "after": "98db7105f3c661d08775b03f9c000a74841b50abdb08aca6a289d971e5465be6",
+      "before": "29015d5baaf2cbf9d456462ef53574aed4efa29ea4df0a94f5e13b1bcc6f646a"
+    },
+    "docs/zh-CN/releasing.md": {
+      "after": "56d51ad7da27bf87b2651f03fd228d4a23ceeaf6e9815011da28364086c57a44",
+      "before": "560b1fac8085ca6c084a29d0fcb1bf5bf9f7ecbbc5b174762be60d9c0033918c"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261208-docs-two-languages",
+  "kind": "docs",
+  "reason": "Decision of the project owner (2026-12-08 22:50 KST) on item 5 of the backend slimming plan: between releases only the English and Simplified Chinese documentation is maintained; the other five languages are brought up to date before a release. User interface and command line stay in seven languages.",
+  "review": {
+    "date": "2026-12-09T01:28:46Z",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by Claude (thread: 建立工程规范与软件包可信校验) after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
+    "record_sha256": "438fab66b1f1f1b043c325bfb499e9ae34697e3ee316c284741f168e8627bff1",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "Documentation upkeep: English and Chinese with each change, other five languages before a release"
+}

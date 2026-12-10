@@ -1,0 +1,54 @@
+[template]
+key,value
+format,vrsi-template/1
+id,generic
+name,t_generic
+family,generic
+status,experimental
+
+[sources]
+source,adapter,via,required,observes,roles
+loop,record-api,api,yes,artifact eval decision,
+
+[stages]
+stage,label,record_type,where,expected,icon,x,y,group
+propose,s_propose,model_call,role=proposer,optional,propose,0,0,
+candidate,s_candidate,artifact,,yes,candidate,1,0,
+evaluate,s_evaluate,eval,,yes,evaluate,2,0,
+compare,s_compare,stats,,optional,compare,3,0,
+decide,s_decide,decision,,yes,decide,4,0,
+accepted,s_accepted,decision,verdict=accept,optional,accepted,5,0,
+
+[edges]
+from,to,kind,label
+propose,candidate,flow,
+candidate,evaluate,flow,
+evaluate,compare,flow,
+compare,decide,flow,
+decide,accepted,flow,
+accepted,candidate,feedback,e_parent
+
+[tiles]
+stage,metric,field,unit,order
+propose,count,,u_records,1
+propose,mean,latency_ms,u_ms,2
+candidate,count,,u_records,1
+evaluate,count,,u_records,1
+evaluate,mean,mean,u_score,2
+compare,count,,u_records,1
+decide,count,,u_records,1
+accepted,count,,u_records,1
+
+[labels]
+key,en,zh-CN,ja,ko,es,de,fr
+s_propose,Propose,提出,提案,제안,Proponer,Vorschlagen,Proposer
+s_candidate,Candidates,候选,候補,후보,Candidatos,Kandidaten,Candidats
+s_evaluate,Evaluate,评测,評価,평가,Evaluar,Bewerten,Évaluer
+s_compare,Compare,比较,比較,비교,Comparar,Vergleichen,Comparer
+s_decide,Decide,决定,判定,결정,Decidir,Entscheiden,Décider
+s_accepted,Accepted,已接受,採用済み,채택됨,Aceptados,Angenommen,Acceptés
+e_parent,becomes parent,成为父代,親になる,부모가 됨,pasa a ser padre,wird Elternteil,devient parent
+u_records,records,条记录,件,건,registros,Datensätze,enregistrements
+u_score,mean score,平均分,平均スコア,평균 점수,puntuación media,mittlere Punktzahl,score moyen
+u_ms,ms mean latency,毫秒平均延迟,ms 平均遅延,ms 평균 지연,ms de latencia media,ms mittlere Latenz,ms de latence moyenne
+t_generic,Generic loop (record interface),通用循环（记录接口）,汎用ループ（記録インターフェース）,범용 루프(기록 인터페이스),Bucle genérico (interfaz de registro),Allgemeine Schleife (Aufzeichnungsschnittstelle),Boucle générique (interface d'enregistrement)

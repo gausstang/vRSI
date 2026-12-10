@@ -1,0 +1,3448 @@
+{
+  "$defs": {
+    "adapter": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "name": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "observes": {
+          "description": "Record types this adapter reports. A type that is not listed is outside what the adapter can see.",
+          "items": {
+            "enum": [
+              "artifact",
+              "eval",
+              "decision",
+              "model_call",
+              "latent",
+              "train",
+              "train_log",
+              "train_end",
+              "tool_call"
+            ]
+          },
+          "maxItems": 9,
+          "type": "array"
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "roles": {
+          "description": "For model_call: the roles whose calls the adapter reports",
+          "items": {
+            "enum": [
+              "proposer",
+              "evaluator",
+              "judge",
+              "other"
+            ]
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "t": {
+          "const": "adapter"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "version": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "via": {
+          "description": "Where the adapter attaches to the loop",
+          "enum": [
+            "callback",
+            "files",
+            "protocol",
+            "api"
+          ]
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "run",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "name",
+        "via",
+        "observes"
+      ],
+      "title": "adapter",
+      "type": "object"
+    },
+    "artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "ctx": {
+          "description": "Unkeyed SHA-256 content address, for non-personal content",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "gen": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "hash": {
+          "description": "Artifact id: sha256:<hex> (content hash) or hmac:<hex> (pseudonym)",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64}|hmac:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "prompt",
+            "memory",
+            "skill",
+            "config",
+            "code",
+            "weights",
+            "adapter",
+            "workflow",
+            "data",
+            "other"
+          ]
+        },
+        "label": {
+          "maxLength": 200,
+          "type": "string"
+        },
+        "op": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "parents": {
+          "items": {
+            "maxLength": 71,
+            "pattern": "^(?:sha256:[0-9a-f]{64}|hmac:[0-9a-f]{64})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "size": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "t": {
+          "const": "artifact"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "train": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "run",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "hash",
+        "kind",
+        "parents"
+      ],
+      "title": "artifact",
+      "type": "object"
+    },
+    "checkpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "last": {
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "mac": {
+          "description": "Zero-trust anchor: HMAC-SHA256 of the head with an external key",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "t": {
+          "const": "checkpoint"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "count",
+        "last"
+      ],
+      "title": "checkpoint",
+      "type": "object"
+    },
+    "decision": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "description": "Artifact id: sha256:<hex> (content hash) or hmac:<hex> (pseudonym)",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64}|hmac:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "base": {
+          "description": "Artifact id: sha256:<hex> (content hash) or hmac:<hex> (pseudonym)",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64}|hmac:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "by": {
+          "enum": [
+            "rsi",
+            "human",
+            "gate"
+          ]
+        },
+        "evidence": {
+          "enum": [
+            "E0",
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ]
+        },
+        "family": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "family_size": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "gate": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "holdout_left": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "p_adj": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 500,
+          "type": "string"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "stats": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "t": {
+          "const": "decision"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "verdict": {
+          "enum": [
+            "accept",
+            "reject",
+            "hold"
+          ]
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "run",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "artifact",
+        "verdict",
+        "by"
+      ],
+      "title": "decision",
+      "type": "object"
+    },
+    "enc": {
+      "additionalProperties": false,
+      "properties": {
+        "ct": {
+          "contentEncoding": "base64",
+          "maxLength": 16777216,
+          "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+          "type": "string"
+        },
+        "kid": {
+          "maxLength": 64,
+          "pattern": "^(?:[A-Za-z0-9._-]{1,64})$",
+          "type": "string"
+        },
+        "prev": {
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "seq": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "t": {
+          "const": "enc"
+        },
+        "v": {
+          "const": "vrsi/0.1"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "seq",
+        "prev",
+        "kid",
+        "ct"
+      ],
+      "title": "enc",
+      "type": "object"
+    },
+    "env": {
+      "additionalProperties": false,
+      "properties": {
+        "cpus": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "detail": {
+          "description": "Keyed hash of the local context file context/<hex>.json",
+          "maxLength": 71,
+          "pattern": "^(?:hmac:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "git": {
+          "description": "Commit checked out in the working directory",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "host": {
+          "description": "Pseudonym of the host name",
+          "maxLength": 71,
+          "pattern": "^(?:hmac:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "level": {
+          "description": "basic: runtime facts only; host: a local context file holds host details",
+          "enum": [
+            "basic",
+            "host"
+          ]
+        },
+        "os": {
+          "additionalProperties": false,
+          "properties": {
+            "machine": {
+              "maxLength": 64,
+              "type": "string"
+            },
+            "release": {
+              "maxLength": 128,
+              "type": "string"
+            },
+            "system": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "pid": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pkgs": {
+          "additionalProperties": {
+            "maxLength": 64,
+            "type": "string"
+          },
+          "description": "Versions of known ML packages the process had already imported",
+          "maxProperties": 64,
+          "propertyNames": {
+            "pattern": "^(?:[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "py": {
+          "additionalProperties": false,
+          "properties": {
+            "impl": {
+              "maxLength": 64,
+              "type": "string"
+            },
+            "version": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "t": {
+          "const": "env"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "vrsi": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "run",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "level"
+      ],
+      "title": "env",
+      "type": "object"
+    },
+    "erase": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "key_destroyed": {
+          "type": "boolean"
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "retention",
+            "request",
+            "other"
+          ]
+        },
+        "ref": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "t": {
+          "const": "erase"
+        },
+        "target": {
+          "enum": [
+            "payload",
+            "subject",
+            "segment_key",
+            "context"
+          ]
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "run",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "target",
+        "ref",
+        "reason",
+        "key_destroyed"
+      ],
+      "title": "erase",
+      "type": "object"
+    },
+    "eval": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "bits"
+          ]
+        },
+        {
+          "required": [
+            "counts"
+          ]
+        },
+        {
+          "required": [
+            "scores"
+          ]
+        }
+      ],
+      "properties": {
+        "after": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "artifact": {
+          "description": "Artifact id: sha256:<hex> (content hash) or hmac:<hex> (pseudonym)",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64}|hmac:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "attempt": {
+          "description": "Which attempt at these items this evaluation records; 1 = the first",
+          "maximum": 1000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "bits": {
+          "contentEncoding": "base64",
+          "maxLength": 16777216,
+          "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+          "type": "string"
+        },
+        "cost": {
+          "additionalProperties": false,
+          "description": "Resource cost; omit unknown fields instead of writing 0",
+          "properties": {
+            "secs": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "tok_in": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "tok_out": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "usd": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "counts": {
+          "items": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10000000,
+          "type": "array"
+        },
+        "evaluator": {
+          "maxLength": 256,
+          "type": "string"
+        },
+        "feedback": {
+          "additionalProperties": false,
+          "description": "What the system was shown between the previous attempt and this one",
+          "properties": {
+            "hints": {
+              "items": {
+                "maxLength": 71,
+                "pattern": "^(?:sha256:[0-9a-f]{64}|hmac:[0-9a-f]{64})$",
+                "type": "string"
+              },
+              "maxItems": 10000000,
+              "type": "array"
+            },
+            "items": {
+              "contentEncoding": "base64",
+              "maxLength": 16777216,
+              "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "none",
+                "verdict",
+                "error",
+                "hint",
+                "reference",
+                "critique",
+                "other"
+              ]
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "index": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "k": {
+          "maximum": 1000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "mask": {
+          "contentEncoding": "base64",
+          "maxLength": 16777216,
+          "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+          "type": "string"
+        },
+        "mean": {
+          "type": "number"
+        },
+        "metric": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "n": {
+          "maximum": 50000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "scores": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 10000000,
+          "type": "array"
+        },
+        "seed": {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "split": {
+          "description": "Split name; search, dev and holdout have defined leakage rules",
+          "maxLength": 32,
+          "pattern": "^(?:[a-z][a-z0-9_-]{0,31})$",
+          "type": "string"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "t": {
+          "const": "eval"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "run",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "artifact",
+        "evaluator",
+        "split",
+        "index",
+        "metric",
+        "n",
+        "k",
+        "mean"
+      ],
+      "title": "eval",
+      "type": "object"
+    },
+    "item_index": {
+      "additionalProperties": false,
+      "properties": {
+        "hash": {
+          "description": "Unkeyed SHA-256 content address, for non-personal content",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "items": {
+          "items": {
+            "maxLength": 256,
+            "pattern": "^(?:hmac:[0-9a-f]{64}|[^\\x00-\\x1f]{1,256})$",
+            "type": "string"
+          },
+          "maxItems": 10000000,
+          "type": "array"
+        },
+        "n": {
+          "maximum": 50000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "split": {
+          "description": "Split name; search, dev and holdout have defined leakage rules",
+          "maxLength": 32,
+          "pattern": "^(?:[a-z][a-z0-9_-]{0,31})$",
+          "type": "string"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "t": {
+          "const": "item_index"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "ver": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "run",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "split",
+        "ver",
+        "n",
+        "items",
+        "hash"
+      ],
+      "title": "item_index",
+      "type": "object"
+    },
+    "latent": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "description": "Artifact id: sha256:<hex> (content hash) or hmac:<hex> (pseudonym)",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64}|hmac:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "dtype": {
+          "enum": [
+            "f16",
+            "bf16",
+            "f32",
+            "f64",
+            "i8",
+            "u8"
+          ]
+        },
+        "hash": {
+          "description": "Unkeyed SHA-256 content address, for non-personal content",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "item": {
+          "description": "Item id: hmac:<hex> pseudonym (default) or a public id when pd=none",
+          "maxLength": 256,
+          "pattern": "^(?:hmac:[0-9a-f]{64}|[^\\x00-\\x1f]{1,256})$",
+          "type": "string"
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "shape": {
+          "items": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "type": "array"
+        },
+        "space": {
+          "description": "Unkeyed SHA-256 content address, for non-personal content",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "store": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "t": {
+          "const": "latent"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "run",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "hash",
+        "space",
+        "dtype",
+        "shape"
+      ],
+      "title": "latent",
+      "type": "object"
+    },
+    "model_call": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "description": "Artifact id: sha256:<hex> (content hash) or hmac:<hex> (pseudonym)",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64}|hmac:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "cost": {
+          "additionalProperties": false,
+          "description": "Resource cost; omit unknown fields instead of writing 0",
+          "properties": {
+            "secs": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "tok_in": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "tok_out": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "usd": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "engine": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "finish": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "latency_ms": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "model": {
+          "maxLength": 256,
+          "type": "string"
+        },
+        "model_resp": {
+          "maxLength": 256,
+          "type": "string"
+        },
+        "msgs_ref": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": false,
+          "properties": {
+            "max_tokens": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "reasoning_effort": {
+              "maxLength": 32,
+              "type": "string"
+            },
+            "seed": {
+              "maximum": 9007199254740991,
+              "minimum": -9007199254740991,
+              "type": "integer"
+            },
+            "temperature": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "top_k": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "top_p": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "provider": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "proposer",
+            "evaluator",
+            "judge",
+            "other"
+          ]
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "t": {
+          "const": "model_call"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "tok": {
+          "additionalProperties": false,
+          "properties": {
+            "cache_r": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "cache_w": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "in": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "out": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "reason": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "weights_hash": {
+          "description": "Unkeyed SHA-256 content address, for non-personal content",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "run",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "provider",
+        "model"
+      ],
+      "title": "model_call",
+      "type": "object"
+    },
+    "read": {
+      "additionalProperties": false,
+      "properties": {
+        "budget_left": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "latency_ms": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "outcome": {
+          "enum": [
+            "ok",
+            "timeout",
+            "error",
+            "denied",
+            "budget_exhausted"
+          ]
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "query": {
+          "enum": [
+            "eval_cache",
+            "parent_select",
+            "contrast",
+            "regression_guard",
+            "holdout_gate",
+            "advise",
+            "evidence",
+            "snapshot"
+          ]
+        },
+        "result": {
+          "description": "Unkeyed SHA-256 content address, for non-personal content",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "snapshot": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "split": {
+          "description": "Split name; search, dev and holdout have defined leakage rules",
+          "maxLength": 32,
+          "pattern": "^(?:[a-z][a-z0-9_-]{0,31})$",
+          "type": "string"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "t": {
+          "const": "read"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "run",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "query",
+        "snapshot",
+        "outcome",
+        "latency_ms"
+      ],
+      "title": "read",
+      "type": "object"
+    },
+    "run": {
+      "additionalProperties": false,
+      "properties": {
+        "config": {
+          "description": "Unkeyed SHA-256 content address, for non-personal content",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "framework": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "maxLength": 128,
+              "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+              "type": "string"
+            },
+            "version": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "type": "object"
+        },
+        "holdout_budget": {
+          "maximum": 1000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "labels": {
+          "additionalProperties": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "maxProperties": 64,
+          "propertyNames": {
+            "pattern": "^(?:[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        },
+        "latents": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "dtype": {
+                "enum": [
+                  "f16",
+                  "bf16",
+                  "f32",
+                  "f64",
+                  "i8",
+                  "u8"
+                ]
+              },
+              "encoder": {
+                "maxLength": 256,
+                "type": "string"
+              },
+              "layer": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              "pooling": {
+                "maxLength": 64,
+                "type": "string"
+              },
+              "shape": {
+                "items": {
+                  "maximum": 9007199254740991,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "space": {
+                "description": "Unkeyed SHA-256 content address, for non-personal content",
+                "maxLength": 71,
+                "pattern": "^(?:sha256:[0-9a-f]{64})$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "space",
+              "dtype",
+              "shape",
+              "encoder"
+            ],
+            "type": "object"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "metrics": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "exact": {
+                "type": "boolean"
+              },
+              "lower_is_better": {
+                "type": "boolean"
+              },
+              "max": {
+                "type": "number"
+              },
+              "min": {
+                "type": "number"
+              },
+              "name": {
+                "maxLength": 128,
+                "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+                "type": "string"
+              },
+              "score_type": {
+                "enum": [
+                  "binary",
+                  "continuous",
+                  "levels"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "lower_is_better",
+              "score_type"
+            ],
+            "type": "object"
+          },
+          "maxItems": 256,
+          "type": "array"
+        },
+        "mode": {
+          "enum": [
+            "observe",
+            "reuse"
+          ]
+        },
+        "name": {
+          "maxLength": 256,
+          "type": "string"
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "pkey": {
+          "description": "Unkeyed SHA-256 content address, for non-personal content",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "retention_days": {
+          "maximum": 36500,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "reuse": {
+          "items": {
+            "enum": [
+              "eval_cache",
+              "parent_select",
+              "contrast",
+              "regression_guard",
+              "holdout_gate",
+              "advise"
+            ]
+          },
+          "maxItems": 16,
+          "type": "array"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "seed": {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "t": {
+          "const": "run"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "run",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "mode"
+      ],
+      "title": "run",
+      "type": "object"
+    },
+    "seg": {
+      "additionalProperties": false,
+      "properties": {
+        "anchored": {
+          "description": "Zero-trust: this segment's checkpoint carries an anchor MAC",
+          "type": "boolean"
+        },
+        "enc": {
+          "additionalProperties": false,
+          "properties": {
+            "alg": {
+              "enum": [
+                "AES-256-GCM",
+                "ChaCha20-Poly1305"
+              ]
+            },
+            "dek": {
+              "description": "Unkeyed SHA-256 content address, for non-personal content",
+              "maxLength": 71,
+              "pattern": "^(?:sha256:[0-9a-f]{64})$",
+              "type": "string"
+            },
+            "kid": {
+              "maxLength": 64,
+              "pattern": "^(?:[A-Za-z0-9._-]{1,64})$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "alg",
+            "kid",
+            "dek"
+          ],
+          "type": "object"
+        },
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "seg": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "store": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "t": {
+          "const": "seg"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "torn": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "seg": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "sha256": {
+              "description": "Unkeyed SHA-256 content address, for non-personal content",
+              "maxLength": 71,
+              "pattern": "^(?:sha256:[0-9a-f]{64})$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "seg",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "writer": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "seg",
+        "store",
+        "writer"
+      ],
+      "title": "seg",
+      "type": "object"
+    },
+    "stats": {
+      "additionalProperties": false,
+      "properties": {
+        "base": {
+          "description": "Artifact id: sha256:<hex> (content hash) or hmac:<hex> (pseudonym)",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64}|hmac:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "cand": {
+          "description": "Artifact id: sha256:<hex> (content hash) or hmac:<hex> (pseudonym)",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64}|hmac:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "e_n": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "evals": {
+          "items": {
+            "maxLength": 36,
+            "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+            "type": "string"
+          },
+          "maxItems": 1024,
+          "type": "array"
+        },
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "index": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "log_e": {
+          "type": "number"
+        },
+        "metric": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "n": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "n01": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "n10": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "split": {
+          "description": "Split name; search, dev and holdout have defined leakage rules",
+          "maxLength": 32,
+          "pattern": "^(?:[a-z][a-z0-9_-]{0,31})$",
+          "type": "string"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "sum_d": {
+          "type": "number"
+        },
+        "sum_d2": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "t": {
+          "const": "stats"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "run",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "base",
+        "cand",
+        "split",
+        "metric",
+        "index",
+        "n",
+        "sum_d",
+        "sum_d2",
+        "n10",
+        "n01"
+      ],
+      "title": "stats",
+      "type": "object"
+    },
+    "template": {
+      "additionalProperties": false,
+      "properties": {
+        "hash": {
+          "description": "SHA-256 of the template's canonical text: which version it was",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "t": {
+          "const": "template"
+        },
+        "template": {
+          "description": "Identifier of the template the run was set up with",
+          "maxLength": 64,
+          "pattern": "^(?:[a-z][a-z0-9_-]{0,63})$",
+          "type": "string"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "run",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "template",
+        "hash"
+      ],
+      "title": "template",
+      "type": "object"
+    },
+    "tool_call": {
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "description": "Agent or sub-agent type that made the call",
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "args": {
+          "description": "hmac:<hex> keyed pseudonym; the value itself is not stored",
+          "maxLength": 71,
+          "pattern": "^(?:hmac:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "args_size": {
+          "description": "Bytes of the serialised arguments",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "artifact": {
+          "description": "Artifact id: sha256:<hex> (content hash) or hmac:<hex> (pseudonym)",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64}|hmac:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "at": {
+          "description": "Unix time in ns, as a decimal string, at which the harness reported the call, when the record was written later than that",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "call": {
+          "description": "hmac:<hex> keyed pseudonym; the value itself is not stored",
+          "maxLength": 71,
+          "pattern": "^(?:hmac:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "harness": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "interrupt": {
+          "description": "The failure was an abort, not an error the tool reported",
+          "type": "boolean"
+        },
+        "latency_ms": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "outcome": {
+          "enum": [
+            "ok",
+            "error",
+            "denied"
+          ]
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "result": {
+          "description": "hmac:<hex> keyed pseudonym; the value itself is not stored",
+          "maxLength": 71,
+          "pattern": "^(?:hmac:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "result_size": {
+          "description": "Bytes of the serialised result",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "server": {
+          "description": "MCP server that provides the tool",
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "session": {
+          "description": "hmac:<hex> keyed pseudonym; the value itself is not stored",
+          "maxLength": 71,
+          "pattern": "^(?:hmac:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "t": {
+          "const": "tool_call"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "tool": {
+          "maxLength": 256,
+          "pattern": "^(?:[^\\x00-\\x1f]{1,256})$",
+          "type": "string"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "run",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "harness",
+        "tool",
+        "outcome"
+      ],
+      "title": "tool_call",
+      "type": "object"
+    },
+    "train": {
+      "additionalProperties": false,
+      "properties": {
+        "base": {
+          "description": "Artifact id: sha256:<hex> (content hash) or hmac:<hex> (pseudonym)",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64}|hmac:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "base_model": {
+          "description": "Name of the base model as the training tool gave it; of a local path only the last component",
+          "maxLength": 256,
+          "type": "string"
+        },
+        "base_rev": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "data": {
+          "additionalProperties": false,
+          "description": "Training data: example count and identity, never the examples",
+          "properties": {
+            "artifact": {
+              "description": "Artifact id: sha256:<hex> (content hash) or hmac:<hex> (pseudonym)",
+              "maxLength": 71,
+              "pattern": "^(?:sha256:[0-9a-f]{64}|hmac:[0-9a-f]{64})$",
+              "type": "string"
+            },
+            "fingerprint": {
+              "maxLength": 128,
+              "type": "string"
+            },
+            "n": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "device": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "hp": {
+          "additionalProperties": false,
+          "description": "Hyperparameters; omit what was not observed",
+          "properties": {
+            "batch": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "epochs": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "grad_accum": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "lr": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "max_grad_norm": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "max_steps": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "optimizer": {
+              "maxLength": 64,
+              "type": "string"
+            },
+            "precision": {
+              "maxLength": 16,
+              "type": "string"
+            },
+            "scheduler": {
+              "maxLength": 64,
+              "type": "string"
+            },
+            "seed": {
+              "maximum": 9007199254740991,
+              "minimum": -9007199254740991,
+              "type": "integer"
+            },
+            "warmup": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "weight_decay": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "label": {
+          "maxLength": 200,
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": false,
+          "properties": {
+            "total": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "trainable": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "total",
+            "trainable"
+          ],
+          "type": "object"
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "peft": {
+          "additionalProperties": false,
+          "description": "Parameter-efficient fine-tuning settings (LoRA and relatives)",
+          "properties": {
+            "alpha": {
+              "type": "number"
+            },
+            "bias": {
+              "maxLength": 32,
+              "type": "string"
+            },
+            "config": {
+              "description": "Unkeyed SHA-256 content address, for non-personal content",
+              "maxLength": 71,
+              "pattern": "^(?:sha256:[0-9a-f]{64})$",
+              "type": "string"
+            },
+            "dora": {
+              "type": "boolean"
+            },
+            "dropout": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            "r": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "rslora": {
+              "type": "boolean"
+            },
+            "save": {
+              "description": "modules_to_save",
+              "items": {
+                "maxLength": 256,
+                "type": "string"
+              },
+              "maxItems": 1024,
+              "type": "array"
+            },
+            "targets": {
+              "items": {
+                "maxLength": 256,
+                "type": "string"
+              },
+              "maxItems": 1024,
+              "type": "array"
+            },
+            "task": {
+              "maxLength": 64,
+              "type": "string"
+            },
+            "type": {
+              "description": "PEFT method as the adapter config names it, e.g. LORA",
+              "maxLength": 32,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "quant": {
+          "additionalProperties": false,
+          "description": "Quantisation of the base model during training; with peft.type LORA this is QLoRA",
+          "properties": {
+            "bits": {
+              "maximum": 64,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "compute": {
+              "maxLength": 32,
+              "type": "string"
+            },
+            "double": {
+              "type": "boolean"
+            },
+            "lib": {
+              "maxLength": 64,
+              "type": "string"
+            },
+            "type": {
+              "maxLength": 32,
+              "type": "string"
+            }
+          },
+          "required": [
+            "bits"
+          ],
+          "type": "object"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "steps": {
+          "description": "Optimisation steps planned",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "t": {
+          "const": "train"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "trainer": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "maxLength": 128,
+              "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+              "type": "string"
+            },
+            "version": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "type": "object"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "run",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src"
+      ],
+      "title": "train",
+      "type": "object"
+    },
+    "train_end": {
+      "additionalProperties": false,
+      "properties": {
+        "epoch": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "error": {
+          "description": "Exception class name; never the message",
+          "maxLength": 128,
+          "type": "string"
+        },
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "outcome": {
+          "enum": [
+            "ok",
+            "error"
+          ]
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "secs": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "steps": {
+          "description": "Optimisation steps done",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "t": {
+          "const": "train_end"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "train": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "run",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "train",
+        "outcome"
+      ],
+      "title": "train_end",
+      "type": "object"
+    },
+    "train_log": {
+      "additionalProperties": false,
+      "properties": {
+        "epoch": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "metrics": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Logged numbers by name, e.g. loss, learning_rate, eval_loss",
+          "maxProperties": 64,
+          "propertyNames": {
+            "pattern": "^(?:[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        },
+        "nonfinite": {
+          "description": "Names of logged numbers that were NaN or infinite",
+          "items": {
+            "maxLength": 64,
+            "pattern": "^(?:[A-Za-z0-9_.-]{1,64})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "step": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "t": {
+          "const": "train_log"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "train": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "run",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "train",
+        "step"
+      ],
+      "title": "train_log",
+      "type": "object"
+    }
+  },
+  "$id": "https://vrsi.dev/schema/vrsi-0.1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One line of a vRSI segment file. Lines are RFC 8785 canonical JSON. Semantic rules not expressible here are in docs/data-format.md.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/seg"
+    },
+    {
+      "$ref": "#/$defs/run"
+    },
+    {
+      "$ref": "#/$defs/item_index"
+    },
+    {
+      "$ref": "#/$defs/artifact"
+    },
+    {
+      "$ref": "#/$defs/model_call"
+    },
+    {
+      "$ref": "#/$defs/eval"
+    },
+    {
+      "$ref": "#/$defs/stats"
+    },
+    {
+      "$ref": "#/$defs/decision"
+    },
+    {
+      "$ref": "#/$defs/train"
+    },
+    {
+      "$ref": "#/$defs/train_log"
+    },
+    {
+      "$ref": "#/$defs/train_end"
+    },
+    {
+      "$ref": "#/$defs/tool_call"
+    },
+    {
+      "$ref": "#/$defs/latent"
+    },
+    {
+      "$ref": "#/$defs/read"
+    },
+    {
+      "$ref": "#/$defs/env"
+    },
+    {
+      "$ref": "#/$defs/adapter"
+    },
+    {
+      "$ref": "#/$defs/template"
+    },
+    {
+      "$ref": "#/$defs/erase"
+    },
+    {
+      "$ref": "#/$defs/checkpoint"
+    },
+    {
+      "$ref": "#/$defs/enc"
+    }
+  ],
+  "title": "vRSI log line (vrsi/0.1)"
+}

@@ -1,0 +1,5 @@
+# vRSI store: never commit secrets or personal data
+keys/
+payload/
+index.sqlite*
+.lock

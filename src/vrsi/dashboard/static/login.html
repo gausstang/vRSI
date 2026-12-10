@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<title>vRSI</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="viz-root">
+  <header>
+    <h1>vRSI <span class="sub" data-i18n="sub">Visible and Verifiable RSI</span></h1>
+  </header>
+  <section class="card account">
+    <h2 data-i18n="login_title">Log in</h2>
+    <p class="banner" id="login-failed" hidden data-i18n="login_failed">User name or password is wrong, or the name is refused for a minute after several wrong passwords.</p>
+    <form method="post" action="/login">
+      <label><span data-i18n="login_user">User name</span> <input name="user" autocomplete="username" required autofocus></label>
+      <label><span data-i18n="login_password">Password</span> <input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit" data-i18n="login_submit">Log in</button>
+    </form>
+    <p class="hint" data-i18n="login_hint">A new dashboard starts with the user name admin and the password admin. Both can be changed after logging in.</p>
+  </section>
+</div>
+<script src="i18n.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+# Training, evaluation files and tool calls
+
+## A training loop you can edit
+
+```python
+import vrsi
+
+with vrsi.Recorder("./vrsi-train-store", run="sft-1") as rec:
+    base = rec.artifact(hash="sha256:" + "0" * 64, kind="weights", label="base")   # optional; use the real hash
+    tr = rec.train(base=base, base_model="Qwen3-4B",
+                   peft={"type": "LORA", "r": 16, "alpha": 32, "targets": ["q_proj", "v_proj"]},
+                   quant={"bits": 4, "type": "nf4"},            # only if the base really was quantised
+                   hp={"lr": 2e-4, "batch": 8}, data={"n": 1000})
+    for step, loss in enumerate([2.1, 1.7, 1.4], start=1):
+        rec.train_log(tr, step, {"loss": loss})                 # the dashboard draws the metric named "loss"
+    rec.train_end(tr, steps=3)
+    rec.artifact(b"adapter bytes", kind="adapter", parents=[base], op="train", train=tr)
+```
+
+Leave `peft` out for a full fine-tuning and `quant` out when nothing was quantised. vRSI stores no "method" name:
+a LoRA with `quant` is what the dashboard shows as QLoRA.
+
+## Hugging Face `Trainer`, `SFTTrainer` (TRL)
+
+<!-- not run by the test: needs transformers and a model -->
+```python
+from vrsi.adapters.hf import trainer_callback
+
+cb = trainer_callback(rec, base=base)            # base is optional
+trainer = Trainer(model=model, args=args, train_dataset=ds, callbacks=[cb])
+trainer.train()
+model.save_pretrained("out/adapter")
+cb.record_output("out/adapter")
+```
+
+The callback reads the adapter settings, quantisation, hyperparameters and every logged number by itself.
+
+## Results that already exist as files
+
+```bash
+vrsi import-adapter STORE path/to/adapter --run sft-1 [--quant-bits 4]      # PEFT layout: LoRA, QLoRA
+vrsi import-train   STORE path/to/output  --run sft-1 [--base-model NAME]   # full fine-tuning output directory
+vrsi import-scalars STORE train_log.jsonl --run sft-1 [--step iteration]    # numbers per step, JSONL or CSV
+vrsi import-lm-eval STORE samples_TASK.jsonl --run sft-1 --artifact sha256:... --split dev
+```
+
+* Imported records are marked as imported. An adapter directory does not say whether the base was quantised:
+  pass `--quant-bits` only when the user confirms it.
+* `import-lm-eval` needs the artifact recorded first (for example by `import-train`) and `--split`: ask the user
+  whether the documents were used for selection (`dev`) or held out (`holdout`).
+* TensorBoard event files, Weights & Biases runs and OpenCompass directories are not read. Export numbers to
+  JSONL or CSV and use `import-scalars`, or record through `rec.eval`.
+
+## Serving engines (vLLM, SGLang, llama.cpp, Ollama)
+
+To record a request the loop sends to a serving engine, call `rec.model_call(provider, model, tok=...,
+engine="vllm")` beside the request the loop already makes. Token counts and timing are stored, never the messages.
+vRSI never calls the engine itself.
+
+## Tool calls of an agent
+
+```python
+import vrsi
+
+with vrsi.Recorder("./vrsi-tools-store", run="agent-1") as rec:
+    @rec.tool(server="local")                    # returns and raises exactly what the tool does
+    def search(query):
+        return ["result"]
+
+    search("what was asked")                     # arguments and result are hashed and measured, then dropped
+
+    rec.tool_call("fetch", harness="my-agent", outcome="error", latency_ms=12.5)   # from your own hook
+```
+
+`outcome` is `ok`, `error` or `denied`. Tool names are stored as given: no personal data in tool names.
+
+Claude Code has a ready hook: `vrsi hook claude-code STORE --settings` prints the settings block to merge into
+`.claude/settings.json`. Show the block to the user and let them decide; do not edit their settings unasked. Other
+harnesses call `rec.tool_call` from their own hook or plugin.

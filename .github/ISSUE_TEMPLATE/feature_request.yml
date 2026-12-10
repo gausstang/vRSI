@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an addition (new adapter, record field, export, statistic, ...)
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Which problem in your RSI loop does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: For format changes, list the record type and fields. Minor versions may only add optional fields.
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Principles
+      options:
+        - label: Needs no network access and no new core dependency
+        - label: Does not log raw content by default

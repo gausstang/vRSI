@@ -1,0 +1,128 @@
+{
+  "author": "Claude (thread: 优化单题修正轨迹的汇报)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "755 passed, 2 skipped in 54.33s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 75 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "d6e7a45af3c2c88b9322af191ce56e3b646924c86485a352d048767f7ce16d43",
+  "created": "2026-12-10T00:49:03Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "9508f0d64c4e434727b2eccb85341c5cd68fa7ac3227f8f633e321b0dda60633",
+      "before": "69b3358aef0a9545293a95ff791d2c6b523feef85a42f7f3751ba2e16ef6cd51"
+    },
+    "README.md": {
+      "after": "1a8ec855989c3af35414ce2a67057eac618e2f4dbae02d262a1d7a4501ef8fa7",
+      "before": "82118035df237010682054929356b07648f1de50e9b4b5564cb762c750e79375"
+    },
+    "README.zh-CN.md": {
+      "after": "6b512d200b0198c0504c2e020965bc991fbfe4835d8fba74512e39e0740e7e66",
+      "before": "a123aa429abae8603acb94ded251cd19d10405868b9288507fb9c43441e1acf2"
+    },
+    "docs/debugging.md": {
+      "after": "ea86b63bf4f7d03ef69e59e9d68a5447e3f570939ccf2478dfaeaaf0c088a872",
+      "before": "8fbabb2802337ea9f8b8f4639c0755e50b5198892f9c2a56e96c5f31465e2db1"
+    },
+    "docs/zh-CN/debugging.md": {
+      "after": "392286c80baba69fb86a0fe238ed634aa3d3ecf6eb427ece960add33feeb71b4",
+      "before": "fd9905ba7d81b711b41c18a673323bc7879870fbcb3cb9f62620e4e3a7e3fa8f"
+    },
+    "src/vrsi/cli/main.py": {
+      "after": "6ffdf15770fded526647eaa43918d0437d1604142aed7b51dd6f873abf96675e",
+      "before": "679035c096654dd67c5c50b6f025cdd65937e62d02ac3ee06a8fad38a7eed62d"
+    },
+    "src/vrsi/core/items.py": {
+      "after": "baa2ba6099aec7bc7afb1de2643336722164d44b583c6d30144a394ae27a2a7d",
+      "before": null
+    },
+    "src/vrsi/dashboard/server.py": {
+      "after": "b2c6a132b457b5785aed37c53c57f95891984af795baceda7dfa1f467d835466",
+      "before": "34675ad2ff9e3f30099e926bf01e368b629bfeee68e712e74cd3f71eeb95ae4e"
+    },
+    "src/vrsi/dashboard/static/app.css": {
+      "after": "f7df329712555af3e2c285c738ea0c632f4965f660197a1be8e6711da211c5c3",
+      "before": "0c5cefa0686ef5ae8e98407167aee4302215b1297f3d7b83335bfdfb2d8a17ef"
+    },
+    "src/vrsi/dashboard/static/app.js": {
+      "after": "1520ecbfe3669d9edf139b3b078853af9cd2b483a5c3059619bcc62b8444f428",
+      "before": "475bdc845e7cfbbeae72a5d3397ee3efc131a5656280a08253a6176a0cb6c105"
+    },
+    "src/vrsi/dashboard/static/i18n.js": {
+      "after": "1766bcddf1d7d3d052e1081582bada0227e9d69e3a6177c5a56fb9ab96a18eea",
+      "before": "99186beb4b66b2eb97e3642f938bcc3113151c51c012891cb9514333a77c3752"
+    },
+    "src/vrsi/dashboard/static/index.html": {
+      "after": "e5e176d3d7edc1a1fa61966bc70225a424fbccc30367ddb21833dce71c754317",
+      "before": "d2405de3dc240ab68efb53dee78ef2d8f41fb3d900c8cad5402a2b0e0ff8d92c"
+    },
+    "src/vrsi/dashboard/summary.py": {
+      "after": "3c22e66e0f051704c2895aad79664af8789724d1547f6e0980aa56dbd7c9f4ec",
+      "before": "a9d822839c828b02cfce3074d25bc0fb9c54823d57e95fe5bd83a5ef98b48777"
+    },
+    "src/vrsi/locale/de.json": {
+      "after": "0a1c974403b2efe09bcc730c30528292f64b3f9768eb4723e678bc82917e9eee",
+      "before": "6a26f08ce1ca990152df0682f4d3192d1054d762b419ba17f70029216cba3a4a"
+    },
+    "src/vrsi/locale/es.json": {
+      "after": "bf0b59870a11c77da070686cbf971883b0eb69ec3c67de5668db16ffbf672527",
+      "before": "c6fe9249d5ac6daad3890ef82c19ed6133b6e7f76fb7281a820c5045065b971d"
+    },
+    "src/vrsi/locale/fr.json": {
+      "after": "551a1117c01572f0d19d30db704d24c66f3a98cea5ced1c7eb48bd9bb569ca63",
+      "before": "59df8b1308b6758cdcf757ea20bdef5b7aea2edb5e632ba868603073327f752f"
+    },
+    "src/vrsi/locale/ja.json": {
+      "after": "d30393e57f8ef8079a5bfa82f244dccb13dff382f5358d3ab37050002aa6e9b0",
+      "before": "a1b1ff748488cd0b63bed7396c9f45cd7f7f41ace12d39928e59b714621b3df1"
+    },
+    "src/vrsi/locale/ko.json": {
+      "after": "1ba7af80498679d111d43c04daa114661bbd8819dc48d057821d926bc5454ccb",
+      "before": "fe945ec2717cfb1ce8798c0f1e4ac71b2354214ba81ac2c4b50e55612c8a183a"
+    },
+    "src/vrsi/locale/zh-CN.json": {
+      "after": "4c571f4964f107f16a40751790d0c52611625cc981c65ab6c8b9c7dd386a855d",
+      "before": "454818b1b4af9255827b6a4a734896095569634844c6a38ef0dc4748bf28c1ea"
+    },
+    "tests/core/test_items.py": {
+      "after": "eb26c03369f64873e9dadf66a7fb0640b3d058a4bf1ce5a2a18bfe8ad9595c87",
+      "before": null
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    "src/vrsi/core/items.py"
+  ],
+  "id": "20261210-item-tracks",
+  "kind": "change",
+  "reason": "Direction of the project owner (2026-12-10 09:39 KST): the core of RSI is checking on-policy data, the course of the same question from a wrong answer to the corrected one; vRSI should report this course well. Built without a format change: recorded per-item results lined up by item (R7 traceable, facts only, no rule).",
+  "review": {
+    "date": "2026-12-10T01:39:18Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 10:38 KST (\"都批准\"), in answer to the post that listed this record as waiting; registered by Claude on the owner's behalf.",
+    "record_sha256": "8184f50d04a2a51f5dbc34468668561f960e2818de8b036bd52bd163d09de963",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "The same item across evaluations: vrsi items and a dashboard card"
+}

@@ -1,0 +1,10 @@
+# Keep byte-exact test data: never convert line endings.
+conformance/** -text
+*.jsonl -text
+*.ckpt -text
+schema/*.json -text
+src/vrsi/schema/*.json -text
+# Everything else: normalise to LF in the repository.
+* text=auto eol=lf
+*.png binary
+*.safetensors binary

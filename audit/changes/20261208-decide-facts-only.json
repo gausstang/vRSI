@@ -1,0 +1,80 @@
+{
+  "author": "Claude (thread: 执行vRSI后端瘦身)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "675 passed, 3 skipped in 67.00s (0:01:07)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 71 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "c784da44434e3ae194b3f18ff0e5cab7f319a439aa2084fd92f0cc50b0e96a2d",
+  "created": "2026-12-08T14:18:46Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "bb64aecc1d55c1d1bb35eb9be2b9b36fc0a4437797f3ecc59c215699217f40fc",
+      "before": "5ebcbd0a016afb13913a02314c1f13c704f5e57a38d071739e77bbaec34f99c8"
+    },
+    "src/vrsi/core/recorder.py": {
+      "after": "ddc036e0b6dc5feb070f2762523ab46957949a1b87b059b55b0854c21ec5c964",
+      "before": "f5bf804e31ad1ed50a52fdfddded17dc742ffbe6d4b8705cc8a5a6c157982d9f"
+    },
+    "tests/core/test_audit_numerics.py": {
+      "after": "fa779260b42e9e8b8bce930c1b580089ee6f367f32a8c0ad71257da3919afd0d",
+      "before": "58360c9473f25182197dd9351144b97524cac2782ed4ceebb93f52e503fd82f6"
+    },
+    "tests/core/test_robustness.py": {
+      "after": "825c8ce5b13cca22895121fcd45484c66e455e48e74983b892d074ce32f22851",
+      "before": "548a9fc62d8daa8aa0ec4f180b3014b6f9f3b25941094b737a931fa92d1140df"
+    },
+    "tests/interpret/test_evidence.py": {
+      "after": "68fa703824797bdf7250b95868516f4e98f886ffeaff7731c087bb66bf4fb293",
+      "before": "93f2dc31e2aa19a5a508b063da0cfc821ae40fa3ce030051f041e83c389037b8"
+    },
+    "tests/test_i18n.py": {
+      "after": "b0ea57b529cfd043d08399fb681491a7507afe2ea3a33c1f497e47447cfb0599",
+      "before": "c3fd3be0232cdbb7eeef44cec9c7d64b02cec75fe971e1737bd587f17e1f9547"
+    },
+    "tests/test_layout.py": {
+      "after": "80a6921c09ed47a05796ed0a60115530fa59430431006c9de7b132029e701968",
+      "before": "f49886b62da6cd17ba20a4917e7ef7382dc29c126d5e3d6d806b6049fe084fc0"
+    },
+    "tests/tools/test_replay_findings.py": {
+      "after": "8736b51ab17842b2c8764efb98aaac5240d9e2a887b89050cd61455cbe7c26dc",
+      "before": "49478944c9e72f1f6879adbb5583fcb0714957c2393d2edf84d3e7d04694ff3e"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    "src/vrsi/core/recorder.py"
+  ],
+  "id": "20261208-decide-facts-only",
+  "kind": "change",
+  "reason": "Decision of the project owner (2026-12-08 23:15 KST): change the return value of Recorder.decide so that recording a decision is fully separate from vRSI's interpretation. Evidence is computed and returned only with interpret=True; otherwise None. Recorded data unchanged.",
+  "review": {
+    "date": "2026-12-09T01:28:46Z",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by Claude (thread: 建立工程规范与软件包可信校验) after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
+    "record_sha256": "1bdef83707dbaebeb315c5ae72801e7c402434ad434452756c275fe47ad2a7d2",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "decide() no longer loads the interpretation unless the recorder asks for it"
+}

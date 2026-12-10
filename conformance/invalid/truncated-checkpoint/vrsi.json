@@ -1,0 +1,11 @@
+{
+  "created": "2026-01-01T00:00:00.000000000Z",
+  "enc": null,
+  "format": "vrsi/0.1",
+  "payload": {
+    "enabled": false
+  },
+  "segment_max_bytes": 67108864,
+  "store": "019b7712-0000-7000-8000-000000000000",
+  "writer": "vrsi/0.1.0a1"
+}

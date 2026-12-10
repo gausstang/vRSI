@@ -1,0 +1,225 @@
+{
+  "author": "Claude (thread: 建立工程规范与软件包可信校验)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "622 passed, 3 skipped in 66.36s (0:01:06)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy src",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 61 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file src/vrsi/cli/center.py:85"
+    }
+  ],
+  "commit": "a5f6d75c0f16781c63c5e4540c8ece4d2c6e4a7260df68b95e383c52d62be0af",
+  "created": "2026-12-08T12:13:28Z",
+  "files": {
+    ".github/workflows/ci.yml": {
+      "after": "8d732eb9ebe4abb042f7509f89f0a3d3da771308b20921d6364ab914c3ba9ea0",
+      "before": "8f369c6fb624e954ec9221f7164efe63454efb1f64dc203be0e1730a2dada3ab"
+    },
+    ".github/workflows/release.yml": {
+      "after": "76e2e711718b4dcf1ba94872d9c82bf960e340d92e4825739b1a429f826cf42a",
+      "before": "83c72dfc328fbc90489e49f283ed84036178e8204161b2e4fc44278adb97c4c7"
+    },
+    "CHANGELOG.md": {
+      "after": "b43a8d668c5683a5c861066ead2bdacf69b46a0674b2d9ca6c9791ad08039824",
+      "before": "ab6e7a26f598e2bc2c16d2689fc504f915dfdac53d88f2db6c25f1ae185bd2e4"
+    },
+    "CONTRIBUTING.md": {
+      "after": "34946ee8161b86a1233ccfdc9237b2cadecf2689388f3b90c06ce8c6a1e8c4fb",
+      "before": "209a1d881a14f6d1aaa5121a6520d5204831ec0ff3d7af1253ad80c4093154b6"
+    },
+    "README.de.md": {
+      "after": "c2b9ec664ad410245bddd0bdb502e893ba8487bf9e31e0ecf3efdba8806b0091",
+      "before": "47a9890745794c8584d07732d8b7a9d89215f600685146390786718521e2b8cd"
+    },
+    "README.es.md": {
+      "after": "d0edeae4318c5492b39103ff3afe0ef7230c7b6933486304c89d2318cfd79233",
+      "before": "e244788264c055001f630caca72f5911c1d4ba4a27ceefc4c25d10bc772cd060"
+    },
+    "README.fr.md": {
+      "after": "906b3d92e77c3c04f018add0379f3d70f9f6dd717594b918934a2b19155f1132",
+      "before": "df665ed5b566b1af0b7ea5f572d3b0b98dcdbce9bfd4390380c71b3a45b84e91"
+    },
+    "README.ja.md": {
+      "after": "5c4664efc3e0410b4de7a3b59daf83636ab7f4ef9138b694229d0488bbd42752",
+      "before": "58dc9ad4af150999fd69040bcae77c7333daa4e1ff7c2145453413880679d186"
+    },
+    "README.ko.md": {
+      "after": "ebc03400b001bb5a2930a7452b91276d1e90458aa2b7ba40c8a269698b630bf7",
+      "before": "819fadbf4a8abeec1945c50d65ccd8f46285ec344f0a57c536ae507d562005b2"
+    },
+    "README.md": {
+      "after": "f68b7e90f3d0f000e241924f6e70dcaa150843a743b9b4e0888601691ee6ec1d",
+      "before": "3a0b1056c78255fdb64f0be358b0589b70ea768adb80bb483807cf7f52be670f"
+    },
+    "README.zh-CN.md": {
+      "after": "f50f9d35235767ff1301611528fdb4d040af942f0bafe5c5b3c6415c6cb75640",
+      "before": "301440d578370ba9416562bcb6c277eec18f2576db946b70a8e2e224ae7ef53b"
+    },
+    "SECURITY.md": {
+      "after": "e4c74a3ea73d12e5c8442fc5340557fd0100c9f3c9a0e866bfbbb88c4d545d01",
+      "before": "92991842ab7eabbf8d5b68b419715efbc1f46f5dc9b49792ffd3f16058fe36cd"
+    },
+    "docs/de/engineering.md": {
+      "after": "60a2661f4e64410958cba9b3f165f5e03830d8779159d8802cf4894b713776b3",
+      "before": null
+    },
+    "docs/de/releasing.md": {
+      "after": "7c9658c1a6031e70758e3a76ab0ced2b42eaee279c4c7870001b7146cf71c93e",
+      "before": "550ccbf7b855871d6c1a122afc0f3aff7d33bde6026692ff63b42fc9cb1aa0d8"
+    },
+    "docs/de/verify-package.md": {
+      "after": "ff0bde3c83a768d692ebe5d9667d3a4e27c0508dcb90a14012eb9897f4933676",
+      "before": null
+    },
+    "docs/engineering.md": {
+      "after": "3d5e8e0e162d9e705d972494c2be921acd8bffa3b069cbeb306a48825ca28126",
+      "before": null
+    },
+    "docs/es/engineering.md": {
+      "after": "945e0c7aae69aa96a07e981aca59be2fb22ceb56829a428bad08836c4edd3049",
+      "before": null
+    },
+    "docs/es/releasing.md": {
+      "after": "b059bfedb808ddb10e35824572a7e5ad45df36c714fc516c1404ac021132a2ba",
+      "before": "13b8049e50e5ed1e42eddca8eda94dd7ba7e8169220de5a07ab51a7de7441128"
+    },
+    "docs/es/verify-package.md": {
+      "after": "1f876272b42e6a8887478fe9930af36f94db99a9767a7a4478237146d4202b48",
+      "before": null
+    },
+    "docs/fr/engineering.md": {
+      "after": "d73ea3a062cb9a5f50a29aa3179eff4b56d5d621ef0a380f8ec2cb7e58ad5e00",
+      "before": null
+    },
+    "docs/fr/releasing.md": {
+      "after": "1515f589094c912cf8a827f815c7fdcd54617221ea5b53bc39440d1064f39e11",
+      "before": "fac1a0cd0213a9539cc7473bdb6017ac47672b43cc84ed51ad47fadd9ec209ff"
+    },
+    "docs/fr/verify-package.md": {
+      "after": "29a501d12523feea869cf069587d47901e524fb73a83aea663392b5f463d5c29",
+      "before": null
+    },
+    "docs/ja/engineering.md": {
+      "after": "72cb17a0ba3040b57110d128e62f2c65a9117fc123ad868cf79c0e2068a76ac7",
+      "before": null
+    },
+    "docs/ja/releasing.md": {
+      "after": "932e333775cd460e522b75aaf93c52ba28e57047f1f078e0a7a9e5dce83550e0",
+      "before": "8955830ae7e6805818e038ec3e6d6185dc7f6a049022d1ca99710f83cd496d14"
+    },
+    "docs/ja/verify-package.md": {
+      "after": "68c45c1541ca44804ab326c31fcd86d50fe2e5607d9943030c1c335fe1d477e0",
+      "before": null
+    },
+    "docs/ko/engineering.md": {
+      "after": "bc7cd78e15faf728e9712fd0c7e32b7fbab5dfe019e94ee3b1e6fd66229d2286",
+      "before": null
+    },
+    "docs/ko/releasing.md": {
+      "after": "cc1b80a6bfe2f66a3d23515c740c0550a8b2376f91812b2d7c6137c52ea08d42",
+      "before": "0148e9a828a2827154f0c073c7fff2c46e7c52a52ab961b9d75c692aef3b3984"
+    },
+    "docs/ko/verify-package.md": {
+      "after": "7c53ff3f568c3cef2ceb1ccecd11c2484156f380c1d1ed8a6447363dfa6763d5",
+      "before": null
+    },
+    "docs/releasing.md": {
+      "after": "8ce6ad9d91fc360f3d43aaa33b319a723104990ad076bdf0e0e3a9ccfffaa143",
+      "before": "684977b5c60fdab94be581773eac0f6a992aaf881aa24f9eb97e3c46130019ff"
+    },
+    "docs/verify-package.md": {
+      "after": "147c5b48d7f1c287c57e41ba410c4e2a31c9869f9024fe010c78bbdff01e4d47",
+      "before": null
+    },
+    "docs/zh-CN/engineering.md": {
+      "after": "29015d5baaf2cbf9d456462ef53574aed4efa29ea4df0a94f5e13b1bcc6f646a",
+      "before": null
+    },
+    "docs/zh-CN/releasing.md": {
+      "after": "560b1fac8085ca6c084a29d0fcb1bf5bf9f7ecbbc5b174762be60d9c0033918c",
+      "before": "0f96b6467e33c779cf0e38e4b90ba5f3c664cc34c21136cba495bcc5f947c7ce"
+    },
+    "docs/zh-CN/verify-package.md": {
+      "after": "3ae3da4ad147f243186bfe96a70d63b913ed9672955b9b7a5d4895749c115c14",
+      "before": null
+    },
+    "pyproject.toml": {
+      "after": "7b390eb303d96e19fe3bd9759d150090f4e6ac97cf12984883fc581fef3de859",
+      "before": "df76030434c623a19e2416eb97c9532b0e19b529367377a35daa1bf7d5d21a6e"
+    },
+    "tests/conftest.py": {
+      "after": "6b8d005fd42b3052ea51635f087c3bb109c2ddd59170221a0be22ba6f5896d8c",
+      "before": "ff55efd83420c390d8e219e12922286d89431b8b0ca40610cfad62f13c4dbec0"
+    },
+    "tests/test_engineering_docs.py": {
+      "after": "64acdc3da76514bd0f90cd7e7b80c2d57098c81dee7d627f41d916ed95d757d8",
+      "before": null
+    },
+    "tests/tools/test_change_audit.py": {
+      "after": "8c92cf9aa7fbd898fc2545afc3aff10b9467c288d137f3221c068d6e0fa979c0",
+      "before": null
+    },
+    "tests/tools/test_release.py": {
+      "after": "f6f8408aed65b63e0d50e504ccac1bb866e110d257b7211bb9f85d7904040b28",
+      "before": null
+    },
+    "tests/tools/test_verify_package.py": {
+      "after": "e0ad74c22d38d5ec4ed5f07007b19bc71c3cd05edb76f9d1697ad5ec698c5236",
+      "before": null
+    },
+    "tools/change_audit/change_audit.py": {
+      "after": "cb7709a8466e7b92580b390d8f3ab64d69641694ad1b8577474a385064d2ef97",
+      "before": null
+    },
+    "tools/hooks/pre-push": {
+      "after": "2b6c18b5633651bb3997be9a58bfff6e67966c7084e16b6145dd9aceb3b49356",
+      "before": null
+    },
+    "tools/release/make_release.py": {
+      "after": "12bb137e49cb1358178d6b0e2a71b2c830f8a6b2eded0564a2cecfb7520bc2d5",
+      "before": null
+    },
+    "tools/verify/vrsi_verify.py": {
+      "after": "c47825052a3cf6cfaf3d0983a9d51e3c6d9a67807b6e08637e27527378050694",
+      "before": null
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/release.yml",
+    "pyproject.toml",
+    "tools/change_audit/change_audit.py",
+    "tools/release/make_release.py",
+    "tools/verify/vrsi_verify.py"
+  ],
+  "id": "20261208-engineering-governance",
+  "kind": "change",
+  "reason": "Project owner's request of 2026-12-08: set up software engineering top-down, every code change must be audited, and customers must be able to check the integrity and trustworthiness of a package they receive (requirements R11, R12 in docs/engineering.md).",
+  "review": {
+    "date": "2026-12-09T01:28:46Z",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by Claude (thread: 建立工程规范与软件包可信校验) after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
+    "record_sha256": "881a8d07a3c4309b4a63e2ea739e6947bf91ad9b45deeacbf1f73fa899acf34d",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "Top-down engineering rules, change audit, package verification for customers"
+}

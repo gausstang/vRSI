@@ -1,0 +1,122 @@
+{
+  "author": "Claude (thread: 把组态图升级为状态机)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "748 passed, 2 skipped in 59.93s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 74 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "214260105c1120303b58d3fc36ef593a9d6ca7f14b6f40e1ab6ee0f861bc0b58",
+  "created": "2026-12-09T14:07:47Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "69b3358aef0a9545293a95ff791d2c6b523feef85a42f7f3751ba2e16ef6cd51",
+      "before": "a0c3d6d6ad0751c65b40064f52ce31d3921c90756231fb1488a19d03815daf3a"
+    },
+    "docs/debugging.md": {
+      "after": "8fbabb2802337ea9f8b8f4639c0755e50b5198892f9c2a56e96c5f31465e2db1",
+      "before": "78f4056f727ec74b1890bdc745e84bf46256a76b60e8250b7187b724b4ab729c"
+    },
+    "docs/templates.md": {
+      "after": "52f02ad5696c5bc21968acdf86d3a515346fcdec9a2f9a2281384403354782ee",
+      "before": "03f536a34beb8ad30361fc33c8772d6830f0cd2e098ac7da4cd8986ba18a4b3a"
+    },
+    "docs/zh-CN/debugging.md": {
+      "after": "fd9905ba7d81b711b41c18a673323bc7879870fbcb3cb9f62620e4e3a7e3fa8f",
+      "before": "4fb7ae51db14aa7e77a5bc78b4a8aa1cd30b85a905141d987231264af153067f"
+    },
+    "docs/zh-CN/templates.md": {
+      "after": "61897aeac7aee2d8a85b70806b9e453ae526a1772d61b1ed60c227581d5b9a10",
+      "before": "6c53d982994cfc9a3545a860b5577e2ba43ec0aae4250b472d3096eae7c49efe"
+    },
+    "src/vrsi/dashboard/machine.py": {
+      "after": "5c016e34e05fb47425b84ec43d36a1401705a6892a67a2b4069d64dc8b43de42",
+      "before": "871bf49a8e592d2c2e8ab376812bd3f1f3ac2319b449ff8c45e22782d699af10"
+    },
+    "src/vrsi/dashboard/server.py": {
+      "after": "34675ad2ff9e3f30099e926bf01e368b629bfeee68e712e74cd3f71eeb95ae4e",
+      "before": "fd172a8d64acdbcf74528df41dab10abf4e56f57cb838d4a1cb6c1610779ceed"
+    },
+    "src/vrsi/dashboard/static/app.css": {
+      "after": "0c5cefa0686ef5ae8e98407167aee4302215b1297f3d7b83335bfdfb2d8a17ef",
+      "before": "776c382c795d3033de5c82b3f3e9fa02589069c101558471f5bb04126a451890"
+    },
+    "src/vrsi/dashboard/static/app.js": {
+      "after": "475bdc845e7cfbbeae72a5d3397ee3efc131a5656280a08253a6176a0cb6c105",
+      "before": "83a3eb74967b69840919472ccb89548fd17950cd8da65757d5149edfbcbb0124"
+    },
+    "src/vrsi/dashboard/static/i18n.js": {
+      "after": "99186beb4b66b2eb97e3642f938bcc3113151c51c012891cb9514333a77c3752",
+      "before": "887b47c7d9842428fe8b6853c891cea6660d452506b871b2725baaa76f40391a"
+    },
+    "src/vrsi/dashboard/static/index.html": {
+      "after": "d2405de3dc240ab68efb53dee78ef2d8f41fb3d900c8cad5402a2b0e0ff8d92c",
+      "before": "888816d245914538cadca2a29c990e85fef4a754c44a73bfeb4e335d5dd52966"
+    },
+    "src/vrsi/dashboard/summary.py": {
+      "after": "a9d822839c828b02cfce3074d25bc0fb9c54823d57e95fe5bd83a5ef98b48777",
+      "before": "d736e10a7330582d80dbd862910bb8e9940ac3e8b022c2551848e5bb8365a4d5"
+    },
+    "src/vrsi/templates/__init__.py": {
+      "after": "532150cd51506376d132d6f8c88c0128e5474b2c9bdd8ca3564e2d056f4b25aa",
+      "before": "25fd51ef53e2d75ccef99a6aa0116987dbfcb5ead5cbdf1871b216b53e0ffc32"
+    },
+    "src/vrsi/templates/alerts.py": {
+      "after": "65ddbc508c7e38cf901a512cce6d70ac6db66a55b135e06e59a33aec92ba98c3",
+      "before": null
+    },
+    "src/vrsi/templates/format.py": {
+      "after": "d4de2afdf39d0fc98219eb2a6051739a709eba5e0d9754cf983165c38bf644ae",
+      "before": "325cb086b39d48dd665bcd7c01a80cde2adc5f0653dd07c9196cbcf2aea3802b"
+    },
+    "src/vrsi/templates/values.py": {
+      "after": "2dd734dc2296353403ffde4cd0bb5153379069d82fdbe2dbab0beaac1e2e16b5",
+      "before": "b9b97f5d97ef029f1cab40e3451f4842e1595ef07bf11d7fca55ca73fca9d0a2"
+    },
+    "tests/dashboard/test_machine.py": {
+      "after": "39dec8d01f5b04a33b6e3de74145fa84b29e51bb2b01fdf260fbdefe7cd23cb7",
+      "before": "f7654825f485547b42dd1de83f36f32e40b57d78f0b7cb5f90a04b47d22433c2"
+    },
+    "tests/dashboard/test_overview.py": {
+      "after": "800fde50e16b8f427b8a1480718671096fd17531a430d384200b55a0c13f70e6",
+      "before": "41cf0478d1c95981d1543bf82dffd8af9c5bd91e680f7333d934bbb54444727a"
+    },
+    "tests/templates/test_alerts.py": {
+      "after": "10555ed274f02fded8ca24000e2d35ddd6468b91c8120c96b40103530943bf02",
+      "before": null
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261209-state-machine-alerts",
+  "kind": "change",
+  "reason": "Decision of the project owner, 2026-12-09 22:56 KST (\"做\"): colours and warnings on the state machine. Facts of the records are coloured without a threshold; threshold rules are written by the customer in the template and shown as the customer's rules. vRSI stays bypass and monitor-only: a rule is display only and vRSI ships none.",
+  "review": {
+    "date": "2026-12-10T00:36:22Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 09:35 KST (\"批准\"), in answer to the post that listed this record as waiting; registered by Claude on the owner's behalf.",
+    "record_sha256": "25dfba3b823f2318988c6ee8223fba838e35581f9e0efbe99310283c3094e024",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "State machine: recorded facts in colour and the template author's own rules ([alerts])"
+}

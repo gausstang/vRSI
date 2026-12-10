@@ -1,0 +1,189 @@
+{
+  "author": "Claude (pre-release check)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "778 passed, 1 skipped in 58.28s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 75 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "8aba7ef465e571c7f15beedd487679482074013f56599c06faa3a67e67a52255",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "updated"
+  },
+  "created": "2026-12-10T01:47:58Z",
+  "files": {
+    ".github/workflows/release.yml": {
+      "after": "fa60377d52287e96cd8b54761d5f27311b0f7f86f56341cf0c7819b48ff76679",
+      "before": "88c97c86c9d6974756f9c49e407bcfb612ae3f18b80122b8a82d625c2a19d33c"
+    },
+    "CHANGELOG.md": {
+      "after": "42dadca3d81918222f3b96d7cc5f29af87ec4c71021be9e2bed42f948826f0cf",
+      "before": "7f03c1032f00a992935ceaf81b609f24f526379625017d1f7815e677261ebf7e"
+    },
+    "CITATION.cff": {
+      "after": "f4c335094896c115811c1becd6a03838ae58b0c48a86f7ea24172418507d51df",
+      "before": "dfcf1b31e4ca0c063ba07e021e4a98f889eecfa268afa0bb1203f31c6562dd74"
+    },
+    "README.de.md": {
+      "after": "af1dc85a01fbb20ada4ca03d3746409ddfbe5c72669577012deb4f8a44140ac0",
+      "before": "827a88f1db01fb0568596eb2e69845d2d07f51190ae8cb7830c7e8caed78a3ab"
+    },
+    "README.es.md": {
+      "after": "f64a05ed9646809b9c2f153c1e6c0ce8050747875e019a0deb9545f0f750fcf0",
+      "before": "7983ce72ce7fc625ef3c4dff866d3d035f71e0eddf7d12760afe8607b40ac291"
+    },
+    "README.fr.md": {
+      "after": "97ca1107cd29a2dad09fe93e626874611e33e728453bec1033b6a978a8bffb30",
+      "before": "d8409d6db9f96dcdc0ff16d41d724ecd8d7049ddd00113afe7ed63a8ee99257c"
+    },
+    "README.ja.md": {
+      "after": "5037ca14108a7b0c684718dd0668c743bff808d31a35ed693829f9d9a981e3a6",
+      "before": "de697cee6cc1cdb5d9cba7a5fcc30d6b0c103e11624f55df43868e43ab149f1c"
+    },
+    "README.ko.md": {
+      "after": "6e5dc08f45015756f54c085b4de98ed725cd49c130920bf7dd7363e68c8b23e1",
+      "before": "33de5f653460f5c96c3ed92f5bb92ef4056d7e84aed9d5aa976ea20bd8e86c8b"
+    },
+    "README.md": {
+      "after": "c17a9f7b3cca76585ee6a7c6f07d22f4ceb887d385d21dd48d5e1fb951c586cc",
+      "before": "6c688e2bcb5bb8030817d509869e2d05326cb3d1d11ea8e031c8bae6b48c5a34"
+    },
+    "README.zh-CN.md": {
+      "after": "8ebd10dc838e325780fc7add16481b8aefaadbb9ae9909beec7a0b9bc0101356",
+      "before": "d17951a903035c9386344c24964f6c3a5bf952da6ee29c707e2ee55c3429c636"
+    },
+    "conformance/invalid/deleted-line/vrsi.json": {
+      "after": "c1d56e3e1cca772b038382dc4701cd9c0ae2aa2cf7698bb4fb0d8774468a30fc",
+      "before": "e32625c593cd32550127e418072ea2eed8fce86f60c56a53e1d3482f0681a31c"
+    },
+    "conformance/invalid/edited-field/vrsi.json": {
+      "after": "c1d56e3e1cca772b038382dc4701cd9c0ae2aa2cf7698bb4fb0d8774468a30fc",
+      "before": "e32625c593cd32550127e418072ea2eed8fce86f60c56a53e1d3482f0681a31c"
+    },
+    "conformance/invalid/non-canonical/vrsi.json": {
+      "after": "c1d56e3e1cca772b038382dc4701cd9c0ae2aa2cf7698bb4fb0d8774468a30fc",
+      "before": "e32625c593cd32550127e418072ea2eed8fce86f60c56a53e1d3482f0681a31c"
+    },
+    "conformance/invalid/swapped-lines/vrsi.json": {
+      "after": "c1d56e3e1cca772b038382dc4701cd9c0ae2aa2cf7698bb4fb0d8774468a30fc",
+      "before": "e32625c593cd32550127e418072ea2eed8fce86f60c56a53e1d3482f0681a31c"
+    },
+    "conformance/invalid/torn-tail/vrsi.json": {
+      "after": "c1d56e3e1cca772b038382dc4701cd9c0ae2aa2cf7698bb4fb0d8774468a30fc",
+      "before": "e32625c593cd32550127e418072ea2eed8fce86f60c56a53e1d3482f0681a31c"
+    },
+    "conformance/invalid/truncated-checkpoint/vrsi.json": {
+      "after": "c1d56e3e1cca772b038382dc4701cd9c0ae2aa2cf7698bb4fb0d8774468a30fc",
+      "before": "e32625c593cd32550127e418072ea2eed8fce86f60c56a53e1d3482f0681a31c"
+    },
+    "conformance/valid/basic/vrsi.json": {
+      "after": "c1d56e3e1cca772b038382dc4701cd9c0ae2aa2cf7698bb4fb0d8774468a30fc",
+      "before": "e32625c593cd32550127e418072ea2eed8fce86f60c56a53e1d3482f0681a31c"
+    },
+    "docs/installation.md": {
+      "after": "63c6d84d4a536caed58e65017299b99c9246ed4580c39ce72fce3062d93cbbea",
+      "before": "0122b72986527a6cf51ada5a750f3b55ec9e2ecf08e4b7119692878627104a48"
+    },
+    "docs/releasing.md": {
+      "after": "168d3afe174eeee8df801e97b1edf52b6bb84f305bcf77cf2848add9167e3bc9",
+      "before": "33cd5effeae18f53cb513831f349638d4f53add48fdf27d9231069fc978992ae"
+    },
+    "docs/spec-card.md": {
+      "after": "7a70bad7043e276f5860bff3315079a7e4b5811bcf2e61e219a4b9aa77f4b8f8",
+      "before": "06c1cef5b68925935f8b63f9dafc1a551409fedae9aeedbe9f0206124c32ffa9"
+    },
+    "docs/verify-package.md": {
+      "after": "bf169045a812602b01b681bb177789037af38c64de7c6a8a124b89e99a622a78",
+      "before": "147c5b48d7f1c287c57e41ba410c4e2a31c9869f9024fe010c78bbdff01e4d47"
+    },
+    "docs/zh-CN/installation.md": {
+      "after": "f90a76b9c20c74dcf9dc6c7a5e9d7ab5c8107caffab4e923abcebd0ba1cbd537",
+      "before": "8f1b6f2eb8d3da68c426a23b52dcb1c98b654aefa27ee328f71b3249f7ef19f1"
+    },
+    "docs/zh-CN/releasing.md": {
+      "after": "73a11f834835d610d5ba66a2495d66a2ccd3bcc4711ebac42da6b2e63fe16c8c",
+      "before": "906d49107c0ed6ed1f3914324e06e794ed7e41f997ed481c9d4b7c44d2749f3a"
+    },
+    "docs/zh-CN/spec-card.md": {
+      "after": "c9896aea08a7a9886c9fa7bc81f61aae16fa7bc085d17b6e33dd1357653e27b4",
+      "before": "bc457a0a91f0955e05eadc4cb462b26cc97d7aeabfdf3f71416852478bffc8d2"
+    },
+    "docs/zh-CN/verify-package.md": {
+      "after": "8c4102d7c532a060f9eee58a094e57f1498fc4281877a90bd815cceb9ee20a0f",
+      "before": "3ae3da4ad147f243186bfe96a70d63b913ed9672955b9b7a5d4895749c115c14"
+    },
+    "examples/live_selftrain/README.md": {
+      "after": "6297a0e1882dc41d8ffc599e422f21c3a52235cd1a380618609aa3501b32af7d",
+      "before": "93889de78216616b6bf7ea5e3a53e3408007c04025a458234ebdbd442045bb1e"
+    },
+    "examples/live_selftrain/README.zh-CN.md": {
+      "after": "feb23fa8c386bf00f665dc2caa605d5478acdd5c7793b29cc144454442fc88b7",
+      "before": "beae4acef93b415fa55e78c38597fd2bace81c7207d959e472d7272176814459"
+    },
+    "npm/package.json": {
+      "after": "bef40d7eab3c5c26ef32d3567bcd42bf4baf1655ded96c3aa711b71d191ad658",
+      "before": "0eb47c4221cbbb804fed74cad0ffba296692ac4e41962e01397388b7e72f9181"
+    },
+    "packages/vrsi-center/pyproject.toml": {
+      "after": "5217b1024a70b76fc1c026e5cb95c38e7803c647857a179526a3d59a3f01500e",
+      "before": "d4e811707b4e2ce418d782bfa3f83074c3ff1af171f43a21e6a032e45bfc3ea6"
+    },
+    "packages/vrsi-center/src/vrsi_center/_version.py": {
+      "after": "966bd47e37aa6e36ec9c3d8f2e552365ba84199aeaeb2503eadd8b66c33ad5a9",
+      "before": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed"
+    },
+    "src/vrsi/_version.py": {
+      "after": "966bd47e37aa6e36ec9c3d8f2e552365ba84199aeaeb2503eadd8b66c33ad5a9",
+      "before": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed"
+    },
+    "tests/test_layout.py": {
+      "after": "bebed747e98ecad32867bf5d80db0e57511dea2511629b3ffd265dce7d36bd50",
+      "before": "feabc66011dfe6af1dd3fb9e8e84ee8d0bb4799275485b1515863b6b5ea8acbc"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    ".github/workflows/release.yml",
+    "conformance/invalid/deleted-line/vrsi.json",
+    "conformance/invalid/edited-field/vrsi.json",
+    "conformance/invalid/non-canonical/vrsi.json",
+    "conformance/invalid/swapped-lines/vrsi.json",
+    "conformance/invalid/torn-tail/vrsi.json",
+    "conformance/invalid/truncated-checkpoint/vrsi.json",
+    "conformance/valid/basic/vrsi.json",
+    "npm/package.json",
+    "packages/vrsi-center/src/vrsi_center/_version.py"
+  ],
+  "id": "20261210-version-alpha",
+  "kind": "release",
+  "reason": "Decision of the project owner (2026-12-10 10:42 KST: \"改成 0.1.0a1\"): the first release is an alpha and carries it in its version. The Release workflow required the Python and the npm version to be the same text, which no pre-release can satisfy; it now compares them in npm's spelling and a test does the same. The conformance manifests name the writer's version and were regenerated (log files unchanged).",
+  "review": {
+    "date": "2026-12-10T02:19:54Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 11:14 KST, in answer to the report that listed this record as waiting; registered by Claude on the owner's behalf.",
+    "record_sha256": "d8297320d7f13af47aee4dbdc38ab797d15ca532bc5e2e3fd22fd0f567e3674a",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "Version 0.1.0a1 (alpha); npm 0.1.0-alpha.1; Release workflow compares the two spellings"
+}

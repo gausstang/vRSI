@@ -1,0 +1,110 @@
+{
+  "author": "Claude (thread: Try the vRSI skill on a real loop)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "725 passed, 3 skipped in 55.96s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 73 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "e3ce6fd784dbf37fb9c2834d66276428f6cbadbada0c36051a034c8d8fe0deb4",
+  "created": "2026-12-09T14:03:10Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "a0c3d6d6ad0751c65b40064f52ce31d3921c90756231fb1488a19d03815daf3a",
+      "before": "9d10f2e28c0d8637a33ebc94fe49db85883b6079588f232d2b1cfa42f4c2c4e6"
+    },
+    "README.md": {
+      "after": "82118035df237010682054929356b07648f1de50e9b4b5564cb762c750e79375",
+      "before": "644eab5958e14e184d267f4f1e0ae8da348b21746f7b762a20dabb213ece207d"
+    },
+    "README.zh-CN.md": {
+      "after": "a123aa429abae8603acb94ded251cd19d10405868b9288507fb9c43441e1acf2",
+      "before": "5f790a261aa74ba0b6d06a5d436982901449ecb28c1bc831f0dfe9b1fe0198b3"
+    },
+    "docs/coding-tools.md": {
+      "after": "9da94cff30f259a42c94e3faa42019e6b2c9d72ac759167279f51d8540c52a0e",
+      "before": "d4146977c7a2bdec1ac9b3ecb76782cec4025cb76eecafca848f4990cbfbc4c3"
+    },
+    "docs/zh-CN/coding-tools.md": {
+      "after": "203443d107505b2722bdb98515920a118c7e5ec53f5b69aa5b47dfef9ed5af68",
+      "before": "e156a077bdbdc8704461dba3da4cbb8a544077627ee63c2ef1ab54437525d3e4"
+    },
+    "src/vrsi/cli/skill.py": {
+      "after": "5dcb877cba2029d7efc0993b8777331040852352a1e2769d677160cbe63d5207",
+      "before": "e126abc7fc41e8040aa8a5c4572588550272f62816a7fdca3420c183f3a2649d"
+    },
+    "src/vrsi/locale/de.json": {
+      "after": "6a26f08ce1ca990152df0682f4d3192d1054d762b419ba17f70029216cba3a4a",
+      "before": "baa03dd64795b56da37a85b0002efeaa09785f295d3c5698c543be2d12871b0d"
+    },
+    "src/vrsi/locale/es.json": {
+      "after": "c6fe9249d5ac6daad3890ef82c19ed6133b6e7f76fb7281a820c5045065b971d",
+      "before": "c8eac4f767cdc04ba1c67b51e6a244ab7665cc98e38398e5b8ece901904bf02f"
+    },
+    "src/vrsi/locale/fr.json": {
+      "after": "59df8b1308b6758cdcf757ea20bdef5b7aea2edb5e632ba868603073327f752f",
+      "before": "68eb9a031dfabb2bb52a4a09ade65484ff74d021efaa7e85b3534502809f7970"
+    },
+    "src/vrsi/locale/ja.json": {
+      "after": "a1b1ff748488cd0b63bed7396c9f45cd7f7f41ace12d39928e59b714621b3df1",
+      "before": "89ffab82519f1ce92bbc0cd3d5f4c98bbc3f407b75e42fbe629b62ca13f2d537"
+    },
+    "src/vrsi/locale/ko.json": {
+      "after": "fe945ec2717cfb1ce8798c0f1e4ac71b2354214ba81ac2c4b50e55612c8a183a",
+      "before": "3b59444fd3635cef103b61b10e85814f3939986e61bdd95fa5a7df4ab87d8695"
+    },
+    "src/vrsi/locale/zh-CN.json": {
+      "after": "454818b1b4af9255827b6a4a734896095569634844c6a38ef0dc4748bf28c1ea",
+      "before": "67c8b0bbb09712ea5613261319655d1a014cbd41c85d0ef82c03424f064063c3"
+    },
+    "src/vrsi/skill/__init__.py": {
+      "after": "1aec47c2f4f3067d7ea75c966c13e0729aa87519125506a26cd4d626481206c7",
+      "before": "ff60348063c1dcff4e0602f735e86b948379c6857a72238c5c9038b572414d13"
+    },
+    "src/vrsi/skill/vrsi-adapter/SKILL.md": {
+      "after": "2710d752969afeba2d0cde76c3180148f5fb51cece9281ad6844693d90bcc433",
+      "before": null
+    },
+    "src/vrsi/skill/vrsi/references/recording.md": {
+      "after": "9fb2281e73319d07534a6a7dea3cfd38c42f4393e38908f2eff4eae8e32aae57",
+      "before": "afc4271f8db68c017edab0a93198aebc876099bddfa33447efe94ca78abdd906"
+    },
+    "tests/skill/test_skill.py": {
+      "after": "4a79bab08d99dda7146c6e882b0280cdad2160262a0b622ea27829f8e312574f",
+      "before": "42eed6f9cb433ab1a60c4ed2cbd1f59be597de5635491ebf1e25c080ca1f62a7"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261209-adapter-skill",
+  "kind": "change",
+  "reason": "Request of the project owner (2026-12-09 22:55 KST: should the adapter SDK also come with a skill and plugin; answered 'do it', an exception to the feature pause made by the owner). The existing skill only named 'vrsi adapter new' in three lines. The new skill ships in the same package; 'vrsi skill install' copies both skills and the one plugin 'vrsi' holds both, so all eight tools get it. vrsi.skill.target() and install() now work on the skills directory. No format change, no new dependency, no network use, nothing published.",
+  "review": {
+    "date": "2026-12-10T00:36:22Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 09:35 KST (\"批准\"), in answer to the post that listed this record as waiting; registered by Claude on the owner's behalf.",
+    "record_sha256": "f695def3c6b8bb396d938f7608fb37cfb880ef009d9257a2ac3caa8a52d1f07a",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "A second skill, vrsi-adapter, that teaches a coding assistant to write an adapter with the adapter SDK"
+}

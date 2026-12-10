@@ -1,0 +1,110 @@
+{
+  "author": "Claude (thread: 把组态图升级为状态机)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "663 passed, 2 skipped in 56.56s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy src",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 66 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file src/vrsi/cli/center.py:86"
+    }
+  ],
+  "commit": "f1576c37b6ea95c14ea160f82df4619d19d5fb418e418f174919828f823e2fdd",
+  "created": "2026-12-08T14:01:00Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "ab923646550903808b440ec0aade55111d47c7f1ddb0d8a7290640f48075ee2e",
+      "before": "34a8d5f25a511bf5567c43b54e577282e6782ca2cdd224e6e8afbe50f2e17f55"
+    },
+    "docs/debugging.md": {
+      "after": "401a2b743f29223e1b5543c926315dbfb1fbadfc23a84dc6217073b4dab8406a",
+      "before": "bd88d131ba92183413ceb774e5603d96b9dad611680af3886abbc4930646cb04"
+    },
+    "docs/zh-CN/debugging.md": {
+      "after": "6a527469512a61c27235664874354a15be3ec8b3a7b734fc45e0f8e77fa8595a",
+      "before": "64dbdc232b07670ff6818a667c64e8b6c7b1ea51ab519a24c9f96a7a6fd8ee14"
+    },
+    "src/vrsi/dashboard/diagram.py": {
+      "after": "a26da97b05597f320168e286d2d4e5c8d3d37478901df3ef71c5e959b98eded3",
+      "before": "5c22cbfadf586d237e47b4591855206402d1be1848dd0f9ba42a8c6c10b896cb"
+    },
+    "src/vrsi/dashboard/flow.py": {
+      "after": "2cad201a4e46ced2b198767087521bb701c29d722f8668a2ee40aecdcb25db25",
+      "before": "e8625aaa3a37a3cd59a9be519862aafe361eaf42b09f86a3bec625986d13b2c9"
+    },
+    "src/vrsi/dashboard/machine.py": {
+      "after": "871bf49a8e592d2c2e8ab376812bd3f1f3ac2319b449ff8c45e22782d699af10",
+      "before": null
+    },
+    "src/vrsi/dashboard/server.py": {
+      "after": "fd172a8d64acdbcf74528df41dab10abf4e56f57cb838d4a1cb6c1610779ceed",
+      "before": "14bf494b7dfd976aa5d23a67e8e380e908d34cfa18e7091fbf86bb2d6149bca2"
+    },
+    "src/vrsi/dashboard/static/app.css": {
+      "after": "776c382c795d3033de5c82b3f3e9fa02589069c101558471f5bb04126a451890",
+      "before": "b06d91ff578c0afb71a90156ed86b28b5795ccd88c836915fe4e6ec6edfe7284"
+    },
+    "src/vrsi/dashboard/static/app.js": {
+      "after": "83a3eb74967b69840919472ccb89548fd17950cd8da65757d5149edfbcbb0124",
+      "before": "e55a24d9d577bc018881079dd00d095f4c669f76249bbe533981d121d18f5aeb"
+    },
+    "src/vrsi/dashboard/static/i18n.js": {
+      "after": "a1cc9bb5a3be38023f4fcc8312cdf73c66d2d3a24af55c86ad4b00578c0658a4",
+      "before": "f364614462d2c1864703dbedc21ca50e2d3773abf5f740b71a69675dd26bbd1a"
+    },
+    "src/vrsi/dashboard/static/index.html": {
+      "after": "888816d245914538cadca2a29c990e85fef4a754c44a73bfeb4e335d5dd52966",
+      "before": "611d4af9d6c24004e312c60c623e0f8e05856e029bbfc2bc4b7ca471ee85eb4b"
+    },
+    "src/vrsi/dashboard/summary.py": {
+      "after": "b7b93bf5516be9b33ef918e3745942c5a44502be1bf795444464cacbfd3e2a57",
+      "before": "1e19475a1bac2e1d32a0e253899b6bfffa07ff04cf26418f187dafe8039c1c67"
+    },
+    "src/vrsi/templates/__init__.py": {
+      "after": "25fd51ef53e2d75ccef99a6aa0116987dbfcb5ead5cbdf1871b216b53e0ffc32",
+      "before": "e7414a2e420d24009e266883de8de06d22e4d2f1e596ad088ddccb52a55260e2"
+    },
+    "src/vrsi/templates/values.py": {
+      "after": "b9b97f5d97ef029f1cab40e3451f4842e1595ef07bf11d7fca55ca73fca9d0a2",
+      "before": "ebc5e29497caeb5746407c95874a64c597d975180af8534b054c7678e0632957"
+    },
+    "tests/dashboard/test_flow.py": {
+      "after": "f4874b33100dc9f832fffb70536ee252a18dd66ebcfa0b45f6f685f16bf5471a",
+      "before": "0b8e7de240f5eae646373910162746a0f6cc3cd315e5a15c2e50eee93ff63bee"
+    },
+    "tests/dashboard/test_machine.py": {
+      "after": "f7654825f485547b42dd1de83f36f32e40b57d78f0b7cb5f90a04b47d22433c2",
+      "before": null
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261208-state-machine",
+  "kind": "change",
+  "reason": "Decision of the project owner, 2026-12-08 22:48 KST: upgrade the process diagram to a state machine now (\"现在做\"), in the version that needs no change to the data format. States and moves are read from the log only; moves are compared with the template as facts, without a verdict; no view by round because the format names no round.",
+  "review": {
+    "date": "2026-12-09T01:28:46Z",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by Claude (thread: 建立工程规范与软件包可信校验) after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
+    "record_sha256": "504be334e3ba565b0bc9df28dcf4e84dbcf4ea2a27ca0a03c0095f5088ec4fab",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "State machine of the run in the dashboard: states, counted moves, comparison with the template, look-back by record"
+}

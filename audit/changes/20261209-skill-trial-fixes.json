@@ -1,0 +1,106 @@
+{
+  "author": "Claude (thread: Try the vRSI skill on a real loop)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "718 passed, 3 skipped in 61.04s (0:01:01)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 73 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "494b60fb285597c4ec1d0a93858dc4c0aa99b90a73be79bfff6346a6aeb8108b",
+  "created": "2026-12-09T13:08:30Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "9d10f2e28c0d8637a33ebc94fe49db85883b6079588f232d2b1cfa42f4c2c4e6",
+      "before": "92b02a7934b356b983f663f953f61fc5320487ea6a5818b5e9762061ab9b2225"
+    },
+    "docs/debugging.md": {
+      "after": "78f4056f727ec74b1890bdc745e84bf46256a76b60e8250b7187b724b4ab729c",
+      "before": "401a2b743f29223e1b5543c926315dbfb1fbadfc23a84dc6217073b4dab8406a"
+    },
+    "docs/zh-CN/debugging.md": {
+      "after": "4fb7ae51db14aa7e77a5bc78b4a8aa1cd30b85a905141d987231264af153067f",
+      "before": "6a527469512a61c27235664874354a15be3ec8b3a7b734fc45e0f8e77fa8595a"
+    },
+    "src/vrsi/cli/main.py": {
+      "after": "679035c096654dd67c5c50b6f025cdd65937e62d02ac3ee06a8fad38a7eed62d",
+      "before": "742baad0795642534849f8d3f14f038e51e58bd0b6cde82c86d25e7ec4cd439b"
+    },
+    "src/vrsi/locale/de.json": {
+      "after": "baa03dd64795b56da37a85b0002efeaa09785f295d3c5698c543be2d12871b0d",
+      "before": "a21926000d5c95ede2cdd22ddfb0c440d63c2c70017e4f7773f83dd37effa8b2"
+    },
+    "src/vrsi/locale/es.json": {
+      "after": "c8eac4f767cdc04ba1c67b51e6a244ab7665cc98e38398e5b8ece901904bf02f",
+      "before": "5f6ad8d87bbc59876daaa53906943c3b1b818196a4bc997d988d9233f01f30c6"
+    },
+    "src/vrsi/locale/fr.json": {
+      "after": "68eb9a031dfabb2bb52a4a09ade65484ff74d021efaa7e85b3534502809f7970",
+      "before": "982527deda268cc64b1a568dbb8cba496b7f818ba992f4e144d304c004968e6a"
+    },
+    "src/vrsi/locale/ja.json": {
+      "after": "89ffab82519f1ce92bbc0cd3d5f4c98bbc3f407b75e42fbe629b62ca13f2d537",
+      "before": "d2505cc96222821368598c2650f82afb5b468995f6665684e012c34f00cd77c7"
+    },
+    "src/vrsi/locale/ko.json": {
+      "after": "3b59444fd3635cef103b61b10e85814f3939986e61bdd95fa5a7df4ab87d8695",
+      "before": "b82ebc61f9baa88ccc03b6d40cae0fc4d4ada37e34d11c625f56609a46de5269"
+    },
+    "src/vrsi/locale/zh-CN.json": {
+      "after": "67c8b0bbb09712ea5613261319655d1a014cbd41c85d0ef82c03424f064063c3",
+      "before": "f861aab2ec7a9bc52635a0fe424e384fef6c4559d6516acef0e875882198741f"
+    },
+    "src/vrsi/skill/vrsi/SKILL.md": {
+      "after": "60dd1e3311482cc2dc5cb51a663d2c3aebc6fde4b3e302b1b763b77a54039694",
+      "before": "aaf89045b223cd63a02a5856dffcb0d4ab6bb558526981a68e26d22838120bb7"
+    },
+    "src/vrsi/skill/vrsi/references/commands.md": {
+      "after": "656688499f2b404dd5e9377ef104a5496631841ed2dd1641bb96cafb4f7522f6",
+      "before": "97d09a40a4b340bbec9e2d1ed24e8ddf7d81cf31c7d361cd7bfeee6fdac87341"
+    },
+    "src/vrsi/skill/vrsi/references/recording.md": {
+      "after": "afc4271f8db68c017edab0a93198aebc876099bddfa33447efe94ca78abdd906",
+      "before": "8f845fc9f66084771cc3187ea54dae601fbc86a4a5b46dcaf5a1d0227ad836eb"
+    },
+    "tests/core/test_cli_errors.py": {
+      "after": "63300631c14a9d75799b70325f748157346fefe6035ecc8eeb6fb3d92d9b847a",
+      "before": null
+    },
+    "tests/skill/test_skill.py": {
+      "after": "42eed6f9cb433ab1a60c4ed2cbd1f59be597de5635491ebf1e25c080ca1f62a7",
+      "before": "671ba990c0b3016700670253bf987bb29fcd70a77abb88b79491c04c48ae2501"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261209-skill-trial-fixes",
+  "kind": "fix",
+  "reason": "Decision of the project owner (2026-12-09 22:03 KST: fix, and explain in the skill how to work around it) after the trial of the skill on toy_loop.py: (1) a decision whose candidate equals its base is refused and stopped the loop; the format rule stays, the skill explains the guard; (2) the skill did not say how rounds become steps (family); (3) vrsi compare gave an empty answer with exit 0 for a shortened id; (4) the skill did not say that vrsi serve runs until stopped, nor the port; (5) nor what repeating a run name does after a run that stopped half way; (6) seed of rec.eval and the propose stage of a loop without a model were unexplained; (7) vrsi cat cut by a pipe printed a traceback. No format change, no new dependency, no network use.",
+  "review": {
+    "date": "2026-12-09T13:14:02Z",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 13:13 UTC ('都批准', answering a post that named this record). Entered on the owner's word by Claude (thread: Try the vRSI skill on a real loop). Tests, lint, types and security scan passed at commit 494b60f, which contains this change; the record chain was confirmed with check.",
+    "record_sha256": "d9658c08dca66b4d19591d5918a62971e2078c38c8b39477b1d2f8bb3e23c242",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "Fixes for the seven findings of the first trial of the skill on a real loop"
+}

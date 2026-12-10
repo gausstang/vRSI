@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.matrix/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+npm/*.tgz
+
+# vRSI data: never commit stores, keys or payloads (may contain personal data)
+*-store/
+*.vrsi/
+keys/
+payload/
+*.key
+*.dek
+/report.html
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# live test output
+live_test_out/
+vrsi_live_test_result.zip
+llm_test_out/
+vrsi_llm_test_result.zip

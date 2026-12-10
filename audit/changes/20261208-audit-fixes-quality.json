@@ -1,0 +1,88 @@
+{
+  "author": "Claude (thread: monitoring centre)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "636 passed, 2 skipped in 61.37s (0:01:01)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy src",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 61 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file src/vrsi/cli/center.py:86"
+    }
+  ],
+  "commit": "9a4a798c71151ae56a719a77c0ffa3eacf31e18c3e20a517aa307b5f6b6b0c15",
+  "created": "2026-12-08T12:23:11Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "e107260e1a7b4aed09ce8e0a055a63ff4d91dcef40c304f2b944b78680b24efd",
+      "before": "b43a8d668c5683a5c861066ead2bdacf69b46a0674b2d9ca6c9791ad08039824"
+    },
+    "src/vrsi/cli/center.py": {
+      "after": "4dcbe9aae3ad4ed1c16c29e2459675c9b4cca19c5c63409a089548a1198d90e1",
+      "before": "09460eec2626f67d5d6fc489d90b3e86284c27bb2f2bec83b31d1ac5ef67dd37"
+    },
+    "src/vrsi/core/context.py": {
+      "after": "7adaaa4a0e6cb0478080a38329db0bf6caf5cfb724771ab384399327021bd2b3",
+      "before": "d66094ba48974e883154ca4fbecebc02e1be4e82555d3e5d61a2b1247cbc6c05"
+    },
+    "src/vrsi/core/llm.py": {
+      "after": "9baa69dbf50591c4b2ef7f9a90ca5445e896e6eeab6a9837bbbe1092b7ebe670",
+      "before": "b22f08c4bbed7a9e0e6c408370d1dcd784f06bd9cf587f9450f687674560d7bc"
+    },
+    "src/vrsi/core/recorder.py": {
+      "after": "8368a6c088a83b4917a0ff7368828238a00a4caeb8d25d281fa2dc91f48fb0a3",
+      "before": "e4555887cd2fb00aec492c6a17502cd520a3ae31d13ce05ed64e6d8e05442f1f"
+    },
+    "src/vrsi/core/schema.py": {
+      "after": "97636c6ad99050dade407d2a2830a7961438fc14641853865500d5af5a75fa8c",
+      "before": "5246410b639282b4f5ce775a3fe420ec5679c0f858fefe9f477cc19904fcef5e"
+    },
+    "src/vrsi/core/store.py": {
+      "after": "320fa32038477bb5803de8736111dbf47a49a67961ceefdb442806aa9d8a8131",
+      "before": "e65fe3ccec23e125b94e694c37d5555efaf93b7de680ae3b8b961570d01c0ba9"
+    },
+    "tests/core/test_robustness.py": {
+      "after": "548a9fc62d8daa8aa0ec4f180b3014b6f9f3b25941094b737a931fa92d1140df",
+      "before": "d4f6630e6bd52698f8ccb3e3407f8af79351746a10000687350355d962208d1c"
+    },
+    "tests/core/test_schema.py": {
+      "after": "f345d1cc13e7d79fc129da72688724e75e864ad5ad28a464e26ccbfaa1965b88",
+      "before": "f088c3fd34419ac6e9721b387fbddfab1c68771551d68bba5b80feb01e971406"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    "src/vrsi/core/context.py",
+    "src/vrsi/core/llm.py",
+    "src/vrsi/core/recorder.py",
+    "src/vrsi/core/schema.py",
+    "src/vrsi/core/store.py"
+  ],
+  "id": "20261208-audit-fixes-quality",
+  "kind": "fix",
+  "reason": "Audit report of 2026-12-08, finding Q1 (five over-complex functions), and three defects found while checking the split: verify raised on a line whose t is not text and on a damaged encrypted line; Recorder(encrypt=True) wrote plaintext into a store created unencrypted. Requirements R2, R10.",
+  "review": {
+    "date": "2026-12-09T01:28:46Z",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by Claude (thread: 建立工程规范与软件包可信校验) after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
+    "record_sha256": "90d09a8b1b91f480806fd629a8a6c77cb4d150ed2c3450415155e12a2dd10eab",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "Audit fixes, batch 3: complex functions split, damaged lines reported, encryption never silently off"
+}

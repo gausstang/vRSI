@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use vRSI in your research, please cite it as below."
+title: "vRSI: Visible and Verifiable Recursive Self-Improvement"
+type: software
+authors:
+  - name: "vRSI contributors"
+repository-code: "https://github.com/gausstang/vRSI"
+license: Apache-2.0
+version: 0.1.0a1
+keywords:
+  - recursive self-improvement
+  - self-improving agents
+  - evaluation
+  - provenance
+  - tamper-evident logging

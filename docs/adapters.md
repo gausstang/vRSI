@@ -1,0 +1,138 @@
+# Recording training and tool calls
+
+**English** · [简体中文](zh-CN/adapters.md) · [日本語](ja/adapters.md) · [한국어](ko/adapters.md) · [Español](es/adapters.md) · [Deutsch](de/adapters.md) · [Français](fr/adapters.md)
+
+vRSI records two more parts of an RSI loop besides candidates, evaluations and decisions: how weights were trained, and which tools an agent called. Both adapters only read. They store facts as reported, never content, and a recording problem never stops the training or the agent. Record formats: [data format §6.2](data-format.md).
+
+## 1. Training: full fine-tuning, LoRA, QLoRA
+
+### 1.1 Hugging Face `Trainer`, recorded live
+
+```python
+import vrsi
+from vrsi.adapters.hf import trainer_callback
+
+rec = vrsi.Recorder("./vrsi-store", run="sft-1")
+base = rec.artifact(hash="sha256:...", kind="weights")   # optional
+cb = trainer_callback(rec, base=base)
+trainer = Trainer(model=model, args=args, train_dataset=ds, callbacks=[cb])
+trainer.train()
+model.save_pretrained("out/adapter")
+cb.record_output("out/adapter")
+rec.close()
+```
+
+The same callback works with `SFTTrainer` (TRL) and with tools that drive a `Trainer`. It writes:
+
+* One `train` record when training begins: adapter settings read from `model.peft_config` (method, rank, alpha, dropout, target modules), quantisation read from `model.config.quantization_config`, hyperparameters, example count, total and trainable parameter counts, device, library version.
+* One `train_log` record each time the trainer logs: loss, learning rate, gradient norm, evaluation metrics. A NaN or infinite value is kept by name in `nonfinite`.
+* One `artifact` record per saved checkpoint that is a single weight file (kind `adapter` or `weights`), linked to the training by its `train` field.
+* One `train_end` record when training finishes. A training that raises writes none, and the dashboard lists it as a training without an end record.
+
+### 1.2 A finished adapter directory
+
+```bash
+vrsi import-adapter STORE path/to/adapter --run sft-1 [--quant-bits 4] [--base sha256:...] [--label NAME]
+```
+
+This reads `adapter_config.json`, hashes the weight file, and imports the loss curve from `trainer_state.json` if the tool left one. It needs none of the training libraries, so it covers adapters written by PEFT, LLaMA-Factory, Axolotl, Unsloth and other tools that use the PEFT layout. Everything it writes is marked as imported (`src` = `imp`). `training_args.bin` is a pickle and is never opened.
+
+**QLoRA.** An adapter directory does not say whether the base model was quantised during training: a QLoRA adapter looks the same as a LoRA adapter. vRSI records quantisation only when the callback observes it live or when you pass `--quant-bits`. Without either, the `quant` field is absent, which means "not recorded", not "not quantised".
+
+### 1.3 A finished full fine-tuning directory
+
+```bash
+vrsi import-train STORE path/to/output --run sft-1 [--base-model NAME] [--base sha256:...] [--label NAME]
+```
+
+For a training that updated all weights (no adapter). This hashes the weight file (`model.safetensors` or `pytorch_model.bin`) and imports the loss curve from `trainer_state.json`. The Hugging Face `Trainer` writes that file into each `checkpoint-<step>` directory, so when the directory you give has none, the state of its highest-numbered checkpoint is read and the command says which file it read. The directory does not name the base model: pass `--base-model`. Older transformers versions wrote the path the model was loaded from into `config.json`; when it is there and you pass no name, it is used and marked as inferred. A directory with `adapter_config.json` is refused: use `import-adapter` for it.
+
+### 1.4 A log of numbers per step (JSONL or CSV)
+
+```bash
+vrsi import-scalars STORE train_log.jsonl --run sft-1 [--step iteration] [--epoch epoch] [--columns loss,lr]
+                    [--trainer megatron-lm] [--base-model NAME] [--train ID]
+```
+
+For tools that write their own log (Megatron-LM, your own loop): export the numbers as JSONL (one object per line) or CSV (with a header row; `.tsv` with tabs) and import the file. One column holds the step (`step`, or the one `--step` names). Every other column whose value is a number becomes a metric of a `train_log` record; text, empty cells and nested values are left out. A line without a whole step number of at least 0 is skipped and counted, and the command prints the count.
+
+Without `--train` a new `train` record is written with what you state (`--trainer`, `--base-model`, `--base`, `--label`): the file itself says nothing about the settings of the training. With `--train ID` the numbers are added to that training, for example an evaluation log next to the training log. TensorBoard event files and Weights & Biases runs are not read.
+
+### 1.5 Any other training loop
+
+```python
+tr = rec.train(base=base, peft={"type": "LORA", "r": 16, "alpha": 32, "targets": ["q_proj", "v_proj"]},
+               quant={"bits": 4, "type": "nf4"}, hp={"lr": 2e-4, "batch": 8}, data={"n": len(examples)})
+for step, loss in loop():
+    rec.train_log(tr, step, {"loss": loss})
+rec.train_end(tr, steps=step)
+rec.artifact(adapter_bytes, kind="adapter", parents=[base], op="train", train=tr)
+```
+
+### 1.6 Limits
+
+* Weight files larger than 1 GiB are not hashed while training runs, because hashing blocks the training loop (`hash_limit` changes this). Such a checkpoint gets no artifact record. Weights split over several files are not hashed either.
+* The base weights are not hashed automatically. Pass `base=` if you recorded them.
+* Of a local model path only the last component is stored, so no directory with a user name enters the log.
+* Tested with transformers 5.27 and peft 0.22 on CPU with a real LoRA training. Reading the quantisation of a bitsandbytes model is tested against its config object, not yet on a GPU.
+* `import-train` and `import-scalars` write no `train_end` record: a directory or a log file does not say how the training ended.
+* `import-train` is tested against the output directory of a real full fine-tuning (transformers 5.27, CPU).
+* The dashboard draws the loss curve from the metric named `loss`. A log that calls it otherwise (for example `lm loss`) is stored and counted in full, but its curve is not drawn.
+
+## 2. Tool calls of an agent harness
+
+### 2.1 Claude Code
+
+```bash
+vrsi hook claude-code STORE --settings [--run NAME]   # creates the store, prints the settings
+vrsi hook claude-code STORE --flush  [--run NAME]     # write waiting tool calls into the log now
+```
+
+Merge the printed `hooks` block into `.claude/settings.json` (project) or `~/.claude/settings.json`. From then on:
+
+* `PostToolUse`, `PostToolUseFailure` and `PermissionDenied` each produce one `tool_call` record with outcome `ok`, `error` or `denied`.
+* A record holds the tool name, MCP server, agent type, outcome, the duration Claude Code measured, the sizes of input and result, and keyed hashes of input, result, session id and call id. Input, result, working directory and transcript path are not stored.
+* The hook process only appends the prepared record to `spool/` in the store (about 50 ms, in the background). When Claude finishes a turn (`Stop`) or the session ends (`SessionEnd`), the waiting records are written into the hash-chained log in one segment. Until then they are not in the log, the dashboard or exports; `--flush` writes them at once.
+* The hook prints nothing, always exits with status 0 and is registered as `async`, so it cannot block or change a tool call. A failure is one line in `hook-errors.log` in the store.
+
+Not observable through these hook events, and therefore not recorded: a call the user cancelled while it ran, a call the user refused in a permission dialog, and a call rejected before any hook ran (unknown tool, invalid input). Encrypted stores are not supported by the hook.
+
+### 2.2 A Python agent loop or another harness
+
+```python
+@rec.tool(server="local")            # returns and raises exactly what the tool does
+def search(query): ...
+
+rec.tool_call("search", harness="my-agent", outcome="ok", session=sid, call=cid,
+              args=arguments, result=output, latency_ms=12.5)
+```
+
+`args` and `result` are hashed with the store's key and measured, then dropped. Data without a canonical JSON form leaves hash and size out.
+
+### 2.3 Limits
+
+* Only Claude Code has a ready-made hook adapter. Other harnesses use `rec.tool_call` from their own hook or plugin.
+* A store has one writer at a time. Point the hook at its own store, not at a store that a running loop is writing to; a flush that finds the store busy leaves the spool for the next flush.
+* Tool names are stored as given. Do not put personal data into tool names you define yourself.
+
+## 3. Evaluation results
+
+### 3.1 lm-evaluation-harness
+
+```bash
+lm_eval --model ... --tasks TASK --output_path out --log_samples
+vrsi import-lm-eval STORE out/.../samples_TASK_<time>.jsonl --run sft-1 --artifact sha256:... --split dev
+                    [--filter NAME] [--scores] [--task NAME]
+```
+
+This writes one `eval` record per metric, with the result of every document, for the artifact you name: the weights or the adapter that was evaluated. It must be recorded in the run already, for example by `import-train`. From each line only `doc_id`, the filter name and the metric values are read. Documents, prompts and answers do not enter the log, and document ids are stored as keyed hashes like all item ids.
+
+* `--split` is required: the file cannot tell whether these documents were used for selection (`dev`) or held out (`holdout`).
+* A metric whose values are all 0 or 1 is recorded as passed or failed per document, any other as a score per document. `--scores` keeps every metric as scores.
+* A metric under an lm-eval filter other than `none` is recorded as `metric@filter`.
+* A metric without a single number per document (`bleu`, `perplexity`) is left out and named in the output. Corpus-level values are in lm-eval's `results_*.json`, which is not read.
+* Checked against files written by lm-eval 0.4.13.
+
+### 3.2 Limits
+
+* OpenCompass result directories are not read yet. Any evaluator can record through `rec.eval`.
