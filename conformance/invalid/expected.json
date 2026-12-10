@@ -1,0 +1,8 @@
+{
+ "deleted-line": "hash chain broken",
+ "edited-field": "hash chain broken",
+ "non-canonical": "canonical",
+ "swapped-lines": "hash chain broken",
+ "torn-tail": "torn tail",
+ "truncated-checkpoint": "checkpoint sidecar mismatch"
+}

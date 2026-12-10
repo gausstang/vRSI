@@ -1,0 +1,242 @@
+{
+  "author": "Claude (thread: post-training log scope)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "651 passed, 2 skipped in 59.27s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy src",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 65 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file src/vrsi/cli/center.py:86"
+    }
+  ],
+  "commit": "d1df414134c50b3b9c7909baa41282398519c47c73461c3a42e20ccfe1237ab7",
+  "created": "2026-12-08T13:40:40Z",
+  "files": {
+    ".gitattributes": {
+      "after": "cc15d2144a15ebf42fc6d16f0ebf619478e62e1c013699e4dcd000dc58616155",
+      "before": "df1368a262b54cd6e746cd7eed9935aecd91cc332752eb3ab3072d4cd1dc4a16"
+    },
+    "CHANGELOG.md": {
+      "after": "d55158714b553a5c9f1549fc88bbf8c55fb8aa5a1485e5fe00c33c1484d40eaa",
+      "before": "e107260e1a7b4aed09ce8e0a055a63ff4d91dcef40c304f2b944b78680b24efd"
+    },
+    "README.de.md": {
+      "after": "ecd78b74b307727277d327edd301a7b83ae6f204f1163f0be04d9d048b9e180f",
+      "before": "c2b9ec664ad410245bddd0bdb502e893ba8487bf9e31e0ecf3efdba8806b0091"
+    },
+    "README.es.md": {
+      "after": "e8330e9de8b2ddd656eefce21ef5e488c3ca67f8752322355b2115c5edd8ef13",
+      "before": "d0edeae4318c5492b39103ff3afe0ef7230c7b6933486304c89d2318cfd79233"
+    },
+    "README.fr.md": {
+      "after": "3db2f5430ee804411f1a8e61f74fb28988b8efaa42e070cdfa1b450184784c87",
+      "before": "906b3d92e77c3c04f018add0379f3d70f9f6dd717594b918934a2b19155f1132"
+    },
+    "README.ja.md": {
+      "after": "76b06226f7be591574a316fbbf394b0a592bdc641a9209509482f3ceb4767ba4",
+      "before": "5c4664efc3e0410b4de7a3b59daf83636ab7f4ef9138b694229d0488bbd42752"
+    },
+    "README.ko.md": {
+      "after": "45bb763b9d920f726d4668ebcdd6d417cbea3c9e09a04f0a8d1f6d9999315b80",
+      "before": "ebc03400b001bb5a2930a7452b91276d1e90458aa2b7ba40c8a269698b630bf7"
+    },
+    "README.md": {
+      "after": "c2fc7aef06f1265f92aa2b5eab37c3e0c861d481aa32326058670931cbd75d87",
+      "before": "f68b7e90f3d0f000e241924f6e70dcaa150843a743b9b4e0888601691ee6ec1d"
+    },
+    "README.zh-CN.md": {
+      "after": "6dd0ece5c568a228f2d86852bcc0abe56412646c6f5fbc0c770ded1dac0d59cc",
+      "before": "f50f9d35235767ff1301611528fdb4d040af942f0bafe5c5b3c6415c6cb75640"
+    },
+    "docs/adapters.md": {
+      "after": "9c6034ce7f2c259343114fb4dede1100b3dc007a8cd321284bdd62c82f120337",
+      "before": "ac2de60ca8dd4dddc65fca757f69544e97ac66cbab7537af0ab8a4c5b9efddbb"
+    },
+    "docs/de/adapters.md": {
+      "after": "3055e8846b83545b37c6f122817a14e095bc2b0b16c7ea37766d98a322dcd4f7",
+      "before": "1259d0f98e21b7bfeb8ae9c5bdc35447f41f3222e6bd9161111e59797f89142a"
+    },
+    "docs/de/templates.md": {
+      "after": "200ffcd7654e48ae75062c34923a58f2c2702f7ce79bab858e9dbf453c7dca92",
+      "before": "36ba5ec21ef948634a7e9200f0b62ed1170efe3d6f0964dddc9015a7e15af1bd"
+    },
+    "docs/es/adapters.md": {
+      "after": "f1de348c317e1d52e455941fef7ff0494ef1cec039d698fcec3ae2e1b365f106",
+      "before": "ae3c83fec0a9385db014ef6c90edfdd1e0375055ed6576044111b7826f8af3bf"
+    },
+    "docs/es/templates.md": {
+      "after": "7a8c93d7d04a7849bae3a858c08bd55f7eb1264cda88aa3608284126409161c1",
+      "before": "b227998a0c46b6798d2ec0b1f795ee992c6c259ae49e67f2dd0094bae40a089a"
+    },
+    "docs/fr/adapters.md": {
+      "after": "7c601a01416267f0412505bed8312d2433c7cb5c54e95f684637c9ce18f38ad3",
+      "before": "b4c99a14363e6eeeb0e3203ed60fd0a1d9ce3f990d4249dd75b672b2abb0c6ca"
+    },
+    "docs/fr/templates.md": {
+      "after": "5b056aee93c80ded65523d1c2d61aeaa8994cba95efe836e2539e9f6b0d1ec81",
+      "before": "3b983f6c863c1f2f421653523b36f41113dbfccff1f5c17287d5687d71ed23fa"
+    },
+    "docs/ja/adapters.md": {
+      "after": "4f7ae2d76201e76d13d1cc64680fbea8898e325636920484887d6bdad89baba3",
+      "before": "9a102705b43ab8c2e80b22f90c710bb8238d4072c461f253b0480fcc60998a75"
+    },
+    "docs/ja/templates.md": {
+      "after": "3a9c6a088b67ce65403ed4ee0437620228f94e5a4ae3f572e61ec5a237c199ad",
+      "before": "e1035cdc455915aee4056dabeb5042efa2b984c08ed7f2b7e27d50310165ccfc"
+    },
+    "docs/ko/adapters.md": {
+      "after": "11e9b4067865136d5b4e231f04cccf11372180d81b65b8fe3839094383c87636",
+      "before": "2992e4634eecb70be7a762ece400a773d723fd2c896897bdcd73af711888d9da"
+    },
+    "docs/ko/templates.md": {
+      "after": "7b8e979f8047b1af3a9a0138b653ce53d18d70ddd5656615892822acf10570c4",
+      "before": "aea14d14b2a40a2d52d79956f8fb3b5e20afe8c86385c3ef345030730afdef11"
+    },
+    "docs/templates.md": {
+      "after": "03f536a34beb8ad30361fc33c8772d6830f0cd2e098ac7da4cd8986ba18a4b3a",
+      "before": "a863dd7840a62c9f059272c68b82357ca527209a07e25185f88d5d5d3cc42a0c"
+    },
+    "docs/zh-CN/adapters.md": {
+      "after": "97db62f67d6aba3be755bd5b2619791fa0b046cd62b98b3b6e9ce3e68d6424fd",
+      "before": "144395be844f9dbb1156eadce3a632130bc86ea00d275c11071e3ec911882c5c"
+    },
+    "docs/zh-CN/templates.md": {
+      "after": "6c53d982994cfc9a3545a860b5577e2ba43ec0aae4250b472d3096eae7c49efe",
+      "before": "373fa58dbd396a83212bd66a197edaa19f728c4a70ace789466b2302f8511875"
+    },
+    "src/vrsi/adapters/lm_eval.py": {
+      "after": "85d6436409935748a8ab32ac02ca3926f8513b08cdbc25b706f779e180fc91ec",
+      "before": null
+    },
+    "src/vrsi/adapters/peft.py": {
+      "after": "e1927a29f8f3eccacc93598f63f6beeeb19c1ce0535084c37e6e1580402f7ff4",
+      "before": "65a0c5482d83210cf227378ce023a92fc4b7cfdf09ce5aee23bddf4e2396eba2"
+    },
+    "src/vrsi/adapters/scalars.py": {
+      "after": "aa0665f3dedc60b231415adb8d41fba0f63d7100cdef0ff4047bbe3d0548fd1b",
+      "before": null
+    },
+    "src/vrsi/adapters/train_dir.py": {
+      "after": "139e7f4b760e365fa7e45e97a755437b0a3e230500066fc3fead27345e556b25",
+      "before": null
+    },
+    "src/vrsi/cli/imports.py": {
+      "after": "9c7030e98f94e29c9b0be81beeaa6a01ffde55d8c3bcd06342f9972fc49cc296",
+      "before": null
+    },
+    "src/vrsi/cli/main.py": {
+      "after": "4d532aa5dc56f09d21b0814dd701de1b77f6a89d0c279111438288447d6c0d37",
+      "before": "f523c3a079865ca5c2c8f8c97f41753e5b94193644831090e3d7abd94cf4aa65"
+    },
+    "src/vrsi/locale/de.json": {
+      "after": "cac657d0ec09b968f07d87f73b49114437ea02ecc005e312f93911532d19d810",
+      "before": "34be3539066f52a8b2bf374c6297b4672b089630030fcc510bb5dc7a7aa44917"
+    },
+    "src/vrsi/locale/es.json": {
+      "after": "ce33f5c7b16e7acd3f3b37cfc581722449e28b026aaf9909be017ba005628793",
+      "before": "db1930ce6b6ee0f338db3fe6757e74aefa8c925755eb3bbce960cba2dd90f09b"
+    },
+    "src/vrsi/locale/fr.json": {
+      "after": "e8bc9715fe11efb2c33933bf6dc73e0d363c2637cc79c9964ff5483b2a6ad972",
+      "before": "e05620e7eb8ec30198730dba2300034d972aebef3b0e323f679e2b56b9372273"
+    },
+    "src/vrsi/locale/ja.json": {
+      "after": "1379af93b0f01964f0ce9dfb46e608a885cb0d1368c9d5ba6c17b4bae9ce1577",
+      "before": "b629d70f2d360b6d77e0bb998be61cdc586dec3f4c307a6f92ebdf688e645ac7"
+    },
+    "src/vrsi/locale/ko.json": {
+      "after": "a8cb58a202dcf3887bef4f7477d7ebafd3c5104c27f30556718309d7363d7e99",
+      "before": "5b685bc523dc73128e50b7394f1ff7e884778819d48c73e94462566f77879e3a"
+    },
+    "src/vrsi/locale/zh-CN.json": {
+      "after": "46fe41da094cf15289f2ae01c54e70d7288b27f7e8e97ba1cabda24d41a4d19b",
+      "before": "1f29c614ffa2172ec3b6e81795ba9f6f9fd941929a6bfbee5e82be83828f243d"
+    },
+    "src/vrsi/templates/builtin/sft-data.csv": {
+      "after": "e811e3309959b6c555e4fb4246431b8a5bc00175a4179aa930fe78eb1d0f9ce3",
+      "before": null
+    },
+    "src/vrsi/templates/resolve.py": {
+      "after": "cb20142685334e399032990b499d11c273847d82909127356d86d4979018e489",
+      "before": "4913aac65af9213757538b4eb00b06dd01124401cf9799700d5949a1dce0a4d9"
+    },
+    "tests/adapters/data/README.md": {
+      "after": "2315c362979667919256bd67c101b1c4539d60924841b6b6c6cbcfe38e6e11ad",
+      "before": null
+    },
+    "tests/adapters/data/full_ft/checkpoint-10/trainer_state.json": {
+      "after": "c56f144a4a471d6a30ec6606cd6bd223fdb18027a9bc857c3d5aa18fab890707",
+      "before": null
+    },
+    "tests/adapters/data/full_ft/checkpoint-20/trainer_state.json": {
+      "after": "2ed7bf66d6728e0990ba8ca6e9ef87761493d6ec8ea558116ab79778143c64aa",
+      "before": null
+    },
+    "tests/adapters/data/full_ft/config.json": {
+      "after": "196e7f6ff557a567b5ae76a3731314f15cb6a2b060011ddc7b047548d7428840",
+      "before": null
+    },
+    "tests/adapters/data/full_ft/model.safetensors": {
+      "after": "9da0b97675d0714b9ea9c54090a485e6ed39fd95f9cf888ef5e0d9da20947cdb",
+      "before": null
+    },
+    "tests/adapters/data/lm_eval/samples_tiny_gen_2026-12-08T13-25-15.645287.jsonl": {
+      "after": "379a5f9afb289c8d6f79035f62d6d58cafcdb600801be18e030ec051dcb003fb",
+      "before": null
+    },
+    "tests/adapters/data/lm_eval/samples_tiny_mc_2026-12-08T13-25-15.645287.jsonl": {
+      "after": "2d9f167ac706f282321b82fda2fcf827f720317fe5254946d13a82f6fe1f74ed",
+      "before": null
+    },
+    "tests/adapters/test_import_files.py": {
+      "after": "d70f0986162b4d36b3f9bae773e64d911436b97a0ed43aef2f5ddf5442899904",
+      "before": null
+    },
+    "tests/dashboard/test_diagram.py": {
+      "after": "6dfba9e4a55d5748bc9fe45c375deb0b7a784e071d18743d4b4fddf03b34d43b",
+      "before": "33e256a5327ab8fd12c7d83da904f502d31ace1fb1ceb438e31049c97d485567"
+    },
+    "tests/templates/test_cli.py": {
+      "after": "1a4e58cf218d9c05559fdfb2f024583157eb98cedbfddb673d99966e928aa433",
+      "before": "185d5970559190d39f86f579b57fc8e3a89ada6a02b2f78c6d13198696b6aebe"
+    },
+    "tests/templates/test_format.py": {
+      "after": "5d41e76d91b24729a78d06df780a1aafe4ed59defbdc4bff867eede6e08f2818",
+      "before": "8908adbc605dab7aed2f1158f843a6de5adc1f07448fbf72882f2cb774b17748"
+    },
+    "tests/templates/test_library.py": {
+      "after": "2f715085c58c407fdb746c69c669c0204aa5f38d4e9dd7452b6d3fbea7684475",
+      "before": "5b334a397822a9db4d2eacd1490c6ad9822dbcbbb71d5f72879fc9fda1af4a62"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261208-sft-file-readers",
+  "kind": "change",
+  "reason": "Decision of the project owner on 2026-12-08: vRSI reads supervised fine-tuning logs now (phase 1 of the design 'SFT and harness RL log support'). Before, only Hugging Face Trainer callbacks and PEFT adapter directories could be read. No change to the data format. Requirements R1 (no content read into the log), R5 (no new dependency), R9 (seven languages).",
+  "review": {
+    "date": "2026-12-09T01:28:46Z",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by Claude (thread: 建立工程规范与软件包可信校验) after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
+    "record_sha256": "2b0cd6bc0e2889fd3b338c18f6b0fe7474e06516f03a942b6a7e5cb03d2d7e6d",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "SFT file readers: full fine-tuning directories, scalar logs, lm-eval samples; template sft-data"
+}

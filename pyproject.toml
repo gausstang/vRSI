@@ -1,0 +1,130 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vrsi"
+dynamic = ["version"]
+description = "Visible and Verifiable Recursive Self-Improvement: a local, zero-dependency, tamper-evident and visual data flow for self-improving AI loops."
+readme = "README.md"
+requires-python = ">=3.8"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "vRSI contributors" }]
+keywords = [
+  "recursive-self-improvement", "self-improving-agents", "evaluation", "llm",
+  "observability", "provenance", "gdpr", "audit-log", "e-values", "statistics",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: System :: Logging",
+  "Typing :: Typed",
+]
+# The core has NO runtime dependencies (standard library only).
+dependencies = []
+
+[project.optional-dependencies]
+# Lower bounds are versions without known advisories (pip-audit, 2026-12-08). cryptography 47 is the last
+# release for Python 3.8, which cannot get the fixes made after it.
+crypto = ["cryptography>=49; python_version >= '3.9'", "cryptography>=47; python_version < '3.9'"]
+parquet = ["pyarrow>=14.0.1"]
+all = ["cryptography>=49; python_version >= '3.9'", "cryptography>=47; python_version < '3.9'", "pyarrow>=14.0.1"]
+test = ["pytest>=7"]
+dev = [
+  "pytest>=7",
+  "pytest-cov>=4",
+  "ruff>=0.6",
+  "mypy>=1.10",
+  "build>=1.2",
+  "twine>=5",
+  "bandit>=1.7",
+  "pip-audit>=2.7",
+  "cryptography>=49; python_version >= '3.9'",
+  "cryptography>=47; python_version < '3.9'",
+]
+
+[project.scripts]
+vrsi = "vrsi.cli.main:main"
+
+[project.urls]
+Homepage = "https://github.com/gausstang/vRSI"
+Documentation = "https://github.com/gausstang/vRSI/tree/main/docs"
+Source = "https://github.com/gausstang/vRSI"
+Issues = "https://github.com/gausstang/vRSI/issues"
+Changelog = "https://github.com/gausstang/vRSI/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/vrsi/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vrsi"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src", "/tests", "/docs", "/conformance", "/schema", "/README.md", "/README.*.md",
+  # the tests load the tools, the examples and the centre package and check audit/, npm/ and the workflows:
+  # without them the tests of an unpacked sdist cannot start
+  "/tools", "/scripts", "/examples", "/packages", "/audit", "/npm", "/.github",
+  "/LICENSE", "/NOTICE", "/CHANGELOG.md", "/SECURITY.md", "/CONTRIBUTING.md", "/CITATION.cff",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "packages/vrsi-center/tests"]
+addopts = "-ra --strict-markers"
+markers = [
+  "crypto: needs the optional cryptography dependency",
+  "parquet: needs the optional pyarrow dependency",
+  "slow: long-running",
+]
+
+[tool.coverage.run]
+source = ["vrsi", "vrsi_center"]
+branch = true
+
+[tool.ruff]
+line-length = 130
+target-version = "py38"
+src = ["src", "tests", "packages/vrsi-center/src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "I", "S", "PL"]
+ignore = [
+  "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR2004", "PLW0603", "PLC0415",
+  "S101", "S311", "S324", "UP031", "UP006", "UP007", "UP035", "UP037", "UP045", "B904",
+  "PLR1714", "PLW2901", "S310", "PLR0917", "PLR0124", "UP036", "UP028", "B007",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "PL", "B"]
+"packages/*/tests/*" = ["S", "PL", "B"]
+# the audit scripts start `node` and a child process whose code they contain themselves
+"tools/audit/*" = ["S603", "S607"]
+# the GPU example asks `nvidia-smi`, found on the PATH, what hardware it runs on
+"examples/live_llm/run_llm_test.py" = ["S607"]
+# the change audit starts the project's own quality checks and asks `git` for the commit
+"tools/change_audit/*" = ["S603", "S607"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src/vrsi", "packages/vrsi-center/src/vrsi_center"]
+mypy_path = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["cryptography.*", "pyarrow.*", "msvcrt", "transformers"]
+ignore_missing_imports = true

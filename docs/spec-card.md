@@ -1,0 +1,93 @@
+# Product card
+
+**English** · [简体中文](zh-CN/spec-card.md) · [日本語](ja/spec-card.md) · [한국어](ko/spec-card.md) · [Español](es/spec-card.md) · [Deutsch](de/spec-card.md) · [Français](fr/spec-card.md)
+
+**vRSI 0.1.0a1** (alpha, not released) · card of 2026-12-10 · updated with every change
+([engineering.md](engineering.md), R14) · what changed: [CHANGELOG](../CHANGELOG.md)
+
+"Measured" below means: `python tools/audit/footprint.py` on one cloud machine (4 virtual cores Intel Xeon 2.30 GHz,
+16 GB, Ubuntu 24.04, Python 3.13.18, local disk). Other machines give other numbers; run the script on yours.
+
+## 1. Systems and processors
+
+| | state |
+|---|---|
+| Linux x86-64, CPython 3.8 to 3.14 | **tested**: whole test suite on 2026-12-10 (3.13 with every change) |
+| CPython 3.15 (pre-release) | core tested on 2026-12-10; encryption **not** (its tests are skipped there: `cryptography` does not load on 3.15) |
+| Linux ARM64, macOS (Apple silicon), Windows, Alpine (musl) | tested by the hosted test run of 2026-12-08 only; the changes since then were **not** run there |
+| Windows 11 (one PC) | installed and `vrsi skill install` used on 2026-12-09; test suite not run |
+| 32-bit ARM, RISC-V, other processors, PyPy | **not tested**. No compiled code in `vrsi`, so nothing is known to prevent it |
+| Edge and robot devices | not tested; reserved interfaces only |
+
+## 2. Minimum configuration
+
+| | |
+|---|---|
+| Python | CPython 3.8 or later |
+| Required packages | none (standard library only) |
+| Optional | `cryptography` (encryption at rest), `pyarrow` (Parquet export), `vrsi-center` (centre node), Node.js 18 (npm reader) |
+| Processor | no minimum stated; one core is enough for the numbers in section 5 |
+| Memory | about 25 MiB for a recording process (section 4); the dashboard needs more as the store grows |
+| Disk | 1.3 MB installed, plus the store (section 6) |
+| Network, GPU | not needed |
+
+## 3. Security
+
+| | |
+|---|---|
+| Network | `vrsi` connects to no other machine and has no telemetry; the dashboard listens on `127.0.0.1` / `::1` only |
+| Dashboard | login required (password stored as salted scrypt hash); shows data, changes none; initial login `admin` / `admin` **until you change it** |
+| Integrity | hash-chained log; `vrsi verify` finds every edit, deletion, insertion and reordering of log lines |
+| Personal data (GDPR) | no raw content by default (hashes and pseudonyms); erasure and retention commands; machine and user names kept in an erasable local file, not in the log |
+| Encryption at rest | optional, off by default (AES-256-GCM or ChaCha20-Poly1305) |
+| Zero-trust strict mode | optional, off by default |
+| Centre node (`vrsi-center`) | separate package; TLS 1.3 with pinned certificates; receives the metrics table only, never the raw log |
+| Audit | security audit of 2026-12-08: all findings fixed except two, which stay open: the default login (decision of the project owner) and build actions pinned by tag, not by hash |
+| Known limits | no release signing key yet, so a package can be checked for integrity but not for origin; outside strict mode a rewrite of the whole store is not detected; the manifest `vrsi.json` is outside the hash chain |
+
+Details: [security.md](security.md), [gdpr.md](gdpr.md), [verify-package.md](verify-package.md).
+
+## 4. Memory (measured)
+
+One candidate = one artifact + one evaluation of 200 true/false items + one decision = 4 records.
+
+| | 1,000 candidates | 10,000 | 100,000 |
+|---|---|---|---|
+| `import vrsi` | 17 MiB (the Python interpreter alone: 11 MiB) | same | same |
+| Recording process, peak | 25 MiB | 68 MiB | 507 MiB |
+| `vrsi verify`, peak | 23 MiB | 68 MiB | 200 MiB |
+| Dashboard with the summary loaded, peak | 62 MiB | 380 MiB | 3,572 MiB |
+
+Memory grows with the run: about 5 KB per candidate in the recording process and about 35 KB per candidate in the
+dashboard, which keeps every record in memory. A dashboard for runs beyond some ten thousand candidates needs a
+machine sized for it. Each login check takes about 32 MiB for a moment (scrypt); at most two run at once.
+
+**Limit of this alpha.** The dashboard holds the whole store in memory and does not load details on demand: plan
+about 35 KB per candidate, which is about 3.5 GB at 100,000 candidates. Recording and `vrsi verify` are not affected.
+Loading details on demand instead is the first improvement planned for the next version.
+
+## 5. Processor (measured)
+
+| | 1,000 candidates | 10,000 | 100,000 |
+|---|---|---|---|
+| Recording, per candidate | 0.4 ms | 0.4 ms | 0.4 ms |
+| `vrsi verify` | 0.2 s | 2 s | 20 s |
+| Dashboard, first summary | 0.5 s | 4 s | 50 s |
+| Dashboard left idle for 30 s | under 0.01 s | 0.02 s | 0.15 s |
+
+Recording runs inside the process of the loop, on one core, with no thread of its own unless `background=True` is
+asked for. `import vrsi` takes about 30 ms.
+
+## 6. Storage (measured)
+
+| | |
+|---|---|
+| Installed `vrsi` | 1.27 MB, 108 files (wheel: 0.42 MB) |
+| Installed `vrsi-center` | 0.07 MB, 23 files |
+| Store | 2.2 KB per candidate as defined in section 4 (about 0.55 KB per record): 2.2 MB, 22 MB and 221 MB for the three sizes |
+| Growth | append-only JSON lines in segments of 64 MB; not compressed; nothing is deleted unless you run the erasure or retention commands |
+
+## 7. Not measured
+
+Memory and processor use of `vrsi-center`, of encryption and of the exports; any machine other than the one above;
+Windows, macOS and ARM numbers; real loops with model calls (the measured loop records prepared results).

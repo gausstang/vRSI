@@ -1,0 +1,152 @@
+{
+  "author": "Claude (thread: 制作vRSI产品规格卡)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "774 passed, 3 skipped in 56.07s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 75 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "1b316f648e48b651ac83d9510124b3bb10121bb932c86cc8be1e2c38f39a4be4",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "updated"
+  },
+  "created": "2026-12-10T01:25:48Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "dd02df8f4438fc8584ad1b66f4bc5c2c58203e1aabeea09c9c4d7fc3bafcf472",
+      "before": "0c1843a4ddeeb6399ad2d85bab7cadc716e804f8558f679a7f3da1e660840347"
+    },
+    "README.md": {
+      "after": "6c688e2bcb5bb8030817d509869e2d05326cb3d1d11ea8e031c8bae6b48c5a34",
+      "before": "1a8ec855989c3af35414ce2a67057eac618e2f4dbae02d262a1d7a4501ef8fa7"
+    },
+    "README.zh-CN.md": {
+      "after": "d17951a903035c9386344c24964f6c3a5bf952da6ee29c707e2ee55c3429c636",
+      "before": "6b512d200b0198c0504c2e020965bc991fbfe4835d8fba74512e39e0740e7e66"
+    },
+    "docs/de/engineering.md": {
+      "after": "9e91e8a92295db3d79149499379f6a8fb96d344197e480a379db8e73a31df233",
+      "before": "85c2a8ac0cf2ae302dd74ab4cce87c6472ae6e5595198eadc1df09350772593e"
+    },
+    "docs/engineering.md": {
+      "after": "89b003c07259f19282eb7a9bedb48e289bd89b9ced87d5ca7230cf1a2d274fab",
+      "before": "3843970d6414bb65d0f0c5309a68b94128d7a4765cc8f59235ede15a2a06bb39"
+    },
+    "docs/es/engineering.md": {
+      "after": "9edd8f740fd740fa7cf4f4909be61832deb2407bae106a2c7ca3a0281a754166",
+      "before": "d8a2f178e0d7806006396f7842594ae4ac04d06f2a406b1a3a092657af60eb3c"
+    },
+    "docs/fr/engineering.md": {
+      "after": "7de2acc5e2d10f632af13729eceaa30486a54bb0cc06c9b27710a6342b2b8fd6",
+      "before": "57dfde6a739bb7016259f7b4f6c11cbfd2815828b92c3ea73dd2c37b22c84fcb"
+    },
+    "docs/ja/engineering.md": {
+      "after": "4a6eb2b58a3282231ed6970de72d9b82e95ea3e50f413dea2278cdb838b239c0",
+      "before": "27c6fec906bdbc5f96acef516049fe5af602e4f47a514dcfa627631d4bd47fc9"
+    },
+    "docs/ko/engineering.md": {
+      "after": "bc73ba1ec6c27f5d7b5c98687f1aa727649f510d5825d9de59e9e7c9a91ab0ed",
+      "before": "01075f91cb09c2e099e9d7a3cf53aeec352e38df26bcd475c21f76f8946ba926"
+    },
+    "docs/releasing.md": {
+      "after": "33cd5effeae18f53cb513831f349638d4f53add48fdf27d9231069fc978992ae",
+      "before": "d9e608e6b181b60ab3ef0dd6a69aa7a22b3bbb3347f4fc9dbd97db8275ea915f"
+    },
+    "docs/spec-card.md": {
+      "after": "06c1cef5b68925935f8b63f9dafc1a551409fedae9aeedbe9f0206124c32ffa9",
+      "before": null
+    },
+    "docs/zh-CN/engineering.md": {
+      "after": "39e3ddda93d69572eded4e3d7b08c65e7e326b0e8f7fb0344b5b3bb8ad027d11",
+      "before": "f7fd120f0cc5a973ca77c2fc06a6c29aac557da3c06724522eebb5ddbd5dbec3"
+    },
+    "docs/zh-CN/releasing.md": {
+      "after": "906d49107c0ed6ed1f3914324e06e794ed7e41f997ed481c9d4b7c44d2749f3a",
+      "before": "8cc1053dbdaf6cedde9acf7a38a981f25c656a3a430597d4892aa19d2f570453"
+    },
+    "docs/zh-CN/spec-card.md": {
+      "after": "bc457a0a91f0955e05eadc4cb462b26cc97d7aeabfdf3f71416852478bffc8d2",
+      "before": null
+    },
+    "tests/test_engineering_docs.py": {
+      "after": "e60b5806a985b86950ee5d8853a59607656c056d9d789cb841886610d83d9222",
+      "before": "64acdc3da76514bd0f90cd7e7b80c2d57098c81dee7d627f41d916ed95d757d8"
+    },
+    "tests/tools/test_change_audit.py": {
+      "after": "dc80888f249e5c867f98ae8f5e6c7b3459a3966635f694b4288bf323012a21e6",
+      "before": "8c92cf9aa7fbd898fc2545afc3aff10b9467c288d137f3221c068d6e0fa979c0"
+    },
+    "tools/audit/README.md": {
+      "after": "71c70ada323ff05d0c20cb249006a22f0b49f10872ebb78d6c01537be7ee3986",
+      "before": null
+    },
+    "tools/audit/_sample.py": {
+      "after": "9d9f561df7f91d4ad1198d1f019801df32287f69ceeb6d2011ca7e5594d1339b",
+      "before": null
+    },
+    "tools/audit/bench.py": {
+      "after": "a8a1648b849495095fbc58df4dd86b0979112d8c27ff47685856b8a41da98656",
+      "before": null
+    },
+    "tools/audit/crash_recovery.py": {
+      "after": "3148b1fd4ed0f74984bd8aa0549c27a9a36b22320e3a060338ec2f09187b4d41",
+      "before": null
+    },
+    "tools/audit/crosscheck.py": {
+      "after": "7127c8436d673418c68c47775a725e20063f31f114dd07abea131f93f4ba1a94",
+      "before": null
+    },
+    "tools/audit/footprint.py": {
+      "after": "65bfc79af965688449b99956ecb33b8be7f2a02df479fdfd892c689b1cec75bb",
+      "before": null
+    },
+    "tools/audit/fuzz_dashboard.py": {
+      "after": "4268bf537e81a4b105f3b32327b4c9102cf9b6cb46407db02f9c2d4a0f0c8bdb",
+      "before": null
+    },
+    "tools/audit/fuzz_store.py": {
+      "after": "ccbe336cc144f7cd05906a5e6f08ba376ec637f3957d02891914b6c2f095a249",
+      "before": null
+    },
+    "tools/change_audit/change_audit.py": {
+      "after": "25bdb46f2912a42ada61f3eb8bde6ab556d7ba9d993ccd1bc038eabe2a7544dd",
+      "before": "f712f0cca90ac369ab570b6bced71e5526e9a5e252826b391004bf6b0487d6a8"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    "tools/change_audit/change_audit.py"
+  ],
+  "id": "20261210-spec-card",
+  "kind": "change",
+  "reason": "Request and rule of the project owner, 2026-12-10: a product card (systems, processors, minimum configuration, security, memory, processor and disk use), and every update must update the card and the release notes. Found on the way: the change audit skipped every directory named audit, so the scripts in tools/audit/ (among them the card's measuring script) were outside it; they are added to the audited state here as they are.",
+  "review": {
+    "date": "2026-12-10T01:39:18Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 10:38 KST (\"都批准\"), in answer to the post that listed this record as waiting; registered by Claude on the owner's behalf.",
+    "record_sha256": "5d129cee0b43edcb7ce576f054145307ea901e2f6d9fe1654fce34b452676c7d",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "Product card with measured numbers; every change updates the card and the release notes (R14); tools/audit/ enters the change audit"
+}

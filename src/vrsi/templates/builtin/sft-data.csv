@@ -1,0 +1,70 @@
+[template]
+key,value
+format,vrsi-template/1
+id,sft-data
+name,t_sft_data
+family,weights
+status,experimental
+
+[sources]
+source,adapter,via,required,observes,roles
+loop,record-api,api,yes,artifact decision,
+trainer,hf-trainer,callback,no,train train_log train_end artifact,
+train_dir,train-dir,files,no,train train_log artifact,
+scalar_log,scalar-log,files,no,train train_log,
+eval_files,lm-eval-samples,files,no,eval,
+
+[params]
+source,param,type,required,default
+trainer,base,str,no,
+trainer,data,str,no,
+trainer,label,str,no,
+trainer,hash_limit,int,no,
+
+[stages]
+stage,label,record_type,where,expected,icon,x,y,group
+data,s_data,artifact,kind=data,yes,data,0,0,
+train,s_train,train,,yes,train,1,0,
+progress,s_progress,train_log,,optional,progress,2,0,
+train_end,s_train_end,train_end,,optional,train-end,3,0,
+weights,s_weights,artifact,kind=weights,optional,weights,1,1,
+evaluate,s_evaluate,eval,,yes,evaluate,2,1,
+decide,s_decide,decision,,optional,decide,3,1,
+
+[edges]
+from,to,kind,label
+data,train,flow,
+train,progress,flow,
+progress,train_end,flow,
+train_end,weights,flow,
+weights,evaluate,flow,
+evaluate,decide,flow,
+decide,data,feedback,e_next_recipe
+
+[tiles]
+stage,metric,field,unit,order
+data,count,,u_records,1
+train,count,,u_records,1
+progress,latest,step,u_step,1
+progress,latest,metrics.loss,u_loss,2
+train_end,count,,u_records,1
+weights,count,,u_records,1
+evaluate,count,,u_records,1
+evaluate,mean,mean,u_score,2
+decide,count,,u_records,1
+
+[labels]
+key,en,zh-CN,ja,ko,es,de,fr
+s_data,Training data recipes,训练数据配方,学習データのレシピ,학습 데이터 레시피,Recetas de datos de entrenamiento,Trainingsdaten-Rezepte,Recettes de données d'entraînement
+s_train,Training runs,训练,学習,학습,Entrenamientos,Trainingsläufe,Entraînements
+s_progress,Training progress,训练进度,学習の進行,학습 진행,Progreso del entrenamiento,Trainingsfortschritt,Progression de l'entraînement
+s_train_end,Training ended,训练结束,学習終了,학습 종료,Fin del entrenamiento,Training beendet,Fin de l'entraînement
+s_weights,Weights,权重,重み,가중치,Pesos,Gewichte,Poids
+s_evaluate,Evaluate,评测,評価,평가,Evaluar,Bewerten,Évaluer
+s_decide,Decide,决定,判定,결정,Decidir,Entscheiden,Décider
+e_next_recipe,next recipe,下一个配方,次のレシピ,다음 레시피,siguiente receta,nächstes Rezept,recette suivante
+u_records,records,条记录,件,건,registros,Datensätze,enregistrements
+u_score,mean score,平均分,平均スコア,평균 점수,puntuación media,mittlere Punktzahl,score moyen
+u_loss,latest loss,最新损失,最新の損失,최신 손실,última pérdida,letzter Verlust,dernière perte
+u_step,latest step,最新步数,最新ステップ,최신 스텝,último paso,letzter Schritt,dernier pas
+t_sft_data,Supervised fine-tuning with a data recipe per round,每轮一个数据配方的监督微调,ラウンドごとにデータレシピを変える教師ありファインチューニング,라운드마다 데이터 레시피를 바꾸는 지도 미세조정,Ajuste fino supervisado con una receta de datos por ronda,Überwachtes Fine-Tuning mit einem Datenrezept pro Runde,Affinage supervisé avec une recette de données par tour

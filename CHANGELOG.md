@@ -1,0 +1,467 @@
+# Changelog
+
+All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+and the project uses [Semantic Versioning](https://semver.org/). The data format has its own version (`vrsi/0.1`).
+
+## [Unreleased]
+
+**Known limit of 0.1.0a1** (decision of the project owner, 2026-12-10: the alpha is released as it is and says so).
+The dashboard holds the whole store in memory and does not load details on demand: about 35 KB per candidate, about
+3.5 GB at 100,000 candidates ([product card](docs/spec-card.md), section 4). Recording and `vrsi verify` are not
+affected. **First improvement planned for the next version:** the dashboard loads details on demand instead of
+holding everything in memory.
+
+### Added
+- **Product card** (request of the project owner, 2026-12-10): `docs/spec-card.md` (English and Simplified Chinese),
+  one page with the systems and processors and how far each was tested, the minimum configuration, security, and
+  measured memory, processor and disk use for runs of 1,000, 10,000 and 100,000 candidates. The numbers come from
+  the new `tools/audit/footprint.py`. Rule of the project owner, now requirement R14: every change updates the
+  product card and these release notes. `change_audit.py record` refuses a change that does neither, unless it is
+  given the reason (`--spec-card-unchanged WHY`, `--release-notes-unchanged WHY`); the record keeps the answer under
+  `companions`.
+- **The same item across evaluations** (direction of the project owner, 2026-12-10: the core of RSI is the course of
+  one question from a wrong answer to a corrected one). New command `vrsi items STORE --metric M` (`--split`,
+  `--lineage`, `--path`, `--item`, `--evals`, `--limit`, `--json`) and a new dashboard and report card: one row per
+  item, one column per `eval` record in log order, items matched by id across item indexes; counts of items by first
+  and last recorded result; items up and down between neighbouring evaluations; every column opens its log line.
+  No rule: the view shows recorded results only. `docs/debugging.md` section 12.
+- **Format: attempts and feedback on `eval`** (decision of the project owner, 2026-12-10, option A). Three optional
+  fields, added to `vrsi/0.1`: `attempt` (which attempt at these items), `after` (the `eval` of the attempt it
+  follows) and `feedback` (`kind`: none, verdict, error, hint, reference, critique, other; `items`: which items were
+  shown something; `hints`: the hash of what each was shown, never the text). `Recorder.eval` takes `attempt`,
+  `after`, `feedback`, `hints`, `private_hints`. The item view marks later attempts, compares each with the attempt
+  it follows and marks the items that were shown something; `vrsi trace` follows `after`. Logs without the fields
+  are unchanged; a reader built before this change rejects a log that uses them. `docs/data-format.md` section 6.2.
+- **A second skill for coding assistants: `vrsi-adapter`** (request of the project owner, 2026-12-09). It teaches an
+  assistant to write, test and package an adapter for a framework with the adapter SDK: when an adapter is the right
+  form, its rules, the steps from `vrsi adapter new` to a passing contract test against the real loop, the ways to
+  connect, and what each failing check of `check_adapter` means. Its example is run by the tests. `vrsi skill
+  install` now copies both skills (`vrsi/` and `vrsi-adapter/`) into the tool's skills directory, and the one plugin
+  `vrsi` holds both. In Python, `vrsi.skill.target()` now returns the skills directory and `vrsi.skill.install()`
+  takes it (before: the directory of the single skill); `vrsi.skill.SKILLS` names the skills.
+
+- **Colours and the template author's own rules on the state machine** (no change to the data format).
+  - Recorded facts are coloured: verdicts of the decisions in a state, records with an outcome other than `ok`,
+    moves and record types the template does not have, a failed verification, and the age of the latest record as
+    plain text. No threshold of vRSI's is applied to any of them.
+  - New optional template section `[alerts]`: rules written by the author of the template (`stage`, `move`, `quiet`,
+    `streak`; one number, one comparison, one fixed value; level `info`, `warn` or `alarm`). The dashboard lists every
+    rule with the number it read and marks the stage or arrow of a rule that holds, labelled as the rules of the
+    template's author. vRSI ships no rule and the built-in templates have none; a rule is display only and never
+    stops, gates or changes the loop. Templates without `[alerts]` keep their hash. `vrsi.templates.alerts`;
+    `docs/templates.md` section 4.1 and `docs/debugging.md` section 11 (English and Simplified Chinese).
+  - The live page reads the state machine again every 30 seconds, for the age of the latest record and `quiet` rules.
+- **A skill and plugins for coding assistants.** `vrsi` ships one Agent Skill (`SKILL.md` and three reference
+  files) that tells a coding assistant how to record a loop with the library and which rules to keep: record beside
+  the loop, no raw content, results per item, verify afterwards. `vrsi skill install TOOL [--user]` copies it to
+  where Codex, Claude Code, WorkBuddy (CodeBuddy Code), opencode, VS Code, Trae, Antigravity or Gemini CLI reads
+  skills; `vrsi skill plugin TOOL DIR` writes a local plugin (Claude Code, Codex, WorkBuddy) or extension (Gemini
+  CLI) and prints the tool's install commands; `vrsi skill list` shows the directories. Nothing is downloaded or
+  published, and the plugin holds no code. The skill's examples run in the tests and its commands and options are
+  checked against the command line. `vrsi.skill`; `docs/coding-tools.md` (English and Simplified Chinese).
+- **State machine of the run** in the dashboard and the report (no change to the data format). The diagram by the
+  run's template became a state machine: every stage is a state, every arrow carries how often a record in one stage
+  came directly after a record in another, and the state of the latest record is highlighted and follows the log.
+  With a template, each arrow says whether the template draws it: arrows of the template that never happened carry
+  `0`, moves the template does not draw are marked *not in template*, without a verdict on either. Runs without a
+  template get the same card from the stages that have records. Boxes and arrows open the log lines behind them. A
+  slider shows the machine after the first *n* records of the run (`GET /api/v1/flow?run=...&upto=n`). There is no
+  view by round: the format has no field that names the round of a record. `vrsi.dashboard.machine`;
+  `docs/debugging.md` section 11 (English and Simplified Chinese).
+- **Reading finished supervised fine-tuning runs from files** (no change to the data format):
+  - `vrsi import-train STORE DIR --run R`: the output directory of a full fine-tuning (no PEFT adapter). Hashes the
+    weight file and imports the loss curve from `trainer_state.json`; when the directory has none, the state of its
+    highest-numbered `checkpoint-<step>` directory is read and named. `vrsi.adapters.train_dir`.
+  - `vrsi import-scalars STORE FILE --run R`: a training log of numbers per step in JSONL or CSV (for tools with
+    their own log, such as Megatron-LM, after export). Lines without a usable step are skipped and counted.
+    `--train ID` adds a file to an existing training. `vrsi.adapters.scalars`.
+  - `vrsi import-lm-eval STORE FILE --run R --artifact ID --split SPLIT`: per-document results from an
+    lm-evaluation-harness samples file as `eval` records. Documents, prompts and answers are not read into the log.
+    `vrsi.adapters.lm_eval`.
+  - Built-in template `sft-data`: data recipe, training, weights, evaluation, decision, for loops that change the
+    training data each round.
+  - Documentation in seven languages (`docs/adapters.md` sections 1.3, 1.4 and 3).
+  - Tests use files written by the real tools: transformers 5.27 (full fine-tuning on CPU) and lm-eval 0.4.13.
+
+- **Top-down engineering rules, an audit of every change, and package verification for customers.**
+  `docs/engineering.md` (seven languages) sets the levels from mission to customer, the requirements R1 to R13 with
+  the check behind each, the life of a change, the review checklist and the quality gates.
+  `tools/change_audit/change_audit.py` keeps `audit/baseline.json` (SHA-256 of every file at the audited starting
+  state) and one record per change in `audit/changes/` (reason, author, file hashes before and after, high-risk
+  files, results of tests, lint and type check, review). `check` fails when any file is not in a recorded state,
+  when records do not follow one another, or when a reviewed record was edited; `check --release` also needs every
+  record approved by someone other than its author. It needs neither git nor a hosting service; CI, the Release
+  workflow and `tools/hooks/pre-push` run it.
+  `tools/verify/vrsi_verify.py` is the customers' checker: one file, standard library only, seven languages.
+  `package` compares package files with a release manifest and checks the manifest's Ed25519 signature against the
+  maintainers' public key and its fingerprint; `installed` compares the installed package file by file. Exit status
+  0 verified, 1 failed, 2 cannot run, 3 integrity only (no key given). `tools/release/make_release.py` writes the
+  manifest (package hashes, the wheel's file list, the change-audit state), creates the release key and signs; it
+  refuses to sign a build whose change audit has problems. Guide: `docs/verify-package.md` (seven languages). No
+  release key exists yet.
+- **Centre node (`vrsi center DIR`).** One page, behind a login, for the metrics of many sub-nodes: the latest table
+  of every store, CSV export, numbers only. The centre has no code that opens a store. Guide: `docs/center.md`
+  (7 languages).
+- **Uplink (`vrsi uplink STORE --center HOST:PORT ...`).** A process on the sub-node that sends the store's metrics
+  table every 30 seconds over TLS 1.3. Each side accepts exactly the certificate file of the other side; RSA keys are
+  refused. `vrsi cert NAME` makes a P-256 key and certificate (needs `vrsi[crypto]`, or use OpenSSL). A sub-node in
+  the centre's own network namespace (same container) is refused on both ends.
+- **Metrics table (`vrsi.metrics`, `vrsi metrics STORE`, format `vrsi-metrics/1`).** One flat CSV table of counts and
+  numbers per run and stage; nothing of a record's content. Both pages export it (`GET /api/v1/metrics.csv`); it is
+  the only export a page has. `vrsi.metrics.from_csv` reads it back strictly.
+- **The dashboard draws a run by its template.** A run set up from a template gets a card with the template's
+  stages, arrows, positions and icons, filled with numbers counted from the run's records; a box opens the latest
+  log lines behind it, live and in the offline report. Only the exact recorded version is drawn: when the machine
+  does not hold it, the page says so. `GET /api/v1/summary` carries it as `template`, `GET /api/v1/flow` refreshes its
+  numbers; no new route, the server stays read-only.
+- **Icons (`vrsi.icons`).** 18 built-in stage icons; a template may name its own PNG or JPEG files by path in
+  `[icons]` (at most 256 KiB, type read from the file's first bytes, never from its name). An image that cannot be
+  shown is named on the page and replaced by the default icon. The page receives the image, never the path. A
+  stage's `icon` must now be a built-in name or one the template defines.
+- **Templates (`vrsi.templates`, `vrsi template`): one CSV file describes one kind of RSI loop.** A template names
+  the sources that report a loop and their adapters (`[sources]`, `[params]`) and the diagram to show for it
+  (`[stages]`, `[edges]`, `[tiles]`, `[labels]` in seven languages, `[icons]` as file paths). Reading is strict: an
+  unknown section, column, record type or field, a dangling reference or a cell a spreadsheet would run as a
+  formula makes the whole file invalid, with every problem listed. Comma, semicolon and tab separators and a byte
+  order mark are accepted; the content hash does not depend on them. Four built-in templates, all marked
+  `experimental`: `generic`, `selftrain`, `hf-lora`, `claude-code`. Your own templates are kept as numbered,
+  never-overwritten versions in a library directory (`VRSI_TEMPLATES`). `vrsi template
+  list|show|validate|new|import|export|use`; `vrsi.attach(template, store, run=...)` sets a run up and gives the
+  adapter objects. A template never installs or downloads an adapter: a missing one is named together with the
+  `vrsi adapter new` command that starts it, and an adapter of a separately installed package is loaded only when
+  named in `allow=`. Guide: `docs/templates.md` (seven languages).
+- **Format: record type `template`** (`template`, `hash`): which template, in which version, a run was set up
+  with. Additive; counted as a setup record by the process diagram. JSON Schema and conformance vectors regenerated.
+- **The process diagram reads adapter declarations.** With an `adapter` record in the run, an empty box says whether
+  the adapter reports that record type and reported nothing ("not recorded") or the type is outside what the adapter
+  reports (dotted box, "outside the adapter's view"). A declared record type gets its box before its first record;
+  a line under the diagram names the adapter and what it declared. `adapter` records themselves are counted as setup
+  records, not drawn as a stage. `flow()` returns `unseen` and `adapters` in addition.
+- `examples/live_llm/`: a loop in which a local language model rewrites its own playbook for the 24 game,
+  recorded live by vRSI including model calls; replay protocol that checks non-interference on non-deterministic GPUs.
+- `examples/live_selftrain/`: a small weight-updating self-training loop (4x4 sudoku, CPU, no downloads) recorded
+  live by vRSI, with a three-run protocol that checks non-interference, overhead, store integrity and fidelity.
+- **Adapter SDK (`vrsi.sdk`): an adapter for a new RSI environment is one small class.** Subclass
+  `vrsi.sdk.Adapter`, declare what it can see (`name`, `via`, `observes`, `roles`) and write one `on_...` method per
+  event of the loop. The base class enforces the bypass contract: it records in observe mode only, every hook returns
+  `None`, and an exception in a hook, a failed write or a store that cannot be opened is counted in `adapter.errors`
+  and never reaches the loop (`strict=True` raises, for development). `adapter.watch(fn, hook)` reports the calls of
+  a function of a loop that has no callbacks. Guide in seven languages: `docs/adapter-sdk.md`.
+- **Adapters declare what they can observe.** New record type `adapter` (`name`, `version`, `via`, `observes`,
+  `roles`), written once per adapter and run; `Recorder.declare_adapter()`, `vrsi.sdk.declared(view, run)` and the
+  `adapters` entry of the dashboard summary. A viewer can tell a stage that is outside an adapter's reach from a stage
+  that had nothing reported. The shipped adapters (`hf-trainer`, `peft-dir`, `claude-code`) write their declaration.
+- **Adapter test kit**: `vrsi.sdk.testing.check_adapter(AdapterClass, run_loop, expect=...)` runs a loop without the
+  adapter, with it, with failing writes and with a store that cannot be opened, and checks ten properties: same
+  result as without the adapter, no failures, valid log, written types equal declared types, counts and means equal
+  the loop's own, survival of write failures, no added network use.
+- `vrsi adapter new NAME` writes a starting adapter and its contract test (which passes as written);
+  `vrsi adapter list` lists adapters that installed packages register under the entry point group `vrsi.adapters`,
+  from package metadata, without importing them. `vrsi.sdk.installed()` and `vrsi.sdk.load(name)`.
+- **Training is part of the data flow (full fine-tuning, LoRA, QLoRA).** Three new record types: `train` (adapter
+  settings, quantisation of the base model, hyperparameters, example count, parameter counts), `train_log` (loss and
+  other logged numbers per step; NaN and infinite values are kept by name) and `train_end`. Artifacts get an optional
+  `train` field that links weights or an adapter to the training that produced them. `Recorder.train()`,
+  `.train_log()`, `.train_end()`. `vrsi.adapters.hf.trainer_callback(rec)` records a Hugging Face `Trainer` run live
+  (reads `model.peft_config` and `model.config.quantization_config`); `vrsi import-adapter STORE DIR` and
+  `vrsi.adapters.peft` import a finished PEFT adapter directory, whatever tool wrote it, without importing any
+  training library. Quantisation is not stored in an adapter directory, so it is recorded only when observed live or
+  given with `--quant-bits`.
+- **Tool calls of an agent harness are part of the data flow.** New record type `tool_call`: tool, MCP server, agent
+  type, outcome (`ok`, `error`, `denied`), duration, sizes, and keyed hashes of input, result, session id and call id;
+  never the input or the result. `Recorder.tool_call()` and the lossless decorator `@rec.tool()`.
+  `vrsi hook claude-code STORE` records Claude Code tool calls through its `PostToolUse`, `PostToolUseFailure` and
+  `PermissionDenied` hooks: each call is appended to a spool, and the spool is written into the log in one segment
+  when a turn or the session ends (`--flush` does it by hand; `--settings` prints the settings to register it).
+- The dashboard and the report show a training table (settings, loss first and last, loss curve, end, outputs) and a
+  tool-call table per tool; both are traceable to their records and list what was not recorded. Guide in seven
+  languages: `docs/adapters.md`.
+- **Process diagram of the loop.** The single-run view of the dashboard and of the report starts with a diagram built
+  from the run's records: one box per stage (candidates, evaluate, compare, decide, accepted, and more where recorded),
+  the counts read from that stage's records, and arrows that count recorded links between stages ("20 / 21 artifacts
+  have an evaluation"). A stage without records is drawn dashed as "not recorded"; the stage that wrote the most
+  recent record is highlighted; a click on a box opens its latest records in the trace panel. The live dashboard
+  re-reads the diagram (`GET /api/v1/flow?run=...`). New module `vrsi.dashboard.flow`; the summary
+  carries the diagram as `flow`. Read-only; no format change.
+  The diagram adapts to the loop: the stages every loop shares are always drawn; propose, reuse queries and other
+  model calls only when the run has such records or declares the stage (`mode` = `reuse`), otherwise they are named
+  under the diagram; a record type without a stage definition gets a box of its own. The page computes the layout
+  from the boxes and arrows it is given.
+- **Every number can be traced to the log lines it was computed from.** `vrsi trace STORE <id|prefix|seq>` prints a
+  record and the records behind it, each with its segment file and line number, the SHA-256 of that line, whether it
+  links to the line before it, its origin, the fields vRSI computed itself, and a recomputation of the stored value
+  from the per-item results. In the dashboard and the offline report the numbers are clickable and open the same
+  information (`GET /api/v1/trace?id=...`; reports embed the records of the single-run view). New module `vrsi.core.trace`.
+- **Origin of the data is recorded and shown.** `Recorder(source="obs"|"inf"|"imp")` sets the origin of a recorder's
+  records; every recording call takes `src=` and `inferred=[field, ...]`. New optional envelope field `inferred`.
+  The dashboard has a card "Where the data comes from" (records by origin, fields marked inferred) with a list of
+  what the run did not record. The 1.0 replay importer now writes `src` = `imp` (it wrote `obs` before).
+- **Run environment for debugging.** New record type `env`, one per recorder session: OS, CPU architecture, Python,
+  vRSI and ML package versions, CPU count, process id, git commit, and the host name as a keyed pseudonym. Host name,
+  user name, directories, masked command line and a few environment variables go to a local file
+  `context/<hex>.json` that is not part of the log, is never exported, and can be deleted (`vrsi env STORE --erase`,
+  recorded as `erase` with the new target `context`). `vrsi env STORE` prints the sessions; the live dashboard shows
+  them; `vrsi report --include-host` embeds them. Levels: `Recorder(context="host"|"basic"|"off")` or `VRSI_CONTEXT`.
+
+- Splits side by side: the single-run view has a table "First artifact and latest accepted artifact, split by
+  split" (items compared, both scores, change, items gained and lost, p) so that a gain on the split used for
+  selection and the result on a held-out split are read together; every decision row lists the same facts for
+  each split that has a paired evaluation (`by_split`).
+- `vrsi.core.facts.facts_for()` / `Recorder.facts()`: per-split recorded facts of a candidate versus a base.
+
+- Dashboard: an "All runs" overview above the single-run view. Runs are grouped by a run label (default
+  `condition`); per group and per run it shows steps (decision families), steps with an accepted change, accepted
+  changes by recorded evidence level, accepted changes below E2, and the first and last score on every non-dev split.
+  New endpoint `GET /api/v1/overview` (same token and Host checks) and `vrsi.dashboard.summary.overview()`.
+- Dashboard, single run: decisions by verdict and evidence level; the lineage chart shows one column per step
+  (decision family) with one dot per decision, so a run with hundreds of candidates fits on one screen; the decision
+  table shows `p_adj`, `family_size`, step and gate.
+- `vrsi report --aggregate-only [--group-by LABEL]`: a single offline HTML file with the overview only (counts and
+  means; no artifact hashes, no per-candidate rows). The default report now holds the overview plus one run.
+- Dashboard and offline report in seven languages: English, Simplified Chinese, Japanese, Korean, Spanish, German
+  and French. Readers switch in the page (the choice is remembered in the browser). The default comes from
+  `vrsi serve --lang` / `vrsi report --lang`, else the `VRSI_LANG` environment variable, else the browser language.
+  Translations ship in the package (`dashboard/static/i18n.js`); nothing is fetched. Data values stay as recorded.
+- Command line output in the same seven languages: messages, `--help` texts and the evidence explanations ("next
+  level needs", also in the dashboard). The language is `VRSI_LANG`, else the system locale (`LC_ALL`, `LC_MESSAGES`,
+  `LANG`), else English. JSON output, record contents, exit codes and option names do not change. New module
+  `vrsi.i18n`; catalogs are JSON files in `vrsi/locale/`. The Python API returns English unless a caller activates a
+  language (`vrsi.i18n.using("de")`). Not translated: argparse's own error messages, exception texts raised inside
+  the library, and the output of `vrsi verify` after "error:" / "warning:".
+- Documentation in the same seven languages: the README (`README.<lang>.md`) and the pages under `docs/`
+  (`docs/<lang>/`: installation, debugging, security, GDPR, test environment, releasing, data format). Every page
+  has a language switcher. Code blocks, commands, field names and messages quoted from the tools are identical in
+  all languages. The English data format specification is the normative one. The translations are machine-written
+  and have not yet been reviewed by native speakers.
+
+- `vrsi.core.stats.bh` and `vrsi.core.stats.bh_adjust`: Benjamini-Hochberg step-up and adjusted p-values, with an optional
+  `family_size` (hypotheses not listed count as p = 1).
+- Multiplicity-aware evidence: `Recorder.decide(..., family=, members=, family_size=)`. Decisions gain the optional
+  fields `family`, `family_size` (all proposals of the step, including ones that produced no candidate) and `p_adj`
+  (BH-adjusted dev p-value); evidence level E2 then requires `p_adj <= alpha`. Format `vrsi/0.1` stays readable:
+  the fields are optional.
+- `tools/replay/`: read-only importer and verifier that replay the 69 runs of paper 1.0 into vRSI and recompute
+  the sign test + BH gate (15,987 candidates, 0 mismatches).
+
+- `tools/replay/import_gepa_state.py`: read-only importer for public GEPA run directories (restricted pickle reader).
+- Metric declaration field `exact` (optional): deterministic score on the complete target. A positive dev gain is
+  then E2 without a test, and E2 is the highest level.
+- `Evidence.contradicted` and `Evidence.exact`.
+
+### Changed
+- Documentation in Japanese, Korean, Spanish, German and French brought up to date with the English pages for the
+  alpha (step 3 of the release checklist): new pages `coding-tools.md` and `spec-card.md`; the state machine, the
+  item view and the `[alerts]` rules; attempts and feedback in the data format; the `vrsi-center` package; the
+  corrected installation page. The translations were written by Claude and not reviewed by native speakers.
+- **The version is now `0.1.0a1`** (decision of the project owner, 2026-12-10): the first release is an alpha and
+  says so in its number. `vrsi` and `vrsi-center` are `0.1.0a1`; the npm package is `0.1.0-alpha.1`, which is how
+  semantic versioning writes the same thing. The Release workflow compared the Python and the npm number letter by
+  letter and would have refused every pre-release; it now compares them in that form, and a test does the same.
+  The data format is still `vrsi/0.1`. Nothing is published yet.
+- **The centre node is a package of its own, `vrsi-center`** (decision of the project owner, 2026-12-08). It holds
+  the centre node, the sender of a sub-node and the encrypted link, with the command `vrsi-center serve | uplink |
+  cert` (before: `vrsi center`, `vrsi uplink`, `vrsi cert`) and the Python package `vrsi_center` (before:
+  `vrsi.center`, `vrsi.metrics.uplink`, `vrsi.security.link`). `pip install vrsi` alone now installs no code that
+  listens beyond its own machine or connects to another one; `tests/test_layout.py` checks this. The metrics table,
+  `vrsi metrics` and the CSV export of the dashboard stay in `vrsi`. Source in `packages/vrsi-center`; released
+  together with `vrsi` in the same version. `vrsi.i18n.translator` gives a separately installed package its own
+  message catalogues; the centre page's texts moved to `center-i18n.js` in that package.
+- **Evidence levels and reuse mode are outside the core** (same decision): `vrsi.interpret` (before:
+  `vrsi.core.evidence`) and `vrsi.reuse` (before: `vrsi.core.reuse`). Recording, verifying and showing facts does not
+  load them; `vrsi.Evidence`, `vrsi.evidence_for`, `vrsi.ReuseClient` and `vrsi.Advice` are no longer names of the
+  top-level package (use `vrsi.interpret` and `vrsi.reuse`). Which comparison a decision's `stats` record describes is
+  now chosen from the recorded evaluations alone (`vrsi.core.facts.decision_comparison`), no longer by the evidence
+  code; the records written are the same as before. `Recorder.decide` computes and returns the evidence object
+  only for a recorder created with `interpret=True`; any other recorder returns `None` there and never loads
+  `vrsi.interpret` (ask with `Recorder.evidence`, which takes the recorded `p_adj`).
+- **Documentation upkeep** (decision of the project owner, 2026-12-08): between releases only the English and
+  Simplified Chinese pages are updated with each change; the pages in Japanese, Korean, Spanish, German and French
+  are brought up to date before a release (`docs/engineering.md` section 3, `docs/releasing.md` step 3). The user
+  interface and the command line stay in seven languages with every change.
+
+- **The dashboard needs a login instead of the token in the URL.** User name and password; a new dashboard starts
+  with `admin` / `admin`, which keeps working until it is changed, with a warning on the page and at start-up. The
+  file `<store>/keys/dashboard-users.json` holds a salt and the scrypt hash per user, never the password. A login is a
+  session cookie (`HttpOnly`, `SameSite=Strict`, 8 hours, kept in memory). The page has an *Account* card to change
+  user name and password and to log out. `POST` is accepted for `/login`, `/logout` and `/account` only, and only from
+  the page itself. Without a login the data routes answer 401 (before: 403). `make_server` no longer has a token;
+  the policy field `dashboard_token_ttl_s` is now `dashboard_session_ttl_s`.
+- **vRSI can now send over the network, when you start it.** "No network code" no longer holds: `vrsi uplink` and
+  `vrsi center` (below) use the network, both only when started, both TLS 1.3 only. The store dashboard still binds
+  to loopback only, and there is still no telemetry.
+- **The dashboard's read interface has a version: `/api/v1/...`.** `summary`, `overview`, `trace` and `flow` moved
+  from `/api/` to `/api/v1/`; the unversioned paths are gone (nothing was published). New `GET /api/v1/events`: a
+  `text/event-stream` that sends one `log` event when the log files change, carrying the size of the log and nothing
+  from the records. The page follows it instead of asking every 5 seconds. At most 8 streams at once; a stream ends
+  after 5 minutes or when the login is no longer valid, and the browser connects again.
+- **Source layout by responsibility.** The modules that lay flat under `vrsi/` moved into packages: `vrsi.core`
+  (format, store, recorder, views, statistics, GDPR tools, the LLM usage mapping), `vrsi.security` (encryption,
+  zero trust), `vrsi.exporters`, `vrsi.hooks` (the Claude Code hook, before `vrsi.adapters.claude_code`) and
+  `vrsi.cli`. Files moved, logic unchanged; `import vrsi` and the `vrsi` command work as before. The old module
+  paths (`vrsi.store`, `vrsi.cli`, ...) are gone without aliases, since nothing was published. Tests moved into
+  the same directories, and `tests/test_layout.py` checks which package may import which.
+- `vrsi.cli.common` holds what the command groups share (exit codes, opening a store, reading its key);
+  `vrsi.cli.template` is the first command group in a file of its own.
+
+- The GEPA importer (`tools/replay/import_gepa_state.py`) and the two live examples (`examples/live_selftrain/`,
+  `examples/live_llm/`) create their recorder with `interpret=True`, because they report vRSI's evidence level of each
+  decision and that level is stored only on request. The GEPA importer also marks its records as imported
+  (`source="imp"`) and records no run environment of the importing machine (`context="off"`), like the paper 1.0
+  importer. The explanations of the evidence rules for contradicted gains and exact metrics are translated in the six
+  other languages, and the data-format spec and README of those languages describe both rules and the versioning rule
+  for enumeration values.
+- `stats.evals` lists the base evaluation and the candidate evaluation (it listed the candidate evaluation only).
+- `/api/v1/summary` rows carry the ids of the records behind them (`id`, `rec`, `eval`, `stats`, `evals`) and `src`.
+- **vRSI records and shows facts; evidence levels are an opt-in interpretation.** By default the log, the dashboard,
+  the offline report and the command line hold recorded facts only: verdicts, scores on every split, items gained
+  and lost, p-values. Evidence levels E0-E4 stay available, always labelled "vRSI's interpretation", and are off
+  until asked for:
+  - `Recorder.decide()` no longer writes `decision.evidence` unless the recorder was created with
+    `interpret=True`. The `stats` record, `p_adj`, `family` and `family_size` are written as before. The format
+    `vrsi/0.1` is unchanged (`evidence` was already optional); the spec now says it is an interpretation that
+    writers leave out by default and readers must show apart from the facts.
+  - Dashboard and report: a switch "Show vRSI's interpretation" (off by default; `vrsi serve --interpretation` and
+    `vrsi report --interpretation` start with it on). Without it the page has no evidence levels: the overview
+    shows decisions by verdict, the lineage is coloured by verdict, and the decision table lists the facts.
+    A report written without `--interpretation` does not contain the levels at all. A level that is not stored
+    in the log is computed from the facts when the switch is on (at alpha 0.05).
+  - `GET /api/v1/summary` and `GET /api/v1/overview` return `evidence`, `levels`, `accept_levels`, `accepts_weak`,
+    `weak_below` and `why_not_next` only with `?interpret=1`; `evidence_now` is gone (`evidence` is the stored
+    level, else the computed one).
+  - `vrsi evidence` prints the facts plus an `interpretation` block; the new `vrsi compare` prints the facts only.
+  - The demo loop gates on its own rule (dev p < 0.05) instead of vRSI's level.
+
+- The dashboard server keeps the parsed log and the verification result in memory and rebuilds them only when a log
+  file changes (a 69-run, 60k-record store took about 7 s per page load before, 0.3 s after the first load).
+- The embedded data of `vrsi report` is now `{"overview": ..., "summary": ...}`.
+
+- Evidence level E1: when several non-holdout splits have a paired comparison, the one with the most items decides.
+  A gain on a smaller split that a larger split does not confirm is now E0 with `contradicted` set (before: E1).
+
+- Data format spec, §11 Versioning: minor versions may also add enumeration values (for example a new
+  `artifact.kind`). Validation stays strict; until a value exists, record `other` and put the precise type in `x`.
+  Documentation only: schema, code and conformance suite are unchanged.
+
+### Fixed
+- The CI and Release workflows prepared their checkout for a repository with SHA-256 object IDs only
+  (`git init --object-format=sha256`); in a repository with SHA-1 IDs, which is what GitHub creates, every job would
+  have stopped at the checkout. They now clone, which takes the format from the repository; tried locally against
+  both formats. Found by the final check before publication, 2026-12-10.
+- `docs/installation.md` (all seven languages) still said that the repository is private and needs a credential. It
+  now says that it is public, and the install lines use `git+https`.
+- The source package (sdist) held the tests but not `tools/`, `scripts/`, `examples/`, `packages/`, `audit/`, `npm/`
+  and `.github/`, which the tests read: in an unpacked sdist the test run stopped with four import errors. The sdist
+  now holds them (1.16 MB instead of 0.99 MB), its tests pass, and a test keeps the list complete. Found by the
+  pre-release check of 2026-12-10. The wheel is unchanged.
+- `docs/installation.md` (English and Simplified Chinese) said that 32-bit ARM and RISC-V "all work" and named the
+  old lower bounds `cryptography>=42` and `pyarrow>=12`. It now says what the product card says (x86-64 and ARM64
+  tested, the others not tested) and names the real bounds (`cryptography>=49`, `>=47` on Python 3.8;
+  `pyarrow>=14.0.1`). The boards in its table are marked as not tested themselves.
+- This file: the "Unreleased" section had each heading several times; the entries are now under one heading each.
+  No entry was changed or removed.
+
+- The change audit left out every directory named `audit`, so the scripts in `tools/audit/` could change without a
+  record. Only the audit's own data directory at the top of the project is left out now; the scripts enter the
+  audited state with the record `20261210-spec-card`.
+- **Findings of the first trial of the skill on a real loop** (2026-12-09; an assistant followed only the installed
+  skill on a ten-round loop). The skill now says what to do where a loop and vRSI do not fit: a candidate that equals
+  its base cannot be decided (`/cand: must differ from base`; with `strict=True` this stopped the loop), so the call
+  is guarded and the round keeps its evaluation; rounds are named with `family=` so that the dashboard counts steps;
+  a loop that proposes without a model has no record of the propose stage. It also explains `seed=` of `rec.eval`,
+  what repeating a run name does after a run that stopped half way, that `vrsi serve` runs until stopped and on which
+  port, and it has a whole loop as an example (`references/recording.md`), which the tests run. The format rule
+  itself is unchanged (decision of the project owner).
+- `vrsi compare` and `vrsi evidence` refuse an id that is not an artifact of the run (exit 3) and ask for the full
+  id. Before, a shortened id as the dashboard shows it gave an empty `splits` list with exit 0, which read as "no
+  data".
+- A command whose output is cut by a pipe (`vrsi cat STORE | head`) ends quietly with exit 141 and no traceback.
+
+- A recording failure inside the `@rec.evaluator` wrapper was counted twice in `Recorder.errors` with `strict=True`.
+
+Found by a robustness and performance audit (fault injection, corruption fuzzing, kill -9 cycles, HTTP fuzzing,
+cross-checks against Node.js, SciPy and statsmodels; scripts in `tools/audit/`).
+- **A failed write no longer corrupts the log.** When a write failed half way (full disk), the partial line stayed in
+  the segment and the next record was appended behind it. The partial line is now cut off again; if that is not
+  possible the writer stops accepting records and the tail is repaired on the next open.
+- **Background mode** (`Recorder(background=True)`): recording re-read the whole log on every decision (65 ms per
+  candidate after 2,000 candidates, growing with the run; now 0.8 ms); decisions did not name their `stats` record;
+  write errors were raised into loops that asked for `strict=False`; records appended after `close()` vanished
+  without an error; a body changed by the caller after queuing was recorded in its changed form; `rec.dropped`,
+  documented since 0.1.0, did not exist.
+- A recorder that failed to start (for example a run reopened with another mode) kept the store locked.
+- A recorder shared by threads could write two item indexes with the same version or the same artifact twice.
+- `verify(deep=False)` reported every cleanly closed segment as an error.
+- A damaged manifest, sidecar or log line surfaced as `JSONDecodeError`, `KeyError` or `UnicodeDecodeError`. Readers
+  now raise `StoreError` naming the file and position, `verify` reports the damage, and the dashboard shows a damaged
+  store as failed verification instead of answering 500.
+- `verify` (Python and npm) also checks the sidecar fields `seg`, `bytes` and `next_seq`.
+- An evaluation in which no item has a result was shown with a score of 0; it is now shown without a score.
+- `parse_strict` accepted numbers beyond the range of a double (`1e400`) as infinity.
+- `binom_tail_ge` raised on `p = 0` and `p = 1`.
+
+- `Recorder.decide()`: the `stats` record now always holds the single paired comparison on the index it names.
+  Before, when evidence level E3 merged replicates from different item draws, the merged counts were written
+  under the index of the last draw.
+
+### Security
+- **Fixes after the audit of 2026-12-08** (login and centre node, not yet released):
+  - Password checks are counted before the password is hashed and under a lock, and at most two run at once (a
+    further login gets `429`). Before, wrong passwords sent at the same moment all reached scrypt: the limit of five
+    could be passed and many logins at once could use up the machine's memory.
+  - Wrong passwords are counted per user name and source address, within one minute. A stranger can no longer keep a
+    user locked out from the user's own address. In strict mode a successful login starts the dashboard's count again.
+  - Exported metrics files put an apostrophe before a name that a spreadsheet program would read as a formula.
+  - The centre serves at most 64 connections at once (the store dashboard too), keeps at most 64 stores per sub-node,
+    accepts a store's table at most every 5 seconds, and writes its tables readable by their owner only.
+  - A damaged accounts file is named at start-up and answered with `500` while running, instead of a dropped
+    connection; cost values in it are bounded.
+  - The centre prints the fingerprint of its certificate at start-up, to compare with what the browser shows.
+  - `vrsi zerotrust status` no longer says "no network code" and "GET-only"; it names the uplink, the centre and the
+    login forms.
+  - Lower bounds of the optional packages are versions without known advisories: `cryptography>=49` (`>=47` on
+    Python 3.8, the last release for it) and `pyarrow>=14.0.1`.
+  - CI lints `tools/` and `examples/` too and runs bandit and pip-audit.
+  - After a failed write in an encrypted store the writer stops writing to that store, so a record number (and with
+    it a nonce) is never used for two different contents.
+  - `Recorder(path, encrypt=True)` on a store that was created unencrypted raises an error. Before, it wrote
+    plaintext without saying so.
+  - `vrsi verify` reports a line whose `t` is not text, and an encrypted line without a readable `ct`, as errors.
+    Before, such a damaged line ended the command with a Python error.
+- **Code quality after the same audit:** type checking is strict (`mypy --strict`); every broad exception handler
+  states its reason; the five most complex functions (record rules, store verification, `Recorder.eval`, token usage
+  reader, environment collector) are split into smaller ones with unchanged results (store verification compared with
+  the previous version on 2,400 damaged stores).
+
+### Performance
+- Recording loop 2.3 ms to 0.6 ms per candidate; dashboard summary of a 16,000-candidate run 18 s to 0.75 s;
+  evaluations and decisions on a million items from minutes to under a second (bitset operations were quadratic);
+  exact sign test with 5,000 discordant pairs 0.63 s to 4 ms; deep verification 1.7 times faster;
+  `Store.snapshot()` and `View.update()` read only the end of the log. Reference timings in `tools/audit/README.md`.
+
+### Removed
+- Unused code: `LogWriter.next_seq`, `Pseudonymizer.generate`, a private JSON helper in the dashboard server.
+
+## [0.1.0] - not yet released
+
+### Added
+- Data format `vrsi/0.1`: RFC 8785 canonical JSON lines, segmented SHA-256 hash chain, gap-free sequence numbers,
+  checkpoints and sidecars, 12 record types, JSON Schema, normative spec in English and Chinese.
+- `Recorder` API with evaluator wrapper, item indexes with HMAC pseudonyms, artifacts as hashes, LLM usage extraction
+  (OpenAI, Anthropic, Gemini, Ollama formats), latents, payload references.
+- Statistics: bitset paired counts, mergeable paired statistics, exact sign/McNemar test, Student-t, Wilson, pass@k,
+  betting e-process, e-BH.
+- Evidence levels E0-E4 with "what the next level needs".
+- Reuse mode (opt-in per feature): eval cache, Thompson parent selection, contrast, regression guard, metered holdout gate,
+  advise; pull-only, snapshot-bound, fail-open, logged as `read` records.
+- Optional encryption at rest (`vrsi[crypto]`): AES-256-GCM or ChaCha20-Poly1305, Argon2id or scrypt, per-segment keys,
+  crypto-shredding.
+- Zero-trust strict mode (off by default): verify on open and on read, fail closed, external anchor key, owner-only
+  permissions, optional required encryption, dashboard token TTL and lockout.
+- GDPR tools: Art. 30 record, subject/payload erasure, retention, segment shredding.
+- Exports: JSONL, CSV + DDL (MySQL, PostgreSQL, SQLite, Hive), SQLite, Hive-partitioned Parquet, Grafana dashboard JSON;
+  incremental.
+- Local read-only dashboard (127.0.0.1 only) and offline HTML report; `--insecure-debug-no-auth` debug switch with warning.
+- CLI: init, info, verify, validate, cat, evidence, export, ddl, serve, report, gdpr, payload, zerotrust, schema, doctor,
+  demo.
+- npm package `vrsi`: JCS, store reader and verifier, bitsets, CLI that forwards to Python.
+- Conformance suite shared by the Python and JavaScript implementations.

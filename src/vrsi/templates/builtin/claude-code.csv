@@ -1,0 +1,42 @@
+[template]
+key,value
+format,vrsi-template/1
+id,claude-code
+name,t_claude_code
+family,agent
+status,experimental
+
+[sources]
+source,adapter,via,required,observes,roles
+harness,claude-code,callback,yes,tool_call,
+
+[stages]
+stage,label,record_type,where,expected,icon,x,y,group
+tools,s_tools,tool_call,,yes,tool,0,1,
+ok,s_tool_ok,tool_call,outcome=ok,optional,ok,1,0,
+error,s_tool_error,tool_call,outcome=error,optional,error,1,1,
+denied,s_tool_denied,tool_call,outcome=denied,optional,denied,1,2,
+
+[edges]
+from,to,kind,label
+tools,ok,flow,
+tools,error,flow,
+tools,denied,flow,
+
+[tiles]
+stage,metric,field,unit,order
+tools,count,,u_records,1
+tools,mean,latency_ms,u_ms,2
+ok,count,,u_records,1
+error,count,,u_records,1
+denied,count,,u_records,1
+
+[labels]
+key,en,zh-CN,ja,ko,es,de,fr
+s_tools,Tool calls,工具调用,ツール呼び出し,도구 호출,Llamadas a herramientas,Werkzeugaufrufe,Appels d'outils
+s_tool_ok,Succeeded,成功,成功,성공,Correctas,Erfolgreich,Réussis
+s_tool_error,Failed,失败,失敗,실패,Fallidas,Fehlgeschlagen,Échoués
+s_tool_denied,Denied,被拒绝,拒否,거부됨,Denegadas,Abgelehnt,Refusés
+u_records,records,条记录,件,건,registros,Datensätze,enregistrements
+u_ms,ms mean latency,毫秒平均延迟,ms 平均遅延,ms 평균 지연,ms de latencia media,ms mittlere Latenz,ms de latence moyenne
+t_claude_code,Claude Code tool calls,Claude Code 工具调用,Claude Code のツール呼び出し,Claude Code 도구 호출,Llamadas a herramientas de Claude Code,Werkzeugaufrufe von Claude Code,Appels d'outils de Claude Code

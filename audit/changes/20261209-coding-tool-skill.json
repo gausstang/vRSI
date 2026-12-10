@@ -1,0 +1,130 @@
+{
+  "author": "Claude (thread: Provide skill and plugins for coding tools)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "714 passed, 3 skipped in 56.73s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 73 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "f0c59a5b2e92056640e7dbb6fbf83ae5cc2419561e896a7c680acc20eded48d8",
+  "created": "2026-12-09T01:27:07Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "92b02a7934b356b983f663f953f61fc5320487ea6a5818b5e9762061ab9b2225",
+      "before": "bb64aecc1d55c1d1bb35eb9be2b9b36fc0a4437797f3ecc59c215699217f40fc"
+    },
+    "CONTRIBUTING.md": {
+      "after": "0569f9fd297b4ad98c548cb7ecac64f3cf996879fb583bd4e318552026dc1087",
+      "before": "c1121c2492d0a3a34de9518bf98e18f0d7120ac366c24a2358fa5507fdbfe8cd"
+    },
+    "README.md": {
+      "after": "644eab5958e14e184d267f4f1e0ae8da348b21746f7b762a20dabb213ece207d",
+      "before": "60a0c3b49339dbf92c8b63880ba15a02c998e21fc6d83b730f2dcfea3ea2ebb5"
+    },
+    "README.zh-CN.md": {
+      "after": "5f790a261aa74ba0b6d06a5d436982901449ecb28c1bc831f0dfe9b1fe0198b3",
+      "before": "8710dec3f58e6246169d62dbf77d8fb6c1bf28e2c8e1147241cae748eb02fd12"
+    },
+    "docs/coding-tools.md": {
+      "after": "d4146977c7a2bdec1ac9b3ecb76782cec4025cb76eecafca848f4990cbfbc4c3",
+      "before": null
+    },
+    "docs/zh-CN/coding-tools.md": {
+      "after": "e156a077bdbdc8704461dba3da4cbb8a544077627ee63c2ef1ab54437525d3e4",
+      "before": null
+    },
+    "src/vrsi/cli/main.py": {
+      "after": "742baad0795642534849f8d3f14f038e51e58bd0b6cde82c86d25e7ec4cd439b",
+      "before": "400810bdf827e0bbb108d5a48c1c6e7b007ec0e7af5f0e7d5eee6e7a67ee095c"
+    },
+    "src/vrsi/cli/skill.py": {
+      "after": "e126abc7fc41e8040aa8a5c4572588550272f62816a7fdca3420c183f3a2649d",
+      "before": null
+    },
+    "src/vrsi/locale/de.json": {
+      "after": "a21926000d5c95ede2cdd22ddfb0c440d63c2c70017e4f7773f83dd37effa8b2",
+      "before": "3136e4815a0b8adae1732c6bf5c793094b2fa1c1f4388e0841c2b85d2bb3cf3d"
+    },
+    "src/vrsi/locale/es.json": {
+      "after": "5f6ad8d87bbc59876daaa53906943c3b1b818196a4bc997d988d9233f01f30c6",
+      "before": "4b281a9235a5e10b999eab79fbc28a1f51cbcc4b586859369333d1cea135918a"
+    },
+    "src/vrsi/locale/fr.json": {
+      "after": "982527deda268cc64b1a568dbb8cba496b7f818ba992f4e144d304c004968e6a",
+      "before": "04737a6b539fcbb78190269324784ecebdc9c31fcbcae4e7b83f93dc9500f30b"
+    },
+    "src/vrsi/locale/ja.json": {
+      "after": "d2505cc96222821368598c2650f82afb5b468995f6665684e012c34f00cd77c7",
+      "before": "3114df565aa51103e8892559dd9bec9a5905b6a057130f50e1edee10271c270b"
+    },
+    "src/vrsi/locale/ko.json": {
+      "after": "b82ebc61f9baa88ccc03b6d40cae0fc4d4ada37e34d11c625f56609a46de5269",
+      "before": "95dd60c45748f7fcc2f979fd36c9ee69167b18d42c86acbd90fb93ee938e7978"
+    },
+    "src/vrsi/locale/zh-CN.json": {
+      "after": "f861aab2ec7a9bc52635a0fe424e384fef6c4559d6516acef0e875882198741f",
+      "before": "c12d5ecca4621331e3eea9636ff506c576ba22ad9718a0e566bcb27e8105242d"
+    },
+    "src/vrsi/skill/__init__.py": {
+      "after": "ff60348063c1dcff4e0602f735e86b948379c6857a72238c5c9038b572414d13",
+      "before": null
+    },
+    "src/vrsi/skill/vrsi/SKILL.md": {
+      "after": "aaf89045b223cd63a02a5856dffcb0d4ab6bb558526981a68e26d22838120bb7",
+      "before": null
+    },
+    "src/vrsi/skill/vrsi/references/commands.md": {
+      "after": "97d09a40a4b340bbec9e2d1ed24e8ddf7d81cf31c7d361cd7bfeee6fdac87341",
+      "before": null
+    },
+    "src/vrsi/skill/vrsi/references/recording.md": {
+      "after": "8f845fc9f66084771cc3187ea54dae601fbc86a4a5b46dcaf5a1d0227ad836eb",
+      "before": null
+    },
+    "src/vrsi/skill/vrsi/references/training-and-tools.md": {
+      "after": "3e0473f03e392db2ee80c05310cd63dae83d265d6b717a6bed14d4af4b86cedd",
+      "before": null
+    },
+    "tests/skill/test_skill.py": {
+      "after": "671ba990c0b3016700670253bf987bb29fcd70a77abb88b79491c04c48ae2501",
+      "before": null
+    },
+    "tests/test_layout.py": {
+      "after": "222b09c35690d0b9bbb394968bfbeab03f857fc86e3beab504db8fb30c2b6987",
+      "before": "80a6921c09ed47a05796ed0a60115530fa59430431006c9de7b132029e701968"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261209-coding-tool-skill",
+  "kind": "change",
+  "reason": "Request of the project owner (2026-12-09 10:13 KST): provide a SKILL.md and plugins for Codex, Claude Code, WorkBuddy, opencode, VS Code, Trae, Antigravity and Gemini so that developers can conveniently use the Python library. One Agent Skill ships in the package; 'vrsi skill' copies it to each tool's directory or writes a local plugin. No network use, no new dependency, nothing published.",
+  "review": {
+    "date": "2026-12-09T13:14:02Z",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 13:13 UTC ('都批准', answering a post that named this record). Entered on the owner's word by Claude (thread: Try the vRSI skill on a real loop). Tests, lint, types and security scan passed at commit 494b60f, which contains this change; the record chain was confirmed with check.",
+    "record_sha256": "a8a5fb111e7cbcfc651e8795a2e4320ebaec9265b60152ffe3dd455888f3d139",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "A skill and plugins that let coding assistants use the vRSI library"
+}

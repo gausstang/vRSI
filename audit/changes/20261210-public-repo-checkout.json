@@ -1,0 +1,93 @@
+{
+  "author": "Claude (pre-release check)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "778 passed, 1 skipped in 59.56s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 75 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "537ffc5973b7e459fed1b56c8ff4b9163354a38588910c6b4b31944f9345a5cc",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "unchanged: Neither the workflows' checkout step nor the install-from-repository paragraph is on the card; no number or tested system changes."
+  },
+  "created": "2026-12-10T02:33:05Z",
+  "files": {
+    ".github/workflows/ci.yml": {
+      "after": "c373b31a6dd6e2082efe4fa7e3e4718c4906fd5930d5bc99b8c856572108874f",
+      "before": "a72ac0d8e0652d37d226a95fd4cf3eedf8d9112a8e03c90213203c9495094a34"
+    },
+    ".github/workflows/release.yml": {
+      "after": "12aba24ce5970bba0b8083edb3d3b789ab8a19ea1e4272294bfe2841c9774073",
+      "before": "fa60377d52287e96cd8b54761d5f27311b0f7f86f56341cf0c7819b48ff76679"
+    },
+    "CHANGELOG.md": {
+      "after": "9100ddb9dcc344423508233e6be432d0460a857a65142c540c18dc19ade8f830",
+      "before": "30d9c2c1f1aae38cb225608df9b88ee80e0c5a97a9056e9982820919cb04a4c8"
+    },
+    "docs/de/installation.md": {
+      "after": "a8ac4aae96975f20287c1aad893c1f7ae8b3f260d7e616b697322be2aeaca1b1",
+      "before": "08d6a40661216fbffc74c25baa0e8b992abce262c39e71f994905441ff8f7cbd"
+    },
+    "docs/es/installation.md": {
+      "after": "1768105f6bfa5f49e5e723210f6da9fae1cf29c3a512f794aac312bb66b82a5b",
+      "before": "f2a32b5269ca7ac7aa791e319b775842054c1c1c89f42411ff00d91d885e9108"
+    },
+    "docs/fr/installation.md": {
+      "after": "e03f0e1abd8b6c4d2526952c7316ce1752d039a65cf1b85531398298c329ce4c",
+      "before": "a754215451ea3acf4cb15de12bc561a7705b27d7dc81e4708bf2f84a97d38e13"
+    },
+    "docs/installation.md": {
+      "after": "0960a24e4522de7427519e827bd52674dd63e8a23ab35a8b139e18f3938e942f",
+      "before": "63c6d84d4a536caed58e65017299b99c9246ed4580c39ce72fce3062d93cbbea"
+    },
+    "docs/ja/installation.md": {
+      "after": "0be258b826b60e522668406421c63b4c37565a7ca87581fbe9e20f3b3d3e7891",
+      "before": "ea17d4198e9226c4d49b502566c9babba52ce4eadd34893ba56a5946012ebd77"
+    },
+    "docs/ko/installation.md": {
+      "after": "c9f5665d632fda3522ae8e065c0957d10ecce5a1fd248e20a12c60aa6a383a7e",
+      "before": "14de1560c5a3bd09b7164cc95fbf3d201e56eb883438a2f439730e716bce37de"
+    },
+    "docs/zh-CN/installation.md": {
+      "after": "712d959404c0c424d4f5a2e70100bb9b4e4c259f0e28a59484368ba53d54f719",
+      "before": "f90a76b9c20c74dcf9dc6c7a5e9d7ab5c8107caffab4e923abcebd0ba1cbd537"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/release.yml"
+  ],
+  "id": "20261210-public-repo-checkout",
+  "kind": "fix",
+  "reason": "Final check before publication, requested by the project owner (2026-12-10 11:28 KST) after creating the new public repository. The workflows could only check out a SHA-256 repository, so every job would fail in a repository with SHA-1 object IDs; the installation page still described a private repository.",
+  "review": {
+    "date": "2026-12-10T02:57:38Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 11:57 KST, in answer to the report that listed this record as waiting; registered by Claude on the owner's behalf.",
+    "record_sha256": "2a84b610ccf4cb627dab0e5e72df9ce32248bab0764cb7078baf916ced4eea99",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "Workflows check out SHA-1 and SHA-256 repositories; installation page says the repository is public"
+}

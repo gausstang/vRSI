@@ -1,0 +1,487 @@
+{
+  "author": "Claude (thread: 执行vRSI后端瘦身)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "672 passed, 3 skipped in 65.53s (0:01:05)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 69 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "61f053795454088999adafe0b1e8cf38b74706ae05b4ab9a158e5e1108dda320",
+  "created": "2026-12-08T14:09:47Z",
+  "files": {
+    ".github/PULL_REQUEST_TEMPLATE.md": {
+      "after": "d20b9932c3d5cd0920f4727da440aedfa6d42fb0011bff1d1864d6583fc56524",
+      "before": "335c91ab06a624c3b53a5c39f6a4b6cf3d35ef81ce30ad5949a011c0588c5897"
+    },
+    ".github/workflows/ci.yml": {
+      "after": "a72ac0d8e0652d37d226a95fd4cf3eedf8d9112a8e03c90213203c9495094a34",
+      "before": "8d732eb9ebe4abb042f7509f89f0a3d3da771308b20921d6364ab914c3ba9ea0"
+    },
+    ".github/workflows/release.yml": {
+      "after": "88c97c86c9d6974756f9c49e407bcfb612ae3f18b80122b8a82d625c2a19d33c",
+      "before": "76e2e711718b4dcf1ba94872d9c82bf960e340d92e4825739b1a429f826cf42a"
+    },
+    "CONTRIBUTING.md": {
+      "after": "02baaa778caa1a4e27fbd91947827fa2ea91bbfff7b8bb3636d649b8a6eb81b4",
+      "before": "34946ee8161b86a1233ccfdc9237b2cadecf2689388f3b90c06ce8c6a1e8c4fb"
+    },
+    "README.de.md": {
+      "after": "827a88f1db01fb0568596eb2e69845d2d07f51190ae8cb7830c7e8caed78a3ab",
+      "before": "ecd78b74b307727277d327edd301a7b83ae6f204f1163f0be04d9d048b9e180f"
+    },
+    "README.es.md": {
+      "after": "7983ce72ce7fc625ef3c4dff866d3d035f71e0eddf7d12760afe8607b40ac291",
+      "before": "e8330e9de8b2ddd656eefce21ef5e488c3ca67f8752322355b2115c5edd8ef13"
+    },
+    "README.fr.md": {
+      "after": "d8409d6db9f96dcdc0ff16d41d724ecd8d7049ddd00113afe7ed63a8ee99257c",
+      "before": "3db2f5430ee804411f1a8e61f74fb28988b8efaa42e070cdfa1b450184784c87"
+    },
+    "README.ja.md": {
+      "after": "de697cee6cc1cdb5d9cba7a5fcc30d6b0c103e11624f55df43868e43ab149f1c",
+      "before": "76b06226f7be591574a316fbbf394b0a592bdc641a9209509482f3ceb4767ba4"
+    },
+    "README.ko.md": {
+      "after": "33de5f653460f5c96c3ed92f5bb92ef4056d7e84aed9d5aa976ea20bd8e86c8b",
+      "before": "45bb763b9d920f726d4668ebcdd6d417cbea3c9e09a04f0a8d1f6d9999315b80"
+    },
+    "README.md": {
+      "after": "60a0c3b49339dbf92c8b63880ba15a02c998e21fc6d83b730f2dcfea3ea2ebb5",
+      "before": "c2fc7aef06f1265f92aa2b5eab37c3e0c861d481aa32326058670931cbd75d87"
+    },
+    "README.zh-CN.md": {
+      "after": "8710dec3f58e6246169d62dbf77d8fb6c1bf28e2c8e1147241cae748eb02fd12",
+      "before": "6dd0ece5c568a228f2d86852bcc0abe56412646c6f5fbc0c770ded1dac0d59cc"
+    },
+    "SECURITY.md": {
+      "after": "789ca655873e2a556e0e99b9ce25237513e14d6e3727563972b39ddd8c207436",
+      "before": "e4c74a3ea73d12e5c8442fc5340557fd0100c9f3c9a0e866bfbbb88c4d545d01"
+    },
+    "docs/center.md": {
+      "after": "e4c82ad4e9fe69ececaf059d8114537fea38d963138852ace29162953671f778",
+      "before": "b62cdd01d9c80d0f2accddc9e108517bb002c615d12ca8f8c4da30b25f9fc28f"
+    },
+    "docs/de/center.md": {
+      "after": "7864496a1b1a78d43c096761de54d3ef8712ec766596f7085528e18d1a49e130",
+      "before": "dfd5380f7294685f7138e41bbf8b16d23b9e3f0a27d5be27c634cbab7a451d5e"
+    },
+    "docs/de/engineering.md": {
+      "after": "85c2a8ac0cf2ae302dd74ab4cce87c6472ae6e5595198eadc1df09350772593e",
+      "before": "60a2661f4e64410958cba9b3f165f5e03830d8779159d8802cf4894b713776b3"
+    },
+    "docs/de/gdpr.md": {
+      "after": "77f51cb2c526139fa8ccfc6c6fec1bad9d5f072471c8e4b80f94a637cbb1e3a0",
+      "before": "4d3a8a48ec4f184c4d7139281a98b320ef40209dc34af50f018ef837b73ac279"
+    },
+    "docs/de/installation.md": {
+      "after": "9f756c12bf6a6d255233fc7ea3d8b86bee0241d72e26c3bc55f62a994b69c234",
+      "before": "cf9cb9746d8334130a006c69986682c0412c953758ed0784135a8e5e2ac0465b"
+    },
+    "docs/de/security.md": {
+      "after": "8941482b0ae913293bfe1c8cbbe425d57fb358be54e09ad3ee0c98961e5c5e90",
+      "before": "3310d1213edd7e0a0d55eb142179654b0ca33f2b1338cb9c528a37986b69ec56"
+    },
+    "docs/engineering.md": {
+      "after": "3843970d6414bb65d0f0c5309a68b94128d7a4765cc8f59235ede15a2a06bb39",
+      "before": "37e1031a6bc412cab80cf85302779a9a4ae25df2bff4629bb87ff8fe5a222431"
+    },
+    "docs/es/center.md": {
+      "after": "1d1d75c0e99b2aba5b91fdd78eb244756ebb00e5e04a90077fd00b46d41dd523",
+      "before": "a36641fa867001034ee045c44a84df0636dd974d1a5dc3126ca2fba84db7e60f"
+    },
+    "docs/es/engineering.md": {
+      "after": "d8a2f178e0d7806006396f7842594ae4ac04d06f2a406b1a3a092657af60eb3c",
+      "before": "945e0c7aae69aa96a07e981aca59be2fb22ceb56829a428bad08836c4edd3049"
+    },
+    "docs/es/gdpr.md": {
+      "after": "366d61abba30b1543527f993b1c314780a9ebdd12a77131713b5ca754610280d",
+      "before": "a6258229971c5c3a1dbc84bd57c28a161ff781720361056af28f2d14ede5fe54"
+    },
+    "docs/es/installation.md": {
+      "after": "7371b3806577f21762f5d9716a24826b84d3a02de16b1a93eecf57f9cb4c54e0",
+      "before": "16067d81ac5e036ce3fcdec32ab52a8c17fa71506c59e4039daaba444cf00055"
+    },
+    "docs/es/security.md": {
+      "after": "8802088b1124e3bf9b3a9cbadc533a889516bb5106e63663f4109db35950e1a3",
+      "before": "6e06918a4cd31efb755e7fbf4d57ad7e5258ad1fe3cd3375e4cc6f9d5ce4fdc2"
+    },
+    "docs/fr/center.md": {
+      "after": "1adf0c87863f00246a433727fb253aa9bce1656fb0b9df8c8066ed1378678411",
+      "before": "9372ae86ec18b64f8d5a987b72e4782d59920bf4ffdbf3238c8492524b227b3f"
+    },
+    "docs/fr/engineering.md": {
+      "after": "57dfde6a739bb7016259f7b4f6c11cbfd2815828b92c3ea73dd2c37b22c84fcb",
+      "before": "d73ea3a062cb9a5f50a29aa3179eff4b56d5d621ef0a380f8ec2cb7e58ad5e00"
+    },
+    "docs/fr/gdpr.md": {
+      "after": "c48b4946a120d0a86511bb93bc886ef3bb27519bc9777257765a29c2a100ad3b",
+      "before": "93b3190b8891ca6fe9a53746e8dfa95ddc98a67949cfc5d534aa1ac82cd2098d"
+    },
+    "docs/fr/installation.md": {
+      "after": "3f4e0206777c5b37c4cc6fd8b9efb16769b17ed1fa1e7861112d6e7008a1a321",
+      "before": "4030a40ba9bd291d7c96633ccc6679092ed9de1a75cd2b4130038fd603338190"
+    },
+    "docs/fr/security.md": {
+      "after": "ce471f9863b890818596009b3222a2e6f7864b7f0a87fbefe859f33cfbd68ac8",
+      "before": "8aed449f58fcde15e777e0157b56090b14a8e1200bd78cd99533eb80075e9b31"
+    },
+    "docs/gdpr.md": {
+      "after": "5080cae9e214389c919fafd1a23e78d7942910698efcc0d120e6267a89289773",
+      "before": "d53da9ab9c3f0fb135f38a614b3b828a422519b2bc7825a5d59d590ea23dbdfa"
+    },
+    "docs/installation.md": {
+      "after": "17208bd85f0d12c2892834f88d1ddac8088c82726ba300689c3670565b184df7",
+      "before": "de1780a92a73d77e6ca688fefec02aa3323cf786b449efe47ed3a9cab764da40"
+    },
+    "docs/ja/center.md": {
+      "after": "5f1d2064fa9fda82f05890f96d4e0a718ae0d9b2e8aec8c65958c2816beefc6f",
+      "before": "25b10fdbfb20fd717c68dba96c7d2f207085820150188fc21c96836140e30973"
+    },
+    "docs/ja/engineering.md": {
+      "after": "27c6fec906bdbc5f96acef516049fe5af602e4f47a514dcfa627631d4bd47fc9",
+      "before": "72cb17a0ba3040b57110d128e62f2c65a9117fc123ad868cf79c0e2068a76ac7"
+    },
+    "docs/ja/gdpr.md": {
+      "after": "b1459e267e7a0f5e62516accbf40c676227763ae4e87d239282ec855a214d2cb",
+      "before": "50456db604d772bc8d95ba71a4024347c13cb565688e1dc9cb33b5965ff44a99"
+    },
+    "docs/ja/installation.md": {
+      "after": "9fd08eaee7eca212811087a08c311b6c2d81f336789eba96d8c0c1b85fcedc53",
+      "before": "7409a06cc4a16cac0db06d4f5e874ccea036fcbfec953c344abad943f6c2f597"
+    },
+    "docs/ja/security.md": {
+      "after": "408b2263db1286c72aaa9408abb8891b720d3c6548ab6672471de218d359d192",
+      "before": "9b8f9dff431f3616aadb5ed41e1bdfe50fb0d088bc9ae8d4b2f41d5bb5bcb795"
+    },
+    "docs/ko/center.md": {
+      "after": "9156e35b4cbc39bfc484e0822b1ceb9f6bfb5dcde07796c7e3242e40c75d2ed1",
+      "before": "90754020e10e485f31fff1112572581b47646bf1a0a365275ddbaaeba66a51f9"
+    },
+    "docs/ko/engineering.md": {
+      "after": "01075f91cb09c2e099e9d7a3cf53aeec352e38df26bcd475c21f76f8946ba926",
+      "before": "bc7cd78e15faf728e9712fd0c7e32b7fbab5dfe019e94ee3b1e6fd66229d2286"
+    },
+    "docs/ko/gdpr.md": {
+      "after": "776bbd85e532aaa8bcd2307cef063bd349bdfaf1008c99b614cf3641f9a694cb",
+      "before": "a3c717e61304766365489e3501dbc156f8b11830a6f75db5a6402eec93295242"
+    },
+    "docs/ko/installation.md": {
+      "after": "df5935f7c47d33f0c694ac82648cf8436e9511c7ccee5ae17762e4a6bd7374ab",
+      "before": "bd89939a7b63f2235c43c6de619d625b1d89eff1dce980a0f4814e89b2a5590e"
+    },
+    "docs/ko/security.md": {
+      "after": "a1a6930110ad457f14362afac998e5ef21f53811438579d23e4d35f05077200a",
+      "before": "eb748590ed966e6f80f2627b698248466eff4e6f44e30efdc0499ea31bba1c55"
+    },
+    "docs/security.md": {
+      "after": "9f80ed1437439121f2f86baff092e27a33a28a98cee25e3e720e02677d856082",
+      "before": "e5475bfb7733d7d0a4a108b84cdf25460d6096e203df20febb4416f4a53ea9a2"
+    },
+    "docs/zh-CN/center.md": {
+      "after": "2fedab9593a43cb7d06933553a99b4067a2628460fbafdc25248db756ad0f676",
+      "before": "1ddd4f6a5dd908ac339e94e926fb5249ea263769b7406a84470353087d7e3c56"
+    },
+    "docs/zh-CN/engineering.md": {
+      "after": "f7fd120f0cc5a973ca77c2fc06a6c29aac557da3c06724522eebb5ddbd5dbec3",
+      "before": "98db7105f3c661d08775b03f9c000a74841b50abdb08aca6a289d971e5465be6"
+    },
+    "docs/zh-CN/gdpr.md": {
+      "after": "138641a0d3eb6dec347d47e44283bf6b103483abc77f44bf36b52f9e1187d22f",
+      "before": "894ce39fefce467565e8c419e88e20e4fd287fb9c022c9b6fd9f9985a572e6a6"
+    },
+    "docs/zh-CN/installation.md": {
+      "after": "174166c9305ba85b7fe593968078145d95f891779b4c3ecde6a36bca048d9a55",
+      "before": "da3e76bc3f2ea4f28b31756739d248d79b2dab6367d308a2b9f55c30761ff9f5"
+    },
+    "docs/zh-CN/security.md": {
+      "after": "14caf411c6ae6766ddda90649b6a42acdd39fd39b0d9353f2b03480cfadf7698",
+      "before": "0644e965423ead03ba8a611c04ba6e9e22b0c4e2438ebe92662548c313d7c43d"
+    },
+    "packages/vrsi-center/README.md": {
+      "after": "aec6b9b3f986b45b1f44344230c7496be934fd67bd9851ebd8d91f271c260f7a",
+      "before": null
+    },
+    "packages/vrsi-center/pyproject.toml": {
+      "after": "d4e811707b4e2ce418d782bfa3f83074c3ff1af171f43a21e6a032e45bfc3ea6",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/__init__.py": {
+      "after": "c9e9b0d953e3d61dcdc9fcbf9de1fed91c3e57af4f496b805b021124feb3b06e",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/__main__.py": {
+      "after": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/_version.py": {
+      "after": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/cli.py": {
+      "after": "81f0d51eaa7d35dce7f08b61ff04214c1e926307fa05dc6f272b6d6401414e67",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/link.py": {
+      "after": "91a77f5e1fac5d8c555e5f339bcf60d2256e165bca90d6e4931990d848031ac2",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/locale/de.json": {
+      "after": "49115a539ab227e1b0549c6af623b205f03a5556b4e84694522feac3d1d9e01a",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/locale/es.json": {
+      "after": "9a5bef81e038f4ad15e79aac429eb6648da54c0c943e5cf7eee63ba251793110",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/locale/fr.json": {
+      "after": "bc1a0c3cbf9b54b058d88b4341d5a85ed2db9eaefa7616c523a2da355ea70ca0",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/locale/ja.json": {
+      "after": "04224792d98025d8c110c78752f367262a1ceb38b1e4ddb78f399decd86b94fc",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/locale/ko.json": {
+      "after": "df3399a3be7c4465d055111a9375e04312231b301b31c09844344d4c52a60eda",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/locale/zh-CN.json": {
+      "after": "596cce3e3a35d9155f4218fdea69e4304e9ce6f0b854c54ee6aeca3d7a1f523f",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/py.typed": {
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/server.py": {
+      "after": "7cf301cdac80e65e4cccb7cb97eeaa5ddece1a2e5550cb59c5b7ad931e86d20d",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/static/center-i18n.js": {
+      "after": "362ebe69d39cf144a7eb12acb8c0a3ba21af0710f689e34373b167e555e721a5",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/static/center.js": {
+      "after": "a3bde002aaec49a40d667465acf1fb698aad6a0f85e76a7c117e7b992a4337c1",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/static/index.html": {
+      "after": "09501ba15c09279469cffdd1ab1416014603641c0365b5e869f3fa29044e4594",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/tables.py": {
+      "after": "bcb35c16be2acce7637b480c9c363f798f4038b3d835359377919bced24bb614",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/texts.py": {
+      "after": "cbf15f5f446096c6a0a868c92e767e65149a3d6342cd2b8b58b78930a8e9c134",
+      "before": null
+    },
+    "packages/vrsi-center/src/vrsi_center/uplink.py": {
+      "after": "9ab85287c750346c14eaf8e0dd331002327619fbbe7189cf91e6ffc019990625",
+      "before": null
+    },
+    "packages/vrsi-center/tests/__init__.py": {
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "before": null
+    },
+    "packages/vrsi-center/tests/conftest.py": {
+      "after": "b7d04f9f990c32d8466c2ff7066b4c90abd24402c8c804fcdad7217b4ac7b84f",
+      "before": null
+    },
+    "packages/vrsi-center/tests/test_center.py": {
+      "after": "b7e2f19c76f89fce7f51a4529f15826de0ce1fe99a6f75ba312ff4be0467722d",
+      "before": null
+    },
+    "packages/vrsi-center/tests/test_link.py": {
+      "after": "865b5e14c4ba8131203a83d3c00c132ee8888a09093919855772df3f6a5eb786",
+      "before": null
+    },
+    "packages/vrsi-center/tests/test_package.py": {
+      "after": "4c262c7860893d6cea76ade2d1f54db1821d29515323dd10c259ccb586309230",
+      "before": null
+    },
+    "pyproject.toml": {
+      "after": "d81c5eb96dd9955b3d4e021c99b657ee428da3a3a13a84c00ddc58464e27bb30",
+      "before": "7b390eb303d96e19fe3bd9759d150090f4e6ac97cf12984883fc581fef3de859"
+    },
+    "scripts/test-matrix.sh": {
+      "after": "26b21c8268f7542c22880cbda32cd9ee84d1bf1cf480574563256705ee166525",
+      "before": "0f8907f0a042c0bacc9f615e6d31e6ea826691e97248d81d0231bba28002dab1"
+    },
+    "src/vrsi/center/__init__.py": {
+      "after": null,
+      "before": "b5dae9f9b7d6d3d860740c3187ebe8e5dfce8443fe4a08a1eb65c56a157857f6"
+    },
+    "src/vrsi/center/server.py": {
+      "after": null,
+      "before": "4a3d012ff5c084d53a7c9fc4f86bc823c650d2cd53b00cc6aec34ab866842dd4"
+    },
+    "src/vrsi/center/static/center.js": {
+      "after": null,
+      "before": "644c4539f110545435ea160458936bdb5e98052c9cf1c7f31c2c8f6b620cbbf1"
+    },
+    "src/vrsi/center/static/index.html": {
+      "after": null,
+      "before": "d3c9e653bf3e83d38569f03b98209912acd606e57886b2ec56fde2f3dd0073fd"
+    },
+    "src/vrsi/center/tables.py": {
+      "after": null,
+      "before": "752cd68d830b298f08eb1ede4791d7234ce204d1b9abe1d6cdbedbd35991c95d"
+    },
+    "src/vrsi/cli/center.py": {
+      "after": null,
+      "before": "4dcbe9aae3ad4ed1c16c29e2459675c9b4cca19c5c63409a089548a1198d90e1"
+    },
+    "src/vrsi/cli/common.py": {
+      "after": "2fb2a59eee6bcb7d1f0b287fdebd792880d01aae72bded21f1c2cdd4c5b2f8ff",
+      "before": "9b38037a96797404a0079b239d45627852db388a01719ff891cc7ca3f6b5e458"
+    },
+    "src/vrsi/cli/main.py": {
+      "after": "f00c9c242215eca5a9237ea119236cd28900d4a345566dd2fde8e6474c32dbc8",
+      "before": "4d532aa5dc56f09d21b0814dd701de1b77f6a89d0c279111438288447d6c0d37"
+    },
+    "src/vrsi/core/gdpr.py": {
+      "after": "9c029c5a838a0da4eca8eef627b22d9ea71f910c824b86fae49fdcc0d0e0257e",
+      "before": "c52c07c256f6682b6d845a684b2ef7c2eb6301587a2bc28d4168b7c4cb75d74a"
+    },
+    "src/vrsi/dashboard/static/i18n.js": {
+      "after": "887b47c7d9842428fe8b6853c891cea6660d452506b871b2725baaa76f40391a",
+      "before": "a1cc9bb5a3be38023f4fcc8312cdf73c66d2d3a24af55c86ad4b00578c0658a4"
+    },
+    "src/vrsi/i18n.py": {
+      "after": "c25c2b9116865f8d4bbb5237bf59144336a3d6b1d1fcb69394171f002894348f",
+      "before": "561b26ab7dcfdf6285793de63020ea05b0b6d40cf2252d5f2636568d404478d2"
+    },
+    "src/vrsi/locale/de.json": {
+      "after": "3136e4815a0b8adae1732c6bf5c793094b2fa1c1f4388e0841c2b85d2bb3cf3d",
+      "before": "cac657d0ec09b968f07d87f73b49114437ea02ecc005e312f93911532d19d810"
+    },
+    "src/vrsi/locale/es.json": {
+      "after": "4b281a9235a5e10b999eab79fbc28a1f51cbcc4b586859369333d1cea135918a",
+      "before": "ce33f5c7b16e7acd3f3b37cfc581722449e28b026aaf9909be017ba005628793"
+    },
+    "src/vrsi/locale/fr.json": {
+      "after": "04737a6b539fcbb78190269324784ecebdc9c31fcbcae4e7b83f93dc9500f30b",
+      "before": "e8bc9715fe11efb2c33933bf6dc73e0d363c2637cc79c9964ff5483b2a6ad972"
+    },
+    "src/vrsi/locale/ja.json": {
+      "after": "3114df565aa51103e8892559dd9bec9a5905b6a057130f50e1edee10271c270b",
+      "before": "1379af93b0f01964f0ce9dfb46e608a885cb0d1368c9d5ba6c17b4bae9ce1577"
+    },
+    "src/vrsi/locale/ko.json": {
+      "after": "95dd60c45748f7fcc2f979fd36c9ee69167b18d42c86acbd90fb93ee938e7978",
+      "before": "a8cb58a202dcf3887bef4f7477d7ebafd3c5104c27f30556718309d7363d7e99"
+    },
+    "src/vrsi/locale/zh-CN.json": {
+      "after": "c12d5ecca4621331e3eea9636ff506c576ba22ad9718a0e566bcb27e8105242d",
+      "before": "46fe41da094cf15289f2ae01c54e70d7288b27f7e8e97ba1cabda24d41a4d19b"
+    },
+    "src/vrsi/metrics/uplink.py": {
+      "after": null,
+      "before": "9e6632ea45de9398ea099e2533072fc5d1f28ff122acfad05568f5b3dd022942"
+    },
+    "src/vrsi/security/http.py": {
+      "after": "e3bd5c779cd9f128f0a94ea059711c749f2a0bb7112849afddbb95655aebad3a",
+      "before": "705a6cc8dd1e365e34154cb82d5779b7ad3cfbb0aa77f728c763b56a16dc6400"
+    },
+    "src/vrsi/security/link.py": {
+      "after": null,
+      "before": "e0794fe022feca666b243c7e1532fd38fdd9d70048e59bb2e8bce5cf225d34d5"
+    },
+    "src/vrsi/security/zerotrust.py": {
+      "after": "ec2d9a7f05a917cfbd952aaa314681c42b49a8b616c9457b237aa260d108a7d5",
+      "before": "71b8c6535e135e4a14d02370043cb6b514a4eb89e3f62f22d9fd75158b4670d6"
+    },
+    "tests/center/test_center.py": {
+      "after": null,
+      "before": "6aced4c6b679889268c49998bcb2f21734ca600d16bbf363be28f4485cf5030a"
+    },
+    "tests/dashboard/test_overview.py": {
+      "after": "41cf0478d1c95981d1543bf82dffd8af9c5bd91e680f7333d934bbb54444727a",
+      "before": "76d6ba055be213ba56eb8dca821d2a6bfe3754b7d8542d8fe000b310e0be9b6c"
+    },
+    "tests/security/test_link.py": {
+      "after": null,
+      "before": "6120bf2392dc8777e771641c7e4b71e11621c718979995dfe0e663005aec6e8b"
+    },
+    "tests/test_layout.py": {
+      "after": "2a62f7c2bf8b346bf3ed1294300e7ffbc3724b49f9cfb15f64494d90999a8e09",
+      "before": "7c2d2c67730ece189101de7dcd58ddab34a4d47c85776ebbf63934a64a2a1666"
+    },
+    "tests/tools/test_verify_package.py": {
+      "after": "94ff1eef6e93981ae5dc87b65feea0e8714523dbb193c17ec823f7e8a39ad173",
+      "before": "e0ad74c22d38d5ec4ed5f07007b19bc71c3cd05edb76f9d1697ad5ec698c5236"
+    },
+    "tools/change_audit/change_audit.py": {
+      "after": "f712f0cca90ac369ab570b6bced71e5526e9a5e252826b391004bf6b0487d6a8",
+      "before": "cb7709a8466e7b92580b390d8f3ab64d69641694ad1b8577474a385064d2ef97"
+    },
+    "tools/verify/vrsi_verify.py": {
+      "after": "c89e17d8865ba3d8f781b962441b7b42fe4995761b3e10415ab65cef5b817b3e",
+      "before": "c47825052a3cf6cfaf3d0983a9d51e3c6d9a67807b6e08637e27527378050694"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/release.yml",
+    "packages/vrsi-center/src/vrsi_center/__init__.py",
+    "packages/vrsi-center/src/vrsi_center/__main__.py",
+    "packages/vrsi-center/src/vrsi_center/_version.py",
+    "packages/vrsi-center/src/vrsi_center/cli.py",
+    "packages/vrsi-center/src/vrsi_center/link.py",
+    "packages/vrsi-center/src/vrsi_center/locale/de.json",
+    "packages/vrsi-center/src/vrsi_center/locale/es.json",
+    "packages/vrsi-center/src/vrsi_center/locale/fr.json",
+    "packages/vrsi-center/src/vrsi_center/locale/ja.json",
+    "packages/vrsi-center/src/vrsi_center/locale/ko.json",
+    "packages/vrsi-center/src/vrsi_center/locale/zh-CN.json",
+    "packages/vrsi-center/src/vrsi_center/py.typed",
+    "packages/vrsi-center/src/vrsi_center/server.py",
+    "packages/vrsi-center/src/vrsi_center/static/center-i18n.js",
+    "packages/vrsi-center/src/vrsi_center/static/center.js",
+    "packages/vrsi-center/src/vrsi_center/static/index.html",
+    "packages/vrsi-center/src/vrsi_center/tables.py",
+    "packages/vrsi-center/src/vrsi_center/texts.py",
+    "packages/vrsi-center/src/vrsi_center/uplink.py",
+    "pyproject.toml",
+    "src/vrsi/core/gdpr.py",
+    "src/vrsi/security/http.py",
+    "src/vrsi/security/link.py",
+    "src/vrsi/security/zerotrust.py",
+    "tools/change_audit/change_audit.py",
+    "tools/verify/vrsi_verify.py"
+  ],
+  "id": "20261208-center-package",
+  "kind": "change",
+  "reason": "Decision of the project owner (2026-12-08 22:55 KST) on item 2 of the backend slimming plan: the centre node and the uplink are split into a package of their own, so that vrsi itself has no code that listens beyond its machine or connects to another one. Same behaviour; commands are now vrsi-center serve, uplink, cert.",
+  "review": {
+    "date": "2026-12-09T01:28:46Z",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by Claude (thread: 建立工程规范与软件包可信校验) after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
+    "record_sha256": "0b56d8ce1de81d0419c144e688ec808876abbb2dec4707fc2536d29f0439dc60",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "Centre node, uplink and encrypted link become the separate package vrsi-center"
+}

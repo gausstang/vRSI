@@ -1,0 +1,104 @@
+name: Release
+
+# Manual only. Builds artifacts; publishing requires publish=true AND approval of the
+# protected `pypi` / `npm` environments by a maintainer. Nothing is published on push or tag.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Tag to release, e.g. v0.1.0a1"
+        required: true
+      publish:
+        description: "Publish to PyPI and npm (irreversible)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Plain git, not actions/checkout: `git clone` takes the object format (SHA-1 or SHA-256) from the
+      # repository, and actions/checkout cannot fetch a SHA-256 one.
+      - name: Checkout
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+          REF: refs/tags/${{ inputs.ref }}
+        run: |
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" clone -q --depth=1 --no-checkout "https://github.com/${{ github.repository }}.git" .
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch -q --depth=1 origin "$REF"
+          git checkout -q FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Versions match the tag
+        run: |
+          PY=$(python -c "import re;print(re.search(r'\"(.+)\"', open('src/vrsi/_version.py').read()).group(1))")
+          JS=$(node -p "require('./npm/package.json').version")
+          CENTER=$(python -c "import re;print(re.search(r'\"(.+)\"', open('packages/vrsi-center/src/vrsi_center/_version.py').read()).group(1))")
+          # npm wants semantic versioning: Python's 0.1.0a1 is 0.1.0-alpha.1 there (b -> beta, rc -> rc)
+          WANT=$(python -c "import re,sys;m=re.fullmatch(r'(\d+\.\d+\.\d+)(?:(a|b|rc)(\d+))?',sys.argv[1]);print(m.group(1)+('-%s.%s'%({'a':'alpha','b':'beta','rc':'rc'}[m.group(2)],m.group(3)) if m.group(2) else ''))" "$PY")
+          test "v$PY" = "${{ inputs.ref }}" && test "$WANT" = "$JS" && test "$PY" = "$CENTER"
+      - name: Every change in this release is recorded and reviewed
+        run: python tools/change_audit/change_audit.py check --release
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m build --outdir dist packages/vrsi-center
+      - run: python -m twine check dist/*
+      - run: npm pack --pack-destination ../dist
+        working-directory: npm
+      - name: SBOM and checksums
+        run: |
+          python -m pip install cyclonedx-bom
+          python -m pip install dist/*.whl  # vrsi and vrsi-center
+          cyclonedx-py environment -o dist/sbom.cdx.json
+          # The manifest is what customers check packages against (docs/verify-package.md). It is signed
+          # afterwards on the maintainer's own machine: the release key is never given to this workflow.
+          python tools/release/make_release.py manifest dist
+          (cd dist && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  pypi:
+    needs: build
+    if: ${{ inputs.publish }}
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - run: rm -f dist/*.tgz dist/*.json dist/SHA256SUMS
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  npm:
+    needs: build
+    if: ${{ inputs.publish }}
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm publish dist/vrsi-*.tgz --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

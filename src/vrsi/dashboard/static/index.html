@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<title>vRSI</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="viz-root">
+  <header>
+    <h1>vRSI <span class="sub" data-i18n="sub">Visible and Verifiable RSI</span></h1>
+    <div class="head-right"><label class="lang" id="interp-wrap"><input type="checkbox" id="interp"> <span data-i18n="interp_toggle">Show vRSI's interpretation</span></label>
+    <label class="lang"><span data-i18n="language">Language</span> <select id="lang"></select></label>
+    <a class="btn" id="metrics-csv" href="/api/v1/metrics.csv" hidden data-i18n="metrics_csv">Export metrics (CSV)</a>
+    <div id="chain" class="badge" role="status"></div></div>
+  </header>
+  <p class="banner" id="default-login" hidden data-i18n="acct_default_warn">This dashboard still uses the default login (user name admin, password admin). Anyone who can reach this page can log in. Change it under Account at the bottom of the page.</p>
+  <section id="overview" hidden>
+    <h2 class="sec" data-i18n="all_runs">All runs</h2>
+    <section id="ov-tiles" class="tiles" data-i18n-aria="all_runs" aria-label="All runs"></section>
+    <section class="card">
+      <h2 data-i18n="h_verdicts">Decisions by verdict</h2>
+      <p class="hint" id="ov-verdict-hint"></p>
+      <div id="ov-verdicts" class="chart"></div>
+    </section>
+    <section class="card interp-only" hidden>
+      <h2><span data-i18n="h_accepts">Accepted changes by evidence level</span> <span class="tag-interp" data-i18n="interp_tag">vRSI's interpretation</span></h2>
+      <p class="hint" data-i18n="interp_note">Evidence levels E0–E4 are derived by vRSI from the recorded facts with fixed rules. They are not part of the recorded data.</p>
+      <p class="hint" id="ov-hint"></p>
+      <div id="ov-accepts" class="chart"></div>
+    </section>
+    <section class="card">
+      <h2 id="ov-groups-title">Groups</h2>
+      <div id="ov-groups" class="table-wrap"></div>
+      <details>
+        <summary data-i18n="every_run">Every run</summary>
+        <div id="ov-runs" class="table-wrap"></div>
+      </details>
+    </section>
+  </section>
+  <div id="detail">
+  <h2 class="sec" data-i18n="one_run">One run</h2>
+  <nav class="filters" aria-label="Filters">
+    <label><span data-i18n="f_run">Run</span> <select id="run"></select></label>
+    <label><span data-i18n="f_split">Split</span> <select id="split"></select></label>
+    <label><span data-i18n="f_metric">Metric</span> <select id="metric"></select></label>
+    <button id="theme" type="button" data-i18n="theme" data-i18n-aria="theme_aria" aria-label="Toggle dark mode">Theme</button>
+  </nav>
+  <section id="tiles" class="tiles" aria-label="Summary"></section>
+  <p class="hint" data-i18n="tip_click">Underlined numbers can be clicked: a panel shows the log lines they were computed from.</p>
+  <section class="card" id="tpl-card" hidden>
+    <h2 data-i18n="h_tpl">State machine of the run</h2>
+    <p class="hint" id="tpl-line"></p>
+    <div id="sm-replay" class="sm-replay" hidden>
+      <button id="sm-prev" type="button" data-i18n-aria="sm_prev" aria-label="One record back">&#9664;</button>
+      <input id="sm-pos" type="range" min="0" max="0" step="1" data-i18n-aria="sm_pos" aria-label="Position in the records of the run">
+      <button id="sm-next" type="button" data-i18n-aria="sm_next" aria-label="One record forward">&#9654;</button>
+      <button id="sm-live" type="button" data-i18n="sm_live">Follow the log</button>
+      <span id="sm-at"></span>
+    </div>
+    <div id="tpl" class="chart"></div>
+    <div class="legend"><span><i class="flow-key"></i><span data-i18n="sm_k_state">state with records</span></span><span><i class="flow-key none"></i><span data-i18n="flow_k_none">not recorded</span></span><span><i class="flow-key latest"></i><span data-i18n="sm_k_now">state of the latest record</span></span><span><i class="sm-key seen"></i><span data-i18n="sm_k_seen">move that happened, with its count</span></span><span class="sm-key-tpl"><i class="sm-key none"></i><span data-i18n="sm_k_never">in the template, never happened</span></span><span class="sm-key-tpl"><i class="sm-key extra"></i><span data-i18n="sm_k_extra">happened, not in the template</span></span></div>
+    <p class="hint" id="sm-facts"></p>
+    <div id="sm-rules-head" hidden>
+      <h3 data-i18n="sm_rules_h">Rules of the template's author</h3>
+      <p class="hint" data-i18n="sm_rules_hint">These rules are written in the [alerts] section of the template by whoever made it. They are not vRSI's judgment and vRSI has none of its own. A rule that holds is shown in the level its author chose; it does not stop, gate or change the loop.</p>
+      <div class="legend"><span><i class="sm-dot lv-info"></i><span data-i18n="sm_lv_info">info</span></span><span><i class="sm-dot lv-warn"></i><span data-i18n="sm_lv_warn">warning</span></span><span><i class="sm-dot lv-alarm"></i><span data-i18n="sm_lv_alarm">alarm</span></span></div>
+    </div>
+    <ul id="sm-rules" class="sm-rules"></ul>
+    <p class="hint" data-i18n="sm_hint">A box is a state; the run is in the state of its latest record. An arrow from A to B counts how often a record in B came directly after a record in A in the log of this run. It says what the log holds, not that A caused B, and vRSI does not call a move right or wrong. Click a box or an arrow for its latest log lines.</p>
+    <p class="hint" id="tpl-hint"></p>
+    <p class="hint" id="tpl-icons"></p>
+  </section>
+  <section class="card" id="flow-card" hidden>
+    <h2 data-i18n="h_flow">Process diagram of the loop</h2>
+    <p class="hint" data-i18n="flow_hint">Drawn from the records of this run only, so its shape follows the loop: a stage gets a box when the run has records of it or declares it. A dashed box has no record in the log: vRSI cannot tell whether the loop skipped that stage or did not report it. The numbers on an arrow are recorded links out of the total. Click a box for its latest records.</p>
+    <div id="flow" class="chart"></div>
+    <div class="legend"><span><i class="flow-key"></i><span data-i18n="flow_k_rec">recorded</span></span><span><i class="flow-key none"></i><span data-i18n="flow_k_none">not recorded</span></span><span id="flow-key-unseen" hidden><i class="flow-key unseen"></i><span data-i18n="flow_k_unseen">outside what the adapter reports</span></span><span><i class="flow-key latest"></i><span data-i18n="flow_k_latest">wrote the most recent record</span></span></div>
+    <p class="hint" id="flow-adapters"></p>
+    <p class="hint" id="flow-unseen"></p>
+    <p class="hint" id="flow-absent"></p>
+    <p class="hint" id="flow-unplaced"></p>
+    <p class="hint" id="flow-live" data-i18n="flow_live">The diagram follows the log: it is read again when new records arrive.</p>
+    <p class="hint" id="flow-stale" hidden><span id="flow-stale-text"></span> <button id="flow-reload" type="button" data-i18n="flow_reload">Refresh the rest of the page</button></p>
+  </section>
+  <section class="card" id="cmp-card" hidden>
+    <h2 data-i18n="h_cmp">First artifact and latest accepted artifact, split by split</h2>
+    <p class="hint" id="cmp-hint"></p>
+    <div id="cmp" class="table-wrap"></div>
+  </section>
+  <section class="card">
+    <h2 id="score-title">Score by candidate</h2>
+    <p class="hint" data-i18n="hint_score">Latest evaluation of each candidate in arrival order. Whiskers: 95% Wilson interval (binary metrics). Filled dots: accepted.</p>
+    <div id="score" class="chart"></div>
+  </section>
+  <section class="card interp-only" hidden>
+    <h2><span data-i18n="h_run_evidence">Evidence behind the decisions of this run</span> <span class="tag-interp" data-i18n="interp_tag">vRSI's interpretation</span></h2>
+    <p class="hint" data-i18n="interp_note">Evidence levels E0–E4 are derived by vRSI from the recorded facts with fixed rules. They are not part of the recorded data.</p>
+    <p class="hint" data-i18n="hint_run_evidence">Decisions of the selected run by verdict and recorded evidence level.</p>
+    <div id="run-evidence" class="chart"></div>
+  </section>
+  <section class="card" id="items-card" hidden>
+    <h2 data-i18n="h_items">The same item across evaluations</h2>
+    <p class="hint" data-i18n="items_hint">One row per item, one column per recorded evaluation of the chosen split and metric, oldest on the left. Each cell is the result that evaluation recorded for the item; a column number opens the log line it was read from. The groups name the first and the last recorded result of an item, nothing more. A column marked ↻ is recorded as a later attempt at the same items; a cell with a bar on top is an item that was shown something (a hint, an error message, ...) before that attempt. Where the writer records no attempts, a repeated evaluation of the same candidate is only marked as such.</p>
+    <div id="items-paths" class="it-paths"></div>
+    <div id="items" class="table-wrap"></div>
+    <p class="hint" id="items-note"></p>
+  </section>
+  <section class="card">
+    <h2 data-i18n="h_lineage">Lineage and decisions by step</h2>
+    <p id="lineage-hint" class="hint"></p>
+    <div id="lineage" class="chart"></div>
+  </section>
+  <section class="card">
+    <h2 data-i18n="h_decisions">Decisions and the recorded facts behind them</h2>
+    <p class="hint" id="decisions-hint"></p>
+    <div id="decisions" class="table-wrap"></div>
+  </section>
+  <section class="card" id="train-card" hidden>
+    <h2 data-i18n="h_training">Training recorded in this run</h2>
+    <p class="hint" data-i18n="train_hint">One row per training, as the trainer reported it. Loss is the first and the last value logged. Quantisation together with a LoRA adapter is what is commonly called QLoRA.</p>
+    <div id="training" class="table-wrap"></div>
+  </section>
+  <section class="card" id="tools-card" hidden>
+    <h2 data-i18n="h_tools">Tool calls recorded in this run</h2>
+    <p class="hint" id="tools-hint"></p>
+    <div id="tools" class="table-wrap"></div>
+  </section>
+  <section class="card">
+    <h2 data-i18n="h_reads">Reuse queries</h2>
+    <div id="reads" class="table-wrap"></div>
+  </section>
+  <section class="card" id="prov-card">
+    <h2 data-i18n="h_prov">Where the data comes from</h2>
+    <p class="hint" data-i18n="prov_hint">Every record says how it was captured. Observed: taken live from the loop. Inferred: reconstructed by the adapter. Imported: loaded from logs after the run. vRSI records what the loop or its adapter reports; it cannot check that the loop itself evaluated honestly.</p>
+    <div id="prov-bars" class="chart"></div>
+    <div id="prov-fields" class="hint"></div>
+    <h2 class="sub2" data-i18n="h_missing">Not recorded in this run</h2>
+    <p class="hint" data-i18n="missing_hint">Shown as "–" in the tables. vRSI never fills in a value that was not recorded.</p>
+    <ul id="prov-missing" class="gaps"></ul>
+  </section>
+  <section class="card" id="env-card">
+    <h2 data-i18n="h_env">Where this run was recorded</h2>
+    <p class="hint" id="env-hint"></p>
+    <div id="env" class="table-wrap"></div>
+  </section>
+  </div>
+  <footer><span data-i18n="footer">Local, read-only view. No data leaves this machine.</span> <span id="snap"></span></footer>
+  <div id="tip" class="tip" hidden></div>
+  <aside id="src-panel" class="panel" hidden aria-labelledby="src-title">
+    <div class="panel-head"><h2 id="src-title" data-i18n="tr_title">Where this number comes from</h2>
+    <button id="src-close" type="button" data-i18n="tr_close">Close</button></div>
+    <div id="src-what" class="what"></div>
+    <div id="src-body"></div>
+  </aside>
+  <section class="card account" id="account-card" hidden>
+    <h2 data-i18n="acct_h">Account</h2>
+    <p class="hint" id="acct-user"></p>
+    <p class="banner" id="acct-result" hidden></p>
+    <form method="post" action="/account">
+      <label><span data-i18n="acct_current">Current password</span> <input name="password" type="password" autocomplete="current-password" required></label>
+      <label><span data-i18n="acct_new_user">New user name</span> <input name="new_user" id="acct-new-user" autocomplete="username" required></label>
+      <label><span data-i18n="acct_new_password">New password (at least 8 characters)</span> <input name="new_password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button type="submit" data-i18n="acct_save">Change user name and password</button>
+    </form>
+    <form method="post" action="/logout"><input type="hidden" name="logout" value="1"><button type="submit" data-i18n="acct_logout">Log out</button></form>
+  </section>
+</div>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

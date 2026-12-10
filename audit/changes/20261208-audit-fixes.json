@@ -1,0 +1,263 @@
+{
+  "author": "Claude (thread: 设计RSI监控中心与模板体系)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "584 passed, 3 skipped in 67.27s (0:01:07)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy src",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 61 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file src/vrsi/cli/center.py:85"
+    }
+  ],
+  "commit": "46a48df746a1ef549e19c425479e946993545eca034551ee4a0f9d10f80d6759",
+  "created": "2026-12-08T12:12:09Z",
+  "files": {
+    ".github/workflows/ci.yml": {
+      "after": "8f369c6fb624e954ec9221f7164efe63454efb1f64dc203be0e1730a2dada3ab",
+      "before": "12903ede3c304801c4c43ed8d76076396e613879bda3319dc7d3fefffbf85c53"
+    },
+    "CHANGELOG.md": {
+      "after": "ab6e7a26f598e2bc2c16d2689fc504f915dfdac53d88f2db6c25f1ae185bd2e4",
+      "before": "b8503932d3948afe635c35c2fc44b61d43cc103be525185ec66f72708ca62775"
+    },
+    "docs/center.md": {
+      "after": "b62cdd01d9c80d0f2accddc9e108517bb002c615d12ca8f8c4da30b25f9fc28f",
+      "before": "616a5d8a3f34a298be739679c9b03e630b01a755cc6cd4288f7e07e9c63e33f0"
+    },
+    "docs/de/center.md": {
+      "after": "dfd5380f7294685f7138e41bbf8b16d23b9e3f0a27d5be27c634cbab7a451d5e",
+      "before": "f64702e9a623f6b46337d0e13f46cbbb39817d33f0dab4403a26d73ec883ae75"
+    },
+    "docs/es/center.md": {
+      "after": "a36641fa867001034ee045c44a84df0636dd974d1a5dc3126ca2fba84db7e60f",
+      "before": "c55a6131e2f477d0fb5cc6947dfc6c1f14c17be0ca8bea0ca1313eb87022c941"
+    },
+    "docs/fr/center.md": {
+      "after": "9372ae86ec18b64f8d5a987b72e4782d59920bf4ffdbf3238c8492524b227b3f",
+      "before": "14f3e660b520ca7ace2a7e9f1a10b47cfc680701baadfc4d7cb057f2f08a0c0b"
+    },
+    "docs/ja/center.md": {
+      "after": "25b10fdbfb20fd717c68dba96c7d2f207085820150188fc21c96836140e30973",
+      "before": "51467bab9cbfeb46b4596b6baecd7a26468d93e5f9d90bcb3e9f0eae4100d241"
+    },
+    "docs/ko/center.md": {
+      "after": "90754020e10e485f31fff1112572581b47646bf1a0a365275ddbaaeba66a51f9",
+      "before": "485bc7602b4135f821781c56f2fc9df364d3308705f60a0c666b7ac353403b71"
+    },
+    "docs/zh-CN/center.md": {
+      "after": "1ddd4f6a5dd908ac339e94e926fb5249ea263769b7406a84470353087d7e3c56",
+      "before": "604633678a3c4b5c9470ca63b63850fa6ce734b6839ecc1f82ed183118178da8"
+    },
+    "examples/live_llm/run_llm_test.py": {
+      "after": "8ae5713ff07308dda4068f5cdeb698c8f95629af3e46a218e541be3282aea1a5",
+      "before": "72813d4a576439b818e0c336b718342f85e11971bee4fe018ef104c4af96423b"
+    },
+    "examples/live_selftrain/run_live_test.py": {
+      "after": "b51328834abf13c52b98fed3c1f405c9536b89ac11c3cc5c2084e48d0f92735d",
+      "before": "305751e7e3ccf75b40debdd114801d682f82a003a0ce40efb3fcc4e039fa816a"
+    },
+    "examples/live_selftrain/selftrain_loop.py": {
+      "after": "8feae0b58407b32b98a7541598c4a892e7dddea4ad2bb5f710f74ea4e1f5e99e",
+      "before": "745ca4ebbd1314f3b249d6e6f839391647e618064ae44970b915b59b1221ce27"
+    },
+    "pyproject.toml": {
+      "after": "df76030434c623a19e2416eb97c9532b0e19b529367377a35daa1bf7d5d21a6e",
+      "before": "4200a992de4b8583f0ec1dcf7c198e5c8512ccac14fa60a64cc8bee8754d1b03"
+    },
+    "src/vrsi/adapters/hf.py": {
+      "after": "02d52f58cc6991545a1cd4f619eb436a8086550f5788ef8fa1a4f2910ed150f2",
+      "before": "bebe51a25d41483913eb00921d5b4962aea0f93f4ee23937dfe0c7e83ceb870f"
+    },
+    "src/vrsi/adapters/peft.py": {
+      "after": "65a0c5482d83210cf227378ce023a92fc4b7cfdf09ce5aee23bddf4e2396eba2",
+      "before": "d8606830875e231ab3edd0113b87304df02e75f3188397d79ba761c574f74975"
+    },
+    "src/vrsi/center/server.py": {
+      "after": "4a3d012ff5c084d53a7c9fc4f86bc823c650d2cd53b00cc6aec34ab866842dd4",
+      "before": "2b2399dbbccb7bad785e86d8aa9c8b6290aa39c7c1d845a9dfd350aca7b51201"
+    },
+    "src/vrsi/center/tables.py": {
+      "after": "752cd68d830b298f08eb1ede4791d7234ce204d1b9abe1d6cdbedbd35991c95d",
+      "before": "75202262a6846432d1d0275c6e1bd3133be68d58d8cc5e71c6e599ca63c1a789"
+    },
+    "src/vrsi/cli/center.py": {
+      "after": "09460eec2626f67d5d6fc489d90b3e86284c27bb2f2bec83b31d1ac5ef67dd37",
+      "before": "41d31cf811ee610e9008b39b12b3c8e7246a5e5ace3134652f6bf0b441943e5e"
+    },
+    "src/vrsi/cli/main.py": {
+      "after": "f523c3a079865ca5c2c8f8c97f41753e5b94193644831090e3d7abd94cf4aa65",
+      "before": "517fe7c07edee5c2a99b0b66d63401b8d396e9e596e053fc09311c96d6f635bb"
+    },
+    "src/vrsi/core/canonical.py": {
+      "after": "566339a5c3b9359cfbb63c24b67b232efe46bb61caba27f951899fa32367fb77",
+      "before": "e0eba0da17b68c12c9a5136845a1dc476984308357cfa9bcb1726edcb96d3597"
+    },
+    "src/vrsi/core/context.py": {
+      "after": "d66094ba48974e883154ca4fbecebc02e1be4e82555d3e5d61a2b1247cbc6c05",
+      "before": "09d69ba7c15901fef087c6cdc349db6f91dac1897dca29b56a37ac37b9ad3114"
+    },
+    "src/vrsi/core/gdpr.py": {
+      "after": "c52c07c256f6682b6d845a684b2ef7c2eb6301587a2bc28d4168b7c4cb75d74a",
+      "before": "8909d8ab44e031dcfd3c1a296721db4c99f95620127620a77b77909b305a7977"
+    },
+    "src/vrsi/core/recorder.py": {
+      "after": "e4555887cd2fb00aec492c6a17502cd520a3ae31d13ce05ed64e6d8e05442f1f",
+      "before": "41225d42830f10c61842f3214a12f22bbfaeac399eaba3db2553211723d498c6"
+    },
+    "src/vrsi/core/reuse.py": {
+      "after": "3baa38e675b5c4e2bcb89088c50aeaeacb58be2d080e7db2e63c0eac51ce6be6",
+      "before": "57001487668fa8f88d1261ef8a3f0d4d400475841320bed3687c37637b1d67fe"
+    },
+    "src/vrsi/core/store.py": {
+      "after": "e65fe3ccec23e125b94e694c37d5555efaf93b7de680ae3b8b961570d01c0ba9",
+      "before": "c9708e6ab82928e6111c1d549c4b6ef99231f8f9ba98e50ef975aa5716c39ebd"
+    },
+    "src/vrsi/core/trace.py": {
+      "after": "f0d9c517b9a4c9d844d7f93c9e9e70ff48ed6a3a2e2852ff99cfd2b6703428f7",
+      "before": "646d5ad86c316701442b49977ba9f445e7f3fe110116194af86276ae5804b7ac"
+    },
+    "src/vrsi/core/view.py": {
+      "after": "132357cf23f91bb5215a9991985d98b2b15c4e58bcc475fd0b60e1b5031773b1",
+      "before": "6394c2251f351b4ed2764e2cae04c6b8173ee054eae89115cfc94e817489a1ba"
+    },
+    "src/vrsi/dashboard/flow.py": {
+      "after": "e8625aaa3a37a3cd59a9be519862aafe361eaf42b09f86a3bec625986d13b2c9",
+      "before": "73305520cf0963127f5718e6e86caa9e436095760aa8265da57526f8aeb74c74"
+    },
+    "src/vrsi/dashboard/server.py": {
+      "after": "14bf494b7dfd976aa5d23a67e8e380e908d34cfa18e7091fbf86bb2d6149bca2",
+      "before": "c4e81ef0e7a3ad7848a14130537aa51d5839737445d7e273aac2cea108f01cb7"
+    },
+    "src/vrsi/hooks/claude_code.py": {
+      "after": "6a712a328159cb23b6f956e9c6f1115f1abc7c85aac4f0e1b2e875e320fb906f",
+      "before": "8ef9df3e852e3ba5fbea48a94be4424bdfc02193f0f9641b5150d777f78f5d2b"
+    },
+    "src/vrsi/locale/de.json": {
+      "after": "34be3539066f52a8b2bf374c6297b4672b089630030fcc510bb5dc7a7aa44917",
+      "before": "43d569e033c64d8a7c1123ff46fc9cdec8b0227b2e35c8134a30bedfa2596f80"
+    },
+    "src/vrsi/locale/es.json": {
+      "after": "db1930ce6b6ee0f338db3fe6757e74aefa8c925755eb3bbce960cba2dd90f09b",
+      "before": "c9ec67eeeac3c75c22e6903a79b15bb2bb6fca0706a23df5d298568166c404f7"
+    },
+    "src/vrsi/locale/fr.json": {
+      "after": "e05620e7eb8ec30198730dba2300034d972aebef3b0e323f679e2b56b9372273",
+      "before": "67096a2e2b366c78357bb916452ccbaaa188f4952e1233d9ae78d62d5d4d84ec"
+    },
+    "src/vrsi/locale/ja.json": {
+      "after": "b629d70f2d360b6d77e0bb998be61cdc586dec3f4c307a6f92ebdf688e645ac7",
+      "before": "1cbe38a36a0cfd81f550378cfde4be80021c739ad73db60be7bccf31a2ba1669"
+    },
+    "src/vrsi/locale/ko.json": {
+      "after": "5b685bc523dc73128e50b7394f1ff7e884778819d48c73e94462566f77879e3a",
+      "before": "3308dcfdf53859e8f12edaa3789b87a1a1aad41ad3308b9e32c77123257afca3"
+    },
+    "src/vrsi/locale/zh-CN.json": {
+      "after": "1f29c614ffa2172ec3b6e81795ba9f6f9fd941929a6bfbee5e82be83828f243d",
+      "before": "54bab7550ede606c75507d0b8d668cf6bc94ca5e1a6097bc960d2ae7afef2f2b"
+    },
+    "src/vrsi/metrics/__init__.py": {
+      "after": "e41f3e737bdc312c99c14ece4c4d2dd1943c6772803667cd5df1d99a6d51faef",
+      "before": "b6f237a62c3e5d414e6b397911f3d053bd6f19bc3210902b63422b3b8ef444da"
+    },
+    "src/vrsi/metrics/uplink.py": {
+      "after": "9e6632ea45de9398ea099e2533072fc5d1f28ff122acfad05568f5b3dd022942",
+      "before": "aed03dc313501c856d8dd1bf08ccaeac51481b63235e377866f938bb52fd2fb4"
+    },
+    "src/vrsi/sdk/__init__.py": {
+      "after": "1c1f4cec8da88bc4d24755832bc5114b99d44500a58b6b56da41da4de3747271",
+      "before": "3ab8d577775a5179f75c574e1378e22bb74efa9940a492d53a123fcf8de95899"
+    },
+    "src/vrsi/sdk/testing.py": {
+      "after": "b79ff0332e93f247c485944b53b5ae2f6435f7e34bd7f492f95d23fe72448a51",
+      "before": "4a540b18e30fccb7c0b55da396bf7a1293097f7f44900c97976868546787ed73"
+    },
+    "src/vrsi/security/accounts.py": {
+      "after": "b8bf9dbf69114095a0ea5a487c0782a01803f48a2afe1a315b45d89da6b98952",
+      "before": "c65370467d6061c125de6d8de9dd1fe075374874f01eab3b11a037f4369e41b2"
+    },
+    "src/vrsi/security/crypto.py": {
+      "after": "cabd9e19f2d5bf4c706178a7cbf10cec3128b62a5c3fff3203ab5d9f7a904c67",
+      "before": "a492fc26a651ef1d9fdfd892ce1c59884c9af91803408f0d612769007c37c519"
+    },
+    "src/vrsi/security/http.py": {
+      "after": "705a6cc8dd1e365e34154cb82d5779b7ad3cfbb0aa77f728c763b56a16dc6400",
+      "before": "0d372ce6873044505bb3e76c9deb40bf081ae98aee264f8fa832e0fb1772603c"
+    },
+    "src/vrsi/security/zerotrust.py": {
+      "after": "71b8c6535e135e4a14d02370043cb6b514a4eb89e3f62f22d9fd75158b4670d6",
+      "before": "0cdb032e6d0d1e696e465efcb72a612bc8ffbaefe95d2d31b9251b2ca9363df5"
+    },
+    "tests/center/test_center.py": {
+      "after": "6aced4c6b679889268c49998bcb2f21734ca600d16bbf363be28f4485cf5030a",
+      "before": "d0c923531f937a75351e411291af84fd340ad310337c8841a5eea5e2eef8d8c8"
+    },
+    "tests/core/test_robustness.py": {
+      "after": "d4f6630e6bd52698f8ccb3e3407f8af79351746a10000687350355d962208d1c",
+      "before": "f163d786c635e7ba86b776302f6f1d8a9c477c68dda51d45ca3921d52a082953"
+    },
+    "tests/dashboard/test_gdpr_dashboard_cli.py": {
+      "after": "49d9c62dac6305307f5b903e2e8e5e33385d1191a6d0432623bf14684a9046b3",
+      "before": "c4562af6e6ea55ca00172bbd7408a97d26493415a884ddb0b2ba14c1bd8d2881"
+    },
+    "tests/exporters/test_export.py": {
+      "after": "431f65fdd4ebccfaacc4f4c97abb980494900788656813ee95f98c0fc1838eba",
+      "before": "9c0031b1a143b1388d2d8abc985f4ecc1fc1000f0d3339ee4e5388bff4382c42"
+    },
+    "tests/security/test_accounts.py": {
+      "after": "5ac8a9f312de9aefa5260cf6eff8336e1d820a5e829d16e62c78dd319941f937",
+      "before": "c462733cd22bf51c11d6cba5ce489d195df3475eeb53d6294b59d7bbd88de7de"
+    },
+    "tests/security/test_zerotrust.py": {
+      "after": "8605e4035b0cde03bf6547b69c3b76fc56a56e6c993699b351417a2354840f53",
+      "before": "be8b228bb2333806497cb9bb999c31eb17eeee751d400eec93484069c3c0bce5"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    ".github/workflows/ci.yml",
+    "pyproject.toml",
+    "src/vrsi/center/server.py",
+    "src/vrsi/center/tables.py",
+    "src/vrsi/core/canonical.py",
+    "src/vrsi/core/context.py",
+    "src/vrsi/core/gdpr.py",
+    "src/vrsi/core/recorder.py",
+    "src/vrsi/core/reuse.py",
+    "src/vrsi/core/store.py",
+    "src/vrsi/core/trace.py",
+    "src/vrsi/core/view.py",
+    "src/vrsi/security/accounts.py",
+    "src/vrsi/security/crypto.py",
+    "src/vrsi/security/http.py",
+    "src/vrsi/security/zerotrust.py"
+  ],
+  "id": "20261208-audit-fixes",
+  "kind": "security",
+  "reason": "Project owner's request of 2026-12-08 to fix the audit findings except the default password (S2). Findings S1, S3-S13, Q3-Q5, Q7, Q8 of the audit report; batch 2: encrypted writer stops after a failed write, mypy strict, reasons on broad exception handlers. Record written by the thread that set up the change audit, from the two delivered commits.",
+  "review": {
+    "date": "2026-12-09T01:28:45Z",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by Claude (thread: 建立工程规范与软件包可信校验) after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
+    "record_sha256": "5dd427f22ae43f63c1c1002c0430968fe258463e06e087ba1396675c780f1bd0",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "Fixes for the findings of the security and quality audit of 2026-12-08 (local commits 1d1d71f, 46a48df)"
+}

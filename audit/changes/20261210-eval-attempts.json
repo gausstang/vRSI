@@ -1,0 +1,149 @@
+{
+  "author": "Claude (thread: 优化单题修正轨迹的汇报)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "773 passed, 2 skipped in 57.09s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 75 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "f2e356c60eb62eda8a191768778ef0705bc26817373d789088817811506f9398",
+  "created": "2026-12-10T00:59:56Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "0c1843a4ddeeb6399ad2d85bab7cadc716e804f8558f679a7f3da1e660840347",
+      "before": "9508f0d64c4e434727b2eccb85341c5cd68fa7ac3227f8f633e321b0dda60633"
+    },
+    "docs/data-format.md": {
+      "after": "cd44b17fd9c4d938365411674cb12dab09b5a1a40554cd138b0e87099fcab2d0",
+      "before": "ae349006564b91883faafc2ee1f9f49ba2812224dbbbe4f83aa7f063596b1a44"
+    },
+    "docs/debugging.md": {
+      "after": "c816d42e308303e6f7d5d387d6579ef5e7ba082fd8c3f4bbe69458623c92547e",
+      "before": "ea86b63bf4f7d03ef69e59e9d68a5447e3f570939ccf2478dfaeaaf0c088a872"
+    },
+    "docs/zh-CN/data-format.md": {
+      "after": "3e0eeb35adf12ba43017f725a0753feec36f834df639d0c7d35ba1f748f02d45",
+      "before": "7d0721ad471d42ca4f862b3d968685c9fa9b8e36832cca11e02718f5fd165f93"
+    },
+    "docs/zh-CN/debugging.md": {
+      "after": "b4ea13660637e1a8c74d69a2df465ad6f55106dd585c64f12b8e0cc5d20a80d7",
+      "before": "392286c80baba69fb86a0fe238ed634aa3d3ecf6eb427ece960add33feeb71b4"
+    },
+    "schema/vrsi-0.1.schema.json": {
+      "after": "cad69c4374f7cd1c312be0faab89a3b9bb63f4180e4133677ab01f97472bae37",
+      "before": "15d9c9cc7de7216962f8dfe23d2599a96872225f69f1d56772eae6ad7e4e72bd"
+    },
+    "src/vrsi/cli/main.py": {
+      "after": "01ad5fcf5c69df20347fc1990c8067aa0b087148ac83ced1aae1cf97219e6c5e",
+      "before": "6ffdf15770fded526647eaa43918d0437d1604142aed7b51dd6f873abf96675e"
+    },
+    "src/vrsi/core/items.py": {
+      "after": "a9df9675785bb19131161afb75a49745f9a569c854888cecfae91a53148dde38",
+      "before": "baa2ba6099aec7bc7afb1de2643336722164d44b583c6d30144a394ae27a2a7d"
+    },
+    "src/vrsi/core/recorder.py": {
+      "after": "2b326250ed3a80bfdc43566155cb4495ef9f60a93d2cf9fd6a7f45a4bfdb6d4d",
+      "before": "ddc036e0b6dc5feb070f2762523ab46957949a1b87b059b55b0854c21ec5c964"
+    },
+    "src/vrsi/core/schema.py": {
+      "after": "5831c458115d3c4b8117081bd692958eed178ba636bdaf1e50617636ab2ce01c",
+      "before": "97636c6ad99050dade407d2a2830a7961438fc14641853865500d5af5a75fa8c"
+    },
+    "src/vrsi/core/trace.py": {
+      "after": "f42f6997796e5d180ee6505c27666327f5c1f87dae3e7cc4a441ed53980d86a8",
+      "before": "f0d9c517b9a4c9d844d7f93c9e9e70ff48ed6a3a2e2852ff99cfd2b6703428f7"
+    },
+    "src/vrsi/dashboard/static/app.css": {
+      "after": "64391ff761d111a5e37bc9dfa125eb009c4dd56113e4948db0c56de583c25960",
+      "before": "f7df329712555af3e2c285c738ea0c632f4965f660197a1be8e6711da211c5c3"
+    },
+    "src/vrsi/dashboard/static/app.js": {
+      "after": "d8027496ce21e40c3ccf0db2f59a438d6d526fcfa732942c022c42461a9959f7",
+      "before": "1520ecbfe3669d9edf139b3b078853af9cd2b483a5c3059619bcc62b8444f428"
+    },
+    "src/vrsi/dashboard/static/i18n.js": {
+      "after": "63d97de3c1cd45cd0454decdf0ac53d63c87e73c0d6133d6f70beebd104094d3",
+      "before": "1766bcddf1d7d3d052e1081582bada0227e9d69e3a6177c5a56fb9ab96a18eea"
+    },
+    "src/vrsi/dashboard/static/index.html": {
+      "after": "801c20ad0ada94b0711ef7913cbd3c4a107efe8ccfbaf16e52117b2380a4e58d",
+      "before": "e5e176d3d7edc1a1fa61966bc70225a424fbccc30367ddb21833dce71c754317"
+    },
+    "src/vrsi/locale/de.json": {
+      "after": "85404633b54de278e623047e6be617c2353cc79dc518ca9820f599bfb3e1e96c",
+      "before": "0a1c974403b2efe09bcc730c30528292f64b3f9768eb4723e678bc82917e9eee"
+    },
+    "src/vrsi/locale/es.json": {
+      "after": "6f683f8bd41c32d97f8470225fa3a4b8f63dd04640a167817c47154e62e8b04e",
+      "before": "bf0b59870a11c77da070686cbf971883b0eb69ec3c67de5668db16ffbf672527"
+    },
+    "src/vrsi/locale/fr.json": {
+      "after": "9b679f81fbb7c78231235cf5d8f8ebafbb081271ed5f76bb40718f6daf1ab2d1",
+      "before": "551a1117c01572f0d19d30db704d24c66f3a98cea5ced1c7eb48bd9bb569ca63"
+    },
+    "src/vrsi/locale/ja.json": {
+      "after": "251e920588fe91eb7a52392dcf911f1ecebc45527df9d133045984b5f02fb222",
+      "before": "d30393e57f8ef8079a5bfa82f244dccb13dff382f5358d3ab37050002aa6e9b0"
+    },
+    "src/vrsi/locale/ko.json": {
+      "after": "4253870cd4e37049d528b7179e4445aef9fd813a6516538004db73e53a8bcdaa",
+      "before": "1ba7af80498679d111d43c04daa114661bbd8819dc48d057821d926bc5454ccb"
+    },
+    "src/vrsi/locale/zh-CN.json": {
+      "after": "38ea06008c8ed385927ea6767136aecf6fa83acafb058080127e4eafc7e13a21",
+      "before": "4c571f4964f107f16a40751790d0c52611625cc981c65ab6c8b9c7dd386a855d"
+    },
+    "src/vrsi/schema/vrsi-0.1.schema.json": {
+      "after": "cad69c4374f7cd1c312be0faab89a3b9bb63f4180e4133677ab01f97472bae37",
+      "before": "15d9c9cc7de7216962f8dfe23d2599a96872225f69f1d56772eae6ad7e4e72bd"
+    },
+    "tests/core/test_items.py": {
+      "after": "1f07c7f5300281ab30d157568e39e6e1feac349103fcad194a63a3d17dc4bf27",
+      "before": "eb26c03369f64873e9dadf66a7fb0640b3d058a4bf1ce5a2a18bfe8ad9595c87"
+    },
+    "tests/core/test_schema.py": {
+      "after": "e858dd951c94905f45b0b9923f449e439f68fb6af78ec17b37d4bbb0064dda2e",
+      "before": "f345d1cc13e7d79fc129da72688724e75e864ad5ad28a464e26ccbfaa1965b88"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    "schema/vrsi-0.1.schema.json",
+    "src/vrsi/core/items.py",
+    "src/vrsi/core/recorder.py",
+    "src/vrsi/core/schema.py",
+    "src/vrsi/core/trace.py",
+    "src/vrsi/schema/vrsi-0.1.schema.json"
+  ],
+  "id": "20261210-eval-attempts",
+  "kind": "format",
+  "reason": "Decision of the project owner on a decision card (2026-12-10 09:53 KST, option A): record that an evaluation is a later attempt at the same items after feedback, by optional fields on eval (attempt, after, feedback with kind, items and per-item hint hashes). Additive to vrsi/0.1; hint text is never stored (R1); facts reported by the loop, no rule (mission).",
+  "review": {
+    "date": "2026-12-10T01:39:18Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 10:38 KST (\"都批准\"), in answer to the post that listed this record as waiting; registered by Claude on the owner's behalf.",
+    "record_sha256": "1222394fdaa0956996a2937ffe06e13e93e67514a6314eead70e53d3c083aded",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "Format: attempts and feedback on eval, shown in the item view"
+}

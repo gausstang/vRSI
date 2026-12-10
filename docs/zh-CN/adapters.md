@@ -1,0 +1,138 @@
+# 记录训练过程与工具调用
+
+[English](../adapters.md) · **简体中文** · [日本語](../ja/adapters.md) · [한국어](../ko/adapters.md) · [Español](../es/adapters.md) · [Deutsch](../de/adapters.md) · [Français](../fr/adapters.md)
+
+除了候选、评测和决策，vRSI 还能记录 RSI 循环的另外两部分：权重是怎么训练出来的，以及智能体调用了哪些工具。两个适配器都只读不写，只按上报内容记录事实，从不保存内容；记录出问题也不会中断训练或智能体。记录格式见[数据格式 §6.2](data-format.md)。
+
+## 1. 训练：全量微调、LoRA、QLoRA
+
+### 1.1 Hugging Face `Trainer`，实时记录
+
+```python
+import vrsi
+from vrsi.adapters.hf import trainer_callback
+
+rec = vrsi.Recorder("./vrsi-store", run="sft-1")
+base = rec.artifact(hash="sha256:...", kind="weights")   # optional
+cb = trainer_callback(rec, base=base)
+trainer = Trainer(model=model, args=args, train_dataset=ds, callbacks=[cb])
+trainer.train()
+model.save_pretrained("out/adapter")
+cb.record_output("out/adapter")
+rec.close()
+```
+
+同一个回调也适用于 `SFTTrainer`（TRL）以及底层用 `Trainer` 的工具。它会写入：
+
+* 训练开始时一条 `train` 记录：从 `model.peft_config` 读到的适配器设置（方法、秩、alpha、dropout、挂载的模块），从 `model.config.quantization_config` 读到的量化信息，超参数，样本数，全部参数量和可训练参数量，设备，库版本。
+* 训练器每次打日志时一条 `train_log` 记录：损失、学习率、梯度范数、评估指标。NaN 或无穷大的值会把名称记进 `nonfinite`。
+* 每个保存下来、且是单个权重文件的检查点一条 `artifact` 记录（类型 `adapter` 或 `weights`），通过 `train` 字段关联到这次训练。
+* 训练结束时一条 `train_end` 记录。训练抛异常时不会写这条记录，面板会把它列为“没有结束记录的训练”。
+
+### 1.2 已经训练好的适配器目录
+
+```bash
+vrsi import-adapter STORE path/to/adapter --run sft-1 [--quant-bits 4] [--base sha256:...] [--label NAME]
+```
+
+这条命令读取 `adapter_config.json`，计算权重文件的哈希；如果训练工具留下了 `trainer_state.json`，还会导入损失曲线。它不依赖任何训练库，所以 PEFT、LLaMA-Factory、Axolotl、Unsloth 等按 PEFT 目录格式保存的适配器都能接。写入的记录都标记为“导入”（`src` = `imp`）。`training_args.bin` 是 pickle 文件，从不打开。
+
+**QLoRA。** 适配器目录里不保存训练时基座模型是否做了量化：QLoRA 训出来的适配器和 LoRA 的看起来一样。只有回调实时观测到，或者你传了 `--quant-bits`，vRSI 才会记录量化。两者都没有时，`quant` 字段不存在，含义是“没有记录”，不是“没有量化”。
+
+### 1.3 已经训练好的全量微调目录
+
+```bash
+vrsi import-train STORE path/to/output --run sft-1 [--base-model NAME] [--base sha256:...] [--label NAME]
+```
+
+用于更新了全部权重的训练（没有适配器）。它对权重文件（`model.safetensors` 或 `pytorch_model.bin`）算哈希，并从 `trainer_state.json` 导入损失曲线。Hugging Face `Trainer` 把这个文件写在每个 `checkpoint-<step>` 目录里，所以当你给出的目录里没有它时，会读取编号最大的检查点里的状态，并且命令会说明读的是哪个文件。目录里不写基座模型的名称：请传 `--base-model`。较早版本的 transformers 会把加载模型的路径写进 `config.json`；如果里面有而你没有传名称，就使用它并标记为“推断”。含有 `adapter_config.json` 的目录会被拒绝：请对它使用 `import-adapter`。
+
+### 1.4 按步记录数值的日志（JSONL 或 CSV）
+
+```bash
+vrsi import-scalars STORE train_log.jsonl --run sft-1 [--step iteration] [--epoch epoch] [--columns loss,lr]
+                    [--trainer megatron-lm] [--base-model NAME] [--train ID]
+```
+
+用于自己写日志的工具（Megatron-LM、你自己的循环）：把数值导出为 JSONL（每行一个对象）或 CSV（带表头行；`.tsv` 用制表符），然后导入这个文件。其中一列是步数（`step`，或 `--step` 指定的列）。其余每个值为数值的列都成为 `train_log` 记录里的一个指标；文字、空单元格和嵌套值不导入。没有不小于 0 的整数步数的行会被跳过并计数，命令会打印这个数。
+
+不带 `--train` 时，会先写一条新的 `train` 记录，内容是你声明的信息（`--trainer`、`--base-model`、`--base`、`--label`）：文件本身不说明训练的设置。带 `--train ID` 时，数值被加到那次训练上，例如在训练日志之外再加一份评测日志。不读取 TensorBoard 事件文件和 Weights & Biases 的运行。
+
+### 1.5 其他任意训练循环
+
+```python
+tr = rec.train(base=base, peft={"type": "LORA", "r": 16, "alpha": 32, "targets": ["q_proj", "v_proj"]},
+               quant={"bits": 4, "type": "nf4"}, hp={"lr": 2e-4, "batch": 8}, data={"n": len(examples)})
+for step, loss in loop():
+    rec.train_log(tr, step, {"loss": loss})
+rec.train_end(tr, steps=step)
+rec.artifact(adapter_bytes, kind="adapter", parents=[base], op="train", train=tr)
+```
+
+### 1.6 限制
+
+* 训练进行中不对超过 1 GiB 的权重文件算哈希，因为算哈希会阻塞训练循环（可用 `hash_limit` 调整）。这样的检查点没有 artifact 记录。拆成多个文件的权重也不算哈希。
+* 基座权重不会自动算哈希。如果你已经记录了它，请传 `base=`。
+* 本地模型路径只保存最后一段，带用户名的目录不会进日志。
+* 已用 transformers 5.27 和 peft 0.22 在 CPU 上跑真实 LoRA 训练测试过。读取 bitsandbytes 模型的量化信息只对着它的配置对象测过，还没有在 GPU 上跑过。
+* `import-train` 和 `import-scalars` 不写 `train_end` 记录：目录或日志文件不说明训练是如何结束的。
+* `import-train` 已对着一次真实全量微调的输出目录测试过（transformers 5.27，CPU）。
+* 仪表盘用名为 `loss` 的指标画损失曲线。日志里用其他名称（例如 `lm loss`）时，数据会完整保存并计数，但不画曲线。
+
+## 2. 智能体 harness 的工具调用
+
+### 2.1 Claude Code
+
+```bash
+vrsi hook claude-code STORE --settings [--run NAME]   # creates the store, prints the settings
+vrsi hook claude-code STORE --flush  [--run NAME]     # write waiting tool calls into the log now
+```
+
+把打印出来的 `hooks` 配置合并进 `.claude/settings.json`（项目级）或 `~/.claude/settings.json`。之后：
+
+* `PostToolUse`、`PostToolUseFailure`、`PermissionDenied` 各产生一条 `tool_call` 记录，结果分别是 `ok`、`error`、`denied`。
+* 一条记录包含工具名、MCP 服务器、智能体类型、结果、Claude Code 测得的耗时、输入和结果的大小，以及输入、结果、会话 id、调用 id 的带密钥哈希。不保存输入、结果、工作目录和对话记录路径。
+* 钩子进程只把准备好的记录追加到存储目录下的 `spool/`（约 50 毫秒，在后台执行）。Claude 结束一轮（`Stop`）或会话结束（`SessionEnd`）时，等待中的记录会一次写进带哈希链的日志，占一个分段。在此之前它们不在日志、面板和导出里；`--flush` 可以立即写入。
+* 钩子不输出任何内容，退出码始终为 0，并以 `async` 方式注册，因此无法阻塞或改动工具调用。失败会在存储目录的 `hook-errors.log` 里记一行。
+
+通过这些钩子事件观测不到、因此不会记录的情况：用户在执行中取消的调用，用户在权限对话框里拒绝的调用，以及在任何钩子运行前就被拒绝的调用（未知工具、输入不合法）。钩子不支持加密存储。
+
+### 2.2 Python 智能体循环或其他 harness
+
+```python
+@rec.tool(server="local")            # returns and raises exactly what the tool does
+def search(query): ...
+
+rec.tool_call("search", harness="my-agent", outcome="ok", session=sid, call=cid,
+              args=arguments, result=output, latency_ms=12.5)
+```
+
+`args` 和 `result` 用存储的密钥算哈希、量大小，然后丢弃。无法规范化成 JSON 的数据不记哈希和大小。
+
+### 2.3 限制
+
+* 现成的钩子适配器只有 Claude Code。其他 harness 在自己的钩子或插件里调用 `rec.tool_call`。
+* 一个存储同一时间只能有一个写入者。请让钩子写自己的存储，不要指向正在被运行中的循环写入的存储；写入时发现存储被占用，暂存内容会留到下一次。
+* 工具名按原样保存。自己定义的工具名里不要放个人数据。
+
+## 3. 评测结果
+
+### 3.1 lm-evaluation-harness
+
+```bash
+lm_eval --model ... --tasks TASK --output_path out --log_samples
+vrsi import-lm-eval STORE out/.../samples_TASK_<time>.jsonl --run sft-1 --artifact sha256:... --split dev
+                    [--filter NAME] [--scores] [--task NAME]
+```
+
+它为你指定的产物（被评测的权重或适配器）按每个指标写一条 `eval` 记录，含每个文档的结果。这个产物必须已经记录在该运行里，例如由 `import-train` 记录。每一行只读取 `doc_id`、过滤器名和指标值。文档、提示词和回答不进日志，文档 id 和所有条目 id 一样保存为带密钥的哈希。
+
+* `--split` 必填：文件无法说明这些文档是用于选择（`dev`）还是留出（`holdout`）。
+* 取值全为 0 或 1 的指标按每个文档“通过或未通过”记录，其他指标按每个文档一个分数记录。`--scores` 让所有指标都按分数记录。
+* lm-eval 过滤器不是 `none` 时，指标记为 `metric@filter`。
+* 每个文档没有单个数值的指标（`bleu`、`perplexity`）不导入，并在输出中列出。语料级的数值在 lm-eval 的 `results_*.json` 里，该文件不读取。
+* 已对着 lm-eval 0.4.13 写出的文件核对过。
+
+### 3.2 限制
+
+* 还不能读取 OpenCompass 的结果目录。任何评测器都可以通过 `rec.eval` 记录。

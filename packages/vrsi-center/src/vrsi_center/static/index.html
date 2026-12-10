@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<title>vRSI</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="viz-root">
+  <header>
+    <h1>vRSI <span class="sub" data-i18n="ctr_title">Centre node</span></h1>
+    <div><a class="btn" href="/api/v1/metrics.csv" data-i18n="metrics_csv">Export metrics (CSV)</a></div>
+  </header>
+  <p class="banner" id="default-login" hidden data-i18n="acct_default_warn">This dashboard still uses the default login (user name admin, password admin). Anyone who can reach this page can log in. Change it under Account at the bottom of the page.</p>
+  <p class="hint" data-i18n="ctr_note">Numbers only: sub-nodes send counts and values per stage. Records, artifacts and logs stay on the sub-node.</p>
+  <section id="ctr-tiles" class="tiles"></section>
+  <section class="card">
+    <h2 data-i18n="ctr_stores">Stores of the sub-nodes</h2>
+    <p class="hint" id="ctr-empty" hidden data-i18n="ctr_empty">No sub-node has sent metrics yet.</p>
+    <div class="table-wrap"><table id="ctr-table"><thead><tr>
+      <th data-i18n="ctr_node">Sub-node</th><th data-i18n="ctr_store">Store</th>
+      <th class="num" data-i18n="ctr_age">Last received</th><th data-i18n="ctr_verified">Verification</th>
+      <th class="num" data-i18n="ctr_runs">Runs</th><th class="num" data-i18n="ctr_snapshot">Records read</th>
+    </tr></thead><tbody></tbody></table></div>
+  </section>
+  <section class="card" id="ctr-detail" hidden>
+    <h2 id="ctr-detail-h"></h2>
+    <div class="table-wrap"><table id="ctr-rows"><thead><tr>
+      <th data-i18n="ctr_run">Run</th><th data-i18n="ctr_template">Template</th><th data-i18n="ctr_stage">Stage</th>
+      <th data-i18n="ctr_metric">Metric</th><th data-i18n="ctr_field">Field</th>
+      <th class="num" data-i18n="ctr_value">Value</th><th class="num" data-i18n="ctr_of">Of records</th>
+    </tr></thead><tbody></tbody></table></div>
+  </section>
+  <section class="card account" id="account-card">
+    <h2 data-i18n="acct_h">Account</h2>
+    <p class="hint" id="acct-user"></p>
+    <p class="banner" id="acct-result" hidden></p>
+    <form method="post" action="/account">
+      <label><span data-i18n="acct_current">Current password</span> <input name="password" type="password" autocomplete="current-password" required></label>
+      <label><span data-i18n="acct_new_user">New user name</span> <input name="new_user" id="acct-new-user" autocomplete="username" required></label>
+      <label><span data-i18n="acct_new_password">New password (at least 8 characters)</span> <input name="new_password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button type="submit" data-i18n="acct_save">Change user name and password</button>
+    </form>
+    <form method="post" action="/logout"><input type="hidden" name="logout" value="1"><button type="submit" data-i18n="acct_logout">Log out</button></form>
+  </section>
+</div>
+<script src="i18n.js"></script>
+<script src="center-i18n.js"></script>
+<script src="center.js"></script>
+</body>
+</html>

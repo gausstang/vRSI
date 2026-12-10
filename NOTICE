@@ -1,0 +1,6 @@
+vRSI
+Copyright 2026 vRSI contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+It has no third-party runtime dependencies. Optional extras (cryptography,
+pyarrow) are installed separately under their own licenses.

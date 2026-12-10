@@ -1,0 +1,73 @@
+[template]
+key,value
+format,vrsi-template/1
+id,selftrain
+name,t_selftrain
+family,weights
+status,experimental
+
+[sources]
+source,adapter,via,required,observes,roles
+loop,record-api,api,yes,artifact eval decision,
+trainer,hf-trainer,callback,no,train train_log train_end artifact,
+
+[params]
+source,param,type,required,default
+trainer,base,str,no,
+trainer,data,str,no,
+trainer,label,str,no,
+trainer,hash_limit,int,no,
+
+[stages]
+stage,label,record_type,where,expected,icon,x,y,group
+train,s_train,train,,optional,train,0,0,training
+progress,s_progress,train_log,,optional,progress,1,0,training
+train_end,s_train_end,train_end,,optional,train-end,2,0,training
+candidate,s_weights,artifact,kind=weights,yes,weights,0,1,loop
+evaluate,s_evaluate,eval,,yes,evaluate,1,1,loop
+compare,s_compare,stats,,optional,compare,2,1,loop
+decide,s_decide,decision,,yes,decide,3,1,loop
+accepted,s_accepted,decision,verdict=accept,optional,accepted,4,1,loop
+
+[edges]
+from,to,kind,label
+train,progress,flow,
+progress,train_end,flow,
+train_end,candidate,flow,
+candidate,evaluate,flow,
+evaluate,compare,flow,
+compare,decide,flow,
+decide,accepted,flow,
+accepted,train,feedback,e_next_round
+
+[tiles]
+stage,metric,field,unit,order
+train,count,,u_records,1
+progress,latest,step,u_step,1
+progress,latest,metrics.loss,u_loss,2
+train_end,count,,u_records,1
+train_end,sum,secs,u_secs,2
+candidate,count,,u_records,1
+evaluate,count,,u_records,1
+evaluate,mean,mean,u_score,2
+compare,count,,u_records,1
+decide,count,,u_records,1
+accepted,count,,u_records,1
+
+[labels]
+key,en,zh-CN,ja,ko,es,de,fr
+s_evaluate,Evaluate,评测,評価,평가,Evaluar,Bewerten,Évaluer
+s_compare,Compare,比较,比較,비교,Comparar,Vergleichen,Comparer
+s_decide,Decide,决定,判定,결정,Decidir,Entscheiden,Décider
+s_accepted,Accepted,已接受,採用済み,채택됨,Aceptados,Angenommen,Acceptés
+s_train,Training runs,训练,学習,학습,Entrenamientos,Trainingsläufe,Entraînements
+s_progress,Training progress,训练进度,学習の進行,학습 진행,Progreso del entrenamiento,Trainingsfortschritt,Progression de l'entraînement
+s_train_end,Training ended,训练结束,学習終了,학습 종료,Fin del entrenamiento,Training beendet,Fin de l'entraînement
+s_weights,Weights,权重,重み,가중치,Pesos,Gewichte,Poids
+e_next_round,next round,下一轮,次のラウンド,다음 라운드,siguiente ronda,nächste Runde,tour suivant
+u_records,records,条记录,件,건,registros,Datensätze,enregistrements
+u_score,mean score,平均分,平均スコア,평균 점수,puntuación media,mittlere Punktzahl,score moyen
+u_loss,latest loss,最新损失,最新の損失,최신 손실,última pérdida,letzter Verlust,dernière perte
+u_step,latest step,最新步数,最新ステップ,최신 스텝,último paso,letzter Schritt,dernier pas
+u_secs,seconds in total,秒（合计）,秒（合計）,초(합계),segundos en total,Sekunden gesamt,secondes au total
+t_selftrain,Self-training loop,自训练循环,自己学習ループ,자기 학습 루프,Bucle de autoentrenamiento,Selbsttrainingsschleife,Boucle d'auto-entraînement

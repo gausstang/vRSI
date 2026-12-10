@@ -1,0 +1,26 @@
+{
+  "name": "vrsi",
+  "version": "0.1.0-alpha.1",
+  "description": "vRSI (Visible and Verifiable Recursive Self-Improvement) for Node.js: read and verify vRSI hash-chained logs, and run the Python vRSI CLI.",
+  "license": "Apache-2.0",
+  "author": "vRSI contributors",
+  "homepage": "https://github.com/gausstang/vRSI#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/gausstang/vRSI.git", "directory": "npm" },
+  "bugs": { "url": "https://github.com/gausstang/vRSI/issues" },
+  "keywords": ["recursive-self-improvement", "llm", "evaluation", "audit-log", "hash-chain", "jcs", "rfc8785", "gdpr"],
+  "type": "commonjs",
+  "main": "lib/index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "require": "./lib/index.js", "default": "./lib/index.js" },
+    "./package.json": "./package.json"
+  },
+  "bin": { "vrsi": "bin/vrsi.js" },
+  "files": ["bin/", "lib/", "index.d.ts", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

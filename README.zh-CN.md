@@ -1,0 +1,158 @@
+# vRSI：可见、可验证的递归自改进
+
+**面向自我改进 AI 循环的本地、零依赖、防篡改、可视化的数据流。**
+
+[English](README.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
+
+[安装](docs/zh-CN/installation.md) · [数据格式](docs/zh-CN/data-format.md) · [训练与工具调用](docs/zh-CN/adapters.md) ·
+[适配器 SDK](docs/zh-CN/adapter-sdk.md) ·
+[编程助手](docs/zh-CN/coding-tools.md) ·
+[模板](docs/zh-CN/templates.md) ·
+[中心节点](docs/zh-CN/center.md) ·
+[调试](docs/zh-CN/debugging.md) · [安全与零信任](docs/zh-CN/security.md) · [GDPR](docs/zh-CN/gdpr.md) ·
+[测试环境要求](docs/zh-CN/test-environment.md) ·
+[校验软件包](docs/zh-CN/verify-package.md) · [工程手册](docs/zh-CN/engineering.md) ·
+[产品规格卡](docs/zh-CN/spec-card.md)
+
+> 状态：**0.1.0a1（alpha 版）**。数据格式 `vrsi/0.1` 仍是草案，小版本只会新增可选字段。
+
+递归自改进（RSI）循环反复做三件事：提出候选（提示词、记忆、技能、配置、适配器等），逐题评测，决定接受还是拒绝。vRSI 把这个循环记成一份只追加、带哈希链的日志，并回答两个循环迟早会搞错的问题：
+
+1. **到底发生了什么？** 每次评测都逐题保存，所以每个决策都能连同背后的事实一起展示：各数据划分的分数并排列出、新做对和新做错的题数、p 值。vRSI 只如实记录和汇报这些事实，不替你判断模型有没有进步。证据等级 E0 到 E4 是可选的、明确标注的解读，默认关闭。
+2. **循环能不能复用自己的历史而不自欺？** 可选的复用模式只回答循环主动发起的、绑定快照的查询（评测缓存、考虑不确定性的父代选择、修好和弄坏的题、回归保护），并按划分限制泄漏；留出集只能通过有预算的通过/不通过门控访问。
+
+## 原则
+
+* **默认只在本机运行**：没有遥测，没有更新检查；存储面板只监听 `127.0.0.1` / `::1`。不安装独立的包 `vrsi-center` 并启动 `vrsi-center uplink`，就不向任何地方发送数据；启动后只把数字发给你指定的中心节点。
+* **无侵入**：默认的观察模式从不向循环回馈任何东西；评测器包装原样返回你的评测结果；记录失败可设为不影响循环。
+* **默认数据最小化**：从不记录原文；题目 ID 默认用 HMAC 假名；可选的载荷库按数据主体分密钥，删除即销毁密钥；可自动生成 GDPR 第 30 条处理活动记录。
+* **可验证**：RFC 8785 规范化 JSON 行、跨段 SHA-256 链、检查点、JSON Schema，以及 Python 和 JavaScript 两个实现都逐字节通过的一致性测试集。
+* **可移植**：纯 Python 标准库，支持 Python 3.8 到 3.15（CPython；PyPy 理论可用但尚未测试）、x86-64 和 ARM64（树莓派、RK3588、Jetson）、Linux、macOS 和 Windows。可选扩展：`crypto`（加密）、`parquet`（Spark/Hive 导出）。
+* **需要时启用零信任**：严格模式默认关闭，方便调试；开启后每次读取都重新校验、用存储目录之外的密钥锚定历史、强制最小权限，校验失败即拒绝服务。
+
+## 安装
+
+```bash
+pip install vrsi                  # 核心，无任何依赖
+pip install "vrsi[crypto]"        # 加上可选的静态加密（cryptography）
+pip install "vrsi[parquet]"       # 加上 Parquet 导出（pyarrow）
+pipx install vrsi                 # 或 uv tool install vrsi（只装命令行，隔离环境）
+npm install -g vrsi               # Node.js 校验器和命令行前端（其余命令转给 Python）
+```
+
+正式发布前可从仓库安装：`pip install "git+https://github.com/gausstang/vRSI.git"`。离线安装和端侧设备见 [安装说明](docs/zh-CN/installation.md)。
+
+## 无需 GPU、模型或 API 密钥即可试用
+
+```bash
+vrsi demo ./demo-store          # 模拟一次 RSI 运行（合成数据，标注 simulated=true）
+vrsi verify ./demo-store        # 校验哈希链、schema、序号、检查点
+vrsi serve ./demo-store         # 本地只读面板；打开打印的网址并登录（新面板：admin / admin）
+vrsi report ./demo-store --out report.html   # 生成可离线打开的单文件报告
+vrsi report ./demo-store --aggregate-only --out overview.html   # 只含跨运行聚合统计，不含哈希
+# 面板、报告和命令行输出支持 en、zh-CN、ja、ko、es、de、fr：可在页面内切换，或用 --lang / VRSI_LANG 指定默认语言
+```
+
+## 接入你的循环
+
+```python
+import vrsi
+
+with vrsi.Recorder("./vrsi-store", run="exp-1",
+                   metrics=[{"name": "acc", "lower_is_better": False, "score_type": "binary"}]) as rec:
+    dev = rec.item_index("dev", item_ids)                 # 题目 ID 默认做 HMAC 假名化
+    parent = rec.artifact(prompt_v1, kind="prompt")       # 只存 SHA-256，从不存原文
+    rec.eval(parent, dev, results_v1, metric="acc", seed=1)   # 布尔列表存为位图；整数为次数；浮点为分数
+
+    child = rec.artifact(prompt_v2, kind="prompt", parents=[parent], op="rewrite")
+    rec.eval(child, dev, results_v2, metric="acc", seed=1)
+    rec.model_call("openai", "gpt-x", response=api_response)  # 只记 token 用量，从不记消息
+
+    dev_facts = rec.facts(child, base=parent, metric="acc")["splits"][0]   # 每个数据划分：n、分数、新做对、新做错、p、置信区间
+    accept = dev_facts["effect"] > 0 and dev_facts["p"] < 0.05           # 循环自己的规则，不是 vRSI 的
+    rec.decide(child, "accept" if accept else "reject", base=parent, metric="acc")
+```
+
+不改变行为地包装已有评测函数：
+
+```python
+@rec.evaluator(dev, metric="acc", name="exact-match")
+def evaluate(prompt):            # 返回与 dev 对齐的布尔列表，或 {题目ID: 布尔}
+    ...
+```
+
+复用模式（需显式开启，按功能开关）：
+
+```python
+rec = vrsi.Recorder("./store", mode="reuse", holdout_budget=5,
+                    reuse=["eval_cache", "parent_select", "contrast", "regression_guard", "holdout_gate", "advise"])
+adv = rec.reuse.contrast(parent, child, split="search", metric="acc")
+if adv.ok:                       # 超时或出错时 outcome 不是 ok，循环按自己的默认行为继续
+    feedback = adv.value["fixed_ids"], adv.value["broken_ids"]
+gate = rec.reuse.holdout_gate(child, base=parent, metric="acc")   # 只返回 {"pass": 布尔}，并消耗预算
+```
+
+## 证据等级
+
+证据等级是 **vRSI 对记录事实的解读**，不属于记录的事实，而且**默认关闭**：此时日志、面板和报告里只有事实（结论、各数据划分的分数、新做对和新做错的题数、p 值）。
+开启方式：`Recorder(..., interpret=True)`（把等级随每个决策存下来）、面板上的“显示 vRSI 的解读”开关、`vrsi serve --interpretation` / `vrsi report --interpretation`，或 `vrsi evidence`。
+凡是显示等级的地方，都会标注为 vRSI 的解读。
+
+| 等级 | 含义 |
+|---|---|
+| E0 | 候选有评测结果（只有点估计） |
+| E1 | 在非留出划分上有正的配对增益；以题目数最多的划分为准，小批量上的增益被更大数据集否定时停在 E0 |
+| E2 | 开发集增益显著：二值结果用精确符号检验，连续分数用配对 t 检验，p < α 且置信区间下界大于 0（声明了候选族时用校正后的 p）。指标声明为 `exact` 时有正增益即可 |
+| E3 | 开发集上至少两个不同种子的重复实验，每个都为正，合并后显著 |
+| E4 | 留出集上显著，且在声明的留出集预算之内 |
+
+每个证据结果都会列出**为什么还到不了下一级**，面板据此告诉你下一步该跑什么。
+
+## 命令行
+
+| 命令 | 用途 |
+|---|---|
+| `vrsi init STORE [--encrypt]` | 新建存储 |
+| `vrsi verify STORE [--json]` | 校验哈希链、规范化形式、schema、序号、分段、检查点（失败返回 1） |
+| `vrsi cat STORE [--type T] [--since N] [--until N]` | 打印记录 |
+| `vrsi items STORE --metric M` | 同一道题在各次评测中的记录结果，按日志顺序 |
+| `vrsi compare STORE --cand H --base H --metric M` | 候选相对基线的记录事实，各数据划分并排列出 |
+| `vrsi evidence STORE --cand H --base H --metric M` | 同样的事实，另加 vRSI 的解读（证据等级） |
+| `vrsi export STORE --format jsonl\|csv\|sqlite\|parquet\|grafana --out DIR [--incremental]` | 导出给 MySQL、Postgres、Hive/Spark、Grafana |
+| `vrsi serve STORE` / `vrsi report STORE` | 本地面板 / 离线 HTML 报告 |
+| `vrsi import-adapter STORE DIR --run R [--quant-bits 4]` | 导入 PEFT 适配器目录（LoRA、QLoRA）：设置、损失曲线、权重文件哈希 |
+| `vrsi import-train STORE DIR --run R [--base-model NAME]` | 导入全量微调的输出目录：损失曲线、权重文件哈希 |
+| `vrsi import-scalars STORE FILE --run R [--step COLUMN] [--train ID]` | 从 JSONL 或 CSV 文件导入按步记录数值的训练日志 |
+| `vrsi import-lm-eval STORE FILE --run R --artifact ID --split SPLIT` | 从 lm-evaluation-harness 的样本文件导入逐文档结果 |
+| `vrsi adapter new NAME [--dir DIR] [--via callback]` | 新建适配器：生成适配器类及其契约测试（[指南](docs/zh-CN/adapter-sdk.md)） |
+| `vrsi adapter list` | 列出已安装的包注册的适配器 |
+| `vrsi template list\|show\|validate\|new\|import\|export\|use` | 列出、查看、复制、导入、导出和使用模板：每类 RSI 循环一个 CSV 文件（[指南](docs/zh-CN/templates.md)） |
+| `vrsi skill list\|install\|plugin` | 把面向编程助手的 vRSI 技能（记录循环、编写适配器）放到 Codex、Claude Code、WorkBuddy、opencode、VS Code、Trae、Antigravity 或 Gemini CLI 读取的位置，或生成插件（[指南](docs/zh-CN/coding-tools.md)） |
+| `vrsi metrics STORE [--out FILE]` | 把存储的指标输出为一张 CSV 表：只有数字，不含记录内容 |
+| `vrsi-center serve DIR` · `vrsi-center uplink STORE --center HOST:PORT ...` · `vrsi-center cert NAME` | 多个分节点的中心节点、分节点上的发送进程，以及两者之间链路用的密钥和证书（[指南](docs/zh-CN/center.md)） |
+| `vrsi hook claude-code STORE --settings` | 通过钩子记录 Claude Code 的工具调用（[说明](docs/zh-CN/adapters.md)） |
+| `vrsi gdpr record\|erase\|retention\|shred-segment STORE` | GDPR 工具 |
+| `vrsi zerotrust status\|harden [STORE]` | 零信任状态与加固 |
+| `vrsi schema` / `vrsi ddl --dialect mysql` / `vrsi doctor` / `vrsi demo` | schema、SQL 建表语句、环境检查、模拟运行 |
+
+凡是能用 `vrsi` 的地方都能用 `python -m vrsi`。全局选项：`--zero-trust`、`--require-encryption`。
+
+## vRSI 不是什么
+
+它不是托管服务，不是 agent 框架，不是优化器，也不是评审模型。它从不替你的循环做决定，只负责记录、校验和回答查询。它也不是法律意见：数据的控制者仍是你。
+
+## 开发
+
+```bash
+git clone https://github.com/gausstang/vRSI && cd vRSI
+python -m pip install -e ".[dev]"
+python -m pytest            # Python 测试
+(cd npm && npm test)        # 用同一套一致性测试集跑 JavaScript 测试
+scripts/test-matrix.sh      # 在本机所有 Python 3.8 到 3.15 上分别跑有无扩展的测试（需要 uv）
+```
+
+见 [CONTRIBUTING.md](CONTRIBUTING.md)、[SECURITY.md](SECURITY.md) 和 [测试环境要求](docs/zh-CN/test-environment.md)。
+
+## 许可证
+
+Apache License 2.0，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。用于研究时请参见 [CITATION.cff](CITATION.cff)。

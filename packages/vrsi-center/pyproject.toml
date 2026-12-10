@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vrsi-center"
+dynamic = ["version"]
+description = "vRSI centre node: the metrics of many vRSI sub-nodes on one page, sent over TLS 1.3 with pinned certificates."
+readme = "README.md"
+requires-python = ">=3.8"
+license = "Apache-2.0"
+authors = [{ name = "vRSI contributors" }]
+keywords = ["recursive-self-improvement", "observability", "metrics", "vrsi"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Topic :: System :: Monitoring",
+  "Typing :: Typed",
+]
+# Only vRSI itself, in exactly this package's version: the two are released together
+# (tests/test_package.py keeps the numbers the same). No third-party dependency. `vrsi-center cert`
+# makes certificates with the optional `vrsi[crypto]`; certificates from OpenSSL work without it.
+dependencies = ["vrsi==0.1.0a1"]
+
+[project.scripts]
+vrsi-center = "vrsi_center.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/gausstang/vRSI"
+Documentation = "https://github.com/gausstang/vRSI/blob/main/docs/center.md"
+Source = "https://github.com/gausstang/vRSI/tree/main/packages/vrsi-center"
+
+[tool.hatch.version]
+path = "src/vrsi_center/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vrsi_center"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/README.md"]

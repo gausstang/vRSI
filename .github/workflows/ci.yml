@@ -1,0 +1,161 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      # Plain git, not actions/checkout: `git clone` takes the object format (SHA-1 or SHA-256) from the
+      # repository, and actions/checkout cannot fetch a SHA-256 one.
+      - name: Checkout
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+          REF: ${{ github.sha }}
+        run: |
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" clone -q --depth=1 --no-checkout "https://github.com/${{ github.repository }}.git" .
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch -q --depth=1 origin "$REF"
+          git checkout -q FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev]" jsonschema
+      - run: ruff check src tests scripts tools examples packages
+      - run: mypy
+      - name: Security scan of the source (findings of medium severity and up fail the job)
+        run: bandit -q -r src/vrsi packages/vrsi-center/src -ll
+      - name: Known advisories in the optional dependencies at the versions installed
+        run: pip-audit
+      - name: Every file is in a state that a change record produced
+        run: python tools/change_audit/change_audit.py check
+      - name: JSON Schema is up to date
+        run: |
+          python -m vrsi schema --out /tmp/schema.json
+          diff -u schema/vrsi-0.1.schema.json /tmp/schema.json
+          diff -u schema/vrsi-0.1.schema.json src/vrsi/schema/vrsi-0.1.schema.json
+      - name: Conformance suite is reproducible
+        run: |
+          python scripts/make_conformance.py
+          git diff --exit-code conformance/
+
+  test:
+    name: py${{ matrix.python }} ${{ matrix.os }} ${{ matrix.extras }}
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.experimental || false }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+        extras: [core, crypto]
+        include:
+          - { os: ubuntu-latest, python: "3.12", extras: all }
+          - { os: ubuntu-latest, python: "3.15", extras: core, experimental: true }
+          - { os: ubuntu-24.04-arm, python: "3.8", extras: crypto }
+          - { os: ubuntu-24.04-arm, python: "3.12", extras: all }
+          - { os: ubuntu-24.04-arm, python: "3.14", extras: crypto }
+          - { os: macos-latest, python: "3.10", extras: crypto }
+          - { os: macos-latest, python: "3.14", extras: crypto }
+          - { os: windows-latest, python: "3.8", extras: core }
+          - { os: windows-latest, python: "3.12", extras: crypto }
+          - { os: windows-latest, python: "3.14", extras: crypto }
+    steps:
+      # Plain git, not actions/checkout: `git clone` takes the object format (SHA-1 or SHA-256) from the
+      # repository, and actions/checkout cannot fetch a SHA-256 one.
+      - name: Checkout
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+          REF: ${{ github.sha }}
+        run: |
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" clone -q --depth=1 --no-checkout "https://github.com/${{ github.repository }}.git" .
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch -q --depth=1 origin "$REF"
+          git checkout -q FETCH_HEAD
+      # uv provides every CPython from 3.8 to 3.15 on all runners (setup-python lacks 3.8 on newer images)
+      - uses: astral-sh/setup-uv@v6
+      - name: Build wheel, install it into a fresh venv (tests run against the installed package)
+        shell: bash
+        run: |
+          uv build --wheel --out-dir dist
+          uv build --wheel --out-dir dist packages/vrsi-center
+          uv venv --python ${{ matrix.python }} .venv-test
+          WHEEL=$(ls dist/vrsi-*.whl)
+          case "${{ matrix.extras }}" in
+            core)   SPEC="$WHEEL" ;;
+            crypto) SPEC="$WHEEL[crypto]" ;;
+            all)    SPEC="$WHEEL[all]" ;;
+          esac
+          EXTRA=""; [ "${{ matrix.extras }}" = all ] && EXTRA=jsonschema
+          uv pip install --python .venv-test "$SPEC" dist/vrsi_center-*.whl pytest $EXTRA
+      - name: Doctor and tests
+        shell: bash
+        env:
+          VRSI_TEST_INSTALLED: "1"
+        run: |
+          if [ -x .venv-test/Scripts/python.exe ]; then PY=.venv-test/Scripts/python.exe; else PY=.venv-test/bin/python; fi
+          $PY -m vrsi doctor
+          $PY -m pytest -q -p no:cacheprovider
+
+  musl:
+    runs-on: ubuntu-latest
+    steps:
+      # Plain git, not actions/checkout: `git clone` takes the object format (SHA-1 or SHA-256) from the
+      # repository, and actions/checkout cannot fetch a SHA-256 one.
+      - name: Checkout
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+          REF: ${{ github.sha }}
+        run: |
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" clone -q --depth=1 --no-checkout "https://github.com/${{ github.repository }}.git" .
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch -q --depth=1 origin "$REF"
+          git checkout -q FETCH_HEAD
+      - name: Alpine (musl) container, core + crypto
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src python:3.12-alpine sh -c \
+            'python -m pip install -q ".[crypto]" ./packages/vrsi-center pytest && VRSI_TEST_INSTALLED=1 python -m pytest -q -p no:cacheprovider'
+
+  node:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        node: ["18", "20", "22"]
+        include:
+          - { os: windows-latest, node: "22" }
+    steps:
+      # Plain git, not actions/checkout: `git clone` takes the object format (SHA-1 or SHA-256) from the
+      # repository, and actions/checkout cannot fetch a SHA-256 one.
+      - name: Checkout
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+          REF: ${{ github.sha }}
+        run: |
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" clone -q --depth=1 --no-checkout "https://github.com/${{ github.repository }}.git" .
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch -q --depth=1 origin "$REF"
+          git checkout -q FETCH_HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+        working-directory: npm
+      - run: npm pack --dry-run
+        working-directory: npm

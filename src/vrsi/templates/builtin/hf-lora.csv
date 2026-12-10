@@ -1,0 +1,53 @@
+[template]
+key,value
+format,vrsi-template/1
+id,hf-lora
+name,t_hf_lora
+family,weights
+status,experimental
+
+[sources]
+source,adapter,via,required,observes,roles
+trainer,hf-trainer,callback,yes,train train_log train_end artifact,
+adapter_dir,peft-dir,files,no,train train_log artifact,
+
+[params]
+source,param,type,required,default
+trainer,base,str,no,
+trainer,data,str,no,
+trainer,label,str,no,
+trainer,hash_limit,int,no,
+
+[stages]
+stage,label,record_type,where,expected,icon,x,y,group
+train,s_train,train,,yes,train,0,0,
+progress,s_progress,train_log,,yes,progress,1,0,
+train_end,s_train_end,train_end,,yes,train-end,2,0,
+adapter,s_adapter,artifact,kind=adapter,optional,adapter,3,0,
+
+[edges]
+from,to,kind,label
+train,progress,flow,
+progress,train_end,flow,
+train_end,adapter,flow,
+
+[tiles]
+stage,metric,field,unit,order
+train,count,,u_records,1
+progress,latest,step,u_step,1
+progress,latest,metrics.loss,u_loss,2
+train_end,count,,u_records,1
+train_end,sum,secs,u_secs,2
+adapter,count,,u_records,1
+
+[labels]
+key,en,zh-CN,ja,ko,es,de,fr
+s_train,Training runs,训练,学習,학습,Entrenamientos,Trainingsläufe,Entraînements
+s_progress,Training progress,训练进度,学習の進行,학습 진행,Progreso del entrenamiento,Trainingsfortschritt,Progression de l'entraînement
+s_train_end,Training ended,训练结束,学習終了,학습 종료,Fin del entrenamiento,Training beendet,Fin de l'entraînement
+s_adapter,Adapter weights,适配器权重,アダプター重み,어댑터 가중치,Pesos del adaptador,Adaptergewichte,Poids de l'adaptateur
+u_records,records,条记录,件,건,registros,Datensätze,enregistrements
+u_loss,latest loss,最新损失,最新の損失,최신 손실,última pérdida,letzter Verlust,dernière perte
+u_step,latest step,最新步数,最新ステップ,최신 스텝,último paso,letzter Schritt,dernier pas
+u_secs,seconds in total,秒（合计）,秒（合計）,초(합계),segundos en total,Sekunden gesamt,secondes au total
+t_hf_lora,Hugging Face Trainer with LoRA / QLoRA,Hugging Face Trainer 与 LoRA / QLoRA,Hugging Face Trainer と LoRA / QLoRA,Hugging Face Trainer와 LoRA / QLoRA,Hugging Face Trainer con LoRA / QLoRA,Hugging Face Trainer mit LoRA / QLoRA,Hugging Face Trainer avec LoRA / QLoRA

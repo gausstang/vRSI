@@ -1,0 +1,164 @@
+{
+  "author": "Claude (thread: 执行vRSI后端瘦身)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "675 passed, 3 skipped in 68.44s (0:01:08)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 71 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "4e977c847b879271da410f2e1701b56c5beeb3943cdd51f00637877ae9892ffd",
+  "created": "2026-12-08T14:10:59Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "5ebcbd0a016afb13913a02314c1f13c704f5e57a38d071739e77bbaec34f99c8",
+      "before": "ab923646550903808b440ec0aade55111d47c7f1ddb0d8a7290640f48075ee2e"
+    },
+    "CONTRIBUTING.md": {
+      "after": "c1121c2492d0a3a34de9518bf98e18f0d7120ac366c24a2358fa5507fdbfe8cd",
+      "before": "02baaa778caa1a4e27fbd91947827fa2ea91bbfff7b8bb3636d649b8a6eb81b4"
+    },
+    "docs/de/releasing.md": {
+      "after": "48323e66c12eba2c653578329502c5443e837257e04fc821e4ce3dd956a8023b",
+      "before": "7c9658c1a6031e70758e3a76ab0ced2b42eaee279c4c7870001b7146cf71c93e"
+    },
+    "docs/es/releasing.md": {
+      "after": "548685df9206f19273980eedd092d0cb898b914c4aba19b1dafa84e8e8e4b9fb",
+      "before": "b059bfedb808ddb10e35824572a7e5ad45df36c714fc516c1404ac021132a2ba"
+    },
+    "docs/fr/releasing.md": {
+      "after": "1b9592885dc27482c3b85ad3a84e90ef9052d3f0ee0dd703021d27372c9ae875",
+      "before": "1515f589094c912cf8a827f815c7fdcd54617221ea5b53bc39440d1064f39e11"
+    },
+    "docs/ja/releasing.md": {
+      "after": "1e338b81eb9e506375da7bffab1ee9307c9b4f2cda1147331c3d5cd475a08bbf",
+      "before": "932e333775cd460e522b75aaf93c52ba28e57047f1f078e0a7a9e5dce83550e0"
+    },
+    "docs/ko/releasing.md": {
+      "after": "fa9ee06b7bde48a734c081f97a493419cfd5087f64650b3ba4d25bae934df397",
+      "before": "cc1b80a6bfe2f66a3d23515c740c0550a8b2376f91812b2d7c6137c52ea08d42"
+    },
+    "docs/releasing.md": {
+      "after": "d9e608e6b181b60ab3ef0dd6a69aa7a22b3bbb3347f4fc9dbd97db8275ea915f",
+      "before": "43b41ca1e1f5bd12940cb8aff148f228ba53d8c40e7799d7f68bcfe90a8a9f04"
+    },
+    "docs/zh-CN/releasing.md": {
+      "after": "8cc1053dbdaf6cedde9acf7a38a981f25c656a3a430597d4892aa19d2f570453",
+      "before": "56d51ad7da27bf87b2651f03fd228d4a23ceeaf6e9815011da28364086c57a44"
+    },
+    "examples/live_llm/run_llm_test.py": {
+      "after": "e1d2899d07c13a1d142fe9c9d491b7895b21b1737652daf0d0c40a77ef202f14",
+      "before": "8ae5713ff07308dda4068f5cdeb698c8f95629af3e46a218e541be3282aea1a5"
+    },
+    "examples/live_selftrain/run_live_test.py": {
+      "after": "87b268df8ce6a15b884efda341639ef7dc059408e387f4b6353a108a753a6046",
+      "before": "b51328834abf13c52b98fed3c1f405c9536b89ac11c3cc5c2084e48d0f92735d"
+    },
+    "pyproject.toml": {
+      "after": "43b26d6fb1ed30b04e3fdd591c2da81d0116823e2008d17bf87f5494a5798c5e",
+      "before": "d81c5eb96dd9955b3d4e021c99b657ee428da3a3a13a84c00ddc58464e27bb30"
+    },
+    "src/vrsi/__init__.py": {
+      "after": "241964443cc21568890c8380fc5632c1760f7af774d3b72ce36c0109420816c6",
+      "before": "0659194102b4fb629203e5b8b16dc97d2159fc0a4308dcd54b3bdd843a603d60"
+    },
+    "src/vrsi/cli/main.py": {
+      "after": "400810bdf827e0bbb108d5a48c1c6e7b007ec0e7af5f0e7d5eee6e7a67ee095c",
+      "before": "f00c9c242215eca5a9237ea119236cd28900d4a345566dd2fde8e6474c32dbc8"
+    },
+    "src/vrsi/core/evidence.py": {
+      "after": null,
+      "before": "1e8a785a8f7b092998ded8007506290da070673908695ae3895e4433545e07c9"
+    },
+    "src/vrsi/core/facts.py": {
+      "after": "81779cb2eed75a311acde093c4a8b81733d8abf2f7fd8e95813bd5036f57d618",
+      "before": "df8239b6e695342edf25da3b403b20f599dc6a30ee7ef85391935268d3144c27"
+    },
+    "src/vrsi/core/recorder.py": {
+      "after": "f5bf804e31ad1ed50a52fdfddded17dc742ffbe6d4b8705cc8a5a6c157982d9f",
+      "before": "8368a6c088a83b4917a0ff7368828238a00a4caeb8d25d281fa2dc91f48fb0a3"
+    },
+    "src/vrsi/core/reuse.py": {
+      "after": null,
+      "before": "3baa38e675b5c4e2bcb89088c50aeaeacb58be2d080e7db2e63c0eac51ce6be6"
+    },
+    "src/vrsi/dashboard/summary.py": {
+      "after": "d736e10a7330582d80dbd862910bb8e9940ac3e8b022c2551848e5bb8365a4d5",
+      "before": "b7b93bf5516be9b33ef918e3745942c5a44502be1bf795444464cacbfd3e2a57"
+    },
+    "src/vrsi/interpret/__init__.py": {
+      "after": "f98f3d35fae55b1a5af46d010b8d57ba8d814e5cb1d52192e537aa9e7add66d8",
+      "before": null
+    },
+    "src/vrsi/interpret/evidence.py": {
+      "after": "5547c21337af0dc8c0cfb48664f807e29ecf496e976b2df329dc4a76c5494671",
+      "before": null
+    },
+    "src/vrsi/reuse/__init__.py": {
+      "after": "9218f4f14c7163b7d495254bf0812c326191babaaefaef1c9dd49d462c81b1c0",
+      "before": null
+    },
+    "src/vrsi/reuse/client.py": {
+      "after": "83bad9305392b986eb02f46f8653fece5a5b4e8a3791d55a63bf4f408b4115c1",
+      "before": null
+    },
+    "tests/core/test_evidence.py": {
+      "after": null,
+      "before": "93f2dc31e2aa19a5a508b063da0cfc821ae40fa3ce030051f041e83c389037b8"
+    },
+    "tests/core/test_reuse.py": {
+      "after": null,
+      "before": "3fd4a975c4620dde08e371d3aa9b4eb0de1bb50d78fb523d604a0076367e2c30"
+    },
+    "tests/interpret/test_evidence.py": {
+      "after": "93f2dc31e2aa19a5a508b063da0cfc821ae40fa3ce030051f041e83c389037b8",
+      "before": null
+    },
+    "tests/reuse/test_reuse.py": {
+      "after": "cc85025fd2df204c1928ebb3697a2ef499e60fdee3d13c651eb10a314387998f",
+      "before": null
+    },
+    "tests/test_layout.py": {
+      "after": "f49886b62da6cd17ba20a4917e7ef7382dc29c126d5e3d6d806b6049fe084fc0",
+      "before": "2a62f7c2bf8b346bf3ed1294300e7ffbc3724b49f9cfb15f64494d90999a8e09"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    "pyproject.toml",
+    "src/vrsi/core/evidence.py",
+    "src/vrsi/core/facts.py",
+    "src/vrsi/core/recorder.py",
+    "src/vrsi/core/reuse.py"
+  ],
+  "id": "20261208-interpret-reuse-out-of-core",
+  "kind": "change",
+  "reason": "Decision of the project owner (2026-12-08 22:55 KST) on item 4 of the backend slimming plan: evidence levels (vRSI's interpretation) and reuse mode leave the core package and are loaded only on request. The stats record of a decision is now chosen from the recorded evaluations alone; records written are unchanged (conformance data identical, 400 random runs compared).",
+  "review": {
+    "date": "2026-12-09T01:28:46Z",
+    "notes": "Approved by the project owner in the project chat on 2026-12-09 01:13 UTC ('approved'). Entered on the owner's word by Claude (thread: 建立工程规范与软件包可信校验) after re-running tests, lint, types and security scan at this record's commit and confirming the record chain.",
+    "record_sha256": "427a7a2c3ec720f7d15f1ed9c337a0600128f86b22f0f40310e9fb9a69aef0f7",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "Evidence levels and reuse mode move out of the core"
+}

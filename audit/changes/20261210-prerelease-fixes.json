@@ -1,0 +1,76 @@
+{
+  "author": "Claude (pre-release check)",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "777 passed, 1 skipped in 57.98s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 75 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "ccbb3de61ce8cc2bd14d1b0fb69105a69a011fa6b1105d7d9cbf02ba4bee4b7d",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "unchanged: The card already states the tested systems and the real bounds; the installation page was brought in line with it. The wheel and the installed size are unchanged; the card does not state the sdist size."
+  },
+  "created": "2026-12-10T01:44:48Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "7f03c1032f00a992935ceaf81b609f24f526379625017d1f7815e677261ebf7e",
+      "before": "dd02df8f4438fc8584ad1b66f4bc5c2c58203e1aabeea09c9c4d7fc3bafcf472"
+    },
+    "docs/installation.md": {
+      "after": "0122b72986527a6cf51ada5a750f3b55ec9e2ecf08e4b7119692878627104a48",
+      "before": "17208bd85f0d12c2892834f88d1ddac8088c82726ba300689c3670565b184df7"
+    },
+    "docs/zh-CN/installation.md": {
+      "after": "8f1b6f2eb8d3da68c426a23b52dcb1c98b654aefa27ee328f71b3249f7ef19f1",
+      "before": "174166c9305ba85b7fe593968078145d95f891779b4c3ecde6a36bca048d9a55"
+    },
+    "pyproject.toml": {
+      "after": "4a005374b45271017bd6944b44ca12b5afdd8a4703e077cf0763ddd8de3680f1",
+      "before": "43b26d6fb1ed30b04e3fdd591c2da81d0116823e2008d17bf87f5494a5798c5e"
+    },
+    "tests/security/test_accounts.py": {
+      "after": "d934553d08b39872b1e95f3eb7bf3b39acacd9b09c7957c02b504a18c3ce404a",
+      "before": "5ac8a9f312de9aefa5260cf6eff8336e1d820a5e829d16e62c78dd319941f937"
+    },
+    "tests/test_layout.py": {
+      "after": "feabc66011dfe6af1dd3fb9e8e84ee8d0bb4799275485b1515863b6b5ea8acbc",
+      "before": "222b09c35690d0b9bbb394968bfbeab03f857fc86e3beab504db8fb30c2b6987"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    "pyproject.toml"
+  ],
+  "id": "20261210-prerelease-fixes",
+  "kind": "fix",
+  "reason": "Pre-release check requested by the project owner (2026-12-10 10:35 KST). Found: the tests of an unpacked sdist could not start because tools/, scripts/, examples/, packages/, audit/, npm/ and .github/ were missing; docs/installation.md contradicted the product card and the real dependency bounds (correction approved by the owner, 10:38 KST); the Unreleased changelog repeated its headings; a test used the owner's name as a user name.",
+  "review": {
+    "date": "2026-12-10T02:19:54Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 11:14 KST, in answer to the report that listed this record as waiting; registered by Claude on the owner's behalf.",
+    "record_sha256": "1a90a5c7def128f5f26b2ca1b0245a6e7c5872476e80806ee5ff5260f7b81f0a",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "Pre-release check: complete sdist, installation page matches the product card, changelog headings merged"
+}
