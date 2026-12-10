@@ -64,7 +64,6 @@ machine sized for it. Each login check takes about 32 MiB for a moment (scrypt);
 
 **Limit of this alpha.** The dashboard holds the whole store in memory and does not load details on demand: plan
 about 35 KB per candidate, which is about 3.5 GB at 100,000 candidates. Recording and `vrsi verify` are not affected.
-Loading details on demand instead is the first improvement planned for the next version.
 
 ## 5. Processor (measured)
 
@@ -91,3 +90,17 @@ asked for. `import vrsi` takes about 30 ms.
 
 Memory and processor use of `vrsi-center`, of encryption and of the exports; any machine other than the one above;
 Windows, macOS and ARM numbers; real loops with model calls (the measured loop records prepared results).
+
+## 8. Scope: what it does and what it does not
+
+| | state in this version |
+|---|---|
+| Loops with a bounded evaluation (a fixed set of items, a score) | **supported**; the dashboard, the item view and the comparisons are built for this |
+| Models called through an API; text and vision-language models evaluated on items | **supported**; vRSI calls no model itself and needs no GPU, no local model and no API key |
+| Training (full fine-tuning, LoRA, QLoRA) and tool calls | **supported**, recorded live or imported |
+| Open-ended loops (no fixed evaluation; driven by novelty or an archive) | can be recorded; **no dashboard view** for novelty, archive coverage or behavioural diversity |
+| Robots, embodied vision-language-action models, edge devices | **reserved interfaces only**, nothing implemented: no adapter; action trajectories, sensor data and real-robot episodes are not recorded |
+| Ready-made adapter for OpenAI or Anthropic SDK calls | none; one line `rec.model_call(...)` after each call |
+| Judging, deciding for the loop, controlling it | never, by design |
+
+First steps: [quickstart](quickstart.md).

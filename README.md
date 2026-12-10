@@ -4,7 +4,7 @@
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
-[Install](docs/installation.md) · [Data format](docs/data-format.md) · [Training & tool calls](docs/adapters.md) ·
+[Quickstart](docs/quickstart.md) · [Install](docs/installation.md) · [Data format](docs/data-format.md) · [Training & tool calls](docs/adapters.md) ·
 [Adapter SDK](docs/adapter-sdk.md) ·
 [Coding assistants](docs/coding-tools.md) ·
 [Templates](docs/templates.md) ·
@@ -30,6 +30,44 @@ every loop gets wrong sooner or later:
    queries (eval cache, uncertainty-aware parent selection, fixed/broken items, regression guard) under split-specific
    leakage rules, with the holdout available only through a budgeted pass/fail gate.
 
+## What vRSI can and cannot do
+
+Stated for 0.1.0a2. The same table is on the [product card](docs/spec-card.md), section 8.
+
+**It can, today**
+
+* Record a self-improvement loop of any length as a verifiable log: candidates with their lineage, evaluations item
+  by item, decisions, model calls (token counts only), training runs and tool calls. The format sets no number of
+  rounds and no end point.
+* Work with any model you call through an API (OpenAI, Anthropic, a local server, anything else). vRSI never calls a
+  model itself and needs no GPU, no local model and no API key: your loop makes the calls and hands over the results.
+* Show the loop: a local dashboard and an offline HTML report with scores on every split, the same item across
+  evaluations (wrong first, right later), a state machine of the run, and every number traceable to its log lines.
+* Record text models and vision-language models alike, when they are evaluated on a set of items and the loop then
+  changes a prompt, a memory, a skill, a configuration or the weights.
+* Record training (full fine-tuning, LoRA, QLoRA) and import finished training directories, logs of numbers per step
+  and lm-evaluation-harness results ([guide](docs/adapters.md)).
+* Check a store (`vrsi verify`), export it (JSON lines, CSV, SQLite, Parquet, Grafana), and send metrics only to a
+  centre node with the separate package `vrsi-center`.
+
+**It fits best**
+
+Loops with a bounded evaluation: a fixed set of items and a score. The dashboard, the item view and the comparisons
+are built around "evaluate on a fixed item set".
+
+**It cannot, today**
+
+| | state |
+|---|---|
+| Robots, embodied vision-language-action models, edge devices | **Reserved interfaces only, nothing implemented.** Such a model can be written down as kind `other` with your own namespaced `x` fields, but there is no adapter for it, and action trajectories, sensor data and real-robot episodes are not recorded |
+| Open-ended loops (no fixed evaluation; driven by novelty or an archive) | The process can be recorded, but the dashboard has **no view** for novelty, archive coverage or behavioural diversity |
+| Ready-made adapter for OpenAI or Anthropic SDK calls | None: you add one line, `rec.model_call(...)`, after each call |
+| Very large runs in the dashboard | The dashboard holds the whole store in memory, about 35 KB per candidate (about 3.5 GB at 100,000 candidates). Recording and `vrsi verify` are not affected |
+| Judging, deciding, controlling | Never. vRSI does not judge whether the model improved, does not accept or reject for your loop, and the dashboard has no control buttons. This is by design and will stay |
+| Hosted service, telemetry | None. vRSI is not a hosted service, not an agent framework and not an optimiser |
+
+vRSI is not legal advice: you remain the controller of your data.
+
 ## Principles
 
 * **Local by default.** No telemetry, no update checks. The store dashboard binds to `127.0.0.1` / `::1` only. Nothing
@@ -49,14 +87,14 @@ every loop gets wrong sooner or later:
 ## Install
 
 ```bash
-pip install vrsi                  # core: no dependencies
-pip install "vrsi[crypto]"        # + optional at-rest encryption (cryptography)
-pip install "vrsi[parquet]"       # + Parquet export (pyarrow)
-pipx install vrsi                 # or: uv tool install vrsi   (CLI only, isolated)
-npm install -g @vrsi/vrsi               # Node.js verifier + CLI front-end (forwards to Python)
+pip install --pre vrsi                    # core: no dependencies (--pre because the version is an alpha)
+uv pip install --prerelease=allow vrsi    # the same with uv
+pip install --pre "vrsi[crypto]"          # + optional at-rest encryption (cryptography)
+pip install --pre "vrsi[parquet]"         # + Parquet export (pyarrow)
+npm install @vrsi/vrsi                    # Node.js verifier + CLI front-end (forwards to Python)
 ```
 
-Not yet published? Install from the repository: `pip install "git+https://github.com/gausstang/vRSI.git"`.
+First steps in five minutes: [docs/quickstart.md](docs/quickstart.md).
 Details, offline installs and edge devices: [docs/installation.md](docs/installation.md).
 
 ## Try it without a GPU, a model or an API key
@@ -155,11 +193,6 @@ Each evidence result lists **why the next level is not reached**, so the dashboa
 | `vrsi schema` / `vrsi ddl --dialect mysql` / `vrsi doctor` / `vrsi demo` | schema, SQL DDL, environment check, simulated run |
 
 `python -m vrsi ...` works everywhere `vrsi` does. Global flags: `--zero-trust`, `--require-encryption`.
-
-## What vRSI is not
-
-Not a hosted service, not an agent framework, not an optimiser, not a judge. It never decides for your loop; it records,
-verifies and answers questions. It is not legal advice: you remain the controller of your data.
 
 ## Development
 

@@ -5,6 +5,25 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 
 ## [Unreleased]
 
+Documentation only; no code and no version change.
+
+### Added
+- **Quickstart** (`docs/quickstart.md`, English and Simplified Chinese): install with pip, uv or npm, the simulated
+  run, `vrsi verify`, the dashboard with its first login, the offline report, `vrsi items`, and a short loop of your
+  own, with the line that records a model call made through an API. Every command on the page was run with 0.1.0a2.
+- **What vRSI can and cannot do**, in the README (English and Simplified Chinese) and as section 8 of the product
+  card (seven languages). Stated limits: robots, embodied vision-language-action models and edge devices have
+  reserved interfaces only; vRSI fits loops with a bounded evaluation on a fixed set of items best; open-ended
+  loops can be recorded but the dashboard has no view made for them; there is no ready-made adapter for OpenAI or
+  Anthropic SDK calls. This replaces the README section "What vRSI is not".
+
+### Changed
+- README install commands (English and Simplified Chinese) say `pip install --pre vrsi` and
+  `uv pip install --prerelease=allow vrsi`, because the published version is an alpha, and no longer say that the
+  package may be unpublished.
+- The product card (seven languages) and the notes of 0.1.0a1 no longer announce an improvement planned for a later
+  version. The memory limit of the dashboard is still stated where it was.
+
 ## [0.1.0a2] - 2026-12-10
 
 Second alpha, on the day of the first. The Python code is the same as in 0.1.0a1. The reason for a new version is
@@ -36,8 +55,7 @@ ARM64, glibc and musl), Windows and macOS.
 **Known limit of 0.1.0a1** (decision of the project owner, 2026-12-10: the alpha is released as it is and says so).
 The dashboard holds the whole store in memory and does not load details on demand: about 35 KB per candidate, about
 3.5 GB at 100,000 candidates ([product card](docs/spec-card.md), section 4). Recording and `vrsi verify` are not
-affected. **First improvement planned for the next version:** the dashboard loads details on demand instead of
-holding everything in memory.
+affected.
 
 ### Added
 - **Release key.** The project owner created the release key on their own machine on 2026-12-10. The public key is

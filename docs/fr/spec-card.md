@@ -64,7 +64,6 @@ machine dimensionnée pour cela. Chaque vérification de connexion prend environ
 
 **Limite de cette version alpha.** Le tableau de bord garde tout le magasin en mémoire et ne charge pas les détails à la demande : comptez
 environ 35 KB par candidat, soit environ 3.5 GB pour 100,000 candidats. L'enregistrement et `vrsi verify` ne sont pas concernés.
-Charger les détails à la demande est la première amélioration prévue pour la prochaine version.
 
 ## 5. Processeur (mesuré)
 
@@ -92,3 +91,17 @@ demandé. `import vrsi` prend environ 30 ms.
 Mémoire et processeur utilisés par `vrsi-center`, par le chiffrement et par les exports ; toute machine autre que
 celle ci-dessus ; chiffres pour Windows, macOS et ARM ; vraies boucles avec appels de modèle (la boucle mesurée
 enregistre des résultats préparés).
+
+## 8. Périmètre : ce qu'il fait et ce qu'il ne fait pas
+
+| | état dans cette version |
+|---|---|
+| Boucles à évaluation bornée (un ensemble fixe d'items, un score) | **pris en charge** ; le tableau de bord, la vue par item et les comparaisons sont faits pour cela |
+| Modèles appelés par une API ; modèles de texte et de vision-langage évalués sur des items | **pris en charge** ; vRSI n'appelle aucun modèle et n'a besoin ni de GPU, ni de modèle local, ni de clé d'API |
+| Entraînement (ajustement fin complet, LoRA, QLoRA) et appels d'outils | **pris en charge**, enregistrés en direct ou importés |
+| Boucles ouvertes (sans évaluation fixe ; guidées par la nouveauté ou par une archive) | peuvent être enregistrées ; le tableau de bord n'a **aucune vue** de la nouveauté, de la couverture de l'archive ou de la diversité des comportements |
+| Robots, modèles incarnés vision-langage-action, appareils en périphérie | **interfaces réservées seulement**, rien d'implémenté : pas d'adaptateur ; les trajectoires d'action, les données de capteurs et les épisodes sur robot réel ne sont pas enregistrés |
+| Adaptateur prêt à l'emploi pour les appels des SDK d'OpenAI ou d'Anthropic | aucun ; une ligne `rec.model_call(...)` après chaque appel |
+| Juger, décider pour la boucle, la piloter | jamais, par conception |
+
+Premiers pas : [démarrage rapide (en anglais)](../quickstart.md).

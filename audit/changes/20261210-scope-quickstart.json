@@ -1,0 +1,92 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "776 passed, 3 skipped in 63.42s (0:01:03)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 75 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "f4aa491dcc2f1c5d07937a006dfa62bc87810ddadcab3839972d54f540089966",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "updated"
+  },
+  "created": "2026-12-14T12:10:45Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "ac818037f1ac4169be6d0a1a49be3bf4f1275548a502d6da2e46b375d1b7110e",
+      "before": "93894cba6fc691278e42bcc187d5fae968028fa40af1a16070f40710b2a2f063"
+    },
+    "README.md": {
+      "after": "145266b4dc020a458a785ce2b68672787229ec4bf16f2222b805720f94ef303d",
+      "before": "bfea1552fb89104672b4f9272c6d9c948fd6119a8fa759d6d59609c75334861a"
+    },
+    "README.zh-CN.md": {
+      "after": "011d7460c6b28987a43771a7fc1d901962ff6e09ae219c11e8a0d111c5c19bcd",
+      "before": "c505c761f624f184fbe920c7b287084f3fd8594c6c84652e5b516e75ca653811"
+    },
+    "docs/de/spec-card.md": {
+      "after": "4c157398bef313aaf304c16e3630eacdc482efaad186714b43555565aafc9ae9",
+      "before": "bd8d6ac73ac4c36cc6c12aeddba5b5e508df3ad4a47d03afe19cd973a3328a38"
+    },
+    "docs/es/spec-card.md": {
+      "after": "2584ada4408a98c1c54cd312bdda5a17759590e7590288957b75336ab9009819",
+      "before": "c3601083783b510ce80fcbff467a22585336eb58d88e1e8b2fd1beb0af2b3521"
+    },
+    "docs/fr/spec-card.md": {
+      "after": "85aff2b7d0a33d82f64f51ea21114aa1bf0e13dad7ccd15f4f54f3bcdd328f2e",
+      "before": "68257c0650f661fee9b7aebbfe1e8ef8ebc7cecea7f7eaf668f9ddf897eecdcd"
+    },
+    "docs/ja/spec-card.md": {
+      "after": "d4a2dbea891b8a2c3681e9884f735f21f6220cdfa96bd1d29dabc0deed8f8981",
+      "before": "cd61b4dbebbdea97230dd0460f2795c4d182ddbe3b9af560b8921c8b10ce5812"
+    },
+    "docs/ko/spec-card.md": {
+      "after": "19c03da78a5778a2cceaf8cba09e1ea5f03e8f5cf4a2653b56d979a3f0da18f5",
+      "before": "595072dadce55bc8522e533abd84908cc59aee94e68177687deec4f06ea5a740"
+    },
+    "docs/quickstart.md": {
+      "after": "e7d49854725baaa9ed294d5e36629cd486034cacac4769868a76862bc46e3e6f",
+      "before": null
+    },
+    "docs/spec-card.md": {
+      "after": "c5e20736ff7b0fdf829cfa25ec5b5470aed21cd894e9958486add7094af7dbcc",
+      "before": "c1fae3544623baca80422cf0348854bf426d365d3a00e76d17d99e06aac54129"
+    },
+    "docs/zh-CN/quickstart.md": {
+      "after": "de59fbc06338f9e574b9d5a3e4bc37743144a4f9468b7a459c8486c9330e6f34",
+      "before": null
+    },
+    "docs/zh-CN/spec-card.md": {
+      "after": "f5376072b62b496d19816b3416dc57cce99c3e9669dac0a8cdec243cf0790923",
+      "before": "f0200d0100a7a4c647357cb936fc6a86ff8b51c82f6150293537d71a453e2c1a"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261210-scope-quickstart",
+  "kind": "docs",
+  "reason": "Request of the project owner, 2026-12-10: say in the README and the public documentation what can and cannot be done, update the product card, give a quickstart guide. Decision of the project owner, 2026-12-14: the public documentation carries no plans for future versions, so the product card and the 0.1.0a1 notes no longer announce one. Documentation only; no code and no version change.",
+  "review": null,
+  "title": "README and product card state what vRSI can and cannot do; quickstart guide"
+}

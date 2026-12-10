@@ -64,7 +64,6 @@ máquina dimensionada para ello. Cada comprobación de inicio de sesión ocupa u
 
 **Límite de esta versión alfa.** El panel mantiene todo el almacén en memoria y no carga los detalles bajo demanda: calcule
 unos 35 KB por candidato, es decir, unos 3.5 GB con 100,000 candidatos. El registro y `vrsi verify` no se ven afectados.
-Cargar los detalles bajo demanda es la primera mejora prevista para la próxima versión.
 
 ## 5. Procesador (medido)
 
@@ -92,3 +91,17 @@ El registro se ejecuta dentro del proceso del bucle, en un núcleo, sin hilo pro
 Uso de memoria y de procesador de `vrsi-center`, del cifrado y de las exportaciones; cualquier máquina distinta de la
 de arriba; cifras de Windows, macOS y ARM; bucles reales con llamadas a modelos (el bucle medido registra resultados
 preparados).
+
+## 8. Alcance: qué hace y qué no hace
+
+| | estado en esta versión |
+|---|---|
+| Bucles con una evaluación acotada (un conjunto fijo de ítems, una puntuación) | **admitido**; el panel, la vista por ítem y las comparaciones están hechos para esto |
+| Modelos llamados por una API; modelos de texto y de visión y lenguaje evaluados sobre ítems | **admitido**; vRSI no llama a ningún modelo y no necesita GPU, modelo local ni clave de API |
+| Entrenamiento (ajuste fino completo, LoRA, QLoRA) y llamadas a herramientas | **admitido**, registrado en vivo o importado |
+| Bucles abiertos (sin evaluación fija; guiados por la novedad o por un archivo) | se pueden registrar; el panel **no tiene vista** de novedad, cobertura del archivo ni diversidad de comportamiento |
+| Robots, modelos corporeizados de visión, lenguaje y acción, dispositivos de borde | **solo interfaces reservadas**, nada implementado: no hay adaptador; no se registran trayectorias de acción, datos de sensores ni episodios en robots reales |
+| Adaptador listo para llamadas de los SDK de OpenAI o Anthropic | no hay; una línea `rec.model_call(...)` después de cada llamada |
+| Juzgar, decidir por el bucle, controlarlo | nunca, por diseño |
+
+Primeros pasos: [guía rápida (en inglés)](../quickstart.md).

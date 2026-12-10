@@ -4,7 +4,7 @@
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
-[安装](docs/zh-CN/installation.md) · [数据格式](docs/zh-CN/data-format.md) · [训练与工具调用](docs/zh-CN/adapters.md) ·
+[快速上手](docs/zh-CN/quickstart.md) · [安装](docs/zh-CN/installation.md) · [数据格式](docs/zh-CN/data-format.md) · [训练与工具调用](docs/zh-CN/adapters.md) ·
 [适配器 SDK](docs/zh-CN/adapter-sdk.md) ·
 [编程助手](docs/zh-CN/coding-tools.md) ·
 [模板](docs/zh-CN/templates.md) ·
@@ -23,6 +23,41 @@
 1. **到底发生了什么？** 每次评测都逐题保存，所以每个决策都能连同背后的事实一起展示：各数据划分的分数并排列出、新做对和新做错的题数、p 值。vRSI 只如实记录和汇报这些事实，不替你判断模型有没有进步。证据等级 E0 到 E4 是可选的、明确标注的解读，默认关闭。
 2. **循环能不能复用自己的历史而不自欺？** 可选的复用模式只回答循环主动发起的、绑定快照的查询（评测缓存、考虑不确定性的父代选择、修好和弄坏的题、回归保护），并按划分限制泄漏；留出集只能通过有预算的通过/不通过门控访问。
 
+## vRSI 能做什么，不能做什么
+
+以下针对 0.1.0a2。同一张表也在[产品规格卡](docs/zh-CN/spec-card.md)第 8 节。
+
+**现在能做的**
+
+* 把任意长度的自改进循环记成一份可校验的日志：候选及其谱系、逐题评测、决策、模型调用（只记 token 数）、训练过程和工具调用。
+  格式不限定轮数，也不设终点。
+* 适用于任何通过 API 调用的模型（OpenAI、Anthropic、本地服务或其他）。vRSI 自己从不调用模型，不需要 GPU、本地模型或 API
+  密钥：模型由你的循环去调用，再把结果交给 vRSI。
+* 把循环展示出来：本地面板和离线 HTML 报告，包括各数据划分的分数、同一道题在历次评测中的结果（先错后对）、运行的状态机，
+  每个数字都能追溯到对应的日志行。
+* 文本模型和视觉语言模型都一样记录，只要是在题目集上评测，然后由循环去改提示词、记忆、技能、配置或权重。
+* 记录训练（全量微调、LoRA、QLoRA），并导入已完成的训练目录、逐步数值日志和 lm-evaluation-harness
+  的结果（[说明](docs/zh-CN/adapters.md)）。
+* 校验一个存储（`vrsi verify`）、导出（JSON 行、CSV、SQLite、Parquet、Grafana），以及用单独的软件包 `vrsi-center`
+  只把指标发给中心节点。
+
+**最适合的场景**
+
+有界评测的循环：有固定题目集、有分数。面板、单题视图和对比都是围绕“在固定题目集上评测”设计的。
+
+**现在不能做的**
+
+| | 现状 |
+|---|---|
+| 机器人、具身视觉语言动作模型、边缘设备 | **只预留了接口，没有实现。** 这类模型可以记成 `other` 类型，再加你自己带命名空间的 `x` 字段，但没有对应的适配器，也不记录动作轨迹、传感器数据和真机回合 |
+| 开放式循环（没有固定评测，靠新颖性或存档驱动） | 过程可以记下来，但面板**没有**新颖度、存档覆盖和行为多样性的**视图** |
+| 现成的 OpenAI 或 Anthropic SDK 调用适配器 | 没有：每次调用后你自己加一行 `rec.model_call(...)` |
+| 在面板里看超大规模的运行 | 面板把整个存储放在内存里，每个候选约 35 KB（100,000 个候选约 3.5 GB）。记录和 `vrsi verify` 不受影响 |
+| 评判、决策、控制 | 永远不做。vRSI 不判断模型有没有进步，不替你的循环接受或拒绝，面板没有控制按钮。这是设计原则，不会改变 |
+| 托管服务、遥测 | 没有。vRSI 不是托管服务，不是 agent 框架，也不是优化器 |
+
+vRSI 不是法律意见：数据的控制者仍是你。
+
 ## 原则
 
 * **默认只在本机运行**：没有遥测，没有更新检查；存储面板只监听 `127.0.0.1` / `::1`。不安装独立的包 `vrsi-center` 并启动 `vrsi-center uplink`，就不向任何地方发送数据；启动后只把数字发给你指定的中心节点。
@@ -35,14 +70,14 @@
 ## 安装
 
 ```bash
-pip install vrsi                  # 核心，无任何依赖
-pip install "vrsi[crypto]"        # 加上可选的静态加密（cryptography）
-pip install "vrsi[parquet]"       # 加上 Parquet 导出（pyarrow）
-pipx install vrsi                 # 或 uv tool install vrsi（只装命令行，隔离环境）
-npm install -g @vrsi/vrsi               # Node.js 校验器和命令行前端（其余命令转给 Python）
+pip install --pre vrsi                    # 核心，无任何依赖（alpha 版需要 --pre）
+uv pip install --prerelease=allow vrsi    # 用 uv 也一样
+pip install --pre "vrsi[crypto]"          # 加上可选的静态加密（cryptography）
+pip install --pre "vrsi[parquet]"         # 加上 Parquet 导出（pyarrow）
+npm install @vrsi/vrsi                    # Node.js 校验器和命令行前端（其余命令转给 Python）
 ```
 
-正式发布前可从仓库安装：`pip install "git+https://github.com/gausstang/vRSI.git"`。离线安装和端侧设备见 [安装说明](docs/zh-CN/installation.md)。
+五分钟上手见 [快速上手](docs/zh-CN/quickstart.md)。离线安装和端侧设备见 [安装说明](docs/zh-CN/installation.md)。
 
 ## 无需 GPU、模型或 API 密钥即可试用
 
@@ -138,10 +173,6 @@ gate = rec.reuse.holdout_gate(child, base=parent, metric="acc")   # 只返回 {"
 | `vrsi schema` / `vrsi ddl --dialect mysql` / `vrsi doctor` / `vrsi demo` | schema、SQL 建表语句、环境检查、模拟运行 |
 
 凡是能用 `vrsi` 的地方都能用 `python -m vrsi`。全局选项：`--zero-trust`、`--require-encryption`。
-
-## vRSI 不是什么
-
-它不是托管服务，不是 agent 框架，不是优化器，也不是评审模型。它从不替你的循环做决定，只负责记录、校验和回答查询。它也不是法律意见：数据的控制者仍是你。
 
 ## 开发
 

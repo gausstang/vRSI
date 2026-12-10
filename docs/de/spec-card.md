@@ -64,7 +64,6 @@ einen dafür ausgelegten Rechner. Jede Anmeldeprüfung belegt kurzzeitig etwa 32
 
 **Grenze dieser Alpha-Version.** Das Dashboard hält den ganzen Store im Speicher und lädt Einzelheiten nicht bei Bedarf: Rechnen Sie mit
 etwa 35 KB pro Kandidat, das sind etwa 3.5 GB bei 100,000 Kandidaten. Das Aufzeichnen und `vrsi verify` sind nicht betroffen.
-Einzelheiten stattdessen bei Bedarf zu laden ist die erste Verbesserung, die für die nächste Version geplant ist.
 
 ## 5. Prozessor (gemessen)
 
@@ -92,3 +91,17 @@ verlangt. `import vrsi` dauert etwa 30 ms.
 Speicher- und Prozessorbedarf von `vrsi-center`, der Verschlüsselung und der Exporte; jeder andere Rechner als der oben
 genannte; Zahlen für Windows, macOS und ARM; echte Schleifen mit Modellaufrufen (die gemessene Schleife zeichnet
 vorbereitete Ergebnisse auf).
+
+## 8. Umfang: was es kann und was nicht
+
+| | Stand in dieser Version |
+|---|---|
+| Schleifen mit begrenzter Auswertung (feste Menge von Aufgaben, ein Wert) | **unterstützt**; Dashboard, Aufgabenansicht und Vergleiche sind dafür gebaut |
+| Über eine API aufgerufene Modelle; Text- und Bild-Sprach-Modelle, die auf Aufgaben ausgewertet werden | **unterstützt**; vRSI ruft selbst kein Modell auf und braucht weder GPU noch lokales Modell noch API-Schlüssel |
+| Training (vollständiges Feintuning, LoRA, QLoRA) und Werkzeugaufrufe | **unterstützt**, live aufgezeichnet oder importiert |
+| Offene Schleifen (keine feste Auswertung; von Neuheit oder einem Archiv getrieben) | können aufgezeichnet werden; das Dashboard hat **keine Ansicht** für Neuheit, Archivabdeckung oder Verhaltensvielfalt |
+| Roboter, verkörperte Bild-Sprach-Aktions-Modelle, Edge-Geräte | **nur reservierte Schnittstellen**, nichts umgesetzt: kein Adapter; Aktionsverläufe, Sensordaten und Episoden auf echten Robotern werden nicht aufgezeichnet |
+| Fertiger Adapter für Aufrufe der SDKs von OpenAI oder Anthropic | keiner; eine Zeile `rec.model_call(...)` nach jedem Aufruf |
+| Bewerten, für die Schleife entscheiden, sie steuern | nie, so ist es entworfen |
+
+Erste Schritte: [Schnellstart (englisch)](../quickstart.md).
