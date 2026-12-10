@@ -99,6 +99,12 @@
   "id": "20261210-release-alpha-one",
   "kind": "release",
   "reason": "Decision of the project owner on 2026-12-10 to publish 0.1.0a1 to PyPI. Step 3 of the release checklist: the Unreleased section becomes 0.1.0a1 with the date; the product card says released and names the hosted test run of 2026-12-10 (30 of 30 jobs) for Windows, macOS, ARM64 and Alpine; the handbook no longer says that no hosted CI runs.",
-  "review": null,
+  "review": {
+    "date": "2026-12-10T05:04:49Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 14:04 KST, naming this record; registered by the maintainer on the owner's behalf.",
+    "record_sha256": "b1c43552f70df23faec76fb8ce5bb6f9cc410f242e6515188a31aa06eaf14c87",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Release 0.1.0a1: changelog dated, card and handbook say what the hosted tests covered"
 }
