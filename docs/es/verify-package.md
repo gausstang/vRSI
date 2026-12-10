@@ -8,8 +8,8 @@ nada y no importa ni ejecuta vRSI.
 
 > La clave de versión se creó el 2026-12-10. Su huella es
 > `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`
-> y la clave pública es el archivo [`vrsi-release.pub`](../../vrsi-release.pub) del repositorio de código. Todavía no se ha publicado
-> ni firmado ningún paquete; hasta que un paquete venga con un manifiesto firmado, solo es posible la comprobación de integridad (estado 3 más abajo).
+> y la clave pública es el archivo [`vrsi-release.pub`](../../vrsi-release.pub) del repositorio de código. La versión 0.1.0a1 está
+> firmada con esta clave: su manifiesto y su firma están adjuntos a la [publicación v0.1.0a1](https://github.com/gausstang/vRSI/releases/tag/v0.1.0a1) en GitHub.
 
 ## 1. Qué necesita
 

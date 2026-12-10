@@ -6,6 +6,10 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 ## [Unreleased]
 
 ### Changed
+- **0.1.0a1 is signed.** The project owner signed the manifest of 0.1.0a1 with the release key on 2026-12-10;
+  manifest and signature are attached to the release `v0.1.0a1` on GitHub. `vrsi_verify.py package` with the four
+  files from PyPI, the public key and the fingerprint reports "verified" (status 0). `docs/verify-package.md` and
+  the product card (seven languages each) no longer say that nothing is signed.
 - `docs/releasing.md` (English and Simplified Chinese): what the first PyPI release taught about trusted
   publishers. Both projects need identical publisher values, and a pending publisher creates one project per run.
 

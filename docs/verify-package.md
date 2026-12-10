@@ -8,8 +8,8 @@ not import or run vRSI.
 
 > The release key was created on 2026-12-10. Its fingerprint is
 > `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`
-> and the public key is the file [`vrsi-release.pub`](../vrsi-release.pub) in the source repository. No package has been
-> published or signed yet; until a signed manifest comes with a package, only the integrity check (status 3 below) is possible.
+> and the public key is the file [`vrsi-release.pub`](../vrsi-release.pub) in the source repository. Version 0.1.0a1 is
+> signed with this key: its manifest and signature are attached to the [release v0.1.0a1](https://github.com/gausstang/vRSI/releases/tag/v0.1.0a1) on GitHub.
 
 ## 1. What you need
 

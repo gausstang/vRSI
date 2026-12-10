@@ -6,8 +6,8 @@
 
 > 发布密钥已于 2026-12-10 创建。它的指纹是
 > `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`
-> 公钥是源码仓库里的文件 [`vrsi-release.pub`](../../vrsi-release.pub)。目前还没有发布或签名过任何软件包；
-> 在软件包附带已签名的清单之前，只能做完整性检查（下面的状态 3）。
+> 公钥是源码仓库里的文件 [`vrsi-release.pub`](../../vrsi-release.pub)。0.1.0a1 版已用这把密钥签名：
+> 清单和签名附在 GitHub 的 [v0.1.0a1 发布页](https://github.com/gausstang/vRSI/releases/tag/v0.1.0a1)上。
 
 ## 1. 你需要什么
 

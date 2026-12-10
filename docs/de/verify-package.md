@@ -8,8 +8,8 @@ sendet nichts und importiert oder startet vRSI nicht.
 
 > Der Release-Schlüssel wurde am 2026-12-10 erzeugt. Sein Fingerabdruck ist
 > `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`
-> und der öffentliche Schlüssel ist die Datei [`vrsi-release.pub`](../../vrsi-release.pub) im Quell-Repository. Es wurde noch kein Paket
-> veröffentlicht oder signiert; bis ein Paket mit einem signierten Manifest kommt, ist nur die Integritätsprüfung (Status 3 unten) möglich.
+> und der öffentliche Schlüssel ist die Datei [`vrsi-release.pub`](../../vrsi-release.pub) im Quell-Repository. Version 0.1.0a1 ist
+> mit diesem Schlüssel signiert: Manifest und Signatur hängen an der [Veröffentlichung v0.1.0a1](https://github.com/gausstang/vRSI/releases/tag/v0.1.0a1) auf GitHub.
 
 ## 1. Was Sie brauchen
 

@@ -8,8 +8,8 @@ réseau, n'envoie rien et n'importe ni n'exécute vRSI.
 
 > La clé de version a été créée le 2026-12-10. Son empreinte est
 > `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`
-> et la clé publique est le fichier [`vrsi-release.pub`](../../vrsi-release.pub) du dépôt de sources. Aucun paquet n'a encore été publié
-> ni signé ; tant qu'un paquet n'est pas accompagné d'un manifeste signé, seule la vérification d'intégrité (statut 3 ci-dessous) est possible.
+> et la clé publique est le fichier [`vrsi-release.pub`](../../vrsi-release.pub) du dépôt de sources. La version 0.1.0a1 est
+> signée avec cette clé : son manifeste et sa signature sont joints à la [publication v0.1.0a1](https://github.com/gausstang/vRSI/releases/tag/v0.1.0a1) sur GitHub.
 
 ## 1. Ce qu'il vous faut
 

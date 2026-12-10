@@ -51,6 +51,12 @@
   "id": "20261210-releasing-pypi-notes",
   "kind": "docs",
   "reason": "The first PyPI release (0.1.0a1, 2026-12-10) failed twice at the upload before it passed, both times because of how PyPI handles pending and differing trusted publishers. The guide now says so. English and Simplified Chinese only, as between releases.",
-  "review": null,
+  "review": {
+    "date": "2026-12-10T06:00:51Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 15:00 KST, in answer to the report that named this record; registered by the maintainer on the owner's behalf.",
+    "record_sha256": "9a9109184ed50ff0d6c86b9f95ef38ef794b5536117174ad59348d1b84195997",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Releasing guide: PyPI trusted publishers for two projects"
 }

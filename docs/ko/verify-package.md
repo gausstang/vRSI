@@ -6,8 +6,8 @@
 
 > 릴리스 키는 2026-12-10에 만들어졌습니다. 지문은
 > `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`
-> 이고, 공개 키는 소스 저장소의 파일 [`vrsi-release.pub`](../../vrsi-release.pub)입니다. 공개되거나 서명된 패키지는 아직 없습니다.
-> 서명된 매니페스트가 패키지와 함께 나오기 전에는 무결성 확인 (아래 상태 3) 만 할 수 있습니다.
+> 이고, 공개 키는 소스 저장소의 파일 [`vrsi-release.pub`](../../vrsi-release.pub)입니다. 버전 0.1.0a1 은 이 키로 서명되었습니다.
+> 매니페스트와 서명은 GitHub 의 [릴리스 v0.1.0a1](https://github.com/gausstang/vRSI/releases/tag/v0.1.0a1) 에 첨부되어 있습니다.
 
 ## 1. 필요한 것
 

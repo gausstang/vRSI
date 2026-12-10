@@ -43,7 +43,7 @@
 | Zero-trust strict mode | optional, off by default |
 | Centre node (`vrsi-center`) | separate package; TLS 1.3 with pinned certificates; receives the metrics table only, never the raw log |
 | Audit | security audit of 2026-12-08: all findings fixed except two, which stay open: the default login (decision of the project owner) and build actions pinned by tag, not by hash |
-| Known limits | the release signing key exists since 2026-12-10, but no package has been signed with it yet, so until then a package can be checked for integrity but not for origin; outside strict mode a rewrite of the whole store is not detected; the manifest `vrsi.json` is outside the hash chain |
+| Known limits | the origin of a package can be checked only with the signed manifest of its release, which is not inside the package (0.1.0a1: attached to the release on GitHub); outside strict mode a rewrite of the whole store is not detected; the manifest `vrsi.json` is outside the hash chain |
 
 Details: [security.md](security.md), [gdpr.md](gdpr.md), [verify-package.md](verify-package.md).
 

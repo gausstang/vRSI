@@ -1,0 +1,110 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "778 passed, 1 skipped in 58.33s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 75 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "a251f686e6140df097a30341a53aacf590921e01ddda31c2f602190bcc32aee9",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "updated"
+  },
+  "created": "2026-12-10T05:55:56Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "875f9a8955398308c92447a48c0665a0cc202f727fa7929e6d06529cc91736f5",
+      "before": "72c983282f3902dd8be8229876791e722504512c5ab303483f59de42b3e718e7"
+    },
+    "docs/de/spec-card.md": {
+      "after": "952528e10456205acbc2f66204b94afcf2b96d5e3bd6e55d16a8880599c70594",
+      "before": "fa8a2c66554ee24b7894d82012ed70e7a08ff71ee9e12774bb7534a1349c4f56"
+    },
+    "docs/de/verify-package.md": {
+      "after": "6d008cd931d9865bee815ee1ede9e3c1455fdc7d6660fd1e0adaa97a72f17ea1",
+      "before": "c335a8889ae1e5ae841c83f1583e450f40670a03228ff09b76c3bd334fe83269"
+    },
+    "docs/es/spec-card.md": {
+      "after": "6789ba85bb8c200ad644d994b0522639799a4fc9f0dbd7344786becfea3e9d6a",
+      "before": "28a4c933a6af1004946dc768e9cf58263ef8311715dc90a484ae00ed18814ddb"
+    },
+    "docs/es/verify-package.md": {
+      "after": "4187afcb3f69c82351b42178b89e2ec6731fbc371054e1aba0b565fac5711f73",
+      "before": "62f6350713e5e203b87963b029cf964ecac6e65b2f5ca2edd8b7dd4ef62c5632"
+    },
+    "docs/fr/spec-card.md": {
+      "after": "afe62597a46e5adc50a73a1560d8cd92850f1a923b51145d27e9de03a8a53382",
+      "before": "349409bc235347b32ae1006bfcdaac4896b838f69af886357bc42293695b0309"
+    },
+    "docs/fr/verify-package.md": {
+      "after": "84b33e3f027713dcef2f17be87f263060d66281b6092de850464d5620efcc9e1",
+      "before": "6afba1b2b28bfbe2db989a509e7ee7f5897136d2818d18c1d81f1e2f1aacfcf7"
+    },
+    "docs/ja/spec-card.md": {
+      "after": "d40a2ee5f7b448f1bf4ff1bb8ebe26eac84351a1bffb355ede3c53c98b76782d",
+      "before": "5e01486bf4ff06a8cfd13b9cff198b167426fa614b8d226b75840b5cfafb224a"
+    },
+    "docs/ja/verify-package.md": {
+      "after": "ae736d4b9ad1b70b7e50d8e44b74379b16592693350e2a2bf034e35a51435415",
+      "before": "4bb7033f513b44c8d81231f441a71969a676fe9bec36dc9cabdeb75d0fe3a8fd"
+    },
+    "docs/ko/spec-card.md": {
+      "after": "d3a988e31a514ba980da2db01b4888f0cb8e697aab2eef86634355b504aa5d20",
+      "before": "5e616d3b1b30ab71c927679c74f17db46079b6616eec16e47f1a2a8044b1a0ae"
+    },
+    "docs/ko/verify-package.md": {
+      "after": "f724832708f3d44bdb410e622f6a892311ef1342a798726fb285489868d0f64b",
+      "before": "a8af1f8fac5c8fe37efead3578c2cf4fc3becd8488553b430329c0453b650395"
+    },
+    "docs/spec-card.md": {
+      "after": "c66eaf92e36ff803618c6183ea1fb5055ed521311128953c2d129e23e0ee7c33",
+      "before": "08b7364c4aa5164f805b51f5c57a0274e4d23c5800a97865b40789b9f1d4bb4e"
+    },
+    "docs/verify-package.md": {
+      "after": "4d20d5e51cb61eae0b818b33012ff0c316d756e2e36272160d3e1b0321f18b9f",
+      "before": "7235d4b125b08fca960da71dd15dc8fb39ea2e416aa9f6ad6c28dcc40d421a98"
+    },
+    "docs/zh-CN/spec-card.md": {
+      "after": "63ddefc48a00341d6d8189c6374d13efe26c8b1f2dd326a2cc624844ad879013",
+      "before": "909fba9371810cf05a71c0a5986f4d4aa42fe8068ecbd04357256824a6d89359"
+    },
+    "docs/zh-CN/verify-package.md": {
+      "after": "c25c7d978cff4123f59bf4d9459f3185dab82f8cc3a521d4591088e8cfe58c96",
+      "before": "b47267c3f512b559e1095812688d7a918c76689a772cd59bc74f5adad306882f"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261210-signed-alpha",
+  "kind": "docs",
+  "reason": "The project owner signed the manifest of 0.1.0a1 on their own machine on 2026-12-10; checked with the public key against the four files on PyPI (status 0). The checking guide and the product card said that nothing was signed yet.",
+  "review": {
+    "date": "2026-12-10T06:00:51Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-10 15:00 KST, in answer to the report that named this record; registered by the maintainer on the owner's behalf.",
+    "record_sha256": "5e132ee1a5e8e193e8de45d5460f1caf41cc011296c260f18ffaca22f50ebaa9",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "0.1.0a1 is signed: guide and product card say where the signature is"
+}
