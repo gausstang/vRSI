@@ -2,7 +2,7 @@
 
 **English** · [简体中文](zh-CN/spec-card.md) · [日本語](ja/spec-card.md) · [한국어](ko/spec-card.md) · [Español](es/spec-card.md) · [Deutsch](de/spec-card.md) · [Français](fr/spec-card.md)
 
-**vRSI 0.1.0a2** (alpha, released 2026-12-10) · card of 2026-12-10 · updated with every change
+**vRSI 0.1.0a2** (alpha, released 2026-12-10) · card of 2026-12-14 · updated with every change
 ([engineering.md](engineering.md), R14) · what changed: [CHANGELOG](../CHANGELOG.md)
 
 "Measured" below means: `python tools/audit/footprint.py` on one cloud machine (4 virtual cores Intel Xeon 2.30 GHz,
@@ -41,6 +41,7 @@
 | Personal data (GDPR) | no raw content by default (hashes and pseudonyms); erasure and retention commands; machine and user names kept in an erasable local file, not in the log |
 | Encryption at rest | optional, off by default (AES-256-GCM or ChaCha20-Poly1305) |
 | Zero-trust strict mode | optional, off by default |
+| Crash dumps | in the repository, not in the published 0.1.0a2: optional, off by default; one local JSON file per unexpected error, owner-only, without host name, user name, paths, log records or secrets; the newest 20 are kept; never sent ([debugging.md](debugging.md), section 8) |
 | Centre node (`vrsi-center`) | separate package; TLS 1.3 with pinned certificates; receives the metrics table only, never the raw log |
 | Audit | security audit of 2026-12-08: all findings fixed except two, which stay open: the default login (decision of the project owner) and build actions pinned by tag, not by hash |
 | Known limits | the origin of a package can be checked only with the signed manifest of its release, which is not inside the package (attached to the release on GitHub); outside strict mode a rewrite of the whole store is not detected; the manifest `vrsi.json` is outside the hash chain |
@@ -81,7 +82,7 @@ asked for. `import vrsi` takes about 30 ms.
 
 | | |
 |---|---|
-| Installed `vrsi` | 1.27 MB, 108 files (wheel: 0.42 MB) |
+| Installed `vrsi` | 1.30 MB, 109 files (wheel: 0.43 MB) |
 | Installed `vrsi-center` | 0.07 MB, 23 files |
 | Store | 2.2 KB per candidate as defined in section 4 (about 0.55 KB per record): 2.2 MB, 22 MB and 221 MB for the three sizes |
 | Growth | append-only JSON lines in segments of 64 MB; not compressed; nothing is deleted unless you run the erasure or retention commands |

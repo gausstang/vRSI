@@ -19,7 +19,7 @@ from ..core.canonical import canonicalize, parse_strict
 from ..core.schema import ADAPTER_VIA, FORMAT_VERSION, json_schema, validate_enc_line, validate_record
 from ..core.store import Store, StoreError
 from ..i18n import tr as _
-from . import imports, skill, template
+from . import crash, imports, skill, template
 from .common import (
     EXIT_ERROR,
     EXIT_FAIL,
@@ -637,6 +637,9 @@ def build_parser() -> argparse.ArgumentParser:
                    help=_("enable zero-trust strict mode (also VRSI_ZERO_TRUST=1); off by default"))
     p.add_argument("--require-encryption", action="store_true",
                    help=_("with --zero-trust: refuse unencrypted stores"))
+    p.add_argument("--crash-dump", action="store_true",
+                   help=_("on an unexpected error, write a local crash dump without host, user or paths "
+                          "(also VRSI_CRASH_DUMP=1); off by default, nothing is sent"))
     sub = p.add_subparsers(dest="cmd", metavar="<command>")
 
     def store_cmd(name: str, help_: str, fn: Any, key: bool = True) -> argparse.ArgumentParser:
@@ -811,6 +814,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     template.register(sub)
     skill.register(sub)
+    crash.register(sub)
 
     sp = sub.add_parser("schema", help=_("print the JSON Schema of a log line"))
     sp.add_argument("--out")
@@ -848,6 +852,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         return EXIT_PIPE
     except KeyboardInterrupt:
         return 130
+    except Exception as exc:  # noqa: BLE001 - not one of the errors above: a bug; the traceback still follows
+        crash.report(exc, args, args.crash_dump)
+        raise
 
 
 if __name__ == "__main__":  # pragma: no cover

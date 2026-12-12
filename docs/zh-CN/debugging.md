@@ -127,6 +127,29 @@ VRSI_ZERO_TRUST=1 python train.py # 通过环境变量对 Recorder 开启严格�
 
 运行 `vrsi doctor --json` 和 `vrsi verify STORE --json`，附上两者输出。**不要附上存储本身、密钥文件或 payload**，它们可能含个人数据。最好用 `vrsi demo` 数据做最小复现。安全问题请走 [SECURITY.md](../../SECURITY.md) 中的私密渠道，不要发公开 issue。
 
+### 崩溃转储（默认关闭）
+
+vRSI 自身的 bug 会让命令以 Python traceback 结束，而不是一行 `error:` 消息。若要为问题报告保留记录，请开启崩溃转储并重新运行该命令：
+
+```bash
+VRSI_CRASH_DUMP=1 vrsi verify STORE     # 或：vrsi --crash-dump verify STORE
+                                        # Windows PowerShell：$env:VRSI_CRASH_DUMP=1; vrsi verify STORE
+vrsi crash-report list                  # 最新的在前
+vrsi crash-report show                  # 最新的一个，与磁盘上完全一样；也可以给出列表中的文件名
+vrsi crash-report delete NAME           # 或 --all
+```
+
+- **只在本地。** 转储是一个 JSON 文件，位于 `VRSI_CRASH_DIR`，否则在 `~/.local/state/vrsi/crash/`（Windows 上为
+  `%LOCALAPPDATA%\vrsi\crash\`，属于该用户自己的文件夹），在 Linux 和 macOS 上只有文件所有者可读。不会发送到任何地方；附什么到 issue 由你决定。保留最新的 20 个，更早的会被删除。
+- **包含什么：** vRSI、数据格式和 Python 的版本，操作系统和处理器，命令及其选项，已设置的 `VRSI_*` 变量的名称（只有
+  `VRSI_LANG`、`VRSI_ZERO_TRUST`、`VRSI_DEBUG`、`VRSI_CRASH_DUMP` 记录取值），以及错误、其起因和 traceback（文件、行号、函数；只有 vRSI
+  和 Python 自己的文件才带代码行）。
+- **不包含什么：** 日志记录、payload、提示词、密钥、口令和密码。主机名、用户名和所有绝对路径（主目录、工作目录、存储、传给命令的文件）都替换为
+  `<host>`、`<user>` 和 `<path>`；vRSI 和 Python 自己的目录替换为 `<vrsi>` 和 `<python>`。错误消息截断到 500 个字符。
+- **分享前请先阅读。** 如果某个错误消息里带有你数据中的文字，它仍可能出现在转储里；`vrsi crash-report show` 打印的正是将被分享的内容。
+- 只有属于 bug 的错误才会写转储。用法错误、一行的 `error:` 消息（找不到存储、密钥错误等）和 Ctrl-C 都不会。Python
+  解释器本身的崩溃（段错误）以及把 vRSI 当作库使用的你自己的程序中的错误不在范围内。
+
 ## 9. 追溯一个数字，查出一次运行是在哪里记录的
 
 面板和报告里的每个数字都由日志中的记录算出。带下划线的数字可以点击：侧栏会列出这个数字背后的记录，每条都给出所在文件和行号、该行的 SHA-256、它是否与前一行相连、它的来源（直接观测、推断、事后导入）、哪些字段是 vRSI 自己计算的，以及由逐题结果对存储值的重算（“40 / 60 = 0.667。记录值：0.667。一致。”）。命令行同样可以：

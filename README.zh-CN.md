@@ -171,8 +171,9 @@ gate = rec.reuse.holdout_gate(child, base=parent, metric="acc")   # 只返回 {"
 | `vrsi gdpr record\|erase\|retention\|shred-segment STORE` | GDPR 工具 |
 | `vrsi zerotrust status\|harden [STORE]` | 零信任状态与加固 |
 | `vrsi schema` / `vrsi ddl --dialect mysql` / `vrsi doctor` / `vrsi demo` | schema、SQL 建表语句、环境检查、模拟运行 |
+| `vrsi crash-report list` / `show` / `delete` | 查看和删除本地崩溃转储（默认关闭；用 `VRSI_CRASH_DUMP=1` 开启，不发送任何内容） |
 
-凡是能用 `vrsi` 的地方都能用 `python -m vrsi`。全局选项：`--zero-trust`、`--require-encryption`。
+凡是能用 `vrsi` 的地方都能用 `python -m vrsi`。全局选项：`--zero-trust`、`--require-encryption`、`--crash-dump`。
 
 ## 开发
 

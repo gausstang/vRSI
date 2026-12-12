@@ -144,6 +144,37 @@ Run `vrsi doctor --json` and `vrsi verify STORE --json`, and attach both. **Do n
 payloads**; they may contain personal data. A minimal reproduction with `vrsi demo` data is ideal. Security problems go to
 the private channel in [SECURITY.md](../SECURITY.md), not to public issues.
 
+### Crash dumps (off by default)
+
+A bug in vRSI ends a command with a Python traceback instead of a one-line `error:` message. To keep a record of it
+for a bug report, turn on crash dumps and run the command again:
+
+```bash
+VRSI_CRASH_DUMP=1 vrsi verify STORE     # or: vrsi --crash-dump verify STORE
+                                        # Windows PowerShell: $env:VRSI_CRASH_DUMP=1; vrsi verify STORE
+vrsi crash-report list                  # newest first
+vrsi crash-report show                  # the newest, exactly as it is on disk; or give a name from the list
+vrsi crash-report delete NAME           # or --all
+```
+
+- **Local only.** The dump is one JSON file in `VRSI_CRASH_DIR`, else `~/.local/state/vrsi/crash/`
+  (`%LOCALAPPDATA%\vrsi\crash\` on Windows, a folder of the user's own), with owner-only permissions on Linux
+  and macOS. Nothing is sent anywhere; you decide what
+  to attach to an issue. The newest 20 dumps are kept, older ones are deleted.
+- **What it holds:** vRSI, data format and Python versions, the operating system and processor, the command words
+  and options, the names of the `VRSI_*` variables that are set (values only for `VRSI_LANG`, `VRSI_ZERO_TRUST`,
+  `VRSI_DEBUG`, `VRSI_CRASH_DUMP`), and the error with its causes and traceback (file, line, function; the code line
+  only for vRSI's and Python's own files).
+- **What it does not hold:** log records, payloads, prompts, keys, passphrases or passwords. Host name, user name and
+  every absolute path (home, working directory, stores, files given to the command) are replaced by `<host>`,
+  `<user>` and `<path>`; vRSI's and Python's own directories by `<vrsi>` and `<python>`. Error messages are cut at
+  500 characters.
+- **Read it before you share it.** An error message raised with text from your data could still carry some of it;
+  `vrsi crash-report show` prints exactly what would be shared.
+- Only errors that are bugs write a dump. Usage errors, the one-line `error:` messages (missing store, wrong key,
+  ...) and Ctrl-C do not. Crashes of the Python interpreter itself (a segmentation fault) and errors inside your own
+  program that uses vRSI as a library are not covered.
+
 ## 9. Trace a number, and find where a run was recorded
 
 Every number in the dashboard and the report is computed from records in the log. Underlined numbers can be clicked:

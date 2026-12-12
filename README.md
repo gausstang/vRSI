@@ -191,8 +191,9 @@ Each evidence result lists **why the next level is not reached**, so the dashboa
 | `vrsi gdpr record\|erase\|retention\|shred-segment STORE` | GDPR tooling |
 | `vrsi zerotrust status\|harden [STORE]` | zero-trust status and hardening |
 | `vrsi schema` / `vrsi ddl --dialect mysql` / `vrsi doctor` / `vrsi demo` | schema, SQL DDL, environment check, simulated run |
+| `vrsi crash-report list` / `show` / `delete` | read and delete local crash dumps (off by default; turn on with `VRSI_CRASH_DUMP=1`, nothing is sent) |
 
-`python -m vrsi ...` works everywhere `vrsi` does. Global flags: `--zero-trust`, `--require-encryption`.
+`python -m vrsi ...` works everywhere `vrsi` does. Global flags: `--zero-trust`, `--require-encryption`, `--crash-dump`.
 
 ## Development
 

@@ -29,6 +29,14 @@ No version change yet.
   holdout items they got wrong, recorded as a second `eval` with `attempt: 2`, `after` and `feedback`; never used for
   a decision; `result.json` compares first attempts only). The fake model of `--mock` answers word problems too.
   Example code only; the `vrsi` package is unchanged by this entry.
+- **Local crash dumps, off by default** (requested by the project owner, 2026-12-12). With `VRSI_CRASH_DUMP=1` or
+  `vrsi --crash-dump <command>`, an unexpected error of a command writes one JSON file to a local directory
+  (`VRSI_CRASH_DIR`, else `~/.local/state/vrsi/crash/`, `%LOCALAPPDATA%\vrsi\crash\` on Windows), owner-only on Linux and macOS, before
+  the usual traceback. It holds versions, OS, command and options, and the traceback; host name, user name and paths
+  are replaced by placeholders, and it holds no log record, payload, key or passphrase. Nothing is sent. The newest 20
+  are kept. New command `vrsi crash-report list|show|delete` to read a dump before sharing it and to delete dumps.
+  Without crash dumps on, an unexpected error now ends with one line saying how to turn them on. Messages in seven
+  languages; guide in `docs/debugging.md` section 8 (English and Simplified Chinese).
 
 ### Fixed
 - **A child process can no longer break the hash chain through an inherited writer.** A process started with `fork`

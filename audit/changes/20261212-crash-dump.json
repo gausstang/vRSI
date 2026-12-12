@@ -1,0 +1,108 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "793 passed, 3 skipped in 58.12s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 76 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "efa75c55c20dbae0602404466592410806e5800311524ea2939a29af4a7943b0",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "updated"
+  },
+  "created": "2026-12-14T12:15:25Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "ad9551c88db364a717aa2b55d8236dc96463f6763de6d3fbe453da75d310bf48",
+      "before": "431cf24949050cca56adc37c27318e943046581f35a1fcc688946babedc9e0ec"
+    },
+    "README.md": {
+      "after": "afee38594e86bc179e221416d03b17d7f4bb1a75e20ff25c8ed93643a6484e94",
+      "before": "9215f3351e134d4b2b8891200a2d3df165f1de4f12aa02ec658cf074b1aba03b"
+    },
+    "README.zh-CN.md": {
+      "after": "5f4c8ed05b99bb65b58a58bb3ca5533a659e4501491908e1d669369acc600436",
+      "before": "311740921e10099cbcb609d77551b345b7fa28dd3be6c0507d38a2530563a6df"
+    },
+    "docs/debugging.md": {
+      "after": "899898344117c9952f26dcc14c9bf975ff1ffbdcdc8a42a3634f8c8535ca86b4",
+      "before": "74eef2fd3ab7b0317f6b7a0302e63b30b5eef2bb5e9200f2b4141008bff8d333"
+    },
+    "docs/spec-card.md": {
+      "after": "a379483124f0d20e0e20fa5fc06db673cab5c0d0101107a0684783d594e4ccf9",
+      "before": "c5e20736ff7b0fdf829cfa25ec5b5470aed21cd894e9958486add7094af7dbcc"
+    },
+    "docs/zh-CN/debugging.md": {
+      "after": "5ba0b32bb8d458bf752f4c3afa315a02fab870bfe30b9367a7ce373aa6d61335",
+      "before": "0726421527071d22e6a94ea91f5e21e025b24d9a806878d143d10a3048234862"
+    },
+    "docs/zh-CN/spec-card.md": {
+      "after": "20cd762ccf1169df053e748a3777df522bcac527c6b69917609dc0746ae35045",
+      "before": "f5376072b62b496d19816b3416dc57cce99c3e9669dac0a8cdec243cf0790923"
+    },
+    "src/vrsi/cli/crash.py": {
+      "after": "ae97ceea039f02ab510441abd55e4d187d4faae25f0fe3e55883569f3378ef8c",
+      "before": null
+    },
+    "src/vrsi/cli/main.py": {
+      "after": "e032783abd2d592c59fdf82bd7d9d8025ea0dd26cf275b4efbbaaa894d7ffdb0",
+      "before": "01ad5fcf5c69df20347fc1990c8067aa0b087148ac83ced1aae1cf97219e6c5e"
+    },
+    "src/vrsi/locale/de.json": {
+      "after": "e7d8714413ea91a6c5e2a55aeeeaa3866213a0797fba2fac0c3934939560b446",
+      "before": "85404633b54de278e623047e6be617c2353cc79dc518ca9820f599bfb3e1e96c"
+    },
+    "src/vrsi/locale/es.json": {
+      "after": "51b03c376ab8a9e3e2f4ab85866b4737539f9427dca34a6e367f4519406fbcd6",
+      "before": "6f683f8bd41c32d97f8470225fa3a4b8f63dd04640a167817c47154e62e8b04e"
+    },
+    "src/vrsi/locale/fr.json": {
+      "after": "9f34e499c0faa8d9c3875fa6c947f5462179b3819c116e9e9fdf76c1abdda7ec",
+      "before": "9b679f81fbb7c78231235cf5d8f8ebafbb081271ed5f76bb40718f6daf1ab2d1"
+    },
+    "src/vrsi/locale/ja.json": {
+      "after": "f5cd072700a33b8ed444a96f98584b02de00ed149eff6fdf1e1c005e9a01b5ce",
+      "before": "251e920588fe91eb7a52392dcf911f1ecebc45527df9d133045984b5f02fb222"
+    },
+    "src/vrsi/locale/ko.json": {
+      "after": "0806a4348917bc3da050a071a677a3bb60a32f340ed0e7ca2172807c0fb16011",
+      "before": "4253870cd4e37049d528b7179e4445aef9fd813a6516538004db73e53a8bcdaa"
+    },
+    "src/vrsi/locale/zh-CN.json": {
+      "after": "31581034e1e7d268c867d6c27f0e42862d159daf2edc4aae0a38aac949dcd30c",
+      "before": "38ea06008c8ed385927ea6767136aecf6fa83acafb058080127e4eafc7e13a21"
+    },
+    "tests/core/test_crash_dump.py": {
+      "after": "95cb7e87f2f3bb79451ed25f224a37cdda628a48b5ce8a575f0f17af3f152024",
+      "before": null
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261212-crash-dump",
+  "kind": "change",
+  "reason": "Request of the project owner on 2026-12-12 (approved design): a local crash dump for debugging. Off by default (VRSI_CRASH_DUMP=1 or --crash-dump); written only for unexpected errors of the vrsi command; one owner-only JSON file in a local directory, newest 20 kept; host name, user name and absolute paths replaced by placeholders; no log records, payloads, keys or passphrases; never sent (zero telemetry, GDPR data minimisation). New command vrsi crash-report list|show|delete to read a dump before sharing it and to erase dumps. CLI messages in seven languages; docs in English and Simplified Chinese (development rule).",
+  "review": null,
+  "title": "Local crash dumps, off by default, and vrsi crash-report"
+}
