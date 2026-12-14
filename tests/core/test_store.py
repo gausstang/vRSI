@@ -136,6 +136,82 @@ def test_single_writer_lock(store_path):
     LogWriter(Store(store_path)).close()
 
 
+needs_fork = pytest.mark.skipif(not hasattr(os, "fork"), reason="os.fork is not available on this system")
+
+
+def _in_forked_child(fn):
+    """Run *fn* in a child made with os.fork; return its exit code (0 = fn returned True)."""
+    pid = os.fork()
+    if pid == 0:  # pragma: no cover - runs in the child, which never returns to pytest
+        code = 1
+        try:
+            code = 0 if fn() else 2
+        except BaseException:
+            code = 3
+        finally:
+            os._exit(code)
+    return os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]) if hasattr(os, "waitstatus_to_exitcode") \
+        else os.waitpid(pid, 0)[1] >> 8
+
+
+@needs_fork
+def test_forked_child_cannot_write_through_inherited_writer(store_path):
+    w = LogWriter(Store.create(store_path))
+    w.append("artifact", _art(0), run="r")
+
+    def child():
+        try:
+            w.append("artifact", _art(1), run="r")
+        except StoreLocked as exc:
+            refused = "cannot write through" in str(exc)
+        else:
+            return False
+        try:
+            w.rotate()
+        except StoreLocked:
+            pass
+        else:
+            return False
+        w.close()  # the child's copy: writes nothing and keeps the parent's lock
+        return refused
+
+    assert _in_forked_child(child) == 0
+    with pytest.raises(StoreLocked):  # the child did not release the parent's lock
+        LogWriter(Store(store_path))
+    w.append("artifact", _art(2), run="r")
+    w.close()
+    rep = Store(store_path).verify()
+    assert rep.ok, rep.errors
+    assert [r["t"] for r in Store(store_path).records()] == ["seg", "artifact", "artifact", "checkpoint"]
+
+
+@needs_fork
+@pytest.mark.filterwarnings("ignore:This process .* is multi-threaded:DeprecationWarning")
+def test_forked_child_cannot_queue_through_inherited_background_writer(store_path):
+    bg = BackgroundWriter(LogWriter(Store.create(store_path)))
+    bg.append("artifact", _art(0), run="r")
+    bg.flush()
+
+    def child():
+        for call in (lambda: bg.append("artifact", _art(1), run="r"),
+                     lambda: bg.append_wait("artifact", _art(1), run="r"),
+                     bg.wait):  # would wait forever: the writer thread is the parent's
+            try:
+                call()
+            except StoreLocked:
+                continue
+            return False
+        bg.close()
+        return True
+
+    assert _in_forked_child(child) == 0
+    bg.append("artifact", _art(2), run="r")
+    bg.close()
+    rep = Store(store_path).verify()
+    assert rep.ok, rep.errors
+    assert len([r for r in Store(store_path).records() if r["t"] == "artifact"]) == 2
+
+
 def test_validation_rejects_bad_records(store_path):
     st = Store.create(store_path)
     with LogWriter(st) as w:

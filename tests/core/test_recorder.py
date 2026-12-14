@@ -4,6 +4,7 @@ import os
 import pytest
 
 from vrsi import Recorder, Store
+from vrsi.core.store import StoreLocked
 
 
 def test_full_flow(rec, store_path):
@@ -136,3 +137,29 @@ def test_encrypted_recorder(store_path):
     r = Recorder(store_path, passphrase="pw")
     r.close()
     assert Store(store_path, b"pw").verify().ok
+
+
+@pytest.mark.skipif(not hasattr(os, "fork"), reason="os.fork is not available on this system")
+@pytest.mark.parametrize("strict", [False, True])
+def test_recorder_used_in_forked_child_writes_nothing(tmp_path, strict):
+    path = str(tmp_path / "s")
+    rec = Recorder(path, run="r", strict=strict)
+    rec.artifact("p0", kind="prompt")
+    pid = os.fork()
+    if pid == 0:  # pragma: no cover - runs in the child, which never returns to pytest
+        code = 1
+        try:
+            try:
+                rec.artifact("child", kind="prompt")
+            except StoreLocked:
+                code = 0 if strict else 2
+            else:
+                code = 0 if (not strict and rec.errors == 1) else 3
+            rec.close()
+        finally:
+            os._exit(code)
+    assert os.waitpid(pid, 0)[1] == 0
+    rec.artifact("p1", kind="prompt")
+    rec.close()
+    assert Store(path).verify().ok
+    assert len([r for r in Store(path).records() if r["t"] == "artifact"]) == 2

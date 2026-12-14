@@ -61,6 +61,7 @@ logging.getLogger("vrsi").setLevel(logging.DEBUG)
 | error | cause | fix |
 |---|---|---|
 | `store is locked by another writer` | one writer per store (OS file lock) | stop the other process; readers (`cat`, `serve`, `verify`) never need the lock. Use one store per process or per run directory |
+| `this store writer belongs to process N; process M cannot write through it` | a child started with `fork` tried to write through the `Recorder` it inherited; refused so that the hash chain stays intact | return the results to the process that opened the `Recorder` and record them there ([quickstart, section 7](quickstart.md#7-if-your-program-runs-several-processes)) |
 | `not a vRSI store (missing vrsi.json)` | wrong path | point at the directory that contains `vrsi.json` |
 | `store is encrypted; unlock it ...` | no key given | `VRSI_PASSPHRASE=...`, `--passphrase-file`, or `--key-file` |
 | `DecryptionError` / authentication failed | wrong passphrase or modified ciphertext | check the passphrase; if correct, the data was modified |

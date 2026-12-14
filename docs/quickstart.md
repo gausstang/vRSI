@@ -159,11 +159,18 @@ closed or when its process ends, also after a crash; then the store can be opene
 the same sequence. Reading is not writing: `vrsi serve`, `verify`, `report`, `items`, `metrics` and
 `vrsi-center uplink` read a store while the loop is still writing into it.
 
-**Never hand a `Recorder` to another process.** On Linux, `multiprocessing` starts workers with `fork` by default, and a
-forked child inherits the parent's open `Recorder` together with its lock. If the child writes through it, the lock does
-not stop it, the two processes write the same sequence numbers, and the hash chain breaks. `vrsi verify` reports it
-afterwards (`hash chain broken`), but the store cannot be repaired. Call the `Recorder` only in the process that
-created it, as in the example above.
+**A `Recorder` writes only in the process that opened it.** On Linux, `multiprocessing` starts workers with `fork` by
+default, and a forked child inherits the parent's open `Recorder` together with its lock. A write from the child through
+that copy is refused, because the two processes would otherwise write the same sequence numbers and break the hash
+chain:
+
+```
+vrsi.core.store.StoreLocked: this store writer belongs to process 4101; process 4117 cannot write through it. ...
+```
+
+As with any record that cannot be written, the `Recorder` counts it in `rec.errors`, logs it and lets the loop go on;
+with `strict=True` the error is raised. Nothing reaches the store, and closing the copy in the child leaves the
+parent's lock and records as they are. Record in the control process, as in the example above.
 
 **Several independent loops: one store each.** Two experiments, or one loop per GPU, each get their own directory:
 `vrsi.Recorder("./store-a", ...)` and `vrsi.Recorder("./store-b", ...)`. To watch them on one page, start one

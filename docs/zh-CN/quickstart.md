@@ -150,9 +150,15 @@ vrsi.core.store.StoreLocked: store is locked by another writer: ./my-store/.lock
 之后可以重新打开这个存储，新记录接着同一条序号往下写。读不算写：`vrsi serve`、`verify`、`report`、`items`、`metrics`
 和 `vrsi-center uplink` 可以在循环还在写入时读取存储。
 
-**不要把 `Recorder` 交给别的进程。** 在 Linux 上，`multiprocessing` 默认用 `fork` 启动工作进程，fork 出来的子进程会连同锁一起继承父进程已打开的
-`Recorder`。如果子进程通过它写入，锁拦不住，两个进程会写出相同的序号，哈希链随之断开。`vrsi verify` 事后会报告（`hash chain broken`），
-但这个存储无法修复。只在创建 `Recorder` 的那个进程里调用它，就像上面的例子。
+**`Recorder` 只在打开它的进程里写入。** 在 Linux 上，`multiprocessing` 默认用 `fork` 启动工作进程，fork 出来的子进程会连同锁一起继承父进程已打开的
+`Recorder`。子进程通过这个副本写入会被拒绝，否则两个进程会写出相同的序号，把哈希链弄断：
+
+```
+vrsi.core.store.StoreLocked: this store writer belongs to process 4101; process 4117 cannot write through it. ...
+```
+
+和任何写不进去的记录一样，`Recorder` 会把它计入 `rec.errors`、写进日志，然后让循环继续；设了 `strict=True` 则抛出这个错误。
+存储里什么也不会写入；子进程关闭这个副本也不会动父进程的锁和记录。请在控制进程里记录，就像上面的例子。
 
 **多个互相独立的循环：各用一个存储。** 两个实验，或每块 GPU 一个循环，各用自己的目录：`vrsi.Recorder("./store-a", ...)` 和
 `vrsi.Recorder("./store-b", ...)`。要在一个页面上同时看，给每个存储启动一个 `vrsi-center uplink`，再加一个中心节点

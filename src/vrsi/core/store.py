@@ -75,6 +75,16 @@ class _FileLock:
             raise StoreLocked("store is locked by another writer: %s" % self.path) from None
         self._fh = fh
 
+    def forget(self) -> None:
+        """Close this process's handle without unlocking.
+
+        For a copy inherited by a forked child: the lock belongs to the parent and
+        must stay held for it, so the child only drops its own file descriptor.
+        """
+        if self._fh is not None:
+            self._fh.close()
+            self._fh = None
+
     def release(self) -> None:
         if self._fh is None:
             return
@@ -499,6 +509,8 @@ class LogWriter:
         self._id = id_gen or UUID7Generator(clock_ns=clock_ns)
         self._writer_tag = writer_tag or "vrsi/%s python/%d.%d" % ((__version__,) + sys.version_info[:2])
         self._lock = threading.RLock()
+        # The process that holds the lock; a child forked later shares the lock but must not write.
+        self._pid = os.getpid()
         self._flock = _FileLock(os.path.join(store.root, ".lock"))
         self._flock.acquire()
         self._fh: Any = None
@@ -589,6 +601,7 @@ class LogWriter:
         self._fh = None
 
     def rotate(self) -> None:
+        self.check_process()
         with self._lock:
             self._check_open()
             try:
@@ -600,6 +613,15 @@ class LogWriter:
                 raise StoreError("could not start a new segment: %s" % exc) from exc
 
     def close(self) -> None:
+        if not self.in_owner_process():
+            # An inherited copy in a forked child: write nothing and keep the parent's lock.
+            # The parent's lock and thread state are not touched, so neither can be left half done.
+            self._closed = True
+            if self._fh is not None:
+                self._fh.close()
+                self._fh = None
+            self._flock.forget()
+            return
         with self._lock:
             if self._closed:
                 return
@@ -617,6 +639,23 @@ class LogWriter:
 
     def __exit__(self, *exc: Any) -> None:
         self.close()
+
+    def in_owner_process(self) -> bool:
+        """True in the process that opened the writer, false in a child forked from it."""
+        return os.getpid() == self._pid
+
+    def check_process(self) -> None:
+        """Refuse a write from any process other than the one that opened the writer.
+
+        A child started with ``fork`` inherits the writer and its lock. Writing through
+        that copy would give two processes the same sequence numbers and break the
+        hash chain, which the lock cannot prevent because the child shares it.
+        """
+        pid = os.getpid()
+        if pid != self._pid:
+            raise StoreLocked("this store writer belongs to process %d; process %d cannot write through "
+                              "it. Return the results to the process that records, or give this "
+                              "process a store of its own: %s" % (self._pid, pid, self.store.root))
 
     def _check_open(self) -> None:
         if self._closed:
@@ -663,6 +702,7 @@ class LogWriter:
             raise ValueError("%s records are written by the store itself" % t)
         if run is None:
             raise ValueError("run is required")
+        self.check_process()
         with self._lock:
             self._check_open()
             rec = self._append(t, body, run, pd, src, x, inferred)
@@ -781,6 +821,7 @@ class BackgroundWriter:
                 waiter.done.set()
 
     def _put(self, t: str, body: Dict[str, Any], kw: Dict[str, Any], waiter: Optional[_Waiter]) -> bool:
+        self.writer.check_process()  # in a forked child the writer thread does not exist
         item = (t, copy.deepcopy(body), copy.deepcopy(kw), waiter)
         with self._gate:
             if self._closed:
@@ -827,6 +868,7 @@ class BackgroundWriter:
 
     def wait(self, timeout: Optional[float] = None) -> bool:
         """Block until everything queued so far is written; false if *timeout* ran out."""
+        self.writer.check_process()
         with self._gate:
             if self._closed:
                 return True
@@ -842,6 +884,10 @@ class BackgroundWriter:
             raise errs[0]
 
     def close(self) -> None:
+        if not self.writer.in_owner_process():
+            self._closed = True  # a forked child's copy: the writer thread is the parent's
+            self.writer.close()
+            return
         with self._gate:
             if self._closed:
                 return

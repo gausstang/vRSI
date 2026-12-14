@@ -5,7 +5,7 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 
 ## [Unreleased]
 
-Documentation only; no code and no version change.
+No version change yet.
 
 ### Added
 - **Quickstart** (`docs/quickstart.md`, English and Simplified Chinese): install with pip, uv or npm, the simulated
@@ -19,9 +19,18 @@ Documentation only; no code and no version change.
 
 - **Several processes** (`docs/quickstart.md` section 7 and the new `docs/faq.md`, English and Simplified Chinese):
   only the process that decides (the control loop) records; workers and evaluation subprocesses return their results to
-  it. A second writer on the same store is refused with `StoreLocked`, never merged; a `Recorder` must not be used in a
-  forked child; independent loops use one store each and can be watched together on a centre node. The FAQ is linked
+  it. A second writer on the same store is refused with `StoreLocked`, never merged; a `Recorder` writes only in the
+  process that opened it; independent loops use one store each and can be watched together on a centre node. The FAQ is linked
   from the README (English and Simplified Chinese).
+
+### Fixed
+- **A child process can no longer break the hash chain through an inherited writer.** A process started with `fork`
+  inherits an open `Recorder` (or `LogWriter`, `BackgroundWriter`) together with its lock, so the lock did not stop it:
+  a write from the child gave two processes the same sequence numbers and broke the chain beyond repair. The writer
+  now remembers the process that opened it and refuses a write, a queued write or a wait from any other process with
+  `StoreLocked`; a `Recorder` counts and logs it like any record it cannot write (raises with `strict=True`). Closing
+  the inherited copy in the child writes nothing and leaves the parent's lock held. This changes the Python code, so
+  the Unreleased section is no longer documentation only.
 
 ### Changed
 - README install commands (English and Simplified Chinese) say `pip install --pre vrsi` and

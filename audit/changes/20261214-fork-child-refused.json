@@ -1,0 +1,86 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "780 passed, 3 skipped in 61.75s (0:01:01)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 75 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "2fbadf5a22661f98822cb366711a8a191b0d937c9c646b1c5dc6ef4b734c0cdf",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "unchanged: one os.getpid() call per record; no measurable change in size, memory, speed or requirements on the card"
+  },
+  "created": "2026-12-14T12:13:09Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "b612becf54a2b955fe2ddcb440eba4964307dc939555ebae914ef346f0d98385",
+      "before": "1f7b9a37b3b7799c8042d4f324dbcc09645b4ab375f4494c061723c8618895c2"
+    },
+    "docs/debugging.md": {
+      "after": "74eef2fd3ab7b0317f6b7a0302e63b30b5eef2bb5e9200f2b4141008bff8d333",
+      "before": "c816d42e308303e6f7d5d387d6579ef5e7ba082fd8c3f4bbe69458623c92547e"
+    },
+    "docs/faq.md": {
+      "after": "616a93fcb27f565d27467955c1dbea96da97345a231b4e30f3510d08f53e9e5c",
+      "before": "7a45697f5768619ca9955175f7970dbba7b9501180978e2a384e4c3cfc9a213f"
+    },
+    "docs/quickstart.md": {
+      "after": "652bc92b4806a01c32b137c6ddc770a20670444508d0037cb56746f9e5c98c5c",
+      "before": "7a23b66c79ea361ebd3929f973a7d2a5e5061d9e3695ab1fa47ae5a4a92ec3de"
+    },
+    "docs/zh-CN/debugging.md": {
+      "after": "0726421527071d22e6a94ea91f5e21e025b24d9a806878d143d10a3048234862",
+      "before": "b4ea13660637e1a8c74d69a2df465ad6f55106dd585c64f12b8e0cc5d20a80d7"
+    },
+    "docs/zh-CN/faq.md": {
+      "after": "ba1ea3bd48249c5a9bdf90dba868ea0ceddae3e1b52b9e1dae1d0416246528cd",
+      "before": "baae4b1cc47bd3c8ad36c68367700a3de5120bfe140d5ac6f466ac2be8ac0cf1"
+    },
+    "docs/zh-CN/quickstart.md": {
+      "after": "c77ef98e026d0e05f056c576f8f119fd6d9400e35a6dec5542723dc942dabdd9",
+      "before": "fc167647deb80187ce494e09f934c0e923e23d3dfcc1a804c1da98c862faa36a"
+    },
+    "src/vrsi/core/store.py": {
+      "after": "66010177f20f95910deb3c7358ba402b24d5309c4c171e7a0b58322e4f76d758",
+      "before": "320fa32038477bb5803de8736111dbf47a49a67961ceefdb442806aa9d8a8131"
+    },
+    "tests/core/test_recorder.py": {
+      "after": "a3970c5d7ab5eb173d8c694ae19337c034384ba4c6b6cfdd3ef03732a8076a0f",
+      "before": "7a8753c1824347aa7a2f9a4741a7f35343e72c7fe0c12e977578a9d8507af13a"
+    },
+    "tests/core/test_store.py": {
+      "after": "3d1de770b57f5f6ee14029952ee84d95eea65c7698417d013b195624053d0fa3",
+      "before": "9eafd1dd9f3fdb5f1c971bd6bb185a7a6fa455a673da2931ab2594b8964649cd"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    "src/vrsi/core/store.py"
+  ],
+  "id": "20261214-fork-child-refused",
+  "kind": "fix",
+  "reason": "Project owner's decision (2026-12-14, answer to the finding of 20261214-multiprocess-docs): a child started with fork inherits an open Recorder with its lock, so the lock did not stop its writes; tested on Linux, the hash chain broke beyond repair. The writer now records the opening process id and refuses writes, queued writes and waits from any other process with StoreLocked; closing the inherited copy writes nothing and keeps the parent's lock.",
+  "review": null,
+  "title": "Refuse writes from a forked child through an inherited store writer"
+}

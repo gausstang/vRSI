@@ -7,8 +7,9 @@
 Only the process that decides records: the control loop that makes a candidate, collects its results and accepts or
 rejects it. Workers, evaluation subprocesses and model servers do not open the store; they return their results to the
 control process, which records them with `rec.eval(...)` and `rec.model_call(...)`. Threads inside the control process
-may share its one `Recorder`. Never pass the `Recorder` to another process: a child started with `fork` inherits it
-together with its lock, and if the child writes through it, the hash chain breaks and the store cannot be repaired.
+may share its one `Recorder`. A `Recorder` writes only in the process that opened it: a child started with `fork`
+inherits it, but a write through that copy is refused with `StoreLocked` (counted in `rec.errors` and logged, or raised
+with `strict=True`), so the hash chain stays intact.
 
 Independent loops (two experiments, one loop per GPU) each use their own store directory. To watch several stores on
 one page, send each one to a [centre node](center.md). Several processes writing into one store is not supported in

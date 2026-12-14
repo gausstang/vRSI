@@ -58,6 +58,7 @@ logging.getLogger("vrsi").setLevel(logging.DEBUG)
 | 错误 | 原因 | 处理 |
 |---|---|---|
 | `store is locked by another writer` | 每个存储只允许一个写入者（操作系统文件锁） | 停止另一个进程；读者（`cat`、`serve`、`verify`）不需要锁。每个进程或每次运行使用一个存储 |
+| `this store writer belongs to process N; process M cannot write through it` | 用 `fork` 启动的子进程试图通过继承来的 `Recorder` 写入；为保持哈希链完整而拒绝 | 把结果交回打开 `Recorder` 的进程，在那里记录（[快速上手第 7 节](quickstart.md#7-程序有多个进程时)） |
 | `not a vRSI store (missing vrsi.json)` | 路径错误 | 指向包含 `vrsi.json` 的目录 |
 | `store is encrypted; unlock it ...` | 没有提供密钥 | `VRSI_PASSPHRASE=...`、`--passphrase-file` 或 `--key-file` |
 | `DecryptionError` / 认证失败 | 口令错误或密文被修改 | 检查口令；如果口令正确，说明数据被修改 |
