@@ -12,7 +12,7 @@
 [Debugging](docs/debugging.md) · [Security & zero trust](docs/security.md) · [GDPR](docs/gdpr.md) ·
 [Test environment](docs/test-environment.md) ·
 [Verify a package](docs/verify-package.md) · [Engineering](docs/engineering.md) ·
-[Product card](docs/spec-card.md)
+[Product card](docs/spec-card.md) · [FAQ](docs/faq.md)
 
 > Status: **0.1.0a2 (alpha)**. The data format `vrsi/0.1` is a draft; minor versions only add optional fields.
 >

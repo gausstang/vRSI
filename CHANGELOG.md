@@ -17,6 +17,12 @@ Documentation only; no code and no version change.
   loops can be recorded but the dashboard has no view made for them; there is no ready-made adapter for OpenAI or
   Anthropic SDK calls. This replaces the README section "What vRSI is not".
 
+- **Several processes** (`docs/quickstart.md` section 7 and the new `docs/faq.md`, English and Simplified Chinese):
+  only the process that decides (the control loop) records; workers and evaluation subprocesses return their results to
+  it. A second writer on the same store is refused with `StoreLocked`, never merged; a `Recorder` must not be used in a
+  forked child; independent loops use one store each and can be watched together on a centre node. The FAQ is linked
+  from the README (English and Simplified Chinese).
+
 ### Changed
 - README install commands (English and Simplified Chinese) say `pip install --pre vrsi` and
   `uv pip install --prerelease=allow vrsi`, because the published version is an alpha, and no longer say that the

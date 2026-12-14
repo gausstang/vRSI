@@ -12,7 +12,7 @@
 [调试](docs/zh-CN/debugging.md) · [安全与零信任](docs/zh-CN/security.md) · [GDPR](docs/zh-CN/gdpr.md) ·
 [测试环境要求](docs/zh-CN/test-environment.md) ·
 [校验软件包](docs/zh-CN/verify-package.md) · [工程手册](docs/zh-CN/engineering.md) ·
-[产品规格卡](docs/zh-CN/spec-card.md)
+[产品规格卡](docs/zh-CN/spec-card.md) · [常见问题](docs/zh-CN/faq.md)
 
 > 状态：**0.1.0a2（alpha 版）**。数据格式 `vrsi/0.1` 仍是草案，小版本只会新增可选字段。
 >

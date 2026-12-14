@@ -108,6 +108,58 @@ response = client.chat.completions.create(...)          # or with the OpenAI SDK
 rec.model_call("openai", "your-model-name", response=response)
 ```
 
+## 7. 程序有多个进程时
+
+**一个存储，一个写入者。** 同一时间只能有一个 `Recorder` 以写入方式打开一个存储。vRSI 用存储目录里的 `.lock`
+文件加锁来保证这一点，因为每条记录都要拿到同一条无间隙序号（`seq`）的下一个号，并带上前一条记录的哈希。两个写入者会把同一个号写两次。
+
+**由哪个进程记录：做决定的那个。** 也就是控制循环：生成候选、收集结果、决定接受或拒绝的那个进程。工作进程、评测子进程和模型服务都不打开存储。
+它们把结果（每题一个结果、token 数）交回控制进程，由控制进程用 `rec.eval(...)` 和 `rec.model_call(...)` 记录。
+控制进程内部的多个线程可以共用它的那一个 `Recorder`。
+
+```python
+from concurrent.futures import ProcessPoolExecutor
+import vrsi
+
+ITEMS = ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8"]
+
+def score(job):                       # 在工作进程里运行：这里不用 vRSI
+    prompt, item = job
+    return my_evaluator(prompt, item)  # 你自己的评测器，返回 True 或 False
+
+def evaluate(pool, prompt):
+    return list(pool.map(score, [(prompt, item) for item in ITEMS]))
+
+if __name__ == "__main__":            # 控制进程：唯一做记录的进程
+    with ProcessPoolExecutor() as pool, \
+         vrsi.Recorder("./my-store", run="exp-1",
+                       metrics=[{"name": "acc", "lower_is_better": False, "score_type": "binary"}]) as rec:
+        dev = rec.item_index("dev", ITEMS)
+        base = rec.artifact("Answer briefly.", kind="prompt")
+        rec.eval(base, dev, evaluate(pool, "Answer briefly."), metric="acc", seed=1)
+        # ……新的候选、rec.eval(...)、rec.decide(...)，与第 6 节相同
+```
+
+**第二个写入者会被拒绝，绝不会被合并。** 在同一个存储上再开一个 `Recorder`，无论在另一个进程还是同一个进程里，都会立即失败：
+
+```
+vrsi.core.store.StoreLocked: store is locked by another writer: ./my-store/.lock
+```
+
+`StoreLocked` 是 `vrsi.StoreError` 的子类。不会写入任何内容。第一个 `Recorder` 关闭或其进程结束（包括崩溃）时，锁就释放；
+之后可以重新打开这个存储，新记录接着同一条序号往下写。读不算写：`vrsi serve`、`verify`、`report`、`items`、`metrics`
+和 `vrsi-center uplink` 可以在循环还在写入时读取存储。
+
+**不要把 `Recorder` 交给别的进程。** 在 Linux 上，`multiprocessing` 默认用 `fork` 启动工作进程，fork 出来的子进程会连同锁一起继承父进程已打开的
+`Recorder`。如果子进程通过它写入，锁拦不住，两个进程会写出相同的序号，哈希链随之断开。`vrsi verify` 事后会报告（`hash chain broken`），
+但这个存储无法修复。只在创建 `Recorder` 的那个进程里调用它，就像上面的例子。
+
+**多个互相独立的循环：各用一个存储。** 两个实验，或每块 GPU 一个循环，各用自己的目录：`vrsi.Recorder("./store-a", ...)` 和
+`vrsi.Recorder("./store-b", ...)`。要在一个页面上同时看，给每个存储启动一个 `vrsi-center uplink`，再加一个中心节点
+（[说明](center.md)）；中心节点把每个存储的数字并排显示。
+
+本版本不支持多个进程写入同一个存储。
+
 ## 本版本不能做的
 
 * 机器人、具身视觉语言动作模型和边缘设备：只预留了接口，没有实现。
@@ -120,4 +172,4 @@ rec.model_call("openai", "your-model-name", response=response)
 ## 接下来
 
 [安装详解](installation.md) · [训练与工具调用](adapters.md) · [模板](templates.md) ·
-[编程助手技能](coding-tools.md) · [调试](debugging.md) · [安全](security.md) · [产品规格卡](spec-card.md)
+[编程助手技能](coding-tools.md) · [调试](debugging.md) · [安全](security.md) · [产品规格卡](spec-card.md) · [常见问题](faq.md)

@@ -113,6 +113,65 @@ response = client.chat.completions.create(...)          # or with the OpenAI SDK
 rec.model_call("openai", "your-model-name", response=response)
 ```
 
+## 7. If your program runs several processes
+
+**One store, one writer.** Only one `Recorder` at a time may have a store open for writing. vRSI enforces this with a
+lock on the file `.lock` inside the store, because every record gets the next number of one gap-free sequence
+(`seq`) and the hash of the record before it. Two writers would produce the same numbers twice.
+
+**Which process records: the one that decides.** That is the control loop: the process that makes a candidate, collects
+its results and accepts or rejects it. Workers, evaluation subprocesses and model servers do not open the store. They
+return their results (one result per item, token counts) to the control process, and the control process records them
+with `rec.eval(...)` and `rec.model_call(...)`. Threads inside the control process may share its one `Recorder`.
+
+```python
+from concurrent.futures import ProcessPoolExecutor
+import vrsi
+
+ITEMS = ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8"]
+
+def score(job):                       # runs in a worker process: no vRSI here
+    prompt, item = job
+    return my_evaluator(prompt, item)  # YOUR evaluator, returns True or False
+
+def evaluate(pool, prompt):
+    return list(pool.map(score, [(prompt, item) for item in ITEMS]))
+
+if __name__ == "__main__":            # the control process: the only one that records
+    with ProcessPoolExecutor() as pool, \
+         vrsi.Recorder("./my-store", run="exp-1",
+                       metrics=[{"name": "acc", "lower_is_better": False, "score_type": "binary"}]) as rec:
+        dev = rec.item_index("dev", ITEMS)
+        base = rec.artifact("Answer briefly.", kind="prompt")
+        rec.eval(base, dev, evaluate(pool, "Answer briefly."), metric="acc", seed=1)
+        # ... new candidates, rec.eval(...), rec.decide(...) as in section 6
+```
+
+**A second writer is refused, never merged.** A second `Recorder` on the same store, in another process or in the same
+one, fails at once with
+
+```
+vrsi.core.store.StoreLocked: store is locked by another writer: ./my-store/.lock
+```
+
+`StoreLocked` is a subclass of `vrsi.StoreError`. Nothing is written. The lock is released when the first `Recorder` is
+closed or when its process ends, also after a crash; then the store can be opened again and the new records continue
+the same sequence. Reading is not writing: `vrsi serve`, `verify`, `report`, `items`, `metrics` and
+`vrsi-center uplink` read a store while the loop is still writing into it.
+
+**Never hand a `Recorder` to another process.** On Linux, `multiprocessing` starts workers with `fork` by default, and a
+forked child inherits the parent's open `Recorder` together with its lock. If the child writes through it, the lock does
+not stop it, the two processes write the same sequence numbers, and the hash chain breaks. `vrsi verify` reports it
+afterwards (`hash chain broken`), but the store cannot be repaired. Call the `Recorder` only in the process that
+created it, as in the example above.
+
+**Several independent loops: one store each.** Two experiments, or one loop per GPU, each get their own directory:
+`vrsi.Recorder("./store-a", ...)` and `vrsi.Recorder("./store-b", ...)`. To watch them on one page, start one
+`vrsi-center uplink` per store and a centre node ([guide](center.md)); the centre shows the numbers of every store side
+by side.
+
+Several processes writing into one store is not supported in this version.
+
 ## What this version does not do
 
 * Robots, embodied vision-language-action models and edge devices: reserved interfaces only, nothing implemented.
@@ -126,4 +185,4 @@ The full list is in the [README](../README.md#what-vrsi-can-and-cannot-do).
 
 [Installation in detail](installation.md) · [Training and tool calls](adapters.md) · [Templates](templates.md) ·
 [Skills for coding assistants](coding-tools.md) · [Debugging](debugging.md) · [Security](security.md) ·
-[Product card](spec-card.md)
+[Product card](spec-card.md) · [FAQ](faq.md)

@@ -1,0 +1,72 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "776 passed, 3 skipped in 59.87s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 75 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "af4d6a66b6d1887513e6baa88a9bcefa8d0aec7e5bcd9ac67d4141df0dbcf1bd",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "unchanged: documentation only; no behaviour, size or requirement of the product changes"
+  },
+  "created": "2026-12-14T12:12:00Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "1f7b9a37b3b7799c8042d4f324dbcc09645b4ab375f4494c061723c8618895c2",
+      "before": "ac818037f1ac4169be6d0a1a49be3bf4f1275548a502d6da2e46b375d1b7110e"
+    },
+    "README.md": {
+      "after": "9215f3351e134d4b2b8891200a2d3df165f1de4f12aa02ec658cf074b1aba03b",
+      "before": "145266b4dc020a458a785ce2b68672787229ec4bf16f2222b805720f94ef303d"
+    },
+    "README.zh-CN.md": {
+      "after": "311740921e10099cbcb609d77551b345b7fa28dd3be6c0507d38a2530563a6df",
+      "before": "011d7460c6b28987a43771a7fc1d901962ff6e09ae219c11e8a0d111c5c19bcd"
+    },
+    "docs/faq.md": {
+      "after": "7a45697f5768619ca9955175f7970dbba7b9501180978e2a384e4c3cfc9a213f",
+      "before": null
+    },
+    "docs/quickstart.md": {
+      "after": "7a23b66c79ea361ebd3929f973a7d2a5e5061d9e3695ab1fa47ae5a4a92ec3de",
+      "before": "e7d49854725baaa9ed294d5e36629cd486034cacac4769868a76862bc46e3e6f"
+    },
+    "docs/zh-CN/faq.md": {
+      "after": "baae4b1cc47bd3c8ad36c68367700a3de5120bfe140d5ac6f466ac2be8ac0cf1",
+      "before": null
+    },
+    "docs/zh-CN/quickstart.md": {
+      "after": "fc167647deb80187ce494e09f934c0e923e23d3dfcc1a804c1da98c862faa36a",
+      "before": "de59fbc06338f9e574b9d5a3e4bc37743144a4f9468b7a459c8486c9330e6f34"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261214-multiprocess-docs",
+  "kind": "docs",
+  "reason": "Project owner's request (2026-12-14): explain in the quickstart and a FAQ which process must integrate vRSI when the customer's program has several processes, and how to avoid conflicts. Behaviour stated was checked on Linux: second Recorder refused with StoreLocked in another and in the same process; readers work while writing; lock released after SIGKILL; an inherited Recorder used in a forked child breaks the hash chain.",
+  "review": null,
+  "title": "Docs: which process records when a program runs several processes (quickstart section 7, FAQ)"
+}
