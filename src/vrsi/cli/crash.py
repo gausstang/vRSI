@@ -180,9 +180,18 @@ def write(exc: BaseException, args: Optional[argparse.Namespace] = None, directo
     d = directory or crash_dir()
     os.makedirs(d, mode=0o700, exist_ok=True)
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    path = os.path.join(d, "%s%s-%d.json" % (PREFIX, stamp, os.getpid()))
     data = json.dumps(build(exc, args), indent=2, ensure_ascii=False, sort_keys=True).encode("utf-8")
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0)
+    # The clock can give two dumps the same stamp (on Windows it moves in steps of about 15 ms): the
+    # two-digit sequence after the stamp keeps the names apart and still sorts the later dump first.
+    for seq in range(100):
+        path = os.path.join(d, "%s%s-%02d-%d.json" % (PREFIX, stamp, seq, os.getpid()))
+        try:
+            fd = os.open(path, flags, 0o600)
+            break
+        except FileExistsError:
+            if seq == 99:
+                raise
     with os.fdopen(fd, "wb") as fh:
         fh.write(data + b"\n")
     for old in dumps(d)[KEEP:]:

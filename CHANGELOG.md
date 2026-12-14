@@ -34,7 +34,8 @@ No version change yet.
   (`VRSI_CRASH_DIR`, else `~/.local/state/vrsi/crash/`, `%LOCALAPPDATA%\vrsi\crash\` on Windows), owner-only on Linux and macOS, before
   the usual traceback. It holds versions, OS, command and options, and the traceback; host name, user name and paths
   are replaced by placeholders, and it holds no log record, payload, key or passphrase. Nothing is sent. The newest 20
-  are kept. New command `vrsi crash-report list|show|delete` to read a dump before sharing it and to delete dumps.
+  are kept (two dumps within one clock step get different names; on Windows the clock moves in steps of about
+  15 ms). New command `vrsi crash-report list|show|delete` to read a dump before sharing it and to delete dumps.
   Without crash dumps on, an unexpected error now ends with one line saying how to turn them on. Messages in seven
   languages; guide in `docs/debugging.md` section 8 (English and Simplified Chinese).
 

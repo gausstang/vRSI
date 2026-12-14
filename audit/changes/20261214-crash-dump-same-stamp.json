@@ -1,0 +1,62 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "794 passed, 3 skipped in 57.29s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 76 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "7b19f27dac85d978c7d4ae8c990086cf1f14d1a0528464202fe05d661743270d",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "unchanged: same behaviour, size and limits; only the file name of a dump gains two digits"
+  },
+  "created": "2026-12-14T12:23:48Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "8777b13c0da95c69d4a39963c6541d4a30e9e45af65fe982b419696e6af42432",
+      "before": "ad9551c88db364a717aa2b55d8236dc96463f6763de6d3fbe453da75d310bf48"
+    },
+    "src/vrsi/cli/crash.py": {
+      "after": "d16cd40d6fc95e14e8d2177cce35f4c23b0fdfc55aa67266ab365d8b20bdf385",
+      "before": "ae97ceea039f02ab510441abd55e4d187d4faae25f0fe3e55883569f3378ef8c"
+    },
+    "tests/core/test_crash_dump.py": {
+      "after": "2c297c62216bfe352bda96153f4f7f490889b00c0e103978b2a811345d01401e",
+      "before": "95cb7e87f2f3bb79451ed25f224a37cdda628a48b5ce8a575f0f17af3f152024"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261214-crash-dump-same-stamp",
+  "kind": "fix",
+  "reason": "Hosted CI on Windows (run for 7b19f27, py3.8 and py3.12) failed: two crash dumps written within one clock step got the same file name and the second raised FileExistsError. A two-digit sequence after the time stamp keeps names apart and keeps newest-first order. Part of the crash-dump change the project owner approved for publication on 2026-12-14.",
+  "review": {
+    "date": "2026-12-14T12:27:25Z",
+    "notes": "Approved by the project owner on a decision card in the project thread, 2026-12-14 21:27 KST, naming this record; registered by the maintainer on the owner's behalf.",
+    "record_sha256": "d84502955cc3fd2de9b9573f0f46e182a03e3a6151872547f6561f27d9988f08",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "Crash dumps written within one clock step no longer collide"
+}

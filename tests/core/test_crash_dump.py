@@ -167,3 +167,21 @@ def test_lists_and_unknown_user(monkeypatch):
     command, opts = crash._options(cli.build_parser().parse_args(
         ["cat", "/data/store", "--type", "eval", "--type", "/x/y"]))
     assert command == ["cat"] and opts["type"] == ["eval", "<path>"] and opts["store"] == "<path>"
+
+
+def test_same_stamp_gets_a_new_name_sorted_newest_first(tmp_path, monkeypatch):
+    """Windows moves the clock in steps of about 15 ms: two dumps in one step must not collide."""
+    import datetime as _dt
+
+    fixed = _dt.datetime(2026, 12, 14, 12, 0, 0, 123456, tzinfo=_dt.timezone.utc)
+
+    class _Clock(_dt.datetime):
+        @classmethod
+        def now(cls, tz=None):  # type: ignore[override]
+            return fixed
+
+    monkeypatch.setattr(crash.datetime, "datetime", _Clock)
+    first = crash.write(ValueError("one"), directory=str(tmp_path))
+    second = crash.write(ValueError("two"), directory=str(tmp_path))
+    assert first != second
+    assert crash.dumps(str(tmp_path)) == [second, first]
