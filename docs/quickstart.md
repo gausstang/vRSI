@@ -1,12 +1,12 @@
 # Quickstart
 
-**English** · [简体中文](zh-CN/quickstart.md)
+**English** · [简体中文](zh-CN/quickstart.md) · [日本語](ja/quickstart.md) · [한국어](ko/quickstart.md) · [Español](es/quickstart.md) · [Deutsch](de/quickstart.md) · [Français](fr/quickstart.md)
 
 Five minutes, on any laptop. You need Python 3.8 or later and nothing else: no GPU, no local model, no API key.
 vRSI never calls a model itself. Your loop calls the model, through an API or any other way, and hands the results
 to vRSI.
 
-Every command on this page was run with vRSI 0.1.0a2 on Linux with Python 3.13 on 2026-12-10.
+Every command on this page was run with vRSI 0.1.0a3 on Linux with Python 3.13 on 2026-12-14.
 
 ## 1. Install
 

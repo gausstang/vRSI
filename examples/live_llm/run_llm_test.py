@@ -215,7 +215,7 @@ def read_back(store_path: str, run: str, s: Dict[str, Any]) -> Dict[str, Any]:
     ev = evidence_for(view, run, s["best"], s["root"], "solved") if s["best"] != s["root"] else None
     if ev is not None:
         entry = ev.to_dict()
-        # first attempts only: vRSI 0.1.0a2 pairs evaluations without looking at `attempt`
+        # first attempts only: vRSI pairs evaluations without looking at `attempt`
         first = [[e for e in view.evals_for(run, h, "holdout", "solved") if (e.rec.get("attempt") or 1) == 1]
                  for h in (s["root"], s["best"])]
         if first[0] and first[1]:

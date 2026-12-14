@@ -37,7 +37,7 @@ Python 3.0 から 3.7 はサポートが終了しており（3.7 は 2023 年 6 
 ## 2. PyPI から（公開後）
 
 > vRSI はアルファ版として PyPI と npm に公開されています。pip は指定したときだけプレリリースをインストールします。
-> 下のコマンドに `--pre` を付けるか、バージョンを指定してください（`vrsi==0.1.0a2`）。
+> 下のコマンドに `--pre` を付けるか、バージョンを指定してください（`vrsi==0.1.0a3`）。
 
 ```bash
 python -m pip install vrsi              # core
@@ -82,7 +82,7 @@ python -m pytest
 ```bash
 # connected machine
 python -m pip install build
-python -m build                      # -> dist/vrsi-0.1.0a2-py3-none-any.whl and dist/vrsi-0.1.0a2.tar.gz
+python -m build                      # -> dist/vrsi-0.1.0a3-py3-none-any.whl and dist/vrsi-0.1.0a3.tar.gz
 # optional extras for the TARGET platform, e.g. an aarch64 board with Python 3.12:
 python -m pip download "cryptography>=49" -d wheelhouse \
     --only-binary=:all: --platform manylinux_2_28_aarch64 --python-version 3.12

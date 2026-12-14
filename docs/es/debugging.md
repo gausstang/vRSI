@@ -151,6 +151,37 @@ Ejecute `vrsi doctor --json` y `vrsi verify STORE --json`, y adjunte ambos. **No
 ni las cargas útiles**; pueden contener datos personales. Lo ideal es una reproducción mínima con datos de `vrsi demo`. Los
 problemas de seguridad van al canal privado de [SECURITY.md](../../SECURITY.md), no a las incidencias públicas.
 
+### Volcados de fallos (desactivados por defecto)
+
+Un error de vRSI termina un comando con un traceback de Python en lugar de un mensaje `error:` de una línea. Para
+conservarlo para un informe de error, active los volcados de fallos y vuelva a ejecutar el comando:
+
+```bash
+VRSI_CRASH_DUMP=1 vrsi verify STORE     # or: vrsi --crash-dump verify STORE
+                                        # Windows PowerShell: $env:VRSI_CRASH_DUMP=1; vrsi verify STORE
+vrsi crash-report list                  # newest first
+vrsi crash-report show                  # the newest, exactly as it is on disk; or give a name from the list
+vrsi crash-report delete NAME           # or --all
+```
+
+- **Solo local.** El volcado es un archivo JSON en `VRSI_CRASH_DIR`, si no en `~/.local/state/vrsi/crash/`
+  (`%LOCALAPPDATA%\vrsi\crash\` en Windows, una carpeta propia del usuario), con permisos solo para el propietario
+  en Linux y macOS. No se envía nada; usted decide qué adjuntar a una incidencia. Se conservan los 20 volcados más
+  recientes y los anteriores se borran.
+- **Qué contiene:** las versiones de vRSI, del formato de datos y de Python, el sistema operativo y el procesador, las
+  palabras y opciones del comando, los nombres de las variables `VRSI_*` definidas (valores solo para `VRSI_LANG`,
+  `VRSI_ZERO_TRUST`, `VRSI_DEBUG`, `VRSI_CRASH_DUMP`) y el error con sus causas y su traceback (archivo, línea,
+  función; la línea de código solo para los archivos propios de vRSI y de Python).
+- **Qué no contiene:** registros del log, payloads, prompts, claves, frases de paso ni contraseñas. El nombre del
+  equipo, el nombre de usuario y cada ruta absoluta (inicio, directorio de trabajo, almacenes, archivos pasados al
+  comando) se sustituyen por `<host>`, `<user>` y `<path>`; los directorios propios de vRSI y de Python por `<vrsi>` y
+  `<python>`. Los mensajes de error se cortan a 500 caracteres.
+- **Léalo antes de compartirlo.** Un mensaje de error que incluya texto de sus datos podría conservar parte de él;
+  `vrsi crash-report show` muestra exactamente lo que se compartiría.
+- Solo los errores que son fallos de vRSI escriben un volcado. Los errores de uso, los mensajes `error:` de una línea
+  (almacén inexistente, clave incorrecta, ...) y Ctrl+C no. No se cubren los fallos del propio intérprete de Python
+  (una violación de segmento) ni los errores dentro de su propio programa que usa vRSI como biblioteca.
+
 ## 9. Rastrear un número y encontrar dónde se registró una ejecución
 
 Cada número del panel y del informe se calcula a partir de registros del log. Los números subrayados se pueden pulsar:

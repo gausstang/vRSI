@@ -37,7 +37,7 @@ Python 3.0부터 3.7까지는 지원이 종료되었고(3.7은 2023년 6월), �
 ## 2. PyPI에서(릴리스 이후)
 
 > vRSI는 알파 버전으로 PyPI와 npm에 게시되어 있습니다. pip는 요청할 때만 사전 릴리스를 설치합니다.
-> 아래 명령에 `--pre`를 붙이거나 버전을 지정하세요(`vrsi==0.1.0a2`).
+> 아래 명령에 `--pre`를 붙이거나 버전을 지정하세요(`vrsi==0.1.0a3`).
 
 ```bash
 python -m pip install vrsi              # core
@@ -82,7 +82,7 @@ python -m pytest
 ```bash
 # connected machine
 python -m pip install build
-python -m build                      # -> dist/vrsi-0.1.0a2-py3-none-any.whl and dist/vrsi-0.1.0a2.tar.gz
+python -m build                      # -> dist/vrsi-0.1.0a3-py3-none-any.whl and dist/vrsi-0.1.0a3.tar.gz
 # optional extras for the TARGET platform, e.g. an aarch64 board with Python 3.12:
 python -m pip download "cryptography>=49" -d wheelhouse \
     --only-binary=:all: --platform manylinux_2_28_aarch64 --python-version 3.12

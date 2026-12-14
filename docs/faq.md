@@ -1,6 +1,6 @@
 # Frequently asked questions
 
-**English** · [简体中文](zh-CN/faq.md)
+**English** · [简体中文](zh-CN/faq.md) · [日本語](ja/faq.md) · [한국어](ko/faq.md) · [Español](es/faq.md) · [Deutsch](de/faq.md) · [Français](fr/faq.md)
 
 ## My program runs several processes. Which one integrates vRSI, and how do I avoid conflicts?
 

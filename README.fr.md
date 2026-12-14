@@ -4,7 +4,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · **Français**
 
-[Installation](docs/fr/installation.md) · [Format de données](docs/fr/data-format.md) · [Entraînement et appels d'outils](docs/fr/adapters.md) ·
+[Démarrage rapide](docs/fr/quickstart.md) · [Installation](docs/fr/installation.md) · [Format de données](docs/fr/data-format.md) · [Entraînement et appels d'outils](docs/fr/adapters.md) ·
 [SDK d'adaptateurs](docs/fr/adapter-sdk.md) ·
 [Assistants de programmation](docs/fr/coding-tools.md) ·
 [Modèles](docs/fr/templates.md) ·
@@ -12,9 +12,9 @@
 [Débogage](docs/fr/debugging.md) · [Sécurité et zero trust](docs/fr/security.md) · [RGPD](docs/fr/gdpr.md) ·
 [Environnement de test](docs/fr/test-environment.md) ·
 [Vérifier un paquet](docs/fr/verify-package.md) · [Ingénierie](docs/fr/engineering.md) ·
-[Fiche produit](docs/fr/spec-card.md)
+[Fiche produit](docs/fr/spec-card.md) · [FAQ](docs/fr/faq.md)
 
-> État : **0.1.0a2 (alpha)**. Le format de données `vrsi/0.1` est un brouillon ; les versions mineures n'ajoutent que des champs facultatifs.
+> État : **0.1.0a3 (alpha)**. Le format de données `vrsi/0.1` est un brouillon ; les versions mineures n'ajoutent que des champs facultatifs.
 
 Une boucle d'auto-amélioration récursive (RSI) propose un candidat (un prompt, une mémoire, une compétence, une
 configuration, un adaptateur...), l'évalue élément par élément, puis l'accepte ou le rejette. vRSI enregistre cette boucle
@@ -29,6 +29,46 @@ tôt ou tard par se tromper :
    explicitement, sert des requêtes en lecture seule (pull) liées à un instantané (cache d'évaluations, sélection des
    parents tenant compte de l'incertitude, éléments réparés/cassés, garde anti-régression) selon des règles de fuite
    propres à chaque partition ; le holdout n'est accessible que par une porte réussite/échec soumise à un budget.
+
+## Ce que vRSI sait faire et ne sait pas faire
+
+Valable pour 0.1.0a3. Le même tableau figure sur la [fiche produit](docs/fr/spec-card.md), section 8.
+
+**Il sait, aujourd'hui**
+
+* Enregistrer une boucle d'auto-amélioration de n'importe quelle longueur comme un journal vérifiable : candidats avec
+  leur lignée, évaluations item par item, décisions, appels de modèles (nombres de jetons seulement), entraînements et
+  appels d'outils. Le format ne fixe ni nombre de tours ni point final.
+* Travailler avec tout modèle que vous appelez par une API (OpenAI, Anthropic, un serveur local, n'importe quel
+  autre). vRSI n'appelle jamais de modèle lui-même et n'a besoin ni de GPU, ni de modèle local, ni de clé d'API : votre
+  boucle fait les appels et remet les résultats.
+* Montrer la boucle : un tableau de bord local et un rapport HTML hors ligne avec les scores sur chaque partition, le
+  même item d'une évaluation à l'autre (faux d'abord, juste ensuite), un automate d'états de l'exécution, et chaque
+  nombre traçable jusqu'à ses lignes du journal.
+* Enregistrer aussi bien des modèles de texte que des modèles vision-langage, lorsqu'ils sont évalués sur un ensemble
+  d'items et que la boucle change ensuite un prompt, une mémoire, une skill, une configuration ou les poids.
+* Enregistrer l'entraînement (ajustement fin complet, LoRA, QLoRA) et importer des répertoires d'entraînement terminés,
+  des journaux de nombres par pas et des résultats de lm-evaluation-harness ([guide](docs/fr/adapters.md)).
+* Vérifier un magasin (`vrsi verify`), l'exporter (JSON Lines, CSV, SQLite, Parquet, Grafana) et n'envoyer que des
+  métriques à un nœud central avec le paquet séparé `vrsi-center`.
+
+**Il convient le mieux**
+
+Aux boucles à évaluation bornée : un ensemble fixe d'items et un score. Le tableau de bord, la vue par item et les
+comparaisons sont construits autour de « évaluer sur un ensemble fixe d'items ».
+
+**Il ne sait pas, aujourd'hui**
+
+| | état |
+|---|---|
+| Robots, modèles incarnés vision-langage-action, appareils en périphérie | **Interfaces réservées seulement, rien d'implémenté.** Un tel modèle peut être noté avec le type `other` et vos propres champs `x` avec espace de noms, mais il n'y a pas d'adaptateur, et les trajectoires d'action, les données de capteurs et les épisodes sur robot réel ne sont pas enregistrés |
+| Boucles ouvertes (sans évaluation fixe ; guidées par la nouveauté ou par une archive) | Le déroulement peut être enregistré, mais le tableau de bord n'a **aucune vue** de la nouveauté, de la couverture de l'archive ou de la diversité des comportements |
+| Adaptateur prêt à l'emploi pour les appels des SDK d'OpenAI ou d'Anthropic | Aucun : vous ajoutez une ligne, `rec.model_call(...)`, après chaque appel |
+| Très grandes exécutions dans le tableau de bord | Le tableau de bord garde tout le magasin en mémoire, environ 35 KB par candidat (environ 3.5 GB pour 100,000 candidats). L'enregistrement et `vrsi verify` ne sont pas concernés |
+| Juger, décider, piloter | Jamais. vRSI ne juge pas si le modèle s'est amélioré, n'accepte ni ne rejette à la place de votre boucle, et le tableau de bord n'a aucun bouton de commande. C'est voulu et cela le restera |
+| Service hébergé, télémétrie | Aucun. vRSI n'est ni un service hébergé, ni un framework d'agents, ni un optimiseur |
+
+vRSI n'est pas un conseil juridique : vous restez le responsable du traitement de vos données.
 
 ## Principes
 
@@ -52,14 +92,14 @@ tôt ou tard par se tromper :
 ## Installation
 
 ```bash
-pip install vrsi                  # core: no dependencies
-pip install "vrsi[crypto]"        # + optional at-rest encryption (cryptography)
-pip install "vrsi[parquet]"       # + Parquet export (pyarrow)
-pipx install vrsi                 # or: uv tool install vrsi   (CLI only, isolated)
-npm install -g @vrsi/vrsi               # Node.js verifier + CLI front-end (forwards to Python)
+pip install --pre vrsi                    # core: no dependencies (--pre because the version is an alpha)
+uv pip install --prerelease=allow vrsi    # the same with uv
+pip install --pre "vrsi[crypto]"          # + optional at-rest encryption (cryptography)
+pip install --pre "vrsi[parquet]"         # + Parquet export (pyarrow)
+npm install @vrsi/vrsi                    # Node.js verifier + CLI front-end (forwards to Python)
 ```
 
-Pas encore publié ? Installez depuis le dépôt : `pip install "git+https://github.com/gausstang/vRSI.git"`.
+Premiers pas en cinq minutes : [docs/fr/quickstart.md](docs/fr/quickstart.md).
 Détails, installations hors ligne et appareils en périphérie : [docs/fr/installation.md](docs/fr/installation.md).
 
 ## L'essayer sans GPU, sans modèle et sans clé d'API
@@ -160,14 +200,9 @@ vous dire exactement quoi exécuter ensuite.
 | `vrsi gdpr record\|erase\|retention\|shred-segment STORE` | outils RGPD |
 | `vrsi zerotrust status\|harden [STORE]` | état et durcissement zero trust |
 | `vrsi schema` / `vrsi ddl --dialect mysql` / `vrsi doctor` / `vrsi demo` | schéma, DDL SQL, vérification de l'environnement, exécution simulée |
+| `vrsi crash-report list` / `show` / `delete` | lire et supprimer les rapports de plantage locaux (désactivés par défaut ; activez-les avec `VRSI_CRASH_DUMP=1`, rien n'est envoyé) |
 
-`python -m vrsi ...` fonctionne partout où `vrsi` fonctionne. Options globales : `--zero-trust`, `--require-encryption`.
-
-## Ce que vRSI n'est pas
-
-Ni un service hébergé, ni un framework d'agents, ni un optimiseur, ni un juge. Il ne décide jamais à la place de votre
-boucle ; il enregistre, vérifie et répond à des questions. Ce n'est pas un conseil juridique : vous restez le responsable
-du traitement de vos données.
+`python -m vrsi ...` fonctionne partout où `vrsi` fonctionne. Options globales : `--zero-trust`, `--require-encryption`, `--crash-dump`.
 
 ## Développement
 

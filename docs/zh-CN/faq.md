@@ -1,6 +1,6 @@
 # 常见问题
 
-[English](../faq.md) · **简体中文**
+[English](../faq.md) · **简体中文** · [日本語](../ja/faq.md) · [한국어](../ko/faq.md) · [Español](../es/faq.md) · [Deutsch](../de/faq.md) · [Français](../fr/faq.md)
 
 ## 我的程序有多个进程，应该在哪个进程里接入 vRSI？怎样避免冲突？
 

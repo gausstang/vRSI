@@ -14,7 +14,7 @@
 [Verify a package](docs/verify-package.md) · [Engineering](docs/engineering.md) ·
 [Product card](docs/spec-card.md) · [FAQ](docs/faq.md)
 
-> Status: **0.1.0a2 (alpha)**. The data format `vrsi/0.1` is a draft; minor versions only add optional fields.
+> Status: **0.1.0a3 (alpha)**. The data format `vrsi/0.1` is a draft; minor versions only add optional fields.
 >
 > Release key fingerprint: `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a` ([how to check a package](docs/verify-package.md)).
 
@@ -32,7 +32,7 @@ every loop gets wrong sooner or later:
 
 ## What vRSI can and cannot do
 
-Stated for 0.1.0a2. The same table is on the [product card](docs/spec-card.md), section 8.
+Stated for 0.1.0a3. The same table is on the [product card](docs/spec-card.md), section 8.
 
 **It can, today**
 

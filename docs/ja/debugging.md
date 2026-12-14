@@ -139,6 +139,35 @@ VRSI_ZERO_TRUST=1 python train.py # strict mode for the Recorder via environment
 ペイロードは添付しないでください**。個人データを含んでいる可能性があります。`vrsi demo` のデータによる最小の再現が
 理想的です。セキュリティの問題は、公開の issue ではなく、[SECURITY.md](../../SECURITY.md) にある非公開の窓口へ送ってください。
 
+### クラッシュダンプ（既定ではオフ）
+
+vRSI のバグでコマンドが終わると、一行の `error:` メッセージではなく Python のトレースバックが出ます。バグ報告のために
+それを残すには、クラッシュダンプをオンにしてコマンドをもう一度実行します。
+
+```bash
+VRSI_CRASH_DUMP=1 vrsi verify STORE     # or: vrsi --crash-dump verify STORE
+                                        # Windows PowerShell: $env:VRSI_CRASH_DUMP=1; vrsi verify STORE
+vrsi crash-report list                  # newest first
+vrsi crash-report show                  # the newest, exactly as it is on disk; or give a name from the list
+vrsi crash-report delete NAME           # or --all
+```
+
+- **ローカルのみ。** ダンプは `VRSI_CRASH_DIR`、なければ `~/.local/state/vrsi/crash/`（Windows では
+  `%LOCALAPPDATA%\vrsi\crash\`、ユーザー自身のフォルダー）に置かれる JSON ファイル一つで、Linux と macOS では
+  所有者だけが読めます。何も送信されません。issue に何を添付するかはあなたが決めます。新しい 20 件だけを残し、
+  古いものは削除します。
+- **含まれるもの：** vRSI、データ形式、Python のバージョン、OS とプロセッサー、コマンドの語とオプション、設定されて
+  いる `VRSI_*` 変数の名前（値は `VRSI_LANG`、`VRSI_ZERO_TRUST`、`VRSI_DEBUG`、`VRSI_CRASH_DUMP` のみ）、そしてエラーと
+  その原因、トレースバック（ファイル、行、関数。コード行は vRSI と Python 自身のファイルだけ）。
+- **含まれないもの：** ログのレコード、ペイロード、プロンプト、鍵、パスフレーズ、パスワード。ホスト名、ユーザー名、
+  すべての絶対パス（ホーム、作業ディレクトリ、ストア、コマンドに渡したファイル）は `<host>`、`<user>`、`<path>` に、
+  vRSI と Python 自身のディレクトリは `<vrsi>` と `<python>` に置き換えます。エラーメッセージは 500 文字で切ります。
+- **共有する前に読んでください。** あなたのデータの文字列を含んで送出されたエラーメッセージには、その一部が残って
+  いるかもしれません。`vrsi crash-report show` は共有される内容をそのまま表示します。
+- ダンプを書くのはバグであるエラーだけです。使い方の誤り、一行の `error:` メッセージ（ストアがない、鍵が違う、…）、
+  Ctrl+C では書きません。Python インタープリター自体のクラッシュ（セグメンテーション違反）や、vRSI をライブラリとして
+  使うあなた自身のプログラム内のエラーは対象外です。
+
 ## 9. 数値をたどる、実行がどこで記録されたかを調べる
 
 ダッシュボードとレポートの数値はすべて、ログ内のレコードから計算されます。下線付きの数値はクリックできます。パネルにその数値の元になったレコードが並び、それぞれについてファイルと行番号、その行の SHA-256、前の行とつながっているか、出どころ（観測、推定、インポート）、vRSI 自身が計算したフィールド、項目ごとの結果からの保存値の再計算（「40 / 60 = 0.667。記録値：0.667。一致します。」）が表示されます。コマンドラインでも同じことができます。

@@ -27,14 +27,14 @@ publient les mainteneurs.
 ## 2. Avant l'installation
 
 ```bash
-python vrsi_verify.py package vrsi-0.1.0a2.manifest.json vrsi-0.1.0a2-py3-none-any.whl \
+python vrsi_verify.py package vrsi-0.1.0a3.manifest.json vrsi-0.1.0a3-py3-none-any.whl \
     --key vrsi-release.pub --fingerprint <64 chiffres hexadécimaux>
 ```
 
 ```
-Version : vrsi 0.1.0a2
+Version : vrsi 0.1.0a3
 OK      le manifeste est signé par la clé d'empreinte 5f0c...
-OK      vrsi-0.1.0a2-py3-none-any.whl
+OK      vrsi-0.1.0a3-py3-none-any.whl
 VÉRIFIÉ : complet, inchangé et signé par la clé indiquée.
 ```
 
@@ -43,7 +43,7 @@ Plusieurs fichiers de paquet peuvent être donnés à la fois.
 ## 3. Après l'installation
 
 ```bash
-python vrsi_verify.py installed vrsi-0.1.0a2.manifest.json --key vrsi-release.pub --fingerprint <64 chiffres hexadécimaux>
+python vrsi_verify.py installed vrsi-0.1.0a3.manifest.json --key vrsi-release.pub --fingerprint <64 chiffres hexadécimaux>
 ```
 
 compare chaque fichier du paquet `vrsi` installé à la liste des fichiers du wheel dans le manifeste et nomme chaque
@@ -89,6 +89,6 @@ le paquet `cryptography` :
 import base64, json
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 key = Ed25519PublicKey.from_public_bytes(base64.b64decode(open("vrsi-release.pub").read().split()[1]))
-sig = base64.b64decode(json.load(open("vrsi-0.1.0a2.manifest.json.sig"))["signature"])
-key.verify(sig, open("vrsi-0.1.0a2.manifest.json", "rb").read())   # lève InvalidSignature si elle est fausse
+sig = base64.b64decode(json.load(open("vrsi-0.1.0a3.manifest.json.sig"))["signature"])
+key.verify(sig, open("vrsi-0.1.0a3.manifest.json", "rb").read())   # lève InvalidSignature si elle est fausse
 ```

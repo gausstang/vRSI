@@ -155,6 +155,37 @@ den Store selbst, Schlüsseldateien oder Payloads an**; sie können personenbezo
 minimale Reproduktion mit Daten aus `vrsi demo`. Sicherheitsprobleme gehören in den privaten Kanal aus
 [SECURITY.md](../../SECURITY.md), nicht in öffentliche Issues.
 
+### Absturzberichte (standardmäßig aus)
+
+Ein Fehler in vRSI beendet einen Befehl mit einem Python-Traceback statt mit einer einzeiligen `error:`-Meldung. Um ihn
+für einen Fehlerbericht festzuhalten, schalten Sie Absturzberichte ein und führen den Befehl erneut aus:
+
+```bash
+VRSI_CRASH_DUMP=1 vrsi verify STORE     # or: vrsi --crash-dump verify STORE
+                                        # Windows PowerShell: $env:VRSI_CRASH_DUMP=1; vrsi verify STORE
+vrsi crash-report list                  # newest first
+vrsi crash-report show                  # the newest, exactly as it is on disk; or give a name from the list
+vrsi crash-report delete NAME           # or --all
+```
+
+- **Nur lokal.** Der Bericht ist eine JSON-Datei in `VRSI_CRASH_DIR`, sonst in `~/.local/state/vrsi/crash/`
+  (unter Windows `%LOCALAPPDATA%\vrsi\crash\`, ein Ordner des Benutzers selbst), unter Linux und macOS nur für den
+  Eigentümer lesbar. Es wird nichts gesendet; Sie entscheiden, was Sie an ein Issue anhängen. Die neuesten 20 Berichte
+  bleiben erhalten, ältere werden gelöscht.
+- **Was er enthält:** die Versionen von vRSI, Datenformat und Python, Betriebssystem und Prozessor, die Befehlswörter
+  und Optionen, die Namen der gesetzten `VRSI_*`-Variablen (Werte nur für `VRSI_LANG`, `VRSI_ZERO_TRUST`,
+  `VRSI_DEBUG`, `VRSI_CRASH_DUMP`) und den Fehler mit seinen Ursachen und dem Traceback (Datei, Zeile, Funktion; die
+  Codezeile nur für Dateien von vRSI und Python selbst).
+- **Was er nicht enthält:** Protokolldatensätze, Payloads, Prompts, Schlüssel, Passphrasen oder Passwörter.
+  Hostname, Benutzername und jeder absolute Pfad (Home, Arbeitsverzeichnis, Stores, dem Befehl übergebene Dateien)
+  werden durch `<host>`, `<user>` und `<path>` ersetzt; die Verzeichnisse von vRSI und Python selbst durch `<vrsi>`
+  und `<python>`. Fehlermeldungen werden nach 500 Zeichen abgeschnitten.
+- **Lesen Sie ihn, bevor Sie ihn teilen.** Eine Fehlermeldung, die Text aus Ihren Daten enthält, könnte noch etwas
+  davon tragen; `vrsi crash-report show` gibt genau das aus, was geteilt würde.
+- Nur Fehler, die Bugs sind, schreiben einen Bericht. Bedienfehler, die einzeiligen `error:`-Meldungen (fehlender
+  Store, falscher Schlüssel, ...) und Strg+C nicht. Abstürze des Python-Interpreters selbst (ein Speicherzugriffsfehler)
+  und Fehler in Ihrem eigenen Programm, das vRSI als Bibliothek nutzt, sind nicht abgedeckt.
+
 ## 9. Eine Zahl zurückverfolgen und herausfinden, wo ein Lauf aufgezeichnet wurde
 
 Jede Zahl im Dashboard und im Bericht wird aus Datensätzen im Protokoll berechnet. Unterstrichene Zahlen sind

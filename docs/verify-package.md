@@ -27,14 +27,14 @@ maintainers publish.
 ## 2. Before installing
 
 ```bash
-python vrsi_verify.py package vrsi-0.1.0a2.manifest.json vrsi-0.1.0a2-py3-none-any.whl \
+python vrsi_verify.py package vrsi-0.1.0a3.manifest.json vrsi-0.1.0a3-py3-none-any.whl \
     --key vrsi-release.pub --fingerprint <64 hex digits>
 ```
 
 ```
-Release: vrsi 0.1.0a2
+Release: vrsi 0.1.0a3
 OK      the manifest is signed by the key with fingerprint 5f0c...
-OK      vrsi-0.1.0a2-py3-none-any.whl
+OK      vrsi-0.1.0a3-py3-none-any.whl
 VERIFIED: complete, unchanged, and signed by the given key.
 ```
 
@@ -43,7 +43,7 @@ Several package files can be given at once.
 ## 3. After installing
 
 ```bash
-python vrsi_verify.py installed vrsi-0.1.0a2.manifest.json --key vrsi-release.pub --fingerprint <64 hex digits>
+python vrsi_verify.py installed vrsi-0.1.0a3.manifest.json --key vrsi-release.pub --fingerprint <64 hex digits>
 ```
 
 compares every file of the installed `vrsi` package with the wheel's file list in the manifest and names each file
@@ -89,6 +89,6 @@ A second opinion without the checker: `sha256sum` on a package file gives the `s
 import base64, json
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 key = Ed25519PublicKey.from_public_bytes(base64.b64decode(open("vrsi-release.pub").read().split()[1]))
-sig = base64.b64decode(json.load(open("vrsi-0.1.0a2.manifest.json.sig"))["signature"])
-key.verify(sig, open("vrsi-0.1.0a2.manifest.json", "rb").read())   # raises InvalidSignature when wrong
+sig = base64.b64decode(json.load(open("vrsi-0.1.0a3.manifest.json.sig"))["signature"])
+key.verify(sig, open("vrsi-0.1.0a3.manifest.json", "rb").read())   # raises InvalidSignature when wrong
 ```

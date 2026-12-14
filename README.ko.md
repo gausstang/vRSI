@@ -4,7 +4,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
-[설치](docs/ko/installation.md) · [데이터 형식](docs/ko/data-format.md) · [학습과 도구 호출](docs/ko/adapters.md) ·
+[빠른 시작](docs/ko/quickstart.md) · [설치](docs/ko/installation.md) · [데이터 형식](docs/ko/data-format.md) · [학습과 도구 호출](docs/ko/adapters.md) ·
 [어댑터 SDK](docs/ko/adapter-sdk.md) ·
 [코딩 어시스턴트](docs/ko/coding-tools.md) ·
 [템플릿](docs/ko/templates.md) ·
@@ -12,9 +12,9 @@
 [디버깅](docs/ko/debugging.md) · [보안과 제로 트러스트](docs/ko/security.md) · [GDPR](docs/ko/gdpr.md) ·
 [테스트 환경](docs/ko/test-environment.md) ·
 [패키지 검증](docs/ko/verify-package.md) · [엔지니어링 안내서](docs/ko/engineering.md) ·
-[제품 카드](docs/ko/spec-card.md)
+[제품 카드](docs/ko/spec-card.md) · [FAQ](docs/ko/faq.md)
 
-> 상태: **0.1.0a2(알파)**. 데이터 형식 `vrsi/0.1`은 초안입니다. 마이너 버전은 선택 필드만 추가합니다.
+> 상태: **0.1.0a3(알파)**. 데이터 형식 `vrsi/0.1`은 초안입니다. 마이너 버전은 선택 필드만 추가합니다.
 
 재귀적 자기 개선(RSI) 루프는 후보(프롬프트, 메모리, 스킬, 설정, 어댑터 등)를 제안하고, 항목별로 평가한 뒤, 채택하거나
 거부합니다. vRSI는 그 루프를 추가 전용의 해시 체인 로그로 기록하고, 모든 루프가 언젠가는 틀리게 되는 두 가지 질문에 답합니다.
@@ -25,6 +25,43 @@
 2. **루프가 스스로를 속이지 않고 자신의 이력을 재사용할 수 있는가?** 옵트인 방식의 재사용 모드는, 풀 전용이며 스냅샷에
    고정된 쿼리(평가 캐시, 불확실성을 고려한 부모 선택, 고쳐진/깨진 항목, 회귀 가드)를 분할별 누출 규칙 아래에서 제공합니다.
    홀드아웃은 예산이 정해진 통과/실패 게이트를 통해서만 쓸 수 있습니다.
+
+## vRSI가 할 수 있는 것과 할 수 없는 것
+
+0.1.0a3 기준입니다. 같은 표가 [제품 카드](docs/ko/spec-card.md) 8절에도 있습니다.
+
+**지금 할 수 있는 것**
+
+* 길이에 상관없이 자기 개선 루프를 검증 가능한 로그로 기록합니다. 계보가 있는 후보, 항목별 평가, 결정, 모델 호출
+  (토큰 수만), 학습 실행, 도구 호출. 형식은 라운드 수나 끝점을 정하지 않습니다.
+* API로 호출하는 어떤 모델과도 함께 씁니다(OpenAI, Anthropic, 로컬 서버, 그 밖의 무엇이든). vRSI는 모델을 직접
+  호출하지 않으며 GPU, 로컬 모델, API 키가 필요 없습니다. 호출은 루프가 하고 결과를 넘겨줍니다.
+* 루프를 보여 줍니다. 로컬 대시보드와 오프라인 HTML 보고서로 모든 분할의 점수, 평가에 걸친 같은 항목(처음엔 오답,
+  나중엔 정답), 실행의 상태 기계를 보여 주며, 모든 숫자를 로그 줄까지 추적할 수 있습니다.
+* 항목 집합으로 평가되고 루프가 그 뒤에 프롬프트, 메모리, 스킬, 설정, 가중치를 바꾸는 경우, 텍스트 모델과 시각
+  언어 모델을 똑같이 기록합니다.
+* 학습(전체 미세 조정, LoRA, QLoRA)을 기록하고, 끝난 학습 디렉터리, 단계별 숫자 로그, lm-evaluation-harness 결과를
+  가져옵니다([안내](docs/ko/adapters.md)).
+* 스토어를 검사하고(`vrsi verify`), 내보내고(JSON Lines, CSV, SQLite, Parquet, Grafana), 별도 패키지
+  `vrsi-center`로 중앙 노드에 메트릭만 보냅니다.
+
+**가장 잘 맞는 것**
+
+평가가 유한한 루프, 즉 고정된 항목 집합과 점수가 있는 루프입니다. 대시보드, 항목 보기, 비교는 "고정된 항목
+집합으로 평가한다"를 중심으로 만들어졌습니다.
+
+**지금 할 수 없는 것**
+
+| | 상태 |
+|---|---|
+| 로봇, 체화된 시각 언어 행동 모델, 에지 기기 | **예약된 인터페이스만 있고 구현은 없습니다.** 그런 모델은 종류 `other`와 자체 네임스페이스가 있는 `x` 필드로 적어 둘 수 있지만 어댑터가 없으며, 행동 궤적, 센서 데이터, 실제 로봇 에피소드는 기록하지 않습니다 |
+| 개방형 루프(고정된 평가 없이 새로움이나 아카이브로 진행) | 과정은 기록할 수 있지만, 새로움, 아카이브 범위, 행동 다양성을 보여 주는 **보기는 대시보드에 없습니다** |
+| OpenAI 또는 Anthropic SDK 호출용 기성 어댑터 | 없습니다. 호출할 때마다 `rec.model_call(...)` 한 줄을 추가합니다 |
+| 대시보드에서의 매우 큰 실행 | 대시보드는 스토어 전체를 메모리에 둡니다(후보당 약 35 KB, 후보 100,000개에서 약 3.5 GB). 기록과 `vrsi verify`는 영향을 받지 않습니다 |
+| 판정, 결정, 제어 | 절대 하지 않습니다. vRSI는 모델이 나아졌는지 판정하지 않고, 루프를 대신해 채택하거나 기각하지 않으며, 대시보드에는 제어 버튼이 없습니다. 이는 설계이며 바뀌지 않습니다 |
+| 호스팅 서비스, 텔레메트리 | 없습니다. vRSI는 호스팅 서비스도, 에이전트 프레임워크도, 최적화기도 아닙니다 |
+
+vRSI는 법률 자문이 아닙니다. 데이터의 관리자는 여전히 여러분입니다.
 
 ## 원칙
 
@@ -43,14 +80,14 @@
 ## 설치
 
 ```bash
-pip install vrsi                  # core: no dependencies
-pip install "vrsi[crypto]"        # + optional at-rest encryption (cryptography)
-pip install "vrsi[parquet]"       # + Parquet export (pyarrow)
-pipx install vrsi                 # or: uv tool install vrsi   (CLI only, isolated)
-npm install -g @vrsi/vrsi               # Node.js verifier + CLI front-end (forwards to Python)
+pip install --pre vrsi                    # core: no dependencies (--pre because the version is an alpha)
+uv pip install --prerelease=allow vrsi    # the same with uv
+pip install --pre "vrsi[crypto]"          # + optional at-rest encryption (cryptography)
+pip install --pre "vrsi[parquet]"         # + Parquet export (pyarrow)
+npm install @vrsi/vrsi                    # Node.js verifier + CLI front-end (forwards to Python)
 ```
 
-아직 게시되지 않았다면 저장소에서 설치합니다: `pip install "git+https://github.com/gausstang/vRSI.git"`.
+5분 만에 시작하기: [docs/ko/quickstart.md](docs/ko/quickstart.md).
 자세한 내용, 오프라인 설치, 엣지 기기는 [docs/ko/installation.md](docs/ko/installation.md)를 참고하세요.
 
 ## GPU, 모델, API 키 없이 사용해 보기
@@ -150,13 +187,9 @@ gate = rec.reuse.holdout_gate(child, base=parent, metric="acc")   # only {"pass"
 | `vrsi gdpr record\|erase\|retention\|shred-segment STORE` | GDPR 도구 |
 | `vrsi zerotrust status\|harden [STORE]` | 제로 트러스트 상태와 강화 |
 | `vrsi schema` / `vrsi ddl --dialect mysql` / `vrsi doctor` / `vrsi demo` | 스키마, SQL DDL, 환경 점검, 모의 실행 |
+| `vrsi crash-report list` / `show` / `delete` | 로컬 크래시 덤프 읽기와 삭제(기본값은 꺼짐, `VRSI_CRASH_DUMP=1`로 켬, 아무것도 전송하지 않음) |
 
-`vrsi`가 동작하는 곳이면 어디서나 `python -m vrsi ...`도 동작합니다. 전역 플래그: `--zero-trust`, `--require-encryption`.
-
-## vRSI가 아닌 것
-
-호스팅 서비스도, 에이전트 프레임워크도, 최적화기도, 심판도 아닙니다. 여러분의 루프를 대신해 결정하지 않습니다. 기록하고,
-검증하고, 질문에 답할 뿐입니다. 법률 자문도 아닙니다. 데이터의 컨트롤러는 여전히 여러분입니다.
+`vrsi`가 동작하는 곳이면 어디서나 `python -m vrsi ...`도 동작합니다. 전역 플래그: `--zero-trust`, `--require-encryption`, `--crash-dump`.
 
 ## 개발
 

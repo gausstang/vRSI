@@ -4,7 +4,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
-[インストール](docs/ja/installation.md) · [データ形式](docs/ja/data-format.md) · [学習とツール呼び出し](docs/ja/adapters.md) ·
+[クイックスタート](docs/ja/quickstart.md) · [インストール](docs/ja/installation.md) · [データ形式](docs/ja/data-format.md) · [学習とツール呼び出し](docs/ja/adapters.md) ·
 [アダプター SDK](docs/ja/adapter-sdk.md) ·
 [コーディングアシスタント](docs/ja/coding-tools.md) ·
 [テンプレート](docs/ja/templates.md) ·
@@ -12,9 +12,9 @@
 [デバッグ](docs/ja/debugging.md) · [セキュリティとゼロトラスト](docs/ja/security.md) · [GDPR](docs/ja/gdpr.md) ·
 [テスト環境](docs/ja/test-environment.md) ·
 [パッケージの検証](docs/ja/verify-package.md) · [エンジニアリング手引き](docs/ja/engineering.md) ·
-[製品カード](docs/ja/spec-card.md)
+[製品カード](docs/ja/spec-card.md) · [FAQ](docs/ja/faq.md)
 
-> 状態: **0.1.0a2（アルファ）**。データ形式 `vrsi/0.1` はドラフトです。マイナーバージョンでは任意フィールドの追加だけを行います。
+> 状態: **0.1.0a3（アルファ）**。データ形式 `vrsi/0.1` はドラフトです。マイナーバージョンでは任意フィールドの追加だけを行います。
 
 再帰的自己改善（RSI）ループは、候補（プロンプト、メモリ、スキル、設定、アダプターなど）を提案し、アイテムごとに評価し、
 採用するか却下するかを決めます。vRSI はそのループを、追記専用でハッシュチェーンでつながったログとして記録し、
@@ -26,6 +26,43 @@
 2. **ループは自分自身をだますことなく、自分の履歴を再利用できるか。** オプトインの再利用モードは、プル型でスナップショットに
    固定されたクエリ（評価キャッシュ、不確実性を考慮した親の選択、直った／壊れたアイテム、回帰ガード）を、分割ごとの
    リーク規則のもとで提供します。ホールドアウトは、予算付きの合否ゲートを通じてのみ利用できます。
+
+## vRSI にできること、できないこと
+
+0.1.0a3 についての記述です。同じ表が[製品カード](docs/ja/spec-card.md)の 8 節にもあります。
+
+**現在できること**
+
+* 長さを問わず自己改善ループを検証可能なログとして記録します。系譜つきの候補、項目ごとの評価、決定、モデル呼び出し
+  （トークン数のみ）、学習の実行、ツール呼び出し。形式はラウンド数も終点も定めません。
+* API で呼び出すどのモデルとも使えます（OpenAI、Anthropic、ローカルサーバー、その他何でも）。vRSI 自身はモデルを
+  呼び出さず、GPU もローカルモデルも API キーも不要です。呼び出しはループが行い、結果を渡します。
+* ループを見せます。ローカルのダッシュボードとオフラインの HTML レポートで、すべての分割のスコア、評価をまたいだ
+  同じ項目（最初は不正解、後で正解）、実行の状態機械を示し、すべての数値をログの行までたどれます。
+* 項目の集合で評価され、その後ループがプロンプト、メモリー、スキル、設定、重みを変える場合、テキストモデルも
+  視覚言語モデルも同じように記録します。
+* 学習（フルファインチューニング、LoRA、QLoRA）を記録し、完了した学習ディレクトリ、ステップごとの数値ログ、
+  lm-evaluation-harness の結果を取り込みます（[ガイド](docs/ja/adapters.md)）。
+* ストアを検査し（`vrsi verify`）、エクスポートし（JSON Lines、CSV、SQLite、Parquet、Grafana）、別パッケージ
+  `vrsi-center` で中央ノードにメトリクスだけを送ります。
+
+**最も向いているもの**
+
+評価が有界なループ、つまり固定の項目セットとスコアがあるループです。ダッシュボード、項目ビュー、比較は
+「固定の項目セットで評価する」ことを前提に作られています。
+
+**現在できないこと**
+
+| | 状態 |
+|---|---|
+| ロボット、身体性のある視覚言語行動モデル、エッジデバイス | **予約済みのインターフェースのみで、実装はありません。** そうしたモデルは種別 `other` と独自の名前空間つき `x` フィールドで書き留められますが、アダプターはなく、行動の軌跡、センサーデータ、実機のエピソードは記録しません |
+| オープンエンドなループ（固定の評価がなく、新規性やアーカイブで進むもの） | 過程は記録できますが、新規性、アーカイブの被覆、行動の多様性を示す**ビューはダッシュボードにありません** |
+| OpenAI や Anthropic の SDK 呼び出し用の既製アダプター | ありません。呼び出しのたびに `rec.model_call(...)` を一行加えます |
+| ダッシュボードでの非常に大きな実行 | ダッシュボードはストア全体をメモリに保持します（候補あたり約 35 KB、候補 100,000 件で約 3.5 GB）。記録と `vrsi verify` には影響しません |
+| 判定、決定、制御 | 決して行いません。vRSI はモデルが改善したかを判定せず、ループに代わって採用も却下もせず、ダッシュボードに制御ボタンはありません。これは設計であり、変わりません |
+| ホスト型サービス、テレメトリー | ありません。vRSI はホスト型サービスでも、エージェントフレームワークでも、最適化器でもありません |
+
+vRSI は法的助言ではありません。データの管理者は引き続きあなたです。
 
 ## 原則
 
@@ -44,14 +81,14 @@
 ## インストール
 
 ```bash
-pip install vrsi                  # core: no dependencies
-pip install "vrsi[crypto]"        # + optional at-rest encryption (cryptography)
-pip install "vrsi[parquet]"       # + Parquet export (pyarrow)
-pipx install vrsi                 # or: uv tool install vrsi   (CLI only, isolated)
-npm install -g @vrsi/vrsi               # Node.js verifier + CLI front-end (forwards to Python)
+pip install --pre vrsi                    # core: no dependencies (--pre because the version is an alpha)
+uv pip install --prerelease=allow vrsi    # the same with uv
+pip install --pre "vrsi[crypto]"          # + optional at-rest encryption (cryptography)
+pip install --pre "vrsi[parquet]"         # + Parquet export (pyarrow)
+npm install @vrsi/vrsi                    # Node.js verifier + CLI front-end (forwards to Python)
 ```
 
-まだ公開されていない場合は、リポジトリからインストールします: `pip install "git+https://github.com/gausstang/vRSI.git"`。
+5 分で始める：[docs/ja/quickstart.md](docs/ja/quickstart.md)。
 詳細、オフラインインストール、エッジデバイスについては [docs/ja/installation.md](docs/ja/installation.md) を参照してください。
 
 ## GPU もモデルも API キーもなしで試す
@@ -151,13 +188,9 @@ gate = rec.reuse.holdout_gate(child, base=parent, metric="acc")   # only {"pass"
 | `vrsi gdpr record\|erase\|retention\|shred-segment STORE` | GDPR ツール |
 | `vrsi zerotrust status\|harden [STORE]` | ゼロトラストの状態とハードニング |
 | `vrsi schema` / `vrsi ddl --dialect mysql` / `vrsi doctor` / `vrsi demo` | スキーマ、SQL DDL、環境チェック、シミュレーション実行 |
+| `vrsi crash-report list` / `show` / `delete` | ローカルのクラッシュダンプを読む・削除する（既定ではオフ。`VRSI_CRASH_DUMP=1` でオン。何も送信しません） |
 
-`vrsi` が動く場所ならどこでも `python -m vrsi ...` が使えます。グローバルフラグ: `--zero-trust`、`--require-encryption`。
-
-## vRSI ではないもの
-
-ホスト型サービスでも、エージェントフレームワークでも、最適化器でも、審判でもありません。あなたのループに代わって決定することは
-ありません。記録し、検証し、問いに答えるだけです。法的助言でもありません。データの管理者はあなた自身です。
+`vrsi` が動く場所ならどこでも `python -m vrsi ...` が使えます。グローバルフラグ: `--zero-trust`、`--require-encryption`、`--crash-dump`。
 
 ## 開発
 

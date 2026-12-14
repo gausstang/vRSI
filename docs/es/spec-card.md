@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · [简体中文](../zh-CN/spec-card.md) · [日本語](../ja/spec-card.md) · [한국어](../ko/spec-card.md) · **Español** · [Deutsch](../de/spec-card.md) · [Français](../fr/spec-card.md)
 
-**vRSI 0.1.0a2** (alfa, publicado el 2026-12-10) · ficha del 2026-12-10 · se actualiza con cada cambio
+**vRSI 0.1.0a3** (alfa, publicado el 2026-12-14) · ficha del 2026-12-14 · se actualiza con cada cambio
 ([engineering.md](engineering.md), R14) · qué cambió: [CHANGELOG](../../CHANGELOG.md)
 
 «Medido» significa abajo: `python tools/audit/footprint.py` en una máquina en la nube (4 núcleos virtuales Intel Xeon 2.30 GHz,
@@ -41,6 +41,7 @@
 | Datos personales (RGPD) | sin contenido en bruto por defecto (hashes y seudónimos); comandos de borrado y de retención; nombres de máquina y de usuario guardados en un archivo local borrable, no en el registro |
 | Cifrado en reposo | opcional, desactivado por defecto (AES-256-GCM o ChaCha20-Poly1305) |
 | Modo estricto de confianza cero | opcional, desactivado por defecto |
+| Volcados de fallos | opcional, desactivado por defecto; un archivo JSON local por cada error inesperado, solo para el propietario, sin nombre del equipo, nombre de usuario, rutas, registros del log ni secretos; se conservan los 20 más recientes; nunca se envían ([debugging.md](debugging.md), sección 8) |
 | Nodo central (`vrsi-center`) | paquete aparte; TLS 1.3 con certificados fijados; recibe solo la tabla de métricas, nunca el registro en bruto |
 | Auditoría | auditoría de seguridad del 2026-12-08: todos los hallazgos corregidos salvo dos, que siguen abiertos: el acceso por defecto (decisión del responsable del proyecto) y las acciones de compilación fijadas por etiqueta, no por hash |
 | Límites conocidos | el origen de un paquete solo se puede comprobar con el manifiesto firmado de su publicación, que no va dentro del paquete (adjunto a la publicación en GitHub); fuera del modo estricto no se detecta una reescritura del almacén entero; el manifiesto `vrsi.json` queda fuera de la cadena de hashes |
@@ -104,4 +105,4 @@ preparados).
 | Adaptador listo para llamadas de los SDK de OpenAI o Anthropic | no hay; una línea `rec.model_call(...)` después de cada llamada |
 | Juzgar, decidir por el bucle, controlarlo | nunca, por diseño |
 
-Primeros pasos: [guía rápida (en inglés)](../quickstart.md).
+Primeros pasos: [guía rápida](quickstart.md).

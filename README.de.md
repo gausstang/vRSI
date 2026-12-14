@@ -4,7 +4,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Deutsch** · [Français](README.fr.md)
 
-[Installation](docs/de/installation.md) · [Datenformat](docs/de/data-format.md) · [Training und Werkzeugaufrufe](docs/de/adapters.md) ·
+[Schnellstart](docs/de/quickstart.md) · [Installation](docs/de/installation.md) · [Datenformat](docs/de/data-format.md) · [Training und Werkzeugaufrufe](docs/de/adapters.md) ·
 [Adapter-SDK](docs/de/adapter-sdk.md) ·
 [Programmierassistenten](docs/de/coding-tools.md) ·
 [Vorlagen](docs/de/templates.md) ·
@@ -12,9 +12,9 @@
 [Fehlersuche](docs/de/debugging.md) · [Sicherheit und Zero Trust](docs/de/security.md) · [DSGVO](docs/de/gdpr.md) ·
 [Testumgebung](docs/de/test-environment.md) ·
 [Paket prüfen](docs/de/verify-package.md) · [Engineering](docs/de/engineering.md) ·
-[Produktkarte](docs/de/spec-card.md)
+[Produktkarte](docs/de/spec-card.md) · [FAQ](docs/de/faq.md)
 
-> Status: **0.1.0a2 (Alpha)**. Das Datenformat `vrsi/0.1` ist ein Entwurf; Nebenversionen fügen nur optionale Felder hinzu.
+> Status: **0.1.0a3 (Alpha)**. Das Datenformat `vrsi/0.1` ist ein Entwurf; Nebenversionen fügen nur optionale Felder hinzu.
 
 Eine Schleife zur rekursiven Selbstverbesserung (RSI) schlägt einen Kandidaten vor (einen Prompt, ein Gedächtnis, einen
 Skill, eine Konfiguration, einen Adapter ...), bewertet ihn Element für Element und nimmt ihn an oder lehnt ihn ab. vRSI
@@ -29,6 +29,46 @@ Schleife früher oder später falschliegt:
    der ausdrücklich eingeschaltet werden muss, beantwortet reine Pull-Abfragen, die an einen Snapshot gebunden sind
    (Bewertungs-Cache, unsicherheitsbewusste Elternauswahl, reparierte/kaputte Elemente, Regressionsschutz), unter
    Leckage-Regeln je Split; der Holdout ist nur über ein budgetiertes Bestanden/Nicht-bestanden-Gate erreichbar.
+
+## Was vRSI kann und was nicht
+
+Gilt für 0.1.0a3. Dieselbe Tabelle steht auf der [Produktkarte](docs/de/spec-card.md), Abschnitt 8.
+
+**Es kann heute**
+
+* Eine Selbstverbesserungsschleife beliebiger Länge als überprüfbares Protokoll aufzeichnen: Kandidaten mit ihrer
+  Abstammung, Auswertungen Aufgabe für Aufgabe, Entscheidungen, Modellaufrufe (nur Token-Zahlen), Trainingsläufe und
+  Werkzeugaufrufe. Das Format legt keine Zahl von Runden und keinen Endpunkt fest.
+* Mit jedem Modell arbeiten, das Sie über eine API aufrufen (OpenAI, Anthropic, ein lokaler Server, alles andere). vRSI
+  ruft selbst nie ein Modell auf und braucht weder GPU noch lokales Modell noch API-Schlüssel: Ihre Schleife ruft auf
+  und übergibt die Ergebnisse.
+* Die Schleife zeigen: ein lokales Dashboard und ein Offline-HTML-Bericht mit Werten auf jedem Split, dieselbe Aufgabe
+  über die Auswertungen hinweg (zuerst falsch, später richtig), ein Zustandsautomat des Laufs und jede Zahl bis zu
+  ihren Protokollzeilen rückverfolgbar.
+* Textmodelle und Bild-Sprach-Modelle gleichermaßen aufzeichnen, wenn sie auf einer Menge von Aufgaben ausgewertet
+  werden und die Schleife dann einen Prompt, ein Gedächtnis, einen Skill, eine Konfiguration oder die Gewichte ändert.
+* Training aufzeichnen (vollständiges Feintuning, LoRA, QLoRA) und fertige Trainingsverzeichnisse, Protokolle mit
+  Zahlen pro Schritt und Ergebnisse von lm-evaluation-harness importieren ([Anleitung](docs/de/adapters.md)).
+* Einen Store prüfen (`vrsi verify`), exportieren (JSON Lines, CSV, SQLite, Parquet, Grafana) und mit dem separaten
+  Paket `vrsi-center` nur Kennzahlen an einen Zentralknoten senden.
+
+**Am besten passt es**
+
+Zu Schleifen mit begrenzter Auswertung: eine feste Menge von Aufgaben und ein Wert. Dashboard, Aufgabenansicht und
+Vergleiche sind um „auf einer festen Aufgabenmenge auswerten" herum gebaut.
+
+**Es kann heute nicht**
+
+| | Stand |
+|---|---|
+| Roboter, verkörperte Bild-Sprach-Aktions-Modelle, Edge-Geräte | **Nur reservierte Schnittstellen, nichts umgesetzt.** Ein solches Modell lässt sich als Art `other` mit eigenen, namensraumbehafteten `x`-Feldern festhalten, aber es gibt keinen Adapter dafür, und Aktionsverläufe, Sensordaten und Episoden auf echten Robotern werden nicht aufgezeichnet |
+| Offene Schleifen (keine feste Auswertung; von Neuheit oder einem Archiv getrieben) | Der Ablauf lässt sich aufzeichnen, aber das Dashboard hat **keine Ansicht** für Neuheit, Archivabdeckung oder Verhaltensvielfalt |
+| Fertiger Adapter für Aufrufe der SDKs von OpenAI oder Anthropic | Keiner: Sie fügen nach jedem Aufruf eine Zeile hinzu, `rec.model_call(...)` |
+| Sehr große Läufe im Dashboard | Das Dashboard hält den ganzen Store im Speicher, etwa 35 KB pro Kandidat (etwa 3.5 GB bei 100,000 Kandidaten). Aufzeichnen und `vrsi verify` sind nicht betroffen |
+| Bewerten, entscheiden, steuern | Nie. vRSI beurteilt nicht, ob sich das Modell verbessert hat, nimmt für Ihre Schleife nichts an und lehnt nichts ab, und das Dashboard hat keine Steuerknöpfe. So ist es entworfen, und so bleibt es |
+| Gehosteter Dienst, Telemetrie | Keines von beiden. vRSI ist kein gehosteter Dienst, kein Agenten-Framework und kein Optimierer |
+
+vRSI ist keine Rechtsberatung: Sie bleiben der Verantwortliche für Ihre Daten.
 
 ## Grundsätze
 
@@ -51,14 +91,14 @@ Schleife früher oder später falschliegt:
 ## Installation
 
 ```bash
-pip install vrsi                  # core: no dependencies
-pip install "vrsi[crypto]"        # + optional at-rest encryption (cryptography)
-pip install "vrsi[parquet]"       # + Parquet export (pyarrow)
-pipx install vrsi                 # or: uv tool install vrsi   (CLI only, isolated)
-npm install -g @vrsi/vrsi               # Node.js verifier + CLI front-end (forwards to Python)
+pip install --pre vrsi                    # core: no dependencies (--pre because the version is an alpha)
+uv pip install --prerelease=allow vrsi    # the same with uv
+pip install --pre "vrsi[crypto]"          # + optional at-rest encryption (cryptography)
+pip install --pre "vrsi[parquet]"         # + Parquet export (pyarrow)
+npm install @vrsi/vrsi                    # Node.js verifier + CLI front-end (forwards to Python)
 ```
 
-Noch nicht veröffentlicht? Installieren Sie aus dem Repository: `pip install "git+https://github.com/gausstang/vRSI.git"`.
+Erste Schritte in fünf Minuten: [docs/de/quickstart.md](docs/de/quickstart.md).
 Details, Offline-Installationen und Edge-Geräte: [docs/de/installation.md](docs/de/installation.md).
 
 ## Ausprobieren ohne GPU, Modell oder API-Schlüssel
@@ -159,13 +199,9 @@ kann, was als Nächstes auszuführen ist.
 | `vrsi gdpr record\|erase\|retention\|shred-segment STORE` | DSGVO-Werkzeuge |
 | `vrsi zerotrust status\|harden [STORE]` | Zero-Trust-Status und Härtung |
 | `vrsi schema` / `vrsi ddl --dialect mysql` / `vrsi doctor` / `vrsi demo` | Schema, SQL-DDL, Umgebungsprüfung, simulierter Lauf |
+| `vrsi crash-report list` / `show` / `delete` | lokale Absturzberichte lesen und löschen (standardmäßig aus; mit `VRSI_CRASH_DUMP=1` einschalten, es wird nichts gesendet) |
 
-`python -m vrsi ...` funktioniert überall, wo `vrsi` funktioniert. Globale Optionen: `--zero-trust`, `--require-encryption`.
-
-## Was vRSI nicht ist
-
-Kein gehosteter Dienst, kein Agenten-Framework, kein Optimierer, kein Richter. Es entscheidet nie für Ihre Schleife; es
-zeichnet auf, prüft und beantwortet Fragen. Es ist keine Rechtsberatung: Sie bleiben der Verantwortliche für Ihre Daten.
+`python -m vrsi ...` funktioniert überall, wo `vrsi` funktioniert. Globale Optionen: `--zero-trust`, `--require-encryption`, `--crash-dump`.
 
 ## Entwicklung
 

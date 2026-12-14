@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · [简体中文](../zh-CN/spec-card.md) · [日本語](../ja/spec-card.md) · [한국어](../ko/spec-card.md) · [Español](../es/spec-card.md) · [Deutsch](../de/spec-card.md) · **Français**
 
-**vRSI 0.1.0a2** (alpha, publié le 2026-12-10) · fiche du 2026-12-10 · mise à jour à chaque modification
+**vRSI 0.1.0a3** (alpha, publié le 2026-12-14) · fiche du 2026-12-14 · mise à jour à chaque modification
 ([engineering.md](engineering.md), R14) · ce qui a changé : [CHANGELOG](../../CHANGELOG.md)
 
 « Mesuré » signifie ci-dessous : `python tools/audit/footprint.py` sur une machine cloud (4 cœurs virtuels Intel Xeon 2.30 GHz,
@@ -41,6 +41,7 @@
 | Données personnelles (RGPD) | pas de contenu brut par défaut (hashes et pseudonymes) ; commandes d'effacement et de conservation ; noms de machine et d'utilisateur gardés dans un fichier local effaçable, pas dans le journal |
 | Chiffrement au repos | facultatif, désactivé par défaut (AES-256-GCM ou ChaCha20-Poly1305) |
 | Mode strict zero trust | facultatif, désactivé par défaut |
+| Rapports de plantage | facultatif, désactivé par défaut ; un fichier JSON local par erreur inattendue, lisible par le seul propriétaire, sans nom de machine, nom d'utilisateur, chemins, enregistrements du journal ni secrets ; les 20 plus récents sont gardés ; jamais envoyés ([debugging.md](debugging.md), section 8) |
 | Nœud central (`vrsi-center`) | paquet séparé ; TLS 1.3 avec certificats épinglés ; ne reçoit que la table des métriques, jamais le journal brut |
 | Audit | audit de sécurité du 2026-12-08 : tous les constats corrigés sauf deux, qui restent ouverts : les identifiants par défaut (décision du responsable du projet) et les actions de build épinglées par tag, pas par hash |
 | Limites connues | l'origine d'un paquet ne peut être vérifiée qu'avec le manifeste signé de sa publication, qui n'est pas dans le paquet (joint à la publication sur GitHub) ; hors mode strict, une réécriture du magasin entier n'est pas détectée ; le manifeste `vrsi.json` est hors de la chaîne de hachage |
@@ -104,4 +105,4 @@ enregistre des résultats préparés).
 | Adaptateur prêt à l'emploi pour les appels des SDK d'OpenAI ou d'Anthropic | aucun ; une ligne `rec.model_call(...)` après chaque appel |
 | Juger, décider pour la boucle, la piloter | jamais, par conception |
 
-Premiers pas : [démarrage rapide (en anglais)](../quickstart.md).
+Premiers pas : [démarrage rapide](quickstart.md).

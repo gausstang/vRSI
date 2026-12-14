@@ -154,6 +154,37 @@ lui-même, les fichiers de clés ni les charges utiles** ; ils peuvent contenir 
 reproduction minimale avec les données de `vrsi demo`. Les problèmes de sécurité passent par le canal privé indiqué dans
 [SECURITY.md](../../SECURITY.md), pas par les tickets publics.
 
+### Rapports de plantage (désactivés par défaut)
+
+Un bogue de vRSI termine une commande par un traceback Python au lieu d'un message `error:` d'une ligne. Pour le
+conserver pour un rapport de bogue, activez les rapports de plantage et relancez la commande :
+
+```bash
+VRSI_CRASH_DUMP=1 vrsi verify STORE     # or: vrsi --crash-dump verify STORE
+                                        # Windows PowerShell: $env:VRSI_CRASH_DUMP=1; vrsi verify STORE
+vrsi crash-report list                  # newest first
+vrsi crash-report show                  # the newest, exactly as it is on disk; or give a name from the list
+vrsi crash-report delete NAME           # or --all
+```
+
+- **Local uniquement.** Le rapport est un fichier JSON dans `VRSI_CRASH_DIR`, sinon dans `~/.local/state/vrsi/crash/`
+  (`%LOCALAPPDATA%\vrsi\crash\` sous Windows, un dossier propre à l'utilisateur), lisible par le seul propriétaire
+  sous Linux et macOS. Rien n'est envoyé ; vous décidez de ce que vous joignez à un ticket. Les 20 rapports les plus
+  récents sont gardés, les plus anciens supprimés.
+- **Ce qu'il contient :** les versions de vRSI, du format de données et de Python, le système d'exploitation et le
+  processeur, les mots et options de la commande, les noms des variables `VRSI_*` définies (valeurs seulement pour
+  `VRSI_LANG`, `VRSI_ZERO_TRUST`, `VRSI_DEBUG`, `VRSI_CRASH_DUMP`) et l'erreur avec ses causes et son traceback
+  (fichier, ligne, fonction ; la ligne de code seulement pour les fichiers propres à vRSI et à Python).
+- **Ce qu'il ne contient pas :** enregistrements du journal, payloads, prompts, clés, phrases secrètes ou mots de
+  passe. Le nom de la machine, le nom d'utilisateur et chaque chemin absolu (dossier personnel, répertoire de travail,
+  magasins, fichiers passés à la commande) sont remplacés par `<host>`, `<user>` et `<path>` ; les répertoires propres
+  à vRSI et à Python par `<vrsi>` et `<python>`. Les messages d'erreur sont coupés à 500 caractères.
+- **Lisez-le avant de le partager.** Un message d'erreur levé avec du texte de vos données pourrait encore en porter
+  une partie ; `vrsi crash-report show` affiche exactement ce qui serait partagé.
+- Seules les erreurs qui sont des bogues écrivent un rapport. Les erreurs d'utilisation, les messages `error:` d'une
+  ligne (magasin absent, mauvaise clé, ...) et Ctrl+C non. Les plantages de l'interpréteur Python lui-même (une erreur
+  de segmentation) et les erreurs dans votre propre programme qui utilise vRSI comme bibliothèque ne sont pas couverts.
+
 ## 9. Tracer un nombre et retrouver où une exécution a été enregistrée
 
 Chaque nombre du tableau de bord et du rapport est calculé à partir d'enregistrements du journal. Les nombres

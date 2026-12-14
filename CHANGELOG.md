@@ -5,12 +5,16 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 
 ## [Unreleased]
 
-No version change yet.
+## [0.1.0a3] - 2026-12-14
+
+Third alpha, the version the SoftwareX submission refers to. New: local crash dumps (off by default), a writer that
+refuses writes from a forked child, the quickstart and FAQ, the stated limits in the README, and the options of the
+example `examples/live_llm` used for the paper's tests. The data format is unchanged (`vrsi/0.1`).
 
 ### Added
 - **Quickstart** (`docs/quickstart.md`, English and Simplified Chinese): install with pip, uv or npm, the simulated
   run, `vrsi verify`, the dashboard with its first login, the offline report, `vrsi items`, and a short loop of your
-  own, with the line that records a model call made through an API. Every command on the page was run with 0.1.0a2.
+  own, with the line that records a model call made through an API. Every command on the page was run with 0.1.0a3.
 - **What vRSI can and cannot do**, in the README (English and Simplified Chinese) and as section 8 of the product
   card (seven languages). Stated limits: robots, embodied vision-language-action models and edge devices have
   reserved interfaces only; vRSI fits loops with a bounded evaluation on a fixed set of items best; open-ended
@@ -45,11 +49,18 @@ No version change yet.
   a write from the child gave two processes the same sequence numbers and broke the chain beyond repair. The writer
   now remembers the process that opened it and refuses a write, a queued write or a wait from any other process with
   `StoreLocked`; a `Recorder` counts and logs it like any record it cannot write (raises with `strict=True`). Closing
-  the inherited copy in the child writes nothing and leaves the parent's lock held. This changes the Python code, so
-  the Unreleased section is no longer documentation only.
+  the inherited copy in the child writes nothing and leaves the parent's lock held.
 
 ### Changed
-- README install commands (English and Simplified Chinese) say `pip install --pre vrsi` and
+- **Version 0.1.0a3** for `vrsi`, `vrsi-center` (which requires `vrsi==0.1.0a3`) and the npm package `@vrsi/vrsi`
+  (`0.1.0-alpha.3`); `CITATION.cff`, the status line of the seven READMEs, the product card (seven languages), the
+  installation and package-check pages and the conformance manifests name the new version.
+- **Japanese, Korean, Spanish, German and French documentation brought up to date** (machine-generated, not yet
+  reviewed by native speakers): new pages `quickstart.md` and `faq.md`, the crash-dump part of `debugging.md`
+  section 8, the crash-dump row and the quickstart link of the product card, and in each README the section on what
+  vRSI can and cannot do, the install commands with `--pre`, the `vrsi crash-report` row and the `--crash-dump` flag.
+  The English and Chinese quickstart and FAQ link to all seven languages.
+- README install commands (all seven languages) say `pip install --pre vrsi` and
   `uv pip install --prerelease=allow vrsi`, because the published version is an alpha, and no longer say that the
   package may be unpublished.
 - The product card (seven languages) and the notes of 0.1.0a1 no longer announce an improvement planned for a later

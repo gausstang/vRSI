@@ -139,6 +139,35 @@ VRSI_ZERO_TRUST=1 python train.py # strict mode for the Recorder via environment
 마세요**. 개인정보가 들어 있을 수 있습니다. `vrsi demo` 데이터로 만든 최소 재현이 가장 좋습니다. 보안 문제는 공개 이슈가
 아니라 [SECURITY.md](../../SECURITY.md)의 비공개 채널로 보내 주세요.
 
+### 크래시 덤프 (기본값은 꺼짐)
+
+vRSI의 버그로 명령이 끝나면 한 줄짜리 `error:` 메시지 대신 Python 트레이스백이 나옵니다. 버그 신고를 위해 이를
+남기려면 크래시 덤프를 켜고 명령을 다시 실행하세요.
+
+```bash
+VRSI_CRASH_DUMP=1 vrsi verify STORE     # or: vrsi --crash-dump verify STORE
+                                        # Windows PowerShell: $env:VRSI_CRASH_DUMP=1; vrsi verify STORE
+vrsi crash-report list                  # newest first
+vrsi crash-report show                  # the newest, exactly as it is on disk; or give a name from the list
+vrsi crash-report delete NAME           # or --all
+```
+
+- **로컬 전용.** 덤프는 `VRSI_CRASH_DIR`, 없으면 `~/.local/state/vrsi/crash/`(Windows에서는
+  `%LOCALAPPDATA%\vrsi\crash\`, 사용자 자신의 폴더)에 놓이는 JSON 파일 하나이며, Linux와 macOS에서는 소유자만 읽을
+  수 있습니다. 아무것도 전송되지 않으며, 이슈에 무엇을 첨부할지는 여러분이 정합니다. 최신 20개만 남기고 오래된
+  것은 지웁니다.
+- **담기는 것:** vRSI, 데이터 형식, Python의 버전, 운영체제와 프로세서, 명령어와 옵션, 설정된 `VRSI_*` 변수의 이름
+  (값은 `VRSI_LANG`, `VRSI_ZERO_TRUST`, `VRSI_DEBUG`, `VRSI_CRASH_DUMP`만), 그리고 오류와 그 원인, 트레이스백(파일,
+  줄, 함수. 코드 줄은 vRSI와 Python 자체 파일만).
+- **담기지 않는 것:** 로그 레코드, 페이로드, 프롬프트, 키, 패스프레이즈, 비밀번호. 호스트 이름, 사용자 이름, 모든
+  절대 경로(홈, 작업 디렉터리, 스토어, 명령에 넘긴 파일)는 `<host>`, `<user>`, `<path>`로, vRSI와 Python 자체
+  디렉터리는 `<vrsi>`와 `<python>`으로 바꿉니다. 오류 메시지는 500자에서 자릅니다.
+- **공유하기 전에 읽어 보세요.** 여러분의 데이터에서 나온 텍스트를 담아 발생한 오류 메시지에는 그 일부가 남아 있을
+  수 있습니다. `vrsi crash-report show`는 공유될 내용을 그대로 출력합니다.
+- 덤프는 버그인 오류만 씁니다. 사용법 오류, 한 줄짜리 `error:` 메시지(스토어 없음, 잘못된 키, ...), Ctrl+C는 쓰지
+  않습니다. Python 인터프리터 자체의 충돌(세그먼테이션 오류)과 vRSI를 라이브러리로 쓰는 여러분 프로그램 안의 오류는
+  다루지 않습니다.
+
 ## 9. 숫자 추적하기, 실행이 어디서 기록되었는지 찾기
 
 대시보드와 보고서의 모든 숫자는 로그의 레코드에서 계산됩니다. 밑줄 친 숫자는 클릭할 수 있습니다. 패널에 그 숫자의 근거 레코드가 나열되고, 각각에 대해 파일과 줄 번호, 그 줄의 SHA-256, 앞 줄과 연결되는지 여부, 출처(관측, 추론, 가져옴), vRSI가 직접 계산한 필드, 그리고 항목별 결과로 저장값을 다시 계산한 결과("40 / 60 = 0.667. 기록값: 0.667. 일치합니다.")가 표시됩니다. 명령줄에서도 같습니다.
