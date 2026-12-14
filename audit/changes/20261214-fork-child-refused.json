@@ -81,6 +81,12 @@
   "id": "20261214-fork-child-refused",
   "kind": "fix",
   "reason": "Project owner's decision (2026-12-14, answer to the finding of 20261214-multiprocess-docs): a child started with fork inherits an open Recorder with its lock, so the lock did not stop its writes; tested on Linux, the hash chain broke beyond repair. The writer now records the opening process id and refuses writes, queued writes and waits from any other process with StoreLocked; closing the inherited copy writes nothing and keeps the parent's lock.",
-  "review": null,
+  "review": {
+    "date": "2026-12-14T12:15:33Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-14 21:08 KST (everything except plans for future versions is published this time); registered by the maintainer on the owner's behalf.",
+    "record_sha256": "750de9e17b599829a5e427e15edfa7cac4b654b0389d53a0b14ef9196dc9c8f6",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Refuse writes from a forked child through an inherited store writer"
 }

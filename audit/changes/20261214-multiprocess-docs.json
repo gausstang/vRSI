@@ -67,6 +67,12 @@
   "id": "20261214-multiprocess-docs",
   "kind": "docs",
   "reason": "Project owner's request (2026-12-14): explain in the quickstart and a FAQ which process must integrate vRSI when the customer's program has several processes, and how to avoid conflicts. Behaviour stated was checked on Linux: second Recorder refused with StoreLocked in another and in the same process; readers work while writing; lock released after SIGKILL; an inherited Recorder used in a forked child breaks the hash chain.",
-  "review": null,
+  "review": {
+    "date": "2026-12-14T12:15:33Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-14 21:08 KST (everything except plans for future versions is published this time); registered by the maintainer on the owner's behalf.",
+    "record_sha256": "c947b671e50849d4529e95ebb99db32e2f8e939a49dd07678db0371b77700fc0",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Docs: which process records when a program runs several processes (quickstart section 7, FAQ)"
 }

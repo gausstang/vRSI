@@ -87,6 +87,12 @@
   "id": "20261210-scope-quickstart",
   "kind": "docs",
   "reason": "Request of the project owner, 2026-12-10: say in the README and the public documentation what can and cannot be done, update the product card, give a quickstart guide. Decision of the project owner, 2026-12-14: the public documentation carries no plans for future versions, so the product card and the 0.1.0a1 notes no longer announce one. Documentation only; no code and no version change.",
-  "review": null,
+  "review": {
+    "date": "2026-12-14T12:15:33Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-14 21:08 KST (everything except plans for future versions is published this time); registered by the maintainer on the owner's behalf.",
+    "record_sha256": "a9aff65c1806327c0c2007e5ed7d7e306644e43ad70af4c8443d8277b83d0fc1",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "README and product card state what vRSI can and cannot do; quickstart guide"
 }

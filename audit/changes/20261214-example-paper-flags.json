@@ -63,6 +63,12 @@
   "id": "20261214-example-paper-flags",
   "kind": "change",
   "reason": "The SoftwareX paper's tests (section 3.2) ran examples/live_llm with a GSM8K task, a second attempt after a verdict hint, and thinking switched off; these options existed only in the paper test kit. The maintainer approved publishing all recent changes on 2026-12-14. The 24-game mock run gives the same decision digest as 0.1.0a2.",
-  "review": null,
+  "review": {
+    "date": "2026-12-14T12:15:33Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-14 21:08 KST (everything except plans for future versions is published this time); registered by the maintainer on the owner's behalf.",
+    "record_sha256": "0ca44e364022c163a12010a7369253deee82f20f455b01c7543652ee83d09c70",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Example live_llm: --task gsm8k, --retry, --no-think"
 }

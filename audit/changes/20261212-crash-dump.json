@@ -103,6 +103,12 @@
   "id": "20261212-crash-dump",
   "kind": "change",
   "reason": "Request of the project owner on 2026-12-12 (approved design): a local crash dump for debugging. Off by default (VRSI_CRASH_DUMP=1 or --crash-dump); written only for unexpected errors of the vrsi command; one owner-only JSON file in a local directory, newest 20 kept; host name, user name and absolute paths replaced by placeholders; no log records, payloads, keys or passphrases; never sent (zero telemetry, GDPR data minimisation). New command vrsi crash-report list|show|delete to read a dump before sharing it and to erase dumps. CLI messages in seven languages; docs in English and Simplified Chinese (development rule).",
-  "review": null,
+  "review": {
+    "date": "2026-12-14T12:15:33Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-14 21:08 KST (everything except plans for future versions is published this time); registered by the maintainer on the owner's behalf.",
+    "record_sha256": "ed2f20d870ad20c6c6fa99b514043340477614f4fa112c8ee8c046571fc5ee17",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Local crash dumps, off by default, and vrsi crash-report"
 }
