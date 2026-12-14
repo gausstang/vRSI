@@ -335,6 +335,13 @@ vrsi items STORE --metric acc --item q017 --evals 0 --limit 0 --json
 * Where the writer records no attempts, a column is only marked when it evaluates **the same candidate as the column
   before**; the view then cannot tell "corrected after a hint" from "evaluated again". There is no round number in
   the format. The view shows what is recorded and nothing else.
+* **Different evaluators.** Every comparison of two evaluations states whether their `evaluator` fields differ
+  (`evaluator_differs`, with the two values). Where they do, vRSI shows a warning: on the page above the item
+  table, the table of the first and the latest artifact and the decisions table, with ⚠ on the column number or the
+  change; in `vrsi items` on a line under the column; in `vrsi compare` and `vrsi evidence` on standard error, so
+  that standard output stays one JSON document. The warning is display only: the numbers, the recorded decision,
+  the `stats` record and the evidence level are the same as without it, and vRSI does not refuse the comparison.
+  Whether two evaluator ids stand for the same scorer is for the reader to judge; vRSI compares the strings.
 * The page and the offline report hold the latest 40 evaluations and the first 200 items; the command reads
   everything. Item ids appear as they are in the log (pseudonyms by default). The view is not part of the metrics
   sent to a centre node and not part of `vrsi metrics`.

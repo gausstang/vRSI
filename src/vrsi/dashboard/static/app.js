@@ -443,6 +443,16 @@
     });
   }
 
+  /* Comparisons whose two evaluations name different evaluators: one line each above the table, and a ⚠ on
+     the compared values. A warning only: the numbers, the decisions and everything else stay as recorded. */
+  var EVW = " ⚠";
+  function evWarn(id, lines) {
+    var box = $(id);
+    box.textContent = "";
+    box.hidden = !lines.length;
+    lines.forEach(function (l) { box.appendChild(el("p", {}, l)); });
+  }
+
   function signed(x) { return typeof x === "number" ? (x >= 0 ? "+" : "−") + fmt(Math.abs(x)) : "–"; }
   function dash(x) { return x === undefined || x === null ? "–" : x; }
 
@@ -453,11 +463,14 @@
     if (!c) return;
     var changed = c.latest && c.latest !== c.start;
     $("cmp-hint").textContent = changed ? T("cmp_hint", c.start_short, c.latest_short, d.metric) : T("cmp_none", c.start_short, d.metric);
+    evWarn("cmp-evwarn", (c.splits || []).filter(function (f) { return f.paired && f.evaluator_differs; }).map(function (f) {
+      return T("evw_cmp", f.split, f.evaluators[0], f.evaluators[1]);
+    }));
     table(host, [T("f_split"), T("cmp_n"), T("cmp_first"), T("cmp_latest"), T("cmp_change"), T("cmp_gained"), T("cmp_lost"), "p", T("d_origin")],
       (c.splits || []).map(function (f) {
         var ev = f.evals || [], w = f.split + " ";
         if (!f.paired) return [f.split, changed && f.cand_mean !== null && f.base_mean !== null ? T("cmp_unpaired") : "–", tr(fmt(f.base_mean), f.base_mean === null ? [] : ev.slice(0, 1), w + T("cmp_first")), changed ? tr(fmt(f.cand_mean), ev.slice(-1), w + T("cmp_latest")) : "–", "–", "–", "–", "–", srcTags(f.src)];
-        return [f.split, tr(f.n, ev, w + T("cmp_n")), tr(fmt(f.base_mean), ev.slice(0, 1), w + T("cmp_first")), tr(fmt(f.cand_mean), ev.slice(1), w + T("cmp_latest")), tr(signed(f.effect), ev, w + T("cmp_change")), tr(f.gained, ev, w + T("cmp_gained")), tr(f.lost, ev, w + T("cmp_lost")), tr(pfmt(f.p), ev, w + "p"), srcTags(f.src)];
+        return [f.split, tr(f.n, ev, w + T("cmp_n")), tr(fmt(f.base_mean), ev.slice(0, 1), w + T("cmp_first")), tr(fmt(f.cand_mean), ev.slice(1), w + T("cmp_latest")), tr(signed(f.effect) + (f.evaluator_differs ? EVW : ""), ev, w + T("cmp_change")), tr(f.gained, ev, w + T("cmp_gained")), tr(f.lost, ev, w + T("cmp_lost")), tr(pfmt(f.p), ev, w + "p"), srcTags(f.src)];
       }));
   }
 
@@ -476,8 +489,13 @@
       b.addEventListener("click", function () { itemsPath = itemsPath === p ? null : p; itemsCard(d); });
       bar.appendChild(b);
     });
+    var warn = [];
     var head = [T("it_pos"), T("it_item")].concat(t.evals.map(function (e, i) {
       var step = i ? t.steps[i - 1] : null;
+      var compared = e.since ? [e.since] : [];   /* the comparisons this column's tooltip lists */
+      if (step && !(e.since && e.since.col === i - 1)) compared.push({ col: i - 1, evaluator_differs: step.evaluator_differs });
+      var differs = compared.filter(function (c) { return c.evaluator_differs; });
+      differs.forEach(function (c) { warn.push(T("evw_items", i + 1, e.evaluator, c.col + 1, t.evals[c.col].evaluator)); });
       var lines = [T("it_col", i + 1, e.seq), e.label || e.artifact.slice(0, 19), T("it_mean", fmt(e.mean), e.evaluated)];
       if (e.verdict) lines.push(verdictName(e.verdict));
       if (e.attempt) lines.push(T("it_attempt", e.attempt));
@@ -485,10 +503,12 @@
       if (e.since) lines.push(T("it_since", e.since.col + 1, e.since.up, e.since.down, e.since.both));
       if (e.again) lines.push(T("it_again"));
       if (step && !(e.since && e.since.col === i - 1)) lines.push(T("it_step", step.up, step.down, step.both));   /* not the same comparison twice */
-      var b = el("button", { type: "button", "class": "tr", title: lines.join("\n") }, String(i + 1) + (e.attempt > 1 ? "↻" : ""));
+      lines.push(T("it_evaluator", e.evaluator));
+      var b = el("button", { type: "button", "class": "tr", title: lines.join("\n") }, String(i + 1) + (e.attempt > 1 ? "↻" : "") + (differs.length ? EVW : ""));
       b.addEventListener("click", function () { openTrace([e.id], T("it_col", i + 1, e.seq)); });
       return { node: b, again: e.again };
     }));
+    evWarn("items-evwarn", warn);
     if (t.paths) head.push(T("it_path"));
     var rows = t.items.filter(function (r) { return !itemsPath || r.path === itemsPath; });
     var host = $("items"), tb = el("table"), hr = el("tr"), body = el("tbody");
@@ -1071,6 +1091,7 @@
     var seen = {};
     (d.decisions || []).forEach(function (x) { Object.keys(x.by_split || {}).forEach(function (sp) { seen[sp] = true; }); });
     var splits = (d.splits || []).filter(function (sp) { return seen[sp]; });
+    var warn = [];
     var rows = (d.decisions || []).slice().reverse().map(function (x) {
       var v = el("span", { "class": "verdict-" + x.verdict }, verdictName(x.verdict));
       var open = el("button", { type: "button", "class": "tr", title: T("tr_open") }, x.short);
@@ -1081,7 +1102,8 @@
         var f = (x.by_split || {})[sp];
         if (f) (f.src || []).forEach(function (o) { origin[o] = true; });
         var from = f ? ids(sp === x.split ? x.stats : null, f.evals) : [], w = x.short + " " + sp + " ";
-        r = r.concat(f ? [tr(signed(f.effect), from, w + T("cmp_change")), tr(f.gained + " / " + f.lost, from, w + T("cmp_gained") + " / " + T("cmp_lost")), tr(pfmt(f.p), from, w + "p"), tr(f.n, from, w + "n")] : ["–", "–", "–", "–"]);
+        if (f && f.evaluator_differs) warn.push(T("evw_dec", x.short, sp, f.evaluators[0], f.evaluators[1]));
+        r = r.concat(f ? [tr(signed(f.effect) + (f.evaluator_differs ? EVW : ""), from, w + T("cmp_change")), tr(f.gained + " / " + f.lost, from, w + T("cmp_gained") + " / " + T("cmp_lost")), tr(pfmt(f.p), from, w + "p"), tr(f.n, from, w + "n")] : ["–", "–", "–", "–"]);
       });
       r = r.concat([x.p_adj === undefined || x.p_adj === null ? "–" : tr(pfmt(x.p_adj), [x.id], x.short + " " + T("d_padj")), x.family_size ? tr(x.family_size, [x.id], x.short + " " + T("d_famsize")) : "–",
         x.log_e === undefined || x.log_e === null ? "–" : tr(fmt(x.log_e, 2), [x.stats], x.short + " log e"), x.family || "–", x.gate || x.by,
@@ -1094,6 +1116,7 @@
     head = head.concat([T("d_padj"), T("d_famsize"), "log e", T("axis_step"), T("d_gate"), T("d_origin"), T("d_reason")]);
     if (showLv) head = head.concat([T("d_evidence_i"), T("d_next_i")]);
     $("decisions-hint").textContent = T("hint_decisions");
+    evWarn("decisions-evwarn", warn);
     table($("decisions"), head, rows);
   }
 

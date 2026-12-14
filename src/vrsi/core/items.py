@@ -106,7 +106,7 @@ def item_tracks(view: View, run: str, split: str, metric: str, *, lineage: Optio
         art = view.artifacts.get((run, rec["artifact"]), {})
         column = {"id": rec["id"], "seq": rec["seq"], "ts": rec["ts"], "src": rec["src"],
                   "artifact": rec["artifact"], "index": rec["index"], "kind": e.kind, "k": e.k,
-                  "evaluated": e.present().count(), "mean": rec["mean"],
+                  "evaluated": e.present().count(), "mean": rec["mean"], "evaluator": rec["evaluator"],
                   "again": col > 0 and shown[col - 1].rec["artifact"] == rec["artifact"]}
         feedback = rec.get("feedback", {})
         for name, value in (("label", art.get("label")), ("seed", e.seed),
@@ -121,14 +121,16 @@ def item_tracks(view: View, run: str, split: str, metric: str, *, lineage: Optio
                 shown_to.setdefault(keys_of[rec["index"]][pos], []).append([col, hint])
         columns.append(column)
 
-    def change(a: int, b: int) -> Dict[str, int]:
-        """Items with a result in columns *a* and *b*, and how many are higher or lower in *b*."""
+    def change(a: int, b: int) -> Dict[str, Any]:
+        """Items with a result in columns *a* and *b*, how many are higher or lower in *b*, and
+        whether the two evaluations name different evaluators (shown as a warning, nothing else)."""
         pairs = [(r[a], r[b]) for r in rows.values() if r[a] is not None and r[b] is not None]
         if shown[a].kind == "counts" or shown[b].kind == "counts":
             # successes out of k compare as shares, so that different k stay comparable
             pairs = [(x / shown[a].k, y / shown[b].k) for x, y in pairs]
         return {"both": len(pairs), "up": sum(1 for x, y in pairs if y > x),
-                "down": sum(1 for x, y in pairs if y < x)}
+                "down": sum(1 for x, y in pairs if y < x),
+                "evaluator_differs": shown[a].rec["evaluator"] != shown[b].rec["evaluator"]}
 
     binary = bool(shown) and all(e.kind == "binary" for e in shown)
     steps = [change(col - 1, col) for col in range(1, len(shown))]

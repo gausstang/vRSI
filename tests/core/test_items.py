@@ -48,7 +48,8 @@ def test_rows_follow_the_recorded_results(loop):
                           "right": 1, "wrong": 2, "none": 0}
     assert sum(t["paths"].values()) == t["items_total"] == 8 and set(t["paths"]) == set(PATHS)
     # between two evaluations: only the items both have a result for
-    assert t["steps"] == [{"both": 3, "up": 1, "down": 1}, {"both": 3, "up": 2, "down": 0}]
+    assert t["steps"] == [{"both": 3, "up": 1, "down": 1, "evaluator_differs": False},
+                          {"both": 3, "up": 2, "down": 0, "evaluator_differs": False}]
 
 
 def test_every_column_is_one_log_line(loop):
@@ -92,7 +93,7 @@ def test_items_are_matched_by_id_across_indexes(store_path):
     rows = [(r["item"], r.get("nth"), r["results"], r["path"]) for r in t["items"]]
     assert rows == [("x", None, [0, 1], "wrong_right"), ("y", None, [1, None], "right"),
                     ("x", 1, [1, None], "right"), ("z", None, [None, 1], "right")]
-    assert t["steps"] == [{"both": 1, "up": 1, "down": 0}]
+    assert t["steps"] == [{"both": 1, "up": 1, "down": 0, "evaluator_differs": False}]
 
 
 def test_counts_and_scores_are_shown_as_recorded_without_groups(store_path):
@@ -106,7 +107,8 @@ def test_counts_and_scores_are_shown_as_recorded_without_groups(store_path):
     assert [e["kind"] for e in t["evals"]] == ["counts", "counts", "scores"] and t["paths"] is None
     assert [r["results"] for r in t["items"]] == [[1, 2, 0.5], [4, 2, 0.25], [2, 1, 0.5]]
     assert all("path" not in r for r in t["items"])
-    assert t["steps"] == [{"both": 3, "up": 1, "down": 0}, {"both": 3, "up": 0, "down": 2}]
+    assert t["steps"] == [{"both": 3, "up": 1, "down": 0, "evaluator_differs": False},
+                          {"both": 3, "up": 0, "down": 2, "evaluator_differs": False}]
 
 
 def test_command(loop, capsys):
@@ -160,7 +162,7 @@ def test_a_later_attempt_is_shown_with_what_preceded_it(retry):
     one, two = t["evals"]
     assert one["attempt"] == 1 and "after" not in one and "feedback" not in one and "since" not in one
     assert (two["attempt"], two["after"], two["feedback"]) == (2, first, "hint")
-    assert two["since"] == {"col": 0, "both": 3, "up": 2, "down": 0}
+    assert two["since"] == {"col": 0, "both": 3, "up": 2, "down": 0, "evaluator_differs": False}
     rows = {r["item"]: r for r in t["items"]}
     assert "shown" not in rows["a"] and "shown" not in rows["d"]  # d answered again without a hint
     assert rows["b"]["shown"] == [[1, content_hash(b"look at y")]]

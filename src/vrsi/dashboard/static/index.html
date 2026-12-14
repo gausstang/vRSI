@@ -88,6 +88,7 @@
   <section class="card" id="cmp-card" hidden>
     <h2 data-i18n="h_cmp">First artifact and latest accepted artifact, split by split</h2>
     <p class="hint" id="cmp-hint"></p>
+    <div class="evwarn" id="cmp-evwarn" role="note" hidden></div>
     <div id="cmp" class="table-wrap"></div>
   </section>
   <section class="card">
@@ -104,6 +105,7 @@
   <section class="card" id="items-card" hidden>
     <h2 data-i18n="h_items">The same item across evaluations</h2>
     <p class="hint" data-i18n="items_hint">One row per item, one column per recorded evaluation of the chosen split and metric, oldest on the left. Each cell is the result that evaluation recorded for the item; a column number opens the log line it was read from. The groups name the first and the last recorded result of an item, nothing more. A column marked ↻ is recorded as a later attempt at the same items; a cell with a bar on top is an item that was shown something (a hint, an error message, ...) before that attempt. Where the writer records no attempts, a repeated evaluation of the same candidate is only marked as such.</p>
+    <div class="evwarn" id="items-evwarn" role="note" hidden></div>
     <div id="items-paths" class="it-paths"></div>
     <div id="items" class="table-wrap"></div>
     <p class="hint" id="items-note"></p>
@@ -116,6 +118,7 @@
   <section class="card">
     <h2 data-i18n="h_decisions">Decisions and the recorded facts behind them</h2>
     <p class="hint" id="decisions-hint"></p>
+    <div class="evwarn" id="decisions-evwarn" role="note" hidden></div>
     <div id="decisions" class="table-wrap"></div>
   </section>
   <section class="card" id="train-card" hidden>

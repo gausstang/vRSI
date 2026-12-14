@@ -154,7 +154,7 @@ hook-errors.log          钩子每失败一次记一行：时间、事件、异�
 #### `eval` 一次评测
 | 字段 | 必填 | 含义 |
 |---|---|---|
-| `artifact`、`evaluator` | 是 | 被评对象；评测器标识（推荐用内容哈希） |
+| `artifact`、`evaluator` | 是 | 被评对象；评测器标识（推荐用内容哈希）；成对比较的两次评测评测器不同时，读取端显示警告（[debugging.md](debugging.md) 第 12 节） |
 | `split`、`index` | 是 | 划分名，以及对应 `item_index` 记录的 `id` |
 | `metric`、`n`、`k` | 是 | 指标；题数（等于索引的 `n`）；每题采样次数 |
 | `bits` / `counts` / `scores` | 三选一 | 逐题结果：位图（要求 `k = 1`）；0 到 k 的成功次数；数值分数 |

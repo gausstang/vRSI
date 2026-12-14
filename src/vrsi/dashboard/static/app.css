@@ -143,3 +143,4 @@ i.sm-dot.lv-info{background:var(--series-1)}i.sm-dot.lv-warn{background:var(--wa
 #items th.again{border-left:2px solid var(--text-secondary)}
 #items td:last-child{white-space:nowrap;min-width:0}
 #items td.ic-h{border-top:3px solid var(--warn)}
+.evwarn p{margin:4px 0;font-size:13px;color:var(--warn)}.evwarn p::before{content:"\26A0  "}

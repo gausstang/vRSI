@@ -5,6 +5,18 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 
 ## [Unreleased]
 
+### Added
+- **Warning when a paired comparison mixes evaluators** (decision of the project owner, 2026-12-14, answering a
+  reviewer of the SoftwareX submission). Every comparison of a base and a candidate evaluation now names the
+  `evaluator` of each and says whether they differ (`evaluators`, `evaluator_differs` in `vrsi compare`,
+  `Recorder.facts` and the dashboard data; `evaluator` on each column and `evaluator_differs` on each comparison in
+  `vrsi items --json`). Where they differ, vRSI shows a warning: in the dashboard and the offline report above the
+  decisions table, the table of the first and the latest artifact and the item table, with ⚠ on the compared value;
+  in `vrsi items` on a line under the column; in `vrsi compare` and `vrsi evidence` on standard error. Display only:
+  no number, decision, `stats` record or evidence level changes, and no comparison is refused. Texts in all seven
+  languages; documented in `docs/debugging.md` section 12 (English and Simplified Chinese). The data format is
+  unchanged.
+
 ## [0.1.0a3] - 2026-12-14
 
 Third alpha, the version the SoftwareX submission refers to. New: local crash dumps (off by default), a writer that

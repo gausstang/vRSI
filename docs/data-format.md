@@ -211,7 +211,7 @@ Bit *i* of every result referencing this index is item `items[i]`.
 | field | type | req | meaning |
 |---|---|---|---|
 | `artifact` | id | yes | evaluated artifact |
-| `evaluator` | string ≤256 | yes | evaluator id (a content hash is recommended) |
+| `evaluator` | string ≤256 | yes | evaluator id (a content hash is recommended); readers warn when two paired evaluations name different ones ([debugging.md](debugging.md) section 12) |
 | `split`, `index` | split, UUIDv7 | yes | split name and the `id` of the `item_index` record |
 | `metric` | name | yes | |
 | `n` | int | yes | equals the index's `n` |

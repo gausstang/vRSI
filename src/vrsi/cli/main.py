@@ -147,6 +147,9 @@ def _compare(a: argparse.Namespace, interpret: bool) -> int:
         out["interpretation"] = {"by": "vrsi", "note": _(INTERP_NOTE), "level": ev.level,
                                  "split": ev.split, "reasons": ev.reasons}
     print_json(out)
+    for f in out["splits"]:  # on stderr, so that standard output stays one JSON document
+        if f["evaluator_differs"]:
+            print(_(EVALUATOR_WARNING) % (f["split"], f["evaluators"][0], f["evaluators"][1]), file=sys.stderr)
     return EXIT_OK
 
 
@@ -336,7 +339,13 @@ def cmd_items(a: argparse.Namespace) -> int:
             ("  " + _("same candidate as the evaluation before")) if e["again"] else "",
             ("  " + _("against #%d: %d up, %d down, of %d in both") % (i, step["up"], step["down"], step["both"]))
             if step and not (since and since["col"] == i - 1) else ""))  # not the same comparison twice
-        print("      id %s" % e["id"])
+        print("      id %s  %s %s" % (e["id"], _("evaluator"), e["evaluator"]))
+        compared = [since] if since else []  # the comparisons printed for this column, as above
+        if step and not (since and since["col"] == i - 1):
+            compared.append(dict(step, col=i - 1))
+        for c in compared:
+            if c["evaluator_differs"]:
+                print("      " + _(ITEMS_EVALUATOR_WARNING) % (c["col"] + 1, evals[c["col"]]["evaluator"]))
     names = {"wrong_right": _("wrong first, right last"), "right_wrong": _("right first, wrong last"),
              "right_back": _("right first and last, wrong in between"),
              "wrong_back": _("wrong first and last, right in between"),
@@ -603,6 +612,10 @@ INTERP_HELP = ("also show vRSI's interpretation (evidence levels E0-E4), labelle
                "off by default, the page then holds recorded facts only")
 NOT_AN_ARTIFACT = "%s is not an artifact of run %s; give the full id (sha256: and 64 hexadecimal digits)"
 EXIT_PIPE = 141  # 128 + SIGPIPE, what a shell reports for a command stopped by a closed pipe
+EVALUATOR_WARNING = ("warning: split %s: the base and the candidate were scored by different evaluators "
+                     "(base: %s, candidate: %s); the numbers are computed from the records as they are")
+ITEMS_EVALUATOR_WARNING = ("warning: scored by a different evaluator than #%d (%s); "
+                           "the comparison is shown as recorded")
 INTERP_NOTE = ("vRSI's interpretation: derived from the recorded facts by fixed rules "
                "(E0-E4); not part of the recorded data")  # same text as facts.INTERPRETATION_NOTE
 LANG_HELP = ("default interface language of the page: en, zh-CN, ja, ko, es, de or fr (else the VRSI_LANG "

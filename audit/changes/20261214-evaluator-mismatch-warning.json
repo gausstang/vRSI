@@ -1,0 +1,127 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "801 passed, 2 skipped in 55.03s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 76 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "0f006996bd8a1963a186c44b18e04c381e9904bf4502abc8977fcb6896ff1f5c",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "unchanged: Display-only warning: no change to supported systems, minimum configuration, security, memory, overhead or storage (two short fields per shown comparison in the dashboard data; no new record, file or dependency)"
+  },
+  "created": "2026-12-14T15:35:06Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "51edb87d3f09d252427a7472bc5716f1f71380100013f4c4f60daa96e9be9e9c",
+      "before": "4734354d1ff96aecceb492fea6584c74d1f01ac471efc22fd8cd61f31e730f91"
+    },
+    "docs/data-format.md": {
+      "after": "588a3fd584ef5305512d245985e28c3569c3e61ad27e18937b299bbc7c972f41",
+      "before": "cd44b17fd9c4d938365411674cb12dab09b5a1a40554cd138b0e87099fcab2d0"
+    },
+    "docs/debugging.md": {
+      "after": "af4bacc23af370aa4c900d93cebea3394596847db4330ca00497f3736a0d61ce",
+      "before": "899898344117c9952f26dcc14c9bf975ff1ffbdcdc8a42a3634f8c8535ca86b4"
+    },
+    "docs/zh-CN/data-format.md": {
+      "after": "7dd73257c88ced647d41c2466d8859fcff3166a7ce364f17eb02a99f3448e0cc",
+      "before": "3e0eeb35adf12ba43017f725a0753feec36f834df639d0c7d35ba1f748f02d45"
+    },
+    "docs/zh-CN/debugging.md": {
+      "after": "821284ec0c8a17b35232ad49fd0b6d41101e051851ebad2a9b17a58b95d0cca1",
+      "before": "5ba0b32bb8d458bf752f4c3afa315a02fab870bfe30b9367a7ce373aa6d61335"
+    },
+    "src/vrsi/cli/main.py": {
+      "after": "256e6e920bc9e48fa9164a244e5238c0108ea6dca0dd404a452fd03cd2144df8",
+      "before": "e032783abd2d592c59fdf82bd7d9d8025ea0dd26cf275b4efbbaaa894d7ffdb0"
+    },
+    "src/vrsi/core/facts.py": {
+      "after": "e1d4e0def6b01760a40bab3f282c86159517542194d482b0944011a877c6a765",
+      "before": "81779cb2eed75a311acde093c4a8b81733d8abf2f7fd8e95813bd5036f57d618"
+    },
+    "src/vrsi/core/items.py": {
+      "after": "53245bb8293ecf48c54d9e30ab0380b161235cf1d04918c3292ea397bef01ff2",
+      "before": "a9df9675785bb19131161afb75a49745f9a569c854888cecfae91a53148dde38"
+    },
+    "src/vrsi/dashboard/static/app.css": {
+      "after": "743f77fccbf7fb7b0b513c1522f934d2a527859d9067ab2db18401da93b24e5d",
+      "before": "64391ff761d111a5e37bc9dfa125eb009c4dd56113e4948db0c56de583c25960"
+    },
+    "src/vrsi/dashboard/static/app.js": {
+      "after": "90972ea831f93d49a8afe6e177f45d89d20f0ea51bd09fef1ac23f14b5d0a425",
+      "before": "d8027496ce21e40c3ccf0db2f59a438d6d526fcfa732942c022c42461a9959f7"
+    },
+    "src/vrsi/dashboard/static/i18n.js": {
+      "after": "d6a240c218d08dd2333013b69202fc6bcce5a42b9655ec616882c7fa688fcd04",
+      "before": "63d97de3c1cd45cd0454decdf0ac53d63c87e73c0d6133d6f70beebd104094d3"
+    },
+    "src/vrsi/dashboard/static/index.html": {
+      "after": "86bf45b7efdb7ff953ed7355d85d1e2481331ff4c8b848e0cfe67225e734116c",
+      "before": "801c20ad0ada94b0711ef7913cbd3c4a107efe8ccfbaf16e52117b2380a4e58d"
+    },
+    "src/vrsi/locale/de.json": {
+      "after": "a90c83a423944fb48ca4a1748f7998a9907b60d28f1e7c290049dc1659500bbc",
+      "before": "e7d8714413ea91a6c5e2a55aeeeaa3866213a0797fba2fac0c3934939560b446"
+    },
+    "src/vrsi/locale/es.json": {
+      "after": "9a4503f3ded573ae1755ed133c57727625202e0042cb429a3236f5052137060f",
+      "before": "51b03c376ab8a9e3e2f4ab85866b4737539f9427dca34a6e367f4519406fbcd6"
+    },
+    "src/vrsi/locale/fr.json": {
+      "after": "e2025d189e4297aede838d5c5905dfc455e27ba636caad4faaa86f8db4f71c28",
+      "before": "9f34e499c0faa8d9c3875fa6c947f5462179b3819c116e9e9fdf76c1abdda7ec"
+    },
+    "src/vrsi/locale/ja.json": {
+      "after": "adefe226c563ad67e6c9ed3366c06f16ce1cca214ccb2cbe3bc56c5e7adb7290",
+      "before": "f5cd072700a33b8ed444a96f98584b02de00ed149eff6fdf1e1c005e9a01b5ce"
+    },
+    "src/vrsi/locale/ko.json": {
+      "after": "e3e26486f7ca7ba8a3ac237b5db38e535af9db542c4eed2c3b1789755e9341d9",
+      "before": "0806a4348917bc3da050a071a677a3bb60a32f340ed0e7ca2172807c0fb16011"
+    },
+    "src/vrsi/locale/zh-CN.json": {
+      "after": "4f78491d5e63a3e18ce804f1b37e49b7ada284ebaf86c151be155d7d17f949da",
+      "before": "31581034e1e7d268c867d6c27f0e42862d159daf2edc4aae0a38aac949dcd30c"
+    },
+    "tests/core/test_evaluator_warning.py": {
+      "after": "6fa2d638d7db77d19e09bf63892de0d2954e1be01dc77af732b0e472a94c0303",
+      "before": null
+    },
+    "tests/core/test_items.py": {
+      "after": "af763b50e328b2faca54a743d8a595a3d71758e93f53d3c1f998a1fd5fc49879",
+      "before": "1f07c7f5300281ab30d157568e39e6e1feac349103fcad194a63a3d17dc4bf27"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    "src/vrsi/core/facts.py",
+    "src/vrsi/core/items.py"
+  ],
+  "id": "20261214-evaluator-mismatch-warning",
+  "kind": "change",
+  "reason": "Decision of the project owner, 2026-12-14 (item C5 of the response to the SoftwareX reviewer): when vRSI pairs two evaluations of the same items and their evaluator fields differ, show a warning in the dashboard, the offline report, vrsi items and the command line. Display only: no number, decision, stats record or evidence level changes.",
+  "review": null,
+  "title": "Warn when a paired comparison uses two different evaluators"
+}

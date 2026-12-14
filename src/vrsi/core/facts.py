@@ -47,6 +47,10 @@ def split_facts(view: View, run: str, cand: str, base: str, split: str, metric: 
     the one-sided p-value of that single comparison (exact sign test for binary
     results, paired t-test otherwise); it is not adjusted for the number of
     candidates tried or for selection on this split.
+
+    ``evaluators`` are the ``evaluator`` fields of the base and the candidate
+    evaluation, and ``evaluator_differs`` says whether they differ. That is shown
+    as a warning wherever the comparison is shown; the numbers stay as computed.
     """
     pairs = view.pair_evals(run, base, cand, split, metric)
     if not pairs:
@@ -58,7 +62,9 @@ def split_facts(view: View, run: str, cand: str, base: str, split: str, metric: 
                            "p": ps.p_greater() if ps.n else None, "pairs": len(pairs),
                            # the two eval records these numbers are computed from, and their origin
                            "evals": [b.id, c.id],
-                           "src": sorted({b.rec.get("src", "obs"), c.rec.get("src", "obs")})}
+                           "src": sorted({b.rec.get("src", "obs"), c.rec.get("src", "obs")}),
+                           "evaluators": [b.rec["evaluator"], c.rec["evaluator"]],
+                           "evaluator_differs": b.rec["evaluator"] != c.rec["evaluator"]}
     if ps.n >= 2:
         lo, hi = ps.ci(alpha)
         out["ci"] = [lo if math.isfinite(lo) else None, hi if math.isfinite(hi) else None]
