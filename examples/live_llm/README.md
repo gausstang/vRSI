@@ -59,7 +59,20 @@ the 24 pilot puzzles; otherwise pick a weaker or stronger model. Models that thi
 need a larger reply budget, for example `--max-tokens 4096`.
 
 Options: `--model NAME`, `--base-url URL`, `--engine NAME`, `--generations N` (default 10), `--parallel N` (default 4),
-`--seed N`, `--fresh`.
+`--seed N`, `--fresh`, `--max-tokens N`, `--pilot`.
+
+More options, used for the SoftwareX paper's tests:
+
+* `--no-think`: asks the endpoint not to think before answering (`reasoning_effort: "none"` for Ollama,
+  `chat_template_kwargs.enable_thinking=false` for vLLM).
+* `--task gsm8k --data test.jsonl`: grade-school word problems instead of the 24 game. One fixed draw from the
+  GSM8K test set made with `--seed` (`--n-search`, `--n-dev`, `--n-holdout`, no overlap); the final number is
+  checked exactly. GSM8K is not shipped: download its `test.jsonl` yourself. The 24-game path is unchanged.
+* `--retry`: after the loop, the starting and the final best candidate are asked again on the holdout items they
+  got wrong, told only that the answer was not correct. This is recorded as a second `eval` with `attempt: 2`,
+  `after` and `feedback` (`kind: "verdict"`; the hint text is stored as a hash only), so `vrsi items` shows the
+  item's path from wrong to corrected. It never takes part in a decision; the holdout comparison in
+  `result.json` uses first attempts only.
 
 Output: `llm_test_out/` and `vrsi_llm_test_result.zip` (without the store's `keys/` directory).
 `model_replies.jsonl` holds the raw replies of the model about the puzzles. It is the loop's own file,
@@ -68,5 +81,6 @@ not part of vRSI, and it is included in the zip so that the prompts can be debug
 ## Files
 
 * `game24.py`: puzzles, exact checker, brute-force solver.
+* `tasks.py`: the two tasks (24 game, GSM8K) behind one interface: items, prompt, answer check.
 * `llm_loop.py`: the loop, the localhost client, the reply cache and a fake model for `--mock`. No vRSI import.
 * `run_llm_test.py`: the vRSI adapter and the protocol.

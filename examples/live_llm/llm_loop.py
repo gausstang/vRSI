@@ -32,15 +32,16 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Dict, List, Optional
 
 import game24
+import tasks
 
 DEFAULTS: Dict[str, Any] = {
     "seed": 1, "generations": 10, "children": 2, "n_search": 24, "n_dev": 100, "n_holdout": 150,
     "parallel": 4, "solver_temperature": 0.0, "proposer_temperature": 0.8,
     "solver_max_tokens": 1024, "proposer_max_tokens": 2048, "playbook_chars": 1500,
-    "select_temp": 0.05, "model": "mock",
+    "select_temp": 0.05, "model": "mock", "retry": False,
 }
 ROOT_PLAYBOOK = "No notes yet."
 SOLVER_SYSTEM = (
@@ -67,6 +68,8 @@ class Observer:
                   tokens: Dict[str, int]) -> None: ...
     def step(self, gen: int, parent: Dict[str, Any], children: List[Dict[str, Any]],
              proposals: int) -> None: ...
+    def retried(self, cand: Dict[str, Any], split: str, results: Dict[str, bool], hints: Dict[str, str],
+                secs: float, tokens: Dict[str, int]) -> None: ...
     def finish(self, summary: Dict[str, Any]) -> None: ...
 
 
@@ -92,15 +95,19 @@ def short_model_name(name: str) -> str:
 class HttpModel:
     """OpenAI-compatible chat completions on localhost. Standard library only."""
 
-    def __init__(self, base_url: str, model: str, timeout: float = 600.0) -> None:
+    def __init__(self, base_url: str, model: str, timeout: float = 600.0,
+                 extra: Optional[Dict[str, Any]] = None) -> None:
         require_loopback(base_url)
         self.url, self.model, self.timeout = base_url.rstrip("/") + "/chat/completions", model, timeout
+        self.extra = dict(extra or {})   # more request fields, e.g. to switch thinking off
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))   # never via a proxy
 
     def __call__(self, messages: List[Dict[str, str]], temperature: float, max_tokens: int,
                  seed: int) -> Dict[str, Any]:
-        body = json.dumps({"model": self.model, "messages": messages, "temperature": temperature,
-                           "max_tokens": max_tokens, "seed": seed, "stream": False}).encode()
+        fields = {"model": self.model, "messages": messages, "temperature": temperature,
+                  "max_tokens": max_tokens, "seed": seed, "stream": False}
+        fields.update(self.extra)
+        body = json.dumps(fields).encode()
         req = urllib.request.Request(self.url, body, {"Content-Type": "application/json"})
         last: Optional[Exception] = None
         for attempt in range(3):
@@ -125,16 +132,24 @@ class MockModel:
     HINTS = ["factor", "fraction", "target 24", "check", "pairs", "subtract"]
     model = "mock"
 
+    def __init__(self, answers: Optional[Dict[str, str]] = None) -> None:
+        self.answers = answers or {}      # question -> correct answer, for word-problem tasks
+
     def __call__(self, messages: List[Dict[str, str]], temperature: float, max_tokens: int,
                  seed: int) -> Dict[str, Any]:
         system, user = messages[0]["content"], messages[-1]["content"]
-        h = int(hashlib.sha256((system + "|" + user + "|%d" % seed).encode()).hexdigest(), 16)
+        key = system + "|" + user + ("|%s" % messages[1]["content"] if len(messages) > 2 else "")
+        h = int(hashlib.sha256((key + "|%d" % seed).encode()).hexdigest(), 16)
         u = (h % 10 ** 6) / 10 ** 6
         if system.startswith("You are improving"):
             m = re.search(r"<current>\n(.*?)\n</current>", user, re.S)
             old = m.group(1) if m else ""
             new = "%s\nRemember: %s." % (old, self.HINTS[h % len(self.HINTS)])
             text = new if u < 0.15 else "<playbook>%s</playbook>" % new
+        elif self.answers:
+            question = messages[1]["content"]
+            skill = 0.3 + 0.09 * sum(1 for k in self.HINTS if k in system) + 0.3 * (len(messages) > 2)
+            text = "Short reasoning.\nANSWER: %s" % (self.answers.get(question, "0") if u < skill else "-1")
         else:
             nums = [int(x) for x in re.findall(r"\d+", user)][:4]
             skill = 0.2 + 0.09 * sum(1 for k in self.HINTS if k in system)
@@ -185,17 +200,16 @@ def text_hash(text: str) -> str:
 
 
 def run_loop(config: Dict[str, Any], model: Any, observer: Optional[Observer] = None,
-             log: Any = print) -> Dict[str, Any]:
+             log: Any = print, task: Any = None) -> Dict[str, Any]:
     cfg = dict(DEFAULTS)
     cfg.update(config)
     obs = observer or Observer()
+    task = task or tasks.Game24()
     seed = int(cfg["seed"])
     rng = random.Random(seed)
     t_start = time.perf_counter()
-    taken: set = set()
-    puzzles = {name: game24.make_puzzles(random.Random(seed * 1000 + i), cfg["n_" + name], taken)
-               for i, name in enumerate(("search", "dev", "holdout"))}
-    obs.start(cfg, {k: [game24.puzzle_id(p) for p in v] for k, v in puzzles.items()})
+    puzzles = task.splits(seed, {name: cfg["n_" + name] for name in ("search", "dev", "holdout")})
+    obs.start(cfg, {k: [task.item_id(p) for p in v] for k, v in puzzles.items()})
     trail = hashlib.sha256()
     pool = ThreadPoolExecutor(max_workers=int(cfg["parallel"]))
     totals = {"calls": 0, "in": 0, "out": 0}
@@ -210,24 +224,50 @@ def run_loop(config: Dict[str, Any], model: Any, observer: Optional[Observer] = 
 
     def evaluate(cand: Dict[str, Any], split: str) -> None:
         t0 = time.perf_counter()
-        system = SOLVER_SYSTEM % cand["playbook"]
+        system = task.solver_system % cand["playbook"]
 
-        def one(p: Sequence[int]) -> Dict[str, Any]:
+        def one(p: Any) -> Dict[str, Any]:
             return model([{"role": "system", "content": system},
-                          {"role": "user", "content": "Numbers: %s" % game24.puzzle_id(p)}],
+                          {"role": "user", "content": task.user_message(p)}],
                          cfg["solver_temperature"], cfg["solver_max_tokens"], seed)
         replies = list(pool.map(one, puzzles[split]))          # order is the puzzle order
         results, notes = [], []
         for p, r in zip(puzzles[split], replies):
-            expr = game24.extract_answer(r["content"])
-            ok, why = game24.check(p, expr)
+            ok, shown, why = task.grade(p, r["content"])
             results.append(ok)
-            notes.append((game24.puzzle_id(p), expr or "(none)", why))
-        cand[split] = {"results": results, "score": sum(results) / len(results), "notes": notes}
+            notes.append((task.item_id(p), shown, why))
+        cand[split] = {"results": results, "score": sum(results) / len(results), "notes": notes,
+                       "replies": [r["content"] for r in replies]}
         trail.update(("%s|%s|%s" % (cand["hash"], split, results)).encode())
         tok = count(replies)
         obs.model_calls("evaluator", cand["hash"], replies)
         obs.evaluated(cand, split, results, time.perf_counter() - t0, tok)
+
+    def retry(cand: Dict[str, Any], split: str) -> None:
+        """Second attempt at the items the candidate got wrong, told only that its answer was wrong."""
+        t0 = time.perf_counter()
+        system = task.solver_system % cand["playbook"]
+        first = cand[split]
+        todo = [(p, first["replies"][i], first["notes"][i][1]) for i, p in enumerate(puzzles[split])
+                if not first["results"][i]]
+
+        def one(job: Any) -> Dict[str, Any]:
+            p, reply, shown = job
+            return model([{"role": "system", "content": system},
+                          {"role": "user", "content": task.user_message(p)},
+                          {"role": "assistant", "content": reply},
+                          {"role": "user", "content": task.retry_hint % shown}],
+                         cfg["solver_temperature"], cfg["solver_max_tokens"], seed)
+        replies = list(pool.map(one, todo))
+        results, hints = {}, {}
+        for (p, _reply, shown), r in zip(todo, replies):
+            results[task.item_id(p)] = task.grade(p, r["content"])[0]
+            hints[task.item_id(p)] = task.retry_hint % shown
+        cand[split + "_retry"] = {"tried": len(todo), "fixed": sum(results.values())}
+        trail.update(("%s|%s-retry|%s" % (cand["hash"], split, sorted(results.items()))).encode())
+        tok = count(replies)
+        obs.model_calls("evaluator", cand["hash"], replies)
+        obs.retried(cand, split, results, hints, time.perf_counter() - t0, tok)
 
     def propose(parent: Dict[str, Any], gen: int, slot: int) -> Optional[Dict[str, Any]]:
         notes = parent["search"]["notes"]
@@ -236,12 +276,12 @@ def run_loop(config: Dict[str, Any], model: Any, observer: Optional[Observer] = 
         rng.shuffle(wrong)
         rng.shuffle(right)
         lines = ["Current playbook:", "<current>", parent["playbook"], "</current>", "",
-                 "It solved %d of %d practice puzzles. Some it got wrong:" % (len(right), len(notes))]
-        lines += ["- numbers %s, answered %s: %s" % n for n in wrong[:6]]
+                 "It solved %d of %d practice %s. Some it got wrong:" % (len(right), len(notes), task.item_word)]
+        lines += [task.wrong_line(n) for n in wrong[:6]]
         if right:
-            lines += ["", "Some it got right:"] + ["- numbers %s, answered %s" % n[:2] for n in right[:3]]
+            lines += ["", "Some it got right:"] + [task.right_line(n) for n in right[:3]]
         lines += ["", "Write a better playbook."]
-        reply = model([{"role": "system", "content": PROPOSER_SYSTEM % cfg["playbook_chars"]},
+        reply = model([{"role": "system", "content": task.proposer_system % cfg["playbook_chars"]},
                        {"role": "user", "content": "\n".join(lines)}],
                       cfg["proposer_temperature"], cfg["proposer_max_tokens"],
                       seed * 100000 + gen * 100 + slot)
@@ -260,7 +300,7 @@ def run_loop(config: Dict[str, Any], model: Any, observer: Optional[Observer] = 
         obs.model_calls("proposer", cand["hash"], [reply])
         return cand
 
-    root = {"playbook": ROOT_PLAYBOOK, "hash": text_hash(ROOT_PLAYBOOK), "parent": None, "gen": 0,
+    root = {"playbook": task.root_playbook, "hash": text_hash(task.root_playbook), "parent": None, "gen": 0,
             "children": 0, "verdict": "accept", "gate": None}
     known = {root["hash"]}
     obs.candidate(root)
@@ -309,6 +349,11 @@ def run_loop(config: Dict[str, Any], model: Any, observer: Optional[Observer] = 
     top = max(archive, key=lambda c: c["dev"]["score"])
     if "holdout" not in top:
         evaluate(top, "holdout")
+    if cfg.get("retry") and getattr(task, "retry_hint", None):
+        for c in ([root, top] if top is not root else [root]):   # reported only, never used to decide
+            retry(c, "holdout")
+            log("retry on holdout, %s: %d wrong answers asked again, %d now correct"
+                % ("start" if c is root else "best", c["holdout_retry"]["tried"], c["holdout_retry"]["fixed"]))
     pool.shutdown()
     summary = {
         "config": cfg, "trail": trail.hexdigest(), "seconds": time.perf_counter() - t_start,
@@ -318,6 +363,9 @@ def run_loop(config: Dict[str, Any], model: Any, observer: Optional[Observer] = 
         "root_dev": root["dev"]["score"], "best_dev": top["dev"]["score"],
         "root_holdout": root["holdout"]["score"], "best_holdout": top["holdout"]["score"],
         "history": history,
+        "task": tasks.describe(task, {n: cfg["n_" + n] for n in ("search", "dev", "holdout")}),
+        "retry": {("start" if c is root else "best"): c.get("holdout_retry") for c in (root, top)
+                  if c.get("holdout_retry")},
     }
     obs.finish(summary)
     return summary

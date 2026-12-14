@@ -1,0 +1,68 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "780 passed, 3 skipped in 61.17s (0:01:01)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 75 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "2e3458430108a357a9f8b7695660e9bad91cf3e79c33d30129c2e438b9c831e3",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "unchanged: Example code only; the installed vrsi package, its footprint and limits are unchanged."
+  },
+  "created": "2026-12-14T12:14:16Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "431cf24949050cca56adc37c27318e943046581f35a1fcc688946babedc9e0ec",
+      "before": "b612becf54a2b955fe2ddcb440eba4964307dc939555ebae914ef346f0d98385"
+    },
+    "examples/live_llm/README.md": {
+      "after": "f608135b0c25c325c37aaa39e19b626ed8c7c84747b54d211a3899e2b0bb7a11",
+      "before": "7ce61349e001e2ec6ccbfab50f6cab43085cab25d2c7111676ec8bba58987f40"
+    },
+    "examples/live_llm/README.zh-CN.md": {
+      "after": "656cc93a58fdba576fd210630175f40260eb63415ef25637f0c0dbc404340492",
+      "before": "eda8b066846cc4ae7fcd69ebb2dd7488b586d2eef842bf6b85d241e17bbc761c"
+    },
+    "examples/live_llm/llm_loop.py": {
+      "after": "9914f57e3d7a4e5e4a8b33763e199be2aade3ae1aa29cfc97280658b75f68e07",
+      "before": "6ac834697822d60c7d2644da61215aa55d83a96355c4e8275674e58a969275f8"
+    },
+    "examples/live_llm/run_llm_test.py": {
+      "after": "4d8909a95711c865fd049449b4d969cd5b6a25be519ad8b6d9360c7e6e017209",
+      "before": "e1d2899d07c13a1d142fe9c9d491b7895b21b1737652daf0d0c40a77ef202f14"
+    },
+    "examples/live_llm/tasks.py": {
+      "after": "8968e56d5b4bacc1c07bf7fe6dd85318e45f1bdf7c3a73069237bfc6c4abcb95",
+      "before": null
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261214-example-paper-flags",
+  "kind": "change",
+  "reason": "The SoftwareX paper's tests (section 3.2) ran examples/live_llm with a GSM8K task, a second attempt after a verdict hint, and thinking switched off; these options existed only in the paper test kit. The maintainer approved publishing all recent changes on 2026-12-14. The 24-game mock run gives the same decision digest as 0.1.0a2.",
+  "review": null,
+  "title": "Example live_llm: --task gsm8k, --retry, --no-think"
+}

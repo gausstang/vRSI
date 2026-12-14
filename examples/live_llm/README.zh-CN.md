@@ -52,7 +52,18 @@ B 遍是开着 vRSI 的真实运行，模型的每个回复同时写进 `model_r
 先思考再回答的模型需要更大的回复长度，例如 `--max-tokens 4096`。
 
 可选参数：`--model NAME`、`--base-url URL`、`--engine NAME`、`--generations N`（默认 10）、`--parallel N`（默认 4）、
-`--seed N`、`--fresh`。
+`--seed N`、`--fresh`、`--max-tokens N`、`--pilot`。
+
+SoftwareX 论文的测试还用到以下选项：
+
+* `--no-think`：要求本机接口回答前不思考（Ollama 用 `reasoning_effort: "none"`，vLLM 用
+  `chat_template_kwargs.enable_thinking=false`）。
+* `--task gsm8k --data test.jsonl`：用小学数学应用题代替 24 点。按 `--seed` 从 GSM8K 测试集固定抽取
+  （`--n-search`、`--n-dev`、`--n-holdout`，互不重叠），最终数字精确比对。不附带 GSM8K，请自行下载
+  `test.jsonl`。24 点的路径不变。
+* `--retry`：循环结束后，初始候选和最终最佳候选在各自答错的保留集题目上再答一次，只被告知"答案不对"。
+  记为第二条 `eval`，带 `attempt: 2`、`after` 和 `feedback`（`kind: "verdict"`；提示文本只存哈希），
+  因此 `vrsi items` 能显示同一题从错到对的轨迹。它不参与任何决策；`result.json` 中的保留集比较只用第一次作答。
 
 输出：`llm_test_out/` 和 `vrsi_llm_test_result.zip`（不含存储的 `keys/` 目录）。
 `model_replies.jsonl` 里是模型关于题目的原始回复。它是循环自己的文件，不属于 vRSI；
@@ -61,5 +72,6 @@ B 遍是开着 vRSI 的真实运行，模型的每个回复同时写进 `model_r
 ## 文件
 
 * `game24.py`：题目、精确检查器、穷举求解器。
+* `tasks.py`：两个任务（24 点、GSM8K）共用一个接口：题目、提示词、答案检查。
 * `llm_loop.py`：循环、本机接口客户端、回复缓存，以及 `--mock` 用的假模型。不导入 vRSI。
 * `run_llm_test.py`：vRSI 适配器和测试流程。

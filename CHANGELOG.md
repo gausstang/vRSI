@@ -22,6 +22,13 @@ No version change yet.
   it. A second writer on the same store is refused with `StoreLocked`, never merged; a `Recorder` writes only in the
   process that opened it; independent loops use one store each and can be watched together on a centre node. The FAQ is linked
   from the README (English and Simplified Chinese).
+- **Example `examples/live_llm`: options used by the SoftwareX paper's tests.** `--task gsm8k --data test.jsonl`
+  (a fixed seeded draw of GSM8K test items, exact check of the final number; new file `tasks.py`, the 24 game moved
+  behind the same interface and gives the same decision digest as before), `--no-think` (asks Ollama or vLLM not to
+  think before answering), and `--retry` (after the loop, the start and the final best candidate answer again the
+  holdout items they got wrong, recorded as a second `eval` with `attempt: 2`, `after` and `feedback`; never used for
+  a decision; `result.json` compares first attempts only). The fake model of `--mock` answers word problems too.
+  Example code only; the `vrsi` package is unchanged by this entry.
 
 ### Fixed
 - **A child process can no longer break the hash chain through an inherited writer.** A process started with `fork`

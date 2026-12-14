@@ -43,13 +43,16 @@ except ImportError:
     sys.exit("vRSI is missing. Install the wheel next to this script:  python -m pip install vrsi-*.whl")
 
 import llm_loop as loop  # noqa: E402  (after the check that vRSI is installed, which names the fix)
+import tasks  # noqa: E402
 
 
 class VrsiObserver(loop.Observer):
     """Adapter: turns loop events into vRSI records. Returns nothing to the loop."""
 
-    def __init__(self, path: str, run: str, engine: str) -> None:
+    def __init__(self, path: str, run: str, engine: str, task: Any = None) -> None:
         self.path, self.run_name, self.engine = path, run, engine
+        self.task = task or tasks.Game24()
+        self.first_eval: Dict[Any, str] = {}
         self.seconds = 0.0
         self.rec: Any = None
         self.idx: Dict[str, Any] = {}
@@ -70,13 +73,13 @@ class VrsiObserver(loop.Observer):
     def start(self, cfg, splits):  # type: ignore[no-untyped-def]
         self.cfg = cfg
         self.rec = vrsi.Recorder(
-            self.path, run=self.run_name, name="live LLM loop (24 game, self-written playbook)",
+            self.path, run=self.run_name, name="live LLM loop (%s)" % self.task.label,
             framework={"name": "vrsi-live-llm", "version": "1"},
             metrics=[{"name": "solved", "lower_is_better": False, "score_type": "binary"}],
             holdout_budget=1, seed=cfg["seed"],
-            labels={"loop": "playbook-archive", "task": "game24", "model": str(cfg["model"])[:64]},
+            labels={"loop": "playbook-archive", "task": self.task.name, "model": str(cfg["model"])[:64]},
             interpret=True)  # the report lists vRSI's evidence level of every decision
-        for split, ids in splits.items():        # synthetic puzzles, no personal data
+        for split, ids in splits.items():        # puzzle ids / public GSM8K line numbers, no personal data
             self.idx[split] = self.rec.item_index(split, ids, public=True)
 
     @_timed
@@ -101,8 +104,17 @@ class VrsiObserver(loop.Observer):
 
     @_timed
     def evaluated(self, cand, split, results, secs, tokens):  # type: ignore[no-untyped-def]
-        self.rec.eval(cand["hash"], self.idx[split], results, metric="solved", evaluator="exact-checker",
-                      cost={"secs": secs})
+        self.first_eval[(cand["hash"], split)] = self.rec.eval(
+            cand["hash"], self.idx[split], results, metric="solved", evaluator="exact-checker",
+            cost={"secs": secs}, attempt=1 if self.cfg.get("retry") else None)
+
+    @_timed
+    def retried(self, cand, split, results, hints, secs, tokens):  # type: ignore[no-untyped-def]
+        # second attempt at the wrong items; only the hash of what each was shown is stored
+        if results:
+            self.rec.eval(cand["hash"], self.idx[split], results, metric="solved", evaluator="exact-checker",
+                          cost={"secs": secs}, attempt=2, after=self.first_eval[(cand["hash"], split)],
+                          feedback="verdict", hints=hints)
 
     @_timed
     def step(self, gen, parent, children, proposals):  # type: ignore[no-untyped-def]
@@ -193,30 +205,35 @@ def read_back(store_path: str, run: str, s: Dict[str, Any]) -> Dict[str, Any]:
     n_art = sum(1 for (r, _h) in view.artifacts if r == run)
     if n_art != s["candidates"]:
         mism.append("artifact count %d != %d" % (n_art, s["candidates"]))
+    retries = [r for r in st.records(types=("eval",), run=run) if r.get("attempt") == 2]
+    out["retry_eval_records"] = len(retries)
+    want = sum(1 for v in (s.get("retry") or {}).values() if v and v["tried"])
+    if len(retries) != want:
+        mism.append("retry evals %d != %d" % (len(retries), want))
     out["mismatches"] = mism
     out["evidence_of_loop_decisions"] = levels
     ev = evidence_for(view, run, s["best"], s["root"], "solved") if s["best"] != s["root"] else None
     if ev is not None:
         entry = ev.to_dict()
-        ho = view.pair_evals(run, s["root"], s["best"], "holdout", "solved")
-        if ho:
-            ps = paired(ho[-1][0], ho[-1][1])
+        # first attempts only: vRSI 0.1.0a2 pairs evaluations without looking at `attempt`
+        first = [[e for e in view.evals_for(run, h, "holdout", "solved") if (e.rec.get("attempt") or 1) == 1]
+                 for h in (s["root"], s["best"])]
+        if first[0] and first[1]:
+            ps = paired(first[0][-1], first[1][-1])
             entry["holdout"] = {"effect": ps.mean, "p": ps.p_greater(), "n": ps.n}
         out["best_vs_start"] = entry
     return out
 
 
-def endpoint_repeatability(model: Any, cache: loop.CachedModel, cfg: Dict[str, Any], n: int = 8) -> Optional[str]:
+def endpoint_repeatability(model: Any, cache: loop.CachedModel, cfg: Dict[str, Any], task: Any,
+                           n: int = 8) -> Optional[str]:
     """Ask the endpoint again for a few cached solver calls: does it give the same text?"""
-    import random
 
-    import game24
-    taken: set = set()
-    puzzles = game24.make_puzzles(random.Random(cfg["seed"] * 1000), cfg["n_search"], taken)[:n]
+    puzzles = task.splits(cfg["seed"], {k: cfg["n_" + k] for k in ("search", "dev", "holdout")})["search"][:n]
     same = total = 0
     for p in puzzles:
-        msgs = [{"role": "system", "content": loop.SOLVER_SYSTEM % loop.ROOT_PLAYBOOK},
-                {"role": "user", "content": "Numbers: %s" % game24.puzzle_id(p)}]
+        msgs = [{"role": "system", "content": task.solver_system % task.root_playbook},
+                {"role": "user", "content": task.user_message(p)}]
         first = cache(msgs, cfg["solver_temperature"], cfg["solver_max_tokens"], cfg["seed"])
         again = model(msgs, cfg["solver_temperature"], cfg["solver_max_tokens"], cfg["seed"])
         total += 1
@@ -240,6 +257,17 @@ def main() -> int:
                     help="reply budget per puzzle; raise it for models that think before answering")
     ap.add_argument("--pilot", action="store_true",
                     help="only solve the 24 search puzzles once and print the score and speed, then stop")
+    ap.add_argument("--no-think", action="store_true",
+                    help="ask the endpoint not to think before answering (reasoning_effort=none for "
+                         "Ollama, chat_template_kwargs enable_thinking=false for vLLM)")
+    ap.add_argument("--task", default="game24", choices=["game24", "gsm8k"])
+    ap.add_argument("--data", default="", help="--task gsm8k: path of GSM8K test.jsonl")
+    ap.add_argument("--n-search", type=int, default=loop.DEFAULTS["n_search"])
+    ap.add_argument("--n-dev", type=int, default=loop.DEFAULTS["n_dev"])
+    ap.add_argument("--n-holdout", type=int, default=loop.DEFAULTS["n_holdout"])
+    ap.add_argument("--retry", action="store_true",
+                    help="at the end, ask start and best again on the holdout items they got wrong, "
+                         "told only that the answer was wrong; recorded as attempt 2 (never used to decide)")
     ap.add_argument("--fresh", action="store_true", help="discard cached model replies of an earlier run")
     ap.add_argument("--out", default=os.path.join(os.getcwd(), "llm_test_out"))
     a = ap.parse_args()
@@ -262,33 +290,36 @@ def main() -> int:
         log_fh.write(msg + "\n")
         log_fh.flush()
 
-    raw = loop.MockModel() if a.mock else loop.HttpModel(a.base_url, a.model)
+    extra = {"reasoning_effort": "none", "chat_template_kwargs": {"enable_thinking": False}} if a.no_think else {}
+    task = tasks.load(a.task, a.data)
+    answers = {it["q"]: str(it["gold"]) for it in getattr(task, "items", [])} if a.mock else {}
+    raw = loop.MockModel(answers) if a.mock else loop.HttpModel(a.base_url, a.model, extra=extra)
     cfg = {"seed": a.seed, "generations": a.generations, "parallel": a.parallel,
-           "solver_max_tokens": a.max_tokens,
+           "solver_max_tokens": a.max_tokens, "n_search": a.n_search, "n_dev": a.n_dev,
+           "n_holdout": a.n_holdout, "retry": bool(a.retry),
            "model": "mock" if a.mock else loop.short_model_name(a.model)}
     env = {"python": platform.python_version(), "os": platform.system(), "os_release": platform.release(),
            "machine": platform.machine(), "cpu_count": os.cpu_count(),
            "vrsi": getattr(vrsi, "__version__", "?"), "gpus": gpu_info(), "model": cfg["model"],
-           "engine": a.engine or ("mock" if a.mock else "unspecified")}
+           "engine": a.engine or ("mock" if a.mock else "unspecified"), "no_think": bool(a.no_think),
+           "task": tasks.describe(task, {k: cfg["n_" + k] for k in ("search", "dev", "holdout")})}
     say("vRSI live LLM test | " + json.dumps(env))
     for g in env["gpus"]:
         say("GPU: " + g)
 
     if a.pilot:
-        import random
 
-        import game24
-        ps = game24.make_puzzles(random.Random(a.seed * 1000), loop.DEFAULTS["n_search"], set())
+        ps = task.splits(a.seed, {k: cfg["n_" + k] for k in ("search", "dev", "holdout")})["search"]
         t0 = time.perf_counter()
         ok = out_tok = 0
         for i, p in enumerate(ps):
-            r = raw([{"role": "system", "content": loop.SOLVER_SYSTEM % loop.ROOT_PLAYBOOK},
-                     {"role": "user", "content": "Numbers: %s" % game24.puzzle_id(p)}],
+            r = raw([{"role": "system", "content": task.solver_system % task.root_playbook},
+                     {"role": "user", "content": task.user_message(p)}],
                     0.0, a.max_tokens, a.seed)
-            good, why = game24.check(p, game24.extract_answer(r["content"]))
+            good, _shown, why = task.grade(p, r["content"])
             ok += good
             out_tok += int(r["usage"].get("completion_tokens") or 0)
-            say("%2d  %-12s %s  (%s, finish=%s)" % (i + 1, game24.puzzle_id(p), "ok " if good else "no ",
+            say("%2d  %-12s %s  (%s, finish=%s)" % (i + 1, task.item_id(p), "ok " if good else "no ",
                                                     why, r["finish"]))
         secs = time.perf_counter() - t0
         say("\npilot: solved %d of %d, %.1f s per puzzle one at a time, %.0f reply tokens per puzzle"
@@ -299,13 +330,13 @@ def main() -> int:
             "means --max-tokens is too small for this model.")
         return 0
 
-    run_name = "live-llm-seed%d" % a.seed
+    run_name = ("live-llm-seed%d" if a.task == "game24" else "live-llm-" + a.task + "-seed%d") % a.seed
     say("\n=== run B: live model, WITH vRSI recording ===")
     cache_b = loop.CachedModel(raw, cache_path)
     resumed = len(cache_b.data)
     if resumed:
         say("resuming: %d cached model replies are reused (use --fresh to start over)" % resumed)
-    b = loop.run_loop(cfg, cache_b, VrsiObserver(store_path, run_name, env["engine"]), log=say)
+    b = loop.run_loop(cfg, cache_b, VrsiObserver(store_path, run_name, env["engine"], task), log=say, task=task)
     say("run B done in %.1f s, %d model calls (%d live), digest %s"
         % (b["seconds"], b["model_calls"], cache_b.live_calls, b["trail"][:16]))
 
@@ -313,7 +344,7 @@ def main() -> int:
     replay_error = ""
     try:
         a_run: Optional[Dict[str, Any]] = loop.run_loop(cfg, loop.CachedModel(raw, cache_path, replay=True),
-                                                        None, log=lambda *_: None)
+                                                        None, log=lambda *_: None, task=task)
     except loop.ReplayMiss as e:
         a_run, replay_error = None, str(e)
     same = a_run is not None and a_run["trail"] == b["trail"]
@@ -322,7 +353,7 @@ def main() -> int:
     repeat = None
     if not a.mock:
         try:
-            repeat = endpoint_repeatability(raw, cache_b, b["config"])
+            repeat = endpoint_repeatability(raw, cache_b, b["config"], task)
         except Exception as e:  # informational only
             say("repeatability probe failed: %r" % (e,))
 
@@ -355,6 +386,9 @@ def main() -> int:
     say("\n================ RESULT ================")
     say("solved, start -> best:  dev %.3f -> %.3f   holdout %.3f -> %.3f"
         % (b["root_dev"], b["best_dev"], b["root_holdout"], b["best_holdout"]))
+    for who, r in sorted((b.get("retry") or {}).items()):
+        say("second attempt on holdout (%s): %d wrong answers asked again after 'not correct', %d fixed"
+            % (who, r["tried"], r["fixed"]))
     say("candidates %d, accepted by the loop %d, model calls %d, tokens in/out %d/%d"
         % (b["candidates"], b["accepted"], b["model_calls"], b["tokens_in"], b["tokens_out"]))
     say("vRSI evidence of the loop's decisions: %s" % json.dumps(back["evidence_of_loop_decisions"],
