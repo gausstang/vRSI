@@ -347,6 +347,14 @@ vrsi items STORE --metric acc --item q017 --evals 0 --limit 0 --json
 * Cuando el escritor no registra intentos, una columna solo se marca si evalúa **el mismo candidato que la columna
   anterior**; la vista no puede entonces distinguir «corregido tras una pista» de «evaluado otra vez». En el formato
   no hay número de ronda. La vista muestra lo que está registrado y nada más.
+* **Evaluadores distintos.** Cada comparación de dos evaluaciones indica si sus campos `evaluator` difieren
+  (`evaluator_differs`, con los dos valores). Si difieren, vRSI muestra un aviso: en la página, encima de la tabla de
+  ítems, de la tabla del primer y el último artefacto y de la tabla de decisiones, con ⚠ en el número de columna o en
+  el cambio; en `vrsi items`, en una línea bajo la columna; en `vrsi compare` y `vrsi evidence`, en la salida de error
+  estándar, para que la salida estándar siga siendo un único documento JSON. El aviso es solo de visualización: las
+  cifras, la decisión registrada, el registro `stats` y el nivel de evidencia son los mismos que sin él, y vRSI no
+  rechaza la comparación. Si dos identificadores de evaluador corresponden al mismo evaluador lo juzga el lector; vRSI
+  compara las cadenas.
 * La página y el informe sin conexión contienen las últimas 40 evaluaciones y los primeros 200 ítems; el comando lo
   lee todo. Los ids de ítem aparecen tal como están en el registro (seudónimos por defecto). La vista no forma parte
   de las métricas que se envían a un nodo central ni de `vrsi metrics`.

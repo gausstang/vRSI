@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · **简体中文** · [日本語](../ja/spec-card.md) · [한국어](../ko/spec-card.md) · [Español](../es/spec-card.md) · [Deutsch](../de/spec-card.md) · [Français](../fr/spec-card.md)
 
-**vRSI 0.1.0a3**（alpha 版，2026-12-14 发布）· 本卡日期 2026-12-14 · 每次变更都要更新本卡
+**vRSI 0.1.0a4**（alpha 版，2026-12-15 发布）· 本卡日期 2026-12-15 · 每次变更都要更新本卡
 （[engineering.md](engineering.md)，R14）· 改了什么：[CHANGELOG](../../CHANGELOG.md)
 
 下文的“实测”指：在一台云主机上运行 `python tools/audit/footprint.py`（4 个虚拟核 Intel Xeon 2.30 GHz，16 GB，

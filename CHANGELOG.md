@@ -5,6 +5,12 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 
 ## [Unreleased]
 
+## [0.1.0a4] - 2026-12-15
+
+Fourth alpha. One change for users: a warning when a paired comparison uses two different evaluators, added after
+review of the SoftwareX submission. The data format is unchanged (`vrsi/0.1`); recording, statistics and decisions
+are unchanged.
+
 ### Added
 - **Warning when a paired comparison mixes evaluators** (decision of the project owner, 2026-12-14, answering a
   reviewer of the SoftwareX submission). Every comparison of a base and a candidate evaluation now names the
@@ -14,8 +20,12 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
   decisions table, the table of the first and the latest artifact and the item table, with ⚠ on the compared value;
   in `vrsi items` on a line under the column; in `vrsi compare` and `vrsi evidence` on standard error. Display only:
   no number, decision, `stats` record or evidence level changes, and no comparison is refused. Texts in all seven
-  languages; documented in `docs/debugging.md` section 12 (English and Simplified Chinese). The data format is
-  unchanged.
+  languages; documented in `docs/debugging.md` section 12 and `docs/data-format.md` (all seven languages). The data
+  format is unchanged.
+
+### Changed
+- Version 0.1.0a4 for `vrsi`, `vrsi-center` (requires `vrsi==0.1.0a4`) and the npm package (`0.1.0-alpha.4`);
+  conformance manifests regenerated (only the writer version changes); quickstart re-run with 0.1.0a4.
 
 ## [0.1.0a3] - 2026-12-14
 

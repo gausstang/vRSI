@@ -360,6 +360,14 @@ vrsi items STORE --metric acc --item q017 --evals 0 --limit 0 --json
 * Quand l'écrivain n'enregistre pas de tentatives, une colonne n'est marquée que si elle évalue **le même candidat
   que la colonne précédente** ; la vue ne peut alors pas distinguer « corrigé après un indice » de « évalué de
   nouveau ». Il n'y a pas de numéro de tour dans le format. La vue montre ce qui est enregistré et rien d'autre.
+* **Évaluateurs différents.** Chaque comparaison de deux évaluations indique si leurs champs `evaluator` diffèrent
+  (`evaluator_differs`, avec les deux valeurs). Si c'est le cas, vRSI affiche un avertissement : sur la page au-dessus
+  du tableau des items, du tableau du premier et du dernier artefact et du tableau des décisions, avec ⚠ sur le numéro
+  de colonne ou sur la variation ; dans `vrsi items` sur une ligne sous la colonne ; dans `vrsi compare` et `vrsi
+  evidence` sur la sortie d'erreur standard, pour que la sortie standard reste un seul document JSON. L'avertissement
+  ne sert qu'à l'affichage : les chiffres, la décision enregistrée, l'enregistrement `stats` et le niveau de preuve
+  sont les mêmes que sans lui, et vRSI ne refuse pas la comparaison. Savoir si deux identifiants d'évaluateur
+  désignent le même évaluateur revient au lecteur ; vRSI compare les chaînes.
 * La page et le rapport hors ligne contiennent les 40 dernières évaluations et les 200 premiers items ; la commande
   lit tout. Les ids d'items apparaissent tels qu'ils sont dans le journal (des pseudonymes par défaut). La vue ne
   fait pas partie des métriques envoyées à un nœud central ni de `vrsi metrics`.

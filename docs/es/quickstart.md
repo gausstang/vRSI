@@ -6,7 +6,7 @@ Cinco minutos, en cualquier portátil. Necesita Python 3.8 o posterior y nada m�
 de API. vRSI nunca llama a un modelo. Su bucle llama al modelo, por una API o de cualquier otra forma, y entrega los
 resultados a vRSI.
 
-Cada comando de esta página se ejecutó con vRSI 0.1.0a3 en Linux con Python 3.13 el 2026-12-14.
+Cada comando de esta página se ejecutó con vRSI 0.1.0a4 en Linux con Python 3.13 el 2026-12-15.
 
 ## 1. Instalar
 

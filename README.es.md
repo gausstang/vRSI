@@ -14,7 +14,7 @@
 [Verificar un paquete](docs/es/verify-package.md) · [Ingeniería](docs/es/engineering.md) ·
 [Ficha de producto](docs/es/spec-card.md) · [Preguntas frecuentes](docs/es/faq.md)
 
-> Estado: **0.1.0a3 (alfa)**. El formato de datos `vrsi/0.1` es un borrador; las versiones menores solo añaden campos opcionales.
+> Estado: **0.1.0a4 (alfa)**. El formato de datos `vrsi/0.1` es un borrador; las versiones menores solo añaden campos opcionales.
 
 Un bucle de automejora recursiva (RSI) propone un candidato (un prompt, una memoria, una habilidad, una configuración, un
 adaptador...), lo evalúa elemento por elemento y lo acepta o lo rechaza. vRSI registra ese bucle como un registro de solo
@@ -31,7 +31,7 @@ anexado encadenado por hashes y responde a dos preguntas en las que todo bucle a
 
 ## Qué puede hacer vRSI y qué no
 
-Válido para 0.1.0a3. La misma tabla está en la [ficha del producto](docs/es/spec-card.md), sección 8.
+Válido para 0.1.0a4. La misma tabla está en la [ficha del producto](docs/es/spec-card.md), sección 8.
 
 **Puede, hoy**
 

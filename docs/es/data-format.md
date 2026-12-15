@@ -233,7 +233,7 @@ El bit *i* de todo resultado que haga referencia a este índice es el elemento `
 | campo | tipo | oblig. | significado |
 |---|---|---|---|
 | `artifact` | identificador | sí | artefacto evaluado |
-| `evaluator` | cadena ≤256 | sí | identificador del evaluador (se recomienda un hash de contenido) |
+| `evaluator` | cadena ≤256 | sí | identificador del evaluador (se recomienda un hash de contenido); los lectores avisan cuando dos evaluaciones emparejadas nombran evaluadores distintos ([debugging.md](debugging.md) sección 12) |
 | `split`, `index` | partición, UUIDv7 | sí | nombre de la partición e `id` del registro `item_index` |
 | `metric` | nombre | sí | |
 | `n` | entero | sí | igual al `n` del índice |

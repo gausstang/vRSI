@@ -14,7 +14,7 @@
 [校验软件包](docs/zh-CN/verify-package.md) · [工程手册](docs/zh-CN/engineering.md) ·
 [产品规格卡](docs/zh-CN/spec-card.md) · [常见问题](docs/zh-CN/faq.md)
 
-> 状态：**0.1.0a3（alpha 版）**。数据格式 `vrsi/0.1` 仍是草案，小版本只会新增可选字段。
+> 状态：**0.1.0a4（alpha 版）**。数据格式 `vrsi/0.1` 仍是草案，小版本只会新增可选字段。
 >
 > 发布密钥指纹：`4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`（[如何校验软件包](docs/zh-CN/verify-package.md)）。
 
@@ -25,7 +25,7 @@
 
 ## vRSI 能做什么，不能做什么
 
-以下针对 0.1.0a3。同一张表也在[产品规格卡](docs/zh-CN/spec-card.md)第 8 节。
+以下针对 0.1.0a4。同一张表也在[产品规格卡](docs/zh-CN/spec-card.md)第 8 节。
 
 **现在能做的**
 

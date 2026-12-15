@@ -2,7 +2,7 @@
 
 **English** · [简体中文](zh-CN/spec-card.md) · [日本語](ja/spec-card.md) · [한국어](ko/spec-card.md) · [Español](es/spec-card.md) · [Deutsch](de/spec-card.md) · [Français](fr/spec-card.md)
 
-**vRSI 0.1.0a3** (alpha, released 2026-12-14) · card of 2026-12-14 · updated with every change
+**vRSI 0.1.0a4** (alpha, released 2026-12-15) · card of 2026-12-15 · updated with every change
 ([engineering.md](engineering.md), R14) · what changed: [CHANGELOG](../CHANGELOG.md)
 
 "Measured" below means: `python tools/audit/footprint.py` on one cloud machine (4 virtual cores Intel Xeon 2.30 GHz,

@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · [简体中文](../zh-CN/spec-card.md) · [日本語](../ja/spec-card.md) · **한국어** · [Español](../es/spec-card.md) · [Deutsch](../de/spec-card.md) · [Français](../fr/spec-card.md)
 
-**vRSI 0.1.0a3**(알파, 2026-12-14 출시) · 2026-12-14 기준 카드 · 변경할 때마다 갱신
+**vRSI 0.1.0a4**(알파, 2026-12-15 출시) · 2026-12-15 기준 카드 · 변경할 때마다 갱신
 ([engineering.md](engineering.md), R14) · 바뀐 내용: [CHANGELOG](../../CHANGELOG.md)
 
 아래의 "측정"은 클라우드 컴퓨터 한 대(가상 코어 4개 Intel Xeon 2.30 GHz, 16 GB, Ubuntu 24.04, Python 3.13.18, 로컬 디스크)에서

@@ -23,14 +23,14 @@
 ## 2. 설치 전
 
 ```bash
-python vrsi_verify.py package vrsi-0.1.0a3.manifest.json vrsi-0.1.0a3-py3-none-any.whl \
+python vrsi_verify.py package vrsi-0.1.0a4.manifest.json vrsi-0.1.0a4-py3-none-any.whl \
     --key vrsi-release.pub --fingerprint <16진수 64자리>
 ```
 
 ```
-릴리스: vrsi 0.1.0a3
+릴리스: vrsi 0.1.0a4
 통과    목록은 지문 5f0c... 의 키로 서명되었습니다
-통과    vrsi-0.1.0a3-py3-none-any.whl
+통과    vrsi-0.1.0a4-py3-none-any.whl
 검증 완료: 완전하고 변경되지 않았으며 지정한 키로 서명되었습니다.
 ```
 
@@ -39,7 +39,7 @@ python vrsi_verify.py package vrsi-0.1.0a3.manifest.json vrsi-0.1.0a3-py3-none-a
 ## 3. 설치 후
 
 ```bash
-python vrsi_verify.py installed vrsi-0.1.0a3.manifest.json --key vrsi-release.pub --fingerprint <16진수 64자리>
+python vrsi_verify.py installed vrsi-0.1.0a4.manifest.json --key vrsi-release.pub --fingerprint <16진수 64자리>
 ```
 
 설치된 `vrsi` 패키지의 모든 파일을 목록에 있는 wheel 의 파일 목록과 비교하고, 변경되었거나 없거나 추가된 파일을 하나씩 알려 줍니다. vRSI 가 설치된 Python 으로 실행하거나 `--path` 로 패키지 디렉터리를 지정하세요. `__pycache__` 의 바이트코드는 사용자의 컴퓨터에서 만들어지므로 비교하지 않습니다.
@@ -74,6 +74,6 @@ python vrsi_verify.py installed vrsi-0.1.0a3.manifest.json --key vrsi-release.pu
 import base64, json
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 key = Ed25519PublicKey.from_public_bytes(base64.b64decode(open("vrsi-release.pub").read().split()[1]))
-sig = base64.b64decode(json.load(open("vrsi-0.1.0a3.manifest.json.sig"))["signature"])
-key.verify(sig, open("vrsi-0.1.0a3.manifest.json", "rb").read())   # 틀리면 InvalidSignature 발생
+sig = base64.b64decode(json.load(open("vrsi-0.1.0a4.manifest.json.sig"))["signature"])
+key.verify(sig, open("vrsi-0.1.0a4.manifest.json", "rb").read())   # 틀리면 InvalidSignature 발생
 ```

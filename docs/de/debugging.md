@@ -360,6 +360,14 @@ vrsi items STORE --metric acc --item q017 --evals 0 --limit 0 --json
 * Wo der Schreiber keine Versuche aufzeichnet, wird eine Spalte nur markiert, wenn sie **denselben Kandidaten wie die
   Spalte davor** auswertet; die Ansicht kann dann „nach einem Hinweis korrigiert“ nicht von „erneut ausgewertet“
   unterscheiden. Im Format gibt es keine Rundennummer. Die Ansicht zeigt, was aufgezeichnet ist, und nichts anderes.
+* **Verschiedene Evaluatoren.** Jeder Vergleich zweier Auswertungen gibt an, ob ihre `evaluator`-Felder verschieden
+  sind (`evaluator_differs`, mit beiden Werten). Wenn ja, zeigt vRSI eine Warnung: auf der Seite über der Tabelle der
+  Aufgaben, der Tabelle des ersten und des neuesten Artefakts und der Tabelle der Entscheidungen, mit ⚠ an der
+  Spaltennummer oder der Änderung; in `vrsi items` in einer Zeile unter der Spalte; in `vrsi compare` und `vrsi
+  evidence` auf der Standardfehlerausgabe, damit die Standardausgabe ein einziges JSON-Dokument bleibt. Die Warnung
+  dient nur der Anzeige: Zahlen, aufgezeichnete Entscheidung, `stats`-Datensatz und Evidenzstufe sind dieselben wie
+  ohne sie, und vRSI lehnt den Vergleich nicht ab. Ob zwei Evaluator-IDs für denselben Bewerter stehen, beurteilt der
+  Leser; vRSI vergleicht die Zeichenketten.
 * Die Seite und der Offline-Bericht halten die letzten 40 Auswertungen und die ersten 200 Aufgaben; der Befehl liest
   alles. Aufgaben-IDs erscheinen so, wie sie im Protokoll stehen (standardmäßig Pseudonyme). Die Ansicht gehört nicht
   zu den Metriken, die an einen Zentralknoten gesendet werden, und nicht zu `vrsi metrics`.

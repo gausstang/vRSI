@@ -236,7 +236,7 @@ Le bit *i* de tout résultat qui référence cet index correspond à l'élément
 | champ | type | oblig. | signification |
 |---|---|---|---|
 | `artifact` | identifiant | oui | artefact évalué |
-| `evaluator` | chaîne ≤256 | oui | identifiant de l'évaluateur (un hachage de contenu est recommandé) |
+| `evaluator` | chaîne ≤256 | oui | identifiant de l'évaluateur (un hachage de contenu est recommandé) ; les lecteurs avertissent quand deux évaluations appariées en nomment des différents ([debugging.md](debugging.md) section 12) |
 | `split`, `index` | partition, UUIDv7 | oui | nom de la partition et `id` de l'enregistrement `item_index` |
 | `metric` | nom | oui | |
 | `n` | entier | oui | égal au `n` de l'index |

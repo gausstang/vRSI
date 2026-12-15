@@ -14,7 +14,7 @@
 [Vérifier un paquet](docs/fr/verify-package.md) · [Ingénierie](docs/fr/engineering.md) ·
 [Fiche produit](docs/fr/spec-card.md) · [FAQ](docs/fr/faq.md)
 
-> État : **0.1.0a3 (alpha)**. Le format de données `vrsi/0.1` est un brouillon ; les versions mineures n'ajoutent que des champs facultatifs.
+> État : **0.1.0a4 (alpha)**. Le format de données `vrsi/0.1` est un brouillon ; les versions mineures n'ajoutent que des champs facultatifs.
 
 Une boucle d'auto-amélioration récursive (RSI) propose un candidat (un prompt, une mémoire, une compétence, une
 configuration, un adaptateur...), l'évalue élément par élément, puis l'accepte ou le rejette. vRSI enregistre cette boucle
@@ -32,7 +32,7 @@ tôt ou tard par se tromper :
 
 ## Ce que vRSI sait faire et ne sait pas faire
 
-Valable pour 0.1.0a3. Le même tableau figure sur la [fiche produit](docs/fr/spec-card.md), section 8.
+Valable pour 0.1.0a4. Le même tableau figure sur la [fiche produit](docs/fr/spec-card.md), section 8.
 
 **Il sait, aujourd'hui**
 

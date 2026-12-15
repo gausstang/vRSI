@@ -212,7 +212,7 @@ hook-errors.log          훅 실패 한 번에 한 줄: 시각, 이벤트, 예�
 | 필드 | 타입 | 필수 | 의미 |
 |---|---|---|---|
 | `artifact` | ID | 예 | 평가된 산출물 |
-| `evaluator` | 문자열 ≤256 | 예 | 평가기 ID(콘텐츠 해시 권장) |
+| `evaluator` | 문자열 ≤256 | 예 | 평가기 ID(콘텐츠 해시 권장). 짝지은 두 평가의 평가기가 다르면 읽는 쪽에서 경고([debugging.md](debugging.md) 12절) |
 | `split`, `index` | 분할, UUIDv7 | 예 | 분할 이름과 `item_index` 레코드의 `id` |
 | `metric` | 이름 | 예 | |
 | `n` | int | 예 | 인덱스의 `n`과 같음 |

@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · [简体中文](../zh-CN/spec-card.md) · **日本語** · [한국어](../ko/spec-card.md) · [Español](../es/spec-card.md) · [Deutsch](../de/spec-card.md) · [Français](../fr/spec-card.md)
 
-**vRSI 0.1.0a3**（アルファ版、2026-12-14 リリース）· 2026-12-14 時点のカード · 変更のたびに更新
+**vRSI 0.1.0a4**（アルファ版、2026-12-15 リリース）· 2026-12-15 時点のカード · 変更のたびに更新
 （[engineering.md](engineering.md)、R14）· 変更点：[CHANGELOG](../../CHANGELOG.md)
 
 以下の「実測」とは、1 台のクラウドマシン（仮想 4 コア Intel Xeon 2.30 GHz、16 GB、Ubuntu 24.04、Python 3.13.18、ローカルディスク）で

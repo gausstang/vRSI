@@ -234,7 +234,7 @@ Bit *i* jedes Ergebnisses, das auf diesen Index verweist, ist das Element `items
 | Feld | Typ | Pfl. | Bedeutung |
 |---|---|---|---|
 | `artifact` | ID | ja | bewertetes Artefakt |
-| `evaluator` | Zeichenkette ≤256 | ja | Evaluator-ID (ein Inhalts-Hash wird empfohlen) |
+| `evaluator` | Zeichenkette ≤256 | ja | Evaluator-ID (ein Inhalts-Hash wird empfohlen); Leser warnen, wenn zwei gepaarte Auswertungen verschiedene nennen ([debugging.md](debugging.md) Abschnitt 12) |
 | `split`, `index` | Split, UUIDv7 | ja | Split-Name und die `id` des `item_index`-Datensatzes |
 | `metric` | Name | ja | |
 | `n` | Ganzzahl | ja | gleich dem `n` des Index |
