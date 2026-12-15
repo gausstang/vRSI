@@ -122,6 +122,12 @@
   "id": "20261214-evaluator-mismatch-warning",
   "kind": "change",
   "reason": "Decision of the project owner, 2026-12-14 (item C5 of the response to the SoftwareX reviewer): when vRSI pairs two evaluations of the same items and their evaluator fields differ, show a warning in the dashboard, the offline report, vrsi items and the command line. Display only: no number, decision, stats record or evidence level changes.",
-  "review": null,
+  "review": {
+    "date": "2026-12-15T02:50:24Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-15 11:49 KST (release 0.1.0a4 with this change); registered by the maintainer on the owner's behalf.",
+    "record_sha256": "948ca95d633e1d5c50f649a56b46f0bab287d6bb45576258bd1249376954c0c2",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Warn when a paired comparison uses two different evaluators"
 }
