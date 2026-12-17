@@ -43,6 +43,12 @@
   "id": "20261217-licence-copy",
   "kind": "docs",
   "reason": "The project owner uploaded LICENCE.txt through the GitHub web interface on 2026-12-16 (commit 210fed6). It is byte-identical to LICENSE (Apache-2.0). This record registers the file so that the change audit check passes again; whether to keep the copy is the owner's choice.",
-  "review": null,
+  "review": {
+    "date": "2026-12-17T11:58:57Z",
+    "notes": "Approved on the decision card in the project thread, 2026-12-17 (GPU test on RTX 5070 Ti Laptop: 4/4 checks pass).",
+    "record_sha256": "1c7a9c44b745ba38afc764831f487912c466c48ad760f19f1bad7c746604c01a",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Keep LICENCE.txt, an identical copy of LICENSE uploaded by the project owner"
 }
