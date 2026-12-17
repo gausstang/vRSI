@@ -123,6 +123,12 @@
   "id": "20261217-kernel-opt",
   "kind": "change",
   "reason": "Request of the project owner, 2026-12-17: support kernel (operator) optimisation loops in the next release and test it on their RTX 5070 Ti. Built without a format change or a new dependency, following the design reviewed that day: built-in template kernel-opt, docs/kernel-optimisation.md (en, zh-CN), examples/kernel_opt (NumPy on CPU, Triton on an NVIDIA GPU) with a test. Testing the example exposed a fault of the overview, which mixed the holdout means of different metrics; fixed in the same change (one series per split and metric).",
-  "review": null,
+  "review": {
+    "date": "2026-12-17T11:58:58Z",
+    "notes": "Approved on the decision card in the project thread, 2026-12-17 (GPU test on RTX 5070 Ti Laptop: 4/4 checks pass).",
+    "record_sha256": "94e63a2837b8d7f955a35cd2e0d9e5944adeeed6b9cf3a9a435da042846fe075",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Kernel optimisation: template kernel-opt, guide and example; overview keeps the metrics of a split apart"
 }
