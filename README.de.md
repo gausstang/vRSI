@@ -7,14 +7,14 @@
 [Schnellstart](docs/de/quickstart.md) · [Installation](docs/de/installation.md) · [Datenformat](docs/de/data-format.md) · [Training und Werkzeugaufrufe](docs/de/adapters.md) ·
 [Adapter-SDK](docs/de/adapter-sdk.md) ·
 [Programmierassistenten](docs/de/coding-tools.md) ·
-[Vorlagen](docs/de/templates.md) ·
+[Vorlagen](docs/de/templates.md) · [Kernel-Optimierung](docs/de/kernel-optimisation.md) ·
 [Zentralknoten](docs/de/center.md) ·
 [Fehlersuche](docs/de/debugging.md) · [Sicherheit und Zero Trust](docs/de/security.md) · [DSGVO](docs/de/gdpr.md) ·
 [Testumgebung](docs/de/test-environment.md) ·
 [Paket prüfen](docs/de/verify-package.md) · [Engineering](docs/de/engineering.md) ·
 [Produktkarte](docs/de/spec-card.md) · [FAQ](docs/de/faq.md)
 
-> Status: **0.1.0a4 (Alpha)**. Das Datenformat `vrsi/0.1` ist ein Entwurf; Nebenversionen fügen nur optionale Felder hinzu.
+> Status: **0.1.0a5 (Alpha)**. Das Datenformat `vrsi/0.1` ist ein Entwurf; Nebenversionen fügen nur optionale Felder hinzu.
 
 Eine Schleife zur rekursiven Selbstverbesserung (RSI) schlägt einen Kandidaten vor (einen Prompt, ein Gedächtnis, einen
 Skill, eine Konfiguration, einen Adapter ...), bewertet ihn Element für Element und nimmt ihn an oder lehnt ihn ab. vRSI
@@ -32,7 +32,7 @@ Schleife früher oder später falschliegt:
 
 ## Was vRSI kann und was nicht
 
-Gilt für 0.1.0a4. Dieselbe Tabelle steht auf der [Produktkarte](docs/de/spec-card.md), Abschnitt 8.
+Gilt für 0.1.0a5. Dieselbe Tabelle steht auf der [Produktkarte](docs/de/spec-card.md), Abschnitt 8.
 
 **Es kann heute**
 
@@ -49,6 +49,8 @@ Gilt für 0.1.0a4. Dieselbe Tabelle steht auf der [Produktkarte](docs/de/spec-ca
   werden und die Schleife dann einen Prompt, ein Gedächtnis, einen Skill, eine Konfiguration oder die Gewichte ändert.
 * Training aufzeichnen (vollständiges Feintuning, LoRA, QLoRA) und fertige Trainingsverzeichnisse, Protokolle mit
   Zahlen pro Schritt und Ergebnisse von lm-evaluation-harness importieren ([Anleitung](docs/de/adapters.md)).
+* Kernel-Optimierung aufzeichnen: jede Kernel-Version mit Korrektheit und Latenz je Testform, über die Vorlage
+  `kernel-opt` ([Anleitung](docs/de/kernel-optimisation.md)). vRSI kompiliert, startet und misst keinen Kernel.
 * Einen Store prüfen (`vrsi verify`), exportieren (JSON Lines, CSV, SQLite, Parquet, Grafana) und mit dem separaten
   Paket `vrsi-center` nur Kennzahlen an einen Zentralknoten senden.
 

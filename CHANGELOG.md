@@ -5,6 +5,12 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 
 ## [Unreleased]
 
+## [0.1.0a5] - 2026-12-17
+
+Fifth alpha. Support for loops that optimise a compute kernel: a built-in template, a guide and an example, tried
+on an NVIDIA GPU with Triton. One fix in the dashboard overview. The data format is unchanged (`vrsi/0.1`);
+recording, statistics and decisions are unchanged.
+
 ### Added
 - **Kernel optimisation** (request of the project owner, 2026-12-17). A built-in template `kernel-opt` for loops
   that rewrite a compute kernel and keep the faster version: kernel versions (`artifact` of kind `code`, only the
@@ -27,6 +33,11 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
   could show, for example, a share as "first" and a latency as "last". There is now one series per split and
   metric, keyed `"<split> · <metric>"`, with `share` telling whether the means are shares. The change of a share
   is still shown in percentage points; the change of any other mean is shown in the metric's own unit.
+
+### Changed
+- Version 0.1.0a5 for `vrsi`, `vrsi-center` (requires `vrsi==0.1.0a5`) and the npm package (`0.1.0-alpha.5`);
+  conformance manifests regenerated (only the writer version changes); quickstart re-run with 0.1.0a5. The kernel
+  optimisation guide is now in all seven languages (machine-generated translations).
 
 ## [0.1.0a4] - 2026-12-15
 

@@ -44,8 +44,9 @@ Das Dashboard zeichnet einen nach einer Vorlage eingerichteten Lauf mit dieser V
 | `hf-lora` | ein Training mit Hugging Face Trainer und LoRA / QLoRA; ein fertiges Adapterverzeichnis kann importiert werden | `hf-trainer`, `peft-dir` | `experimental` |
 | `claude-code` | Werkzeugaufrufe einer Claude-Code-Sitzung, nach Ergebnis | `claude-code` | `experimental` |
 | `sft-data` | überwachtes Fine-Tuning mit einem Datenrezept pro Runde: Daten, Training, Gewichte, Bewertung, Entscheidung; Training und Bewertung können aus Dateien importiert werden | `record-api`, `hf-trainer`, `train-dir`, `scalar-log`, `lm-eval-samples` | `experimental` |
+| `kernel-opt` | Kernel-Optimierung: Kernel-Versionen, Korrektheit und Latenz je Testform, Entscheidung, Korrektheit auf Holdout-Formen ([Anleitung](kernel-optimisation.md)) | `record-api` | `experimental` |
 
-Alle fünf sind als `experimental` markiert: Ihre Adapter wurden getestet (siehe [Training und Werkzeugaufrufe aufzeichnen](adapters.md)), aber noch keine Vorlage wurde von Anfang bis Ende gegen eine benannte Framework-Version ausgeführt. Eine Vorlage wird erst `verified`, wenn `tested_with` diese Version nennt.
+Alle sechs sind als `experimental` markiert: Ihre Adapter wurden getestet (siehe [Training und Werkzeugaufrufe aufzeichnen](adapters.md)), aber noch keine Vorlage wurde von Anfang bis Ende gegen eine benannte Framework-Version ausgeführt. Eine Vorlage wird erst `verified`, wenn `tested_with` diese Version nennt.
 
 ## 3. Eigene Vorlagen
 

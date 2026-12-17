@@ -1,6 +1,6 @@
 # Recording a kernel-optimisation loop
 
-**English** · [简体中文](zh-CN/kernel-optimisation.md)
+**English** · [简体中文](zh-CN/kernel-optimisation.md) · [日本語](ja/kernel-optimisation.md) · [한국어](ko/kernel-optimisation.md) · [Español](es/kernel-optimisation.md) · [Deutsch](de/kernel-optimisation.md) · [Français](fr/kernel-optimisation.md)
 
 A kernel-optimisation loop writes a candidate kernel (by hand, with a language model or with a search),
 tests it for correctness and speed, keeps it if it is better, and starts again from the kernel it kept.

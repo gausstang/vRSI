@@ -7,14 +7,14 @@
 [Guía rápida](docs/es/quickstart.md) · [Instalación](docs/es/installation.md) · [Formato de datos](docs/es/data-format.md) · [Entrenamiento y herramientas](docs/es/adapters.md) ·
 [SDK de adaptadores](docs/es/adapter-sdk.md) ·
 [Asistentes de programación](docs/es/coding-tools.md) ·
-[Plantillas](docs/es/templates.md) ·
+[Plantillas](docs/es/templates.md) · [Optimización de kernels](docs/es/kernel-optimisation.md) ·
 [Nodo central](docs/es/center.md) ·
 [Depuración](docs/es/debugging.md) · [Seguridad y confianza cero](docs/es/security.md) · [RGPD](docs/es/gdpr.md) ·
 [Entorno de pruebas](docs/es/test-environment.md) ·
 [Verificar un paquete](docs/es/verify-package.md) · [Ingeniería](docs/es/engineering.md) ·
 [Ficha de producto](docs/es/spec-card.md) · [Preguntas frecuentes](docs/es/faq.md)
 
-> Estado: **0.1.0a4 (alfa)**. El formato de datos `vrsi/0.1` es un borrador; las versiones menores solo añaden campos opcionales.
+> Estado: **0.1.0a5 (alfa)**. El formato de datos `vrsi/0.1` es un borrador; las versiones menores solo añaden campos opcionales.
 
 Un bucle de automejora recursiva (RSI) propone un candidato (un prompt, una memoria, una habilidad, una configuración, un
 adaptador...), lo evalúa elemento por elemento y lo acepta o lo rechaza. vRSI registra ese bucle como un registro de solo
@@ -31,7 +31,7 @@ anexado encadenado por hashes y responde a dos preguntas en las que todo bucle a
 
 ## Qué puede hacer vRSI y qué no
 
-Válido para 0.1.0a4. La misma tabla está en la [ficha del producto](docs/es/spec-card.md), sección 8.
+Válido para 0.1.0a5. La misma tabla está en la [ficha del producto](docs/es/spec-card.md), sección 8.
 
 **Puede, hoy**
 
@@ -48,6 +48,8 @@ Válido para 0.1.0a4. La misma tabla está en la [ficha del producto](docs/es/sp
   cambia después un prompt, una memoria, una skill, una configuración o los pesos.
 * Registrar entrenamientos (ajuste fino completo, LoRA, QLoRA) e importar directorios de entrenamiento terminados,
   registros de números por paso y resultados de lm-evaluation-harness ([guía](docs/es/adapters.md)).
+* Registrar la optimización de kernels: cada versión del kernel con su corrección y su latencia por forma de prueba,
+  mediante la plantilla `kernel-opt` ([guía](docs/es/kernel-optimisation.md)). vRSI no compila, ejecuta ni cronometra kernels.
 * Comprobar un almacén (`vrsi verify`), exportarlo (JSON Lines, CSV, SQLite, Parquet, Grafana) y enviar solo métricas
   a un nodo central con el paquete aparte `vrsi-center`.
 

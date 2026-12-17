@@ -44,8 +44,9 @@ El panel dibuja con su plantilla toda ejecución configurada desde una: sus caja
 | `hf-lora` | un entrenamiento con Hugging Face Trainer y LoRA / QLoRA; se puede importar un directorio de adaptador terminado | `hf-trainer`, `peft-dir` | `experimental` |
 | `claude-code` | llamadas a herramientas de una sesión de Claude Code, por resultado | `claude-code` | `experimental` |
 | `sft-data` | ajuste fino supervisado con una receta de datos por ronda: datos, entrenamiento, pesos, evaluación, decisión; el entrenamiento y la evaluación se pueden importar desde archivos | `record-api`, `hf-trainer`, `train-dir`, `scalar-log`, `lm-eval-samples` | `experimental` |
+| `kernel-opt` | optimización de kernels: versiones del kernel, corrección y latencia por forma de prueba, decisión, corrección en formas de holdout ([guía](kernel-optimisation.md)) | `record-api` | `experimental` |
 
-Las cinco están marcadas `experimental`: sus adaptadores se probaron (véase [Registro del entrenamiento y de las llamadas a herramientas](adapters.md)), pero ninguna plantilla se ha ejecutado aún de principio a fin contra una versión concreta de un framework. Una plantilla pasa a `verified` solo cuando `tested_with` nombra esa versión.
+Las seis están marcadas `experimental`: sus adaptadores se probaron (véase [Registro del entrenamiento y de las llamadas a herramientas](adapters.md)), pero ninguna plantilla se ha ejecutado aún de principio a fin contra una versión concreta de un framework. Una plantilla pasa a `verified` solo cuando `tested_with` nombra esa versión.
 
 ## 3. Sus propias plantillas
 

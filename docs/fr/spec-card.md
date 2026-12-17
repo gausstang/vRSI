@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · [简体中文](../zh-CN/spec-card.md) · [日本語](../ja/spec-card.md) · [한국어](../ko/spec-card.md) · [Español](../es/spec-card.md) · [Deutsch](../de/spec-card.md) · **Français**
 
-**vRSI 0.1.0a4** (alpha, publié le 2026-12-15) · fiche du 2026-12-15 · mise à jour à chaque modification
+**vRSI 0.1.0a5** (alpha, publié le 2026-12-17) · fiche du 2026-12-17 · mise à jour à chaque modification
 ([engineering.md](engineering.md), R14) · ce qui a changé : [CHANGELOG](../../CHANGELOG.md)
 
 « Mesuré » signifie ci-dessous : `python tools/audit/footprint.py` sur une machine cloud (4 cœurs virtuels Intel Xeon 2.30 GHz,
@@ -82,7 +82,7 @@ demandé. `import vrsi` prend environ 30 ms.
 
 | | |
 |---|---|
-| `vrsi` installé | 1.27 MB, 108 fichiers (wheel : 0.42 MB) |
+| `vrsi` installé | 1.32 MB, 110 fichiers (wheel : 0.44 MB) |
 | `vrsi-center` installé | 0.07 MB, 23 fichiers |
 | Magasin | 2.2 KB par candidat tel que défini en section 4 (environ 0.55 KB par enregistrement) : 2.2 MB, 22 MB et 221 MB pour les trois tailles |
 | Croissance | lignes JSON en ajout seul, dans des segments de 64 MB ; non compressé ; rien n'est supprimé sauf si vous lancez les commandes d'effacement ou de conservation |
@@ -100,6 +100,7 @@ enregistre des résultats préparés).
 | Boucles à évaluation bornée (un ensemble fixe d'items, un score) | **pris en charge** ; le tableau de bord, la vue par item et les comparaisons sont faits pour cela |
 | Modèles appelés par une API ; modèles de texte et de vision-langage évalués sur des items | **pris en charge** ; vRSI n'appelle aucun modèle et n'a besoin ni de GPU, ni de modèle local, ni de clé d'API |
 | Entraînement (ajustement fin complet, LoRA, QLoRA) et appels d'outils | **pris en charge**, enregistrés en direct ou importés |
+| Optimisation de noyaux (exactitude et latence de chaque version du noyau par forme de test) | **pris en charge** via le modèle `kernel-opt` ([guide](kernel-optimisation.md)) ; vRSI ne compile, n'exécute ni ne chronomètre aucun noyau et n'a besoin d'aucune bibliothèque GPU |
 | Boucles ouvertes (sans évaluation fixe ; guidées par la nouveauté ou par une archive) | peuvent être enregistrées ; le tableau de bord n'a **aucune vue** de la nouveauté, de la couverture de l'archive ou de la diversité des comportements |
 | Robots, modèles incarnés vision-langage-action, appareils en périphérie | **interfaces réservées seulement**, rien d'implémenté : pas d'adaptateur ; les trajectoires d'action, les données de capteurs et les épisodes sur robot réel ne sont pas enregistrés |
 | Adaptateur prêt à l'emploi pour les appels des SDK d'OpenAI ou d'Anthropic | aucun ; une ligne `rec.model_call(...)` après chaque appel |

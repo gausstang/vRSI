@@ -14,7 +14,7 @@
 [校验软件包](docs/zh-CN/verify-package.md) · [工程手册](docs/zh-CN/engineering.md) ·
 [产品规格卡](docs/zh-CN/spec-card.md) · [常见问题](docs/zh-CN/faq.md)
 
-> 状态：**0.1.0a4（alpha 版）**。数据格式 `vrsi/0.1` 仍是草案，小版本只会新增可选字段。
+> 状态：**0.1.0a5（alpha 版）**。数据格式 `vrsi/0.1` 仍是草案，小版本只会新增可选字段。
 >
 > 发布密钥指纹：`4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`（[如何校验软件包](docs/zh-CN/verify-package.md)）。
 
@@ -25,7 +25,7 @@
 
 ## vRSI 能做什么，不能做什么
 
-以下针对 0.1.0a4。同一张表也在[产品规格卡](docs/zh-CN/spec-card.md)第 8 节。
+以下针对 0.1.0a5。同一张表也在[产品规格卡](docs/zh-CN/spec-card.md)第 8 节。
 
 **现在能做的**
 
@@ -38,6 +38,8 @@
 * 文本模型和视觉语言模型都一样记录，只要是在题目集上评测，然后由循环去改提示词、记忆、技能、配置或权重。
 * 记录训练（全量微调、LoRA、QLoRA），并导入已完成的训练目录、逐步数值日志和 lm-evaluation-harness
   的结果（[说明](docs/zh-CN/adapters.md)）。
+* 记录算子优化：通过模板 `kernel-opt`，记下每个算子版本在每个测试形状上的正确性和延迟
+  （[指南](docs/zh-CN/kernel-optimisation.md)）。vRSI 不编译、不运行、不计时算子。
 * 校验一个存储（`vrsi verify`）、导出（JSON 行、CSV、SQLite、Parquet、Grafana），以及用单独的软件包 `vrsi-center`
   只把指标发给中心节点。
 

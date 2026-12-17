@@ -14,7 +14,7 @@
 [Verify a package](docs/verify-package.md) · [Engineering](docs/engineering.md) ·
 [Product card](docs/spec-card.md) · [FAQ](docs/faq.md)
 
-> Status: **0.1.0a4 (alpha)**. The data format `vrsi/0.1` is a draft; minor versions only add optional fields.
+> Status: **0.1.0a5 (alpha)**. The data format `vrsi/0.1` is a draft; minor versions only add optional fields.
 >
 > Release key fingerprint: `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a` ([how to check a package](docs/verify-package.md)).
 
@@ -32,7 +32,7 @@ every loop gets wrong sooner or later:
 
 ## What vRSI can and cannot do
 
-Stated for 0.1.0a4. The same table is on the [product card](docs/spec-card.md), section 8.
+Stated for 0.1.0a5. The same table is on the [product card](docs/spec-card.md), section 8.
 
 **It can, today**
 
@@ -47,6 +47,8 @@ Stated for 0.1.0a4. The same table is on the [product card](docs/spec-card.md), 
   changes a prompt, a memory, a skill, a configuration or the weights.
 * Record training (full fine-tuning, LoRA, QLoRA) and import finished training directories, logs of numbers per step
   and lm-evaluation-harness results ([guide](docs/adapters.md)).
+* Record kernel optimisation: each kernel version with its correctness and latency per test shape, through the
+  template `kernel-opt` ([guide](docs/kernel-optimisation.md)). vRSI does not compile, run or time a kernel.
 * Check a store (`vrsi verify`), export it (JSON lines, CSV, SQLite, Parquet, Grafana), and send metrics only to a
   centre node with the separate package `vrsi-center`.
 

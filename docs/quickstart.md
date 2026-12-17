@@ -6,7 +6,7 @@ Five minutes, on any laptop. You need Python 3.8 or later and nothing else: no G
 vRSI never calls a model itself. Your loop calls the model, through an API or any other way, and hands the results
 to vRSI.
 
-Every command on this page was run with vRSI 0.1.0a4 on Linux with Python 3.13 on 2026-12-15.
+Every command on this page was run with vRSI 0.1.0a5 on Linux with Python 3.13 on 2026-12-17.
 
 ## 1. Install
 

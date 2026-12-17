@@ -48,7 +48,7 @@ evidence level (E0 to E4) vRSI gives to each decision of the loop.
 
 ```bash
 python -m pip install torch                      # any recent version; CPU build is enough
-python -m pip install vrsi-0.1.0a4-py3-none-any.whl   # or: pip install -e ../..  from a checkout
+python -m pip install vrsi-0.1.0a5-py3-none-any.whl   # or: pip install -e ../..  from a checkout
 python run_live_test.py                          # about 5 to 15 minutes on a desktop CPU
 python run_live_test.py --quick                  # 2-minute smoke test
 ```

@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · [简体中文](../zh-CN/spec-card.md) · [日本語](../ja/spec-card.md) · [한국어](../ko/spec-card.md) · [Español](../es/spec-card.md) · **Deutsch** · [Français](../fr/spec-card.md)
 
-**vRSI 0.1.0a4** (Alpha, veröffentlicht am 2026-12-15) · Karte vom 2026-12-15 · wird mit jeder Änderung aktualisiert
+**vRSI 0.1.0a5** (Alpha, veröffentlicht am 2026-12-17) · Karte vom 2026-12-17 · wird mit jeder Änderung aktualisiert
 ([engineering.md](engineering.md), R14) · was sich geändert hat: [CHANGELOG](../../CHANGELOG.md)
 
 „Gemessen“ bedeutet unten: `python tools/audit/footprint.py` auf einem Cloud-Rechner (4 virtuelle Kerne Intel Xeon 2.30 GHz,
@@ -82,7 +82,7 @@ verlangt. `import vrsi` dauert etwa 30 ms.
 
 | | |
 |---|---|
-| Installiertes `vrsi` | 1.27 MB, 108 Dateien (Wheel: 0.42 MB) |
+| Installiertes `vrsi` | 1.32 MB, 110 Dateien (Wheel: 0.44 MB) |
 | Installiertes `vrsi-center` | 0.07 MB, 23 Dateien |
 | Store | 2.2 KB pro Kandidat wie in Abschnitt 4 definiert (etwa 0.55 KB pro Datensatz): 2.2 MB, 22 MB und 221 MB für die drei Größen |
 | Wachstum | nur anhängende JSON-Zeilen in Segmenten von 64 MB; nicht komprimiert; nichts wird gelöscht, außer Sie führen die Befehle für Löschung oder Aufbewahrung aus |
@@ -100,6 +100,7 @@ vorbereitete Ergebnisse auf).
 | Schleifen mit begrenzter Auswertung (feste Menge von Aufgaben, ein Wert) | **unterstützt**; Dashboard, Aufgabenansicht und Vergleiche sind dafür gebaut |
 | Über eine API aufgerufene Modelle; Text- und Bild-Sprach-Modelle, die auf Aufgaben ausgewertet werden | **unterstützt**; vRSI ruft selbst kein Modell auf und braucht weder GPU noch lokales Modell noch API-Schlüssel |
 | Training (vollständiges Feintuning, LoRA, QLoRA) und Werkzeugaufrufe | **unterstützt**, live aufgezeichnet oder importiert |
+| Kernel-Optimierung (Korrektheit und Latenz jeder Kernel-Version je Testform) | **unterstützt** über die Vorlage `kernel-opt` ([Anleitung](kernel-optimisation.md)); vRSI kompiliert, startet und misst keinen Kernel und braucht keine GPU-Bibliothek |
 | Offene Schleifen (keine feste Auswertung; von Neuheit oder einem Archiv getrieben) | können aufgezeichnet werden; das Dashboard hat **keine Ansicht** für Neuheit, Archivabdeckung oder Verhaltensvielfalt |
 | Roboter, verkörperte Bild-Sprach-Aktions-Modelle, Edge-Geräte | **nur reservierte Schnittstellen**, nichts umgesetzt: kein Adapter; Aktionsverläufe, Sensordaten und Episoden auf echten Robotern werden nicht aufgezeichnet |
 | Fertiger Adapter für Aufrufe der SDKs von OpenAI oder Anthropic | keiner; eine Zeile `rec.model_call(...)` nach jedem Aufruf |

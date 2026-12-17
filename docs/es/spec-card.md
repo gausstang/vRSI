@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · [简体中文](../zh-CN/spec-card.md) · [日本語](../ja/spec-card.md) · [한국어](../ko/spec-card.md) · **Español** · [Deutsch](../de/spec-card.md) · [Français](../fr/spec-card.md)
 
-**vRSI 0.1.0a4** (alfa, publicado el 2026-12-15) · ficha del 2026-12-15 · se actualiza con cada cambio
+**vRSI 0.1.0a5** (alfa, publicado el 2026-12-17) · ficha del 2026-12-17 · se actualiza con cada cambio
 ([engineering.md](engineering.md), R14) · qué cambió: [CHANGELOG](../../CHANGELOG.md)
 
 «Medido» significa abajo: `python tools/audit/footprint.py` en una máquina en la nube (4 núcleos virtuales Intel Xeon 2.30 GHz,
@@ -82,7 +82,7 @@ El registro se ejecuta dentro del proceso del bucle, en un núcleo, sin hilo pro
 
 | | |
 |---|---|
-| `vrsi` instalado | 1.27 MB, 108 archivos (wheel: 0.42 MB) |
+| `vrsi` instalado | 1.32 MB, 110 archivos (wheel: 0.44 MB) |
 | `vrsi-center` instalado | 0.07 MB, 23 archivos |
 | Almacén | 2.2 KB por candidato según se define en la sección 4 (unos 0.55 KB por registro): 2.2 MB, 22 MB y 221 MB para los tres tamaños |
 | Crecimiento | líneas JSON de solo anexado en segmentos de 64 MB; sin comprimir; no se borra nada salvo que usted ejecute los comandos de borrado o de retención |
@@ -100,6 +100,7 @@ preparados).
 | Bucles con una evaluación acotada (un conjunto fijo de ítems, una puntuación) | **admitido**; el panel, la vista por ítem y las comparaciones están hechos para esto |
 | Modelos llamados por una API; modelos de texto y de visión y lenguaje evaluados sobre ítems | **admitido**; vRSI no llama a ningún modelo y no necesita GPU, modelo local ni clave de API |
 | Entrenamiento (ajuste fino completo, LoRA, QLoRA) y llamadas a herramientas | **admitido**, registrado en vivo o importado |
+| Optimización de kernels (corrección y latencia de cada versión del kernel por forma de prueba) | **admitido** mediante la plantilla `kernel-opt` ([guía](kernel-optimisation.md)); vRSI no compila, ejecuta ni cronometra kernels y no necesita ninguna biblioteca de GPU |
 | Bucles abiertos (sin evaluación fija; guiados por la novedad o por un archivo) | se pueden registrar; el panel **no tiene vista** de novedad, cobertura del archivo ni diversidad de comportamiento |
 | Robots, modelos corporeizados de visión, lenguaje y acción, dispositivos de borde | **solo interfaces reservadas**, nada implementado: no hay adaptador; no se registran trayectorias de acción, datos de sensores ni episodios en robots reales |
 | Adaptador listo para llamadas de los SDK de OpenAI o Anthropic | no hay; una línea `rec.model_call(...)` después de cada llamada |

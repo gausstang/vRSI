@@ -44,8 +44,9 @@ with vrsi.attach("generic", "./store", run="exp-2") as run:
 | `hf-lora` | Hugging Face Trainer と LoRA / QLoRA による 1 回の学習。完成したアダプターディレクトリも取り込めます | `hf-trainer`, `peft-dir` | `experimental` |
 | `claude-code` | Claude Code セッションのツール呼び出し（結果別） | `claude-code` | `experimental` |
 | `sft-data` | ラウンドごとにデータレシピを変える教師ありファインチューニング: データ、学習、重み、評価、判定。学習と評価はファイルから取り込めます | `record-api`, `hf-trainer`, `train-dir`, `scalar-log`, `lm-eval-samples` | `experimental` |
+| `kernel-opt` | カーネル最適化: カーネルのバージョン、テスト形状ごとの正しさと遅延、判定、ホールドアウト形状での正しさ（[ガイド](kernel-optimisation.md)） | `record-api` | `experimental` |
 
-5 つとも `experimental` です。使用するアダプターはテスト済みですが（[学習とツール呼び出しの記録](adapters.md)を参照）、特定のフレームワークバージョンに対して最初から最後まで実行したテンプレートはまだありません。`tested_with` にそのバージョンを記したときにだけ `verified` になります。
+6 つとも `experimental` です。使用するアダプターはテスト済みですが（[学習とツール呼び出しの記録](adapters.md)を参照）、特定のフレームワークバージョンに対して最初から最後まで実行したテンプレートはまだありません。`tested_with` にそのバージョンを記したときにだけ `verified` になります。
 
 ## 3. 自分のテンプレート
 

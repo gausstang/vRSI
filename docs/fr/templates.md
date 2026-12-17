@@ -44,8 +44,9 @@ Le tableau de bord dessine avec son modèle toute exécution configurée d'aprè
 | `hf-lora` | un entraînement avec Hugging Face Trainer et LoRA / QLoRA ; un répertoire d'adaptateur terminé peut être importé | `hf-trainer`, `peft-dir` | `experimental` |
 | `claude-code` | appels d'outils d'une session Claude Code, par résultat | `claude-code` | `experimental` |
 | `sft-data` | affinage supervisé avec une recette de données par tour : données, entraînement, poids, évaluation, décision ; l'entraînement et l'évaluation peuvent être importés depuis des fichiers | `record-api`, `hf-trainer`, `train-dir`, `scalar-log`, `lm-eval-samples` | `experimental` |
+| `kernel-opt` | optimisation de noyaux : versions du noyau, exactitude et latence par forme de test, décision, exactitude sur les formes de holdout ([guide](kernel-optimisation.md)) | `record-api` | `experimental` |
 
-Les cinq sont marqués `experimental` : leurs adaptateurs ont été testés (voir [Enregistrer l'entraînement et les appels d'outils](adapters.md)), mais aucun modèle n'a encore été exécuté de bout en bout contre une version nommée d'un framework. Un modèle ne devient `verified` que lorsque `tested_with` nomme cette version.
+Les six sont marqués `experimental` : leurs adaptateurs ont été testés (voir [Enregistrer l'entraînement et les appels d'outils](adapters.md)), mais aucun modèle n'a encore été exécuté de bout en bout contre une version nommée d'un framework. Un modèle ne devient `verified` que lorsque `tested_with` nomme cette version.
 
 ## 3. Vos propres modèles
 

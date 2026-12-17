@@ -44,8 +44,9 @@ with vrsi.attach("generic", "./store", run="exp-2") as run:
 | `hf-lora` | Hugging Face Trainer와 LoRA / QLoRA를 쓰는 학습 한 번. 완료된 어댑터 디렉터리도 가져올 수 있습니다 | `hf-trainer`, `peft-dir` | `experimental` |
 | `claude-code` | Claude Code 세션의 도구 호출(결과별) | `claude-code` | `experimental` |
 | `sft-data` | 라운드마다 데이터 레시피를 바꾸는 지도 미세조정: 데이터, 학습, 가중치, 평가, 결정. 학습과 평가는 파일에서 가져올 수 있습니다 | `record-api`, `hf-trainer`, `train-dir`, `scalar-log`, `lm-eval-samples` | `experimental` |
+| `kernel-opt` | 커널 최적화: 커널 버전, 테스트 형상별 정확성과 지연, 결정, 홀드아웃 형상의 정확성([가이드](kernel-optimisation.md)) | `record-api` | `experimental` |
 
-다섯 템플릿 모두 `experimental` 입니다. 사용하는 어댑터는 테스트되었지만([학습과 도구 호출 기록](adapters.md) 참조), 특정 프레임워크 버전에 대해 처음부터 끝까지 실행해 본 템플릿은 아직 없습니다. `tested_with` 에 그 버전을 적은 경우에만 `verified` 가 됩니다.
+여섯 템플릿 모두 `experimental` 입니다. 사용하는 어댑터는 테스트되었지만([학습과 도구 호출 기록](adapters.md) 참조), 특정 프레임워크 버전에 대해 처음부터 끝까지 실행해 본 템플릿은 아직 없습니다. `tested_with` 에 그 버전을 적은 경우에만 `verified` 가 됩니다.
 
 ## 3. 내 템플릿
 

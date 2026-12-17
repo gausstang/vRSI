@@ -7,14 +7,14 @@
 [クイックスタート](docs/ja/quickstart.md) · [インストール](docs/ja/installation.md) · [データ形式](docs/ja/data-format.md) · [学習とツール呼び出し](docs/ja/adapters.md) ·
 [アダプター SDK](docs/ja/adapter-sdk.md) ·
 [コーディングアシスタント](docs/ja/coding-tools.md) ·
-[テンプレート](docs/ja/templates.md) ·
+[テンプレート](docs/ja/templates.md) · [カーネル最適化](docs/ja/kernel-optimisation.md) ·
 [中央ノード](docs/ja/center.md) ·
 [デバッグ](docs/ja/debugging.md) · [セキュリティとゼロトラスト](docs/ja/security.md) · [GDPR](docs/ja/gdpr.md) ·
 [テスト環境](docs/ja/test-environment.md) ·
 [パッケージの検証](docs/ja/verify-package.md) · [エンジニアリング手引き](docs/ja/engineering.md) ·
 [製品カード](docs/ja/spec-card.md) · [FAQ](docs/ja/faq.md)
 
-> 状態: **0.1.0a4（アルファ）**。データ形式 `vrsi/0.1` はドラフトです。マイナーバージョンでは任意フィールドの追加だけを行います。
+> 状態: **0.1.0a5（アルファ）**。データ形式 `vrsi/0.1` はドラフトです。マイナーバージョンでは任意フィールドの追加だけを行います。
 
 再帰的自己改善（RSI）ループは、候補（プロンプト、メモリ、スキル、設定、アダプターなど）を提案し、アイテムごとに評価し、
 採用するか却下するかを決めます。vRSI はそのループを、追記専用でハッシュチェーンでつながったログとして記録し、
@@ -29,7 +29,7 @@
 
 ## vRSI にできること、できないこと
 
-0.1.0a4 についての記述です。同じ表が[製品カード](docs/ja/spec-card.md)の 8 節にもあります。
+0.1.0a5 についての記述です。同じ表が[製品カード](docs/ja/spec-card.md)の 8 節にもあります。
 
 **現在できること**
 
@@ -43,6 +43,8 @@
   視覚言語モデルも同じように記録します。
 * 学習（フルファインチューニング、LoRA、QLoRA）を記録し、完了した学習ディレクトリ、ステップごとの数値ログ、
   lm-evaluation-harness の結果を取り込みます（[ガイド](docs/ja/adapters.md)）。
+* カーネル最適化を記録します: テンプレート `kernel-opt` で、カーネルの各バージョンのテスト形状ごとの正しさと遅延を残します
+  （[ガイド](docs/ja/kernel-optimisation.md)）。vRSI はカーネルをコンパイル、実行、計時しません。
 * ストアを検査し（`vrsi verify`）、エクスポートし（JSON Lines、CSV、SQLite、Parquet、Grafana）、別パッケージ
   `vrsi-center` で中央ノードにメトリクスだけを送ります。
 

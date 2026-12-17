@@ -1,6 +1,6 @@
 # 记录算子优化循环
 
-[English](../kernel-optimisation.md) · **简体中文**
+[English](../kernel-optimisation.md) · **简体中文** · [日本語](../ja/kernel-optimisation.md) · [한국어](../ko/kernel-optimisation.md) · [Español](../es/kernel-optimisation.md) · [Deutsch](../de/kernel-optimisation.md) · [Français](../fr/kernel-optimisation.md)
 
 算子优化循环写出一个候选算子（人工、大模型或搜索方法写的），测它是否正确、有多快，更好就保留，
 然后从保留的算子出发再来一轮。这和提示词或技能优化是同一种循环，所以 vRSI 用已有的记录类型就能记录它。
@@ -34,20 +34,20 @@ import vrsi
 METRICS = [{"name": "correct", "lower_is_better": False, "score_type": "binary"},
            {"name": "latency_us", "lower_is_better": True, "score_type": "continuous"}]
 CASES = ["M1024_N1024_K1024_bf16", "M4096_N4096_K4096_bf16", "M8192_N1024_K4096_bf16"]
-EVALUATOR = "gemm-bench-3f9a1c2e|RTX 5070 Ti|570.153|torch 2.9|triton 3.5"   # 你的脚本 + 机器
+EVALUATOR = "gemm-bench-3f9a1c2e|RTX 5070 Ti|570.153|torch 2.9|triton 3.5"   # your harness + machine
 
 with vrsi.attach("kernel-opt", "./store", run="gemm-search-1", metrics=METRICS) as run:
     rec = run.rec
     dev = rec.item_index("dev", CASES, public=True)
     start = rec.artifact(start_source, kind="code")
-    for source, parent, change in my_search():                  # 你的提出方法
+    for source, parent, change in my_search():                  # your proposer
         h = rec.artifact(source, kind="code", parents=[parent], op=change)
-        ok, latency = my_bench(source, CASES)                   # 你的评测脚本：与 CASES 对齐的列表
+        ok, latency = my_bench(source, CASES)                   # your harness: lists aligned with CASES
         rec.eval(h, dev, ok, metric="correct", evaluator=EVALUATOR)
         rec.eval(h, dev, latency, metric="latency_us", evaluator=EVALUATOR)
-        keep = all(ok) and my_gate(latency)                     # 你的规则，不是 vRSI 的
+        keep = all(ok) and my_gate(latency)                     # your rule, not vRSI's
         rec.decide(h, "accept" if keep else "reject", base=parent, metric="latency_us",
-                   gate="correct-and-faster", reason="用文字写的理由")
+                   gate="correct-and-faster", reason="your reason in words")
 ```
 
 `vrsi.attach("kernel-opt", ...)` 记录这次运行使用内置模板 `kernel-opt`，看板因此画出它的流程图：

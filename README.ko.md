@@ -7,14 +7,14 @@
 [빠른 시작](docs/ko/quickstart.md) · [설치](docs/ko/installation.md) · [데이터 형식](docs/ko/data-format.md) · [학습과 도구 호출](docs/ko/adapters.md) ·
 [어댑터 SDK](docs/ko/adapter-sdk.md) ·
 [코딩 어시스턴트](docs/ko/coding-tools.md) ·
-[템플릿](docs/ko/templates.md) ·
+[템플릿](docs/ko/templates.md) · [커널 최적화](docs/ko/kernel-optimisation.md) ·
 [중앙 노드](docs/ko/center.md) ·
 [디버깅](docs/ko/debugging.md) · [보안과 제로 트러스트](docs/ko/security.md) · [GDPR](docs/ko/gdpr.md) ·
 [테스트 환경](docs/ko/test-environment.md) ·
 [패키지 검증](docs/ko/verify-package.md) · [엔지니어링 안내서](docs/ko/engineering.md) ·
 [제품 카드](docs/ko/spec-card.md) · [FAQ](docs/ko/faq.md)
 
-> 상태: **0.1.0a4(알파)**. 데이터 형식 `vrsi/0.1`은 초안입니다. 마이너 버전은 선택 필드만 추가합니다.
+> 상태: **0.1.0a5(알파)**. 데이터 형식 `vrsi/0.1`은 초안입니다. 마이너 버전은 선택 필드만 추가합니다.
 
 재귀적 자기 개선(RSI) 루프는 후보(프롬프트, 메모리, 스킬, 설정, 어댑터 등)를 제안하고, 항목별로 평가한 뒤, 채택하거나
 거부합니다. vRSI는 그 루프를 추가 전용의 해시 체인 로그로 기록하고, 모든 루프가 언젠가는 틀리게 되는 두 가지 질문에 답합니다.
@@ -28,7 +28,7 @@
 
 ## vRSI가 할 수 있는 것과 할 수 없는 것
 
-0.1.0a4 기준입니다. 같은 표가 [제품 카드](docs/ko/spec-card.md) 8절에도 있습니다.
+0.1.0a5 기준입니다. 같은 표가 [제품 카드](docs/ko/spec-card.md) 8절에도 있습니다.
 
 **지금 할 수 있는 것**
 
@@ -42,6 +42,8 @@
   언어 모델을 똑같이 기록합니다.
 * 학습(전체 미세 조정, LoRA, QLoRA)을 기록하고, 끝난 학습 디렉터리, 단계별 숫자 로그, lm-evaluation-harness 결과를
   가져옵니다([안내](docs/ko/adapters.md)).
+* 커널 최적화를 기록합니다: 템플릿 `kernel-opt` 로 커널 버전마다 테스트 형상별 정확성과 지연을 남깁니다
+  ([가이드](docs/ko/kernel-optimisation.md)). vRSI는 커널을 컴파일, 실행, 계시하지 않습니다.
 * 스토어를 검사하고(`vrsi verify`), 내보내고(JSON Lines, CSV, SQLite, Parquet, Grafana), 별도 패키지
   `vrsi-center`로 중앙 노드에 메트릭만 보냅니다.
 
