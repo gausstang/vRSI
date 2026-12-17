@@ -1,0 +1,48 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "801 passed, 2 skipped in 67.95s (0:01:07)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 76 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "210fed6a06d416df893a549cd75c0f99f7e2dcfdf35bac504d6e6e1cf284f2de",
+  "companions": {
+    "release_notes": "unchanged: no change for users: the licence is the same Apache-2.0 text",
+    "spec_card": "unchanged: a copy of the licence text changes no property of the product"
+  },
+  "created": "2026-12-17T07:35:36Z",
+  "files": {
+    "LICENCE.txt": {
+      "after": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "before": null
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261217-licence-copy",
+  "kind": "docs",
+  "reason": "The project owner uploaded LICENCE.txt through the GitHub web interface on 2026-12-16 (commit 210fed6). It is byte-identical to LICENSE (Apache-2.0). This record registers the file so that the change audit check passes again; whether to keep the copy is the owner's choice.",
+  "review": null,
+  "title": "Keep LICENCE.txt, an identical copy of LICENSE uploaded by the project owner"
+}
