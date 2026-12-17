@@ -297,6 +297,12 @@
   "id": "20261217-version-alpha-five",
   "kind": "release",
   "reason": "Release of 0.1.0a5 approved by the project owner on 2026-12-17: version 0.1.0a5 for vrsi, vrsi-center and npm (0.1.0-alpha.5), CHANGELOG dated, conformance manifests regenerated, footprint re-measured, quickstart re-run, kernel optimisation guide, template list, README and spec card rows in ja, ko, es, de, fr.",
-  "review": null,
+  "review": {
+    "date": "2026-12-17T12:15:46Z",
+    "notes": "Approved on the decision card in the project thread, 2026-12-17.",
+    "record_sha256": "79d5e158c6cbfa6f66e47f11e983bf86f4fe2855eab4bbd517c198121d74116a",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Version 0.1.0a5: kernel optimisation docs in seven languages"
 }
