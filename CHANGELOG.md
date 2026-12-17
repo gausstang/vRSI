@@ -5,6 +5,29 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 
 ## [Unreleased]
 
+### Added
+- **Kernel optimisation** (request of the project owner, 2026-12-17). A built-in template `kernel-opt` for loops
+  that rewrite a compute kernel and keep the faster version: kernel versions (`artifact` of kind `code`, only the
+  hash of the source is stored), correctness, numerical error and latency on each dev test shape, the comparison
+  with the parent, the decision, and correctness, error and latency on holdout shapes. Labels in all seven
+  languages. A guide, `docs/kernel-optimisation.md` (English and Simplified Chinese), says which record holds which
+  fact and gives the lines to add to a benchmark harness; latency is declared `lower_is_better`, and the
+  evaluator id built from the harness's hash and the device makes the existing evaluator warning fire when the
+  harness or the machine changes. vRSI does not compile, run or time a kernel and gains no dependency. The data
+  format is unchanged.
+- **Example `examples/kernel_opt`**: a loop that mutates its own row-softmax kernel, recorded through `kernel-opt`.
+  It runs on a CPU with NumPy in a few seconds, or on an NVIDIA GPU with Triton (starting from `torch.softmax`).
+  `run_kernel_test.py` checks that the store verifies and that every number and decision read back from it equals
+  the loop's own, and lists from the store the holdout shapes on which an accepted kernel is wrong. Tested in CI
+  where NumPy is installed.
+
+### Fixed
+- **Overview: holdout means of different metrics were mixed.** The "first → last" columns of the overview took
+  the first and the last evaluation mean of a split whatever its metric, so a run with two metrics on its holdout
+  could show, for example, a share as "first" and a latency as "last". There is now one series per split and
+  metric, keyed `"<split> · <metric>"`, with `share` telling whether the means are shares. The change of a share
+  is still shown in percentage points; the change of any other mean is shown in the metric's own unit.
+
 ## [0.1.0a4] - 2026-12-15
 
 Fourth alpha. One change for users: a warning when a paired comparison uses two different evaluators, added after

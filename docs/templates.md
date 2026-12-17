@@ -44,8 +44,9 @@ The dashboard draws a run that was set up from a template with that template: it
 | `hf-lora` | one training with Hugging Face Trainer and LoRA / QLoRA; a finished adapter directory can be imported | `hf-trainer`, `peft-dir` | `experimental` |
 | `claude-code` | tool calls of a Claude Code session, by outcome | `claude-code` | `experimental` |
 | `sft-data` | supervised fine-tuning with a data recipe per round: data, training, weights, evaluation, decision; training and evaluation can be imported from files | `record-api`, `hf-trainer`, `train-dir`, `scalar-log`, `lm-eval-samples` | `experimental` |
+| `kernel-opt` | kernel optimisation: kernel versions, correctness and latency per test shape, decision, correctness on holdout shapes ([guide](kernel-optimisation.md)) | `record-api` | `experimental` |
 
-All five are marked `experimental`: their adapters were tested (see [Recording training and tool calls](adapters.md)), but no template has yet been run end to end against a named framework version. A template becomes `verified` only with `tested_with` naming that version.
+All six are marked `experimental`: their adapters were tested (see [Recording training and tool calls](adapters.md)), but no template has yet been run end to end against a named framework version. A template becomes `verified` only with `tested_with` naming that version.
 
 ## 3. Your own templates
 

@@ -7,7 +7,7 @@
 [快速上手](docs/zh-CN/quickstart.md) · [安装](docs/zh-CN/installation.md) · [数据格式](docs/zh-CN/data-format.md) · [训练与工具调用](docs/zh-CN/adapters.md) ·
 [适配器 SDK](docs/zh-CN/adapter-sdk.md) ·
 [编程助手](docs/zh-CN/coding-tools.md) ·
-[模板](docs/zh-CN/templates.md) ·
+[模板](docs/zh-CN/templates.md) · [算子优化](docs/zh-CN/kernel-optimisation.md) ·
 [中心节点](docs/zh-CN/center.md) ·
 [调试](docs/zh-CN/debugging.md) · [安全与零信任](docs/zh-CN/security.md) · [GDPR](docs/zh-CN/gdpr.md) ·
 [测试环境要求](docs/zh-CN/test-environment.md) ·

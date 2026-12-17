@@ -158,7 +158,10 @@ def overview(store: Any, group_by: str = "condition", verify: bool = True,
     A *step* is one decision family (``decision.family``); decisions without a
     family are counted as decisions but not as steps, and a step in which nothing
     was decided leaves no record and is not counted. For every split other
-    than ``dev`` the first and last recorded evaluation mean are reported.
+    than ``dev`` and every metric recorded on it, the first and last recorded
+    evaluation mean are reported under the key ``"<split> · <metric>"``;
+    ``share`` says whether the means are shares (bits or counts), whose change
+    is shown in percentage points.
 
     With ``interpret`` the result also counts decisions by vRSI's evidence level
     (the level stored with the decision, else computed from the recorded facts);
@@ -175,11 +178,14 @@ def overview(store: Any, group_by: str = "condition", verify: bool = True,
     elif verify:
         out["verify"] = _verify_block(store)
     tracks: Dict[str, Dict[str, List[Any]]] = {}
+    shares: Dict[str, bool] = {}
     for (rid, _), evs in view.evals.items():
         for e in evs:
             sp = e.rec["split"]
             if sp != "dev" and isinstance(e.rec.get("mean"), (int, float)):
-                tracks.setdefault(rid, {}).setdefault(sp, []).append((e.rec["seq"], e.rec["mean"]))
+                key = "%s · %s" % (sp, e.rec["metric"])  # one series per metric: means of two metrics never mix
+                tracks.setdefault(rid, {}).setdefault(key, []).append((e.rec["seq"], e.rec["mean"]))
+                shares[key] = shares.get(key, True) and ("bits" in e.rec or "counts" in e.rec)
     weak_rank = LEVELS.index(WEAK_BELOW)
     rows: List[Dict[str, Any]] = []
     groups: Dict[str, Dict[str, Any]] = {}
@@ -216,12 +222,13 @@ def overview(store: Any, group_by: str = "condition", verify: bool = True,
         row["splits"] = {}
         for sp, pts in sorted(tracks.get(rid, {}).items()):
             pts.sort()
-            row["splits"][sp] = {"evals": len(pts), "first": pts[0][1], "last": pts[-1][1]}
+            row["splits"][sp] = {"evals": len(pts), "first": pts[0][1], "last": pts[-1][1], "share": shares[sp]}
         rows.append(row)
         for agg in (groups.setdefault(group, dict(_empty_agg(interpret), group=group, splits={})), totals):
             _add_agg(agg, row)
             for sp, s in row["splits"].items():
-                g = agg["splits"].setdefault(sp, {"runs": 0, "evals": 0, "first": 0.0, "last": 0.0})
+                g = agg["splits"].setdefault(sp, {"runs": 0, "evals": 0, "first": 0.0, "last": 0.0, "share": True})
+                g["share"] = g["share"] and s["share"]
                 g["runs"] += 1
                 g["evals"] += s["evals"]
                 g["first"] += s["first"]

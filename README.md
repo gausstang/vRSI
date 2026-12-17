@@ -7,7 +7,7 @@
 [Quickstart](docs/quickstart.md) · [Install](docs/installation.md) · [Data format](docs/data-format.md) · [Training & tool calls](docs/adapters.md) ·
 [Adapter SDK](docs/adapter-sdk.md) ·
 [Coding assistants](docs/coding-tools.md) ·
-[Templates](docs/templates.md) ·
+[Templates](docs/templates.md) · [Kernel optimisation](docs/kernel-optimisation.md) ·
 [Centre node](docs/center.md) ·
 [Debugging](docs/debugging.md) · [Security & zero trust](docs/security.md) · [GDPR](docs/gdpr.md) ·
 [Test environment](docs/test-environment.md) ·

@@ -23,7 +23,7 @@ def test_list_and_show(lib, capsys):
     assert "generic" in out and "Claude Code tool calls" in out and lib in out
     assert main(["template", "list", "--json"]) == 0
     assert [r["id"] for r in json.loads(capsys.readouterr().out)] == [
-        "claude-code", "generic", "hf-lora", "selftrain", "sft-data"]
+        "claude-code", "generic", "hf-lora", "kernel-opt", "selftrain", "sft-data"]
     assert main(["template", "show", "hf-lora"]) == 0
     out = capsys.readouterr().out
     assert "sha256:" + load("hf-lora").hash in out

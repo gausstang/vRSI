@@ -33,6 +33,21 @@ def _run(path, name, group, plan):
         rec.eval(base, hold, [True] * 5 + [False] * 5, metric="acc")
 
 
+def test_overview_keeps_the_metrics_of_a_split_apart(tmp_path):
+    # a holdout evaluated on a share and on a latency: first and last never mix the two
+    p = str(tmp_path / "s")
+    with Recorder(p, run="k", metrics=[{"name": "ok"}, {"name": "us", "lower_is_better": True}]) as rec:
+        hold = rec.item_index("holdout", ITEMS[:4])
+        a, b = rec.artifact("a", kind="code"), rec.artifact("b", kind="code")
+        rec.eval(a, hold, [True] * 4, metric="ok")
+        rec.eval(a, hold, [100.0] * 4, metric="us")
+        rec.eval(b, hold, [True, True, False, False], metric="ok")
+        rec.eval(b, hold, [40.0] * 4, metric="us")
+    sp = overview(Store(p))["runs"][0]["splits"]
+    assert sp == {"holdout · ok": {"evals": 2, "first": 1.0, "last": 0.5, "share": True},
+                  "holdout · us": {"evals": 2, "first": 100.0, "last": 40.0, "share": False}}
+
+
 @pytest.fixture(scope="module")
 def multi(tmp_path_factory):
     p = str(tmp_path_factory.mktemp("ov") / "s")
@@ -54,7 +69,7 @@ def test_overview_counts(multi):
     assert (j["runs"], j["steps"], j["steps_accepted"], j["accepts"], j["accepts_weak"]) == (1, 2, 2, 2, 2)
     assert j["accept_levels"]["E0"] == 1 and j["accept_levels"]["E1"] == 1
     assert sum(g["levels"].values()) == g["decisions"]
-    assert g["splits"]["v"] == {"runs": 2, "evals": 4, "first": 0.0, "last": 0.5}
+    assert g["splits"]["v · acc"] == {"runs": 2, "evals": 4, "first": 0.0, "last": 0.5, "share": True}
     t = o["totals"]
     assert (t["runs"], t["accepts"], t["accepts_weak"], t["steps"]) == (3, 3, 2, 5)
     assert [r["run"] for r in o["runs"]] == ["gated_1", "gated_2", "judge_1"]

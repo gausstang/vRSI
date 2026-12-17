@@ -317,7 +317,9 @@
   function pct(a, b) { return b ? (100 * a / b).toFixed(1) + "%" : "–"; }
   function splitCells(sp) {
     if (!sp) return ["–", "–"];
-    return [fmt(sp.first) + " → " + fmt(sp.last), (sp.last - sp.first >= 0 ? "+" : "−") + Math.abs(100 * (sp.last - sp.first)).toFixed(2) + " " + T("pp")];
+    var sign = sp.last - sp.first >= 0 ? "+" : "−", diff = Math.abs(sp.last - sp.first);
+    // a change of a share is shown in percentage points, a change of any other mean in the metric's own unit
+    return [fmt(sp.first) + " → " + fmt(sp.last), sp.share === false ? sign + fmt(diff) : sign + (100 * diff).toFixed(2) + " " + T("pp")];
   }
 
   function renderOverview(o) {

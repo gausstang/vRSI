@@ -36,7 +36,7 @@ def problems(rules, labels=LABELS):
 def test_builtin_templates_have_no_rules_and_keep_their_hashes():
     # the hashes that runs recorded before [alerts] existed must still find their template
     known = {"generic": "6fac507f84c5", "selftrain": "abbfc2f781e7", "hf-lora": "ab6010eed342",
-             "claude-code": "1b0531d3e2ab", "sft-data": "bba25926e3a3"}
+             "claude-code": "1b0531d3e2ab", "sft-data": "bba25926e3a3", "kernel-opt": "1191df8752f8"}
     for tid in builtin_ids():
         tpl = load(tid)
         assert tpl.alerts == [] and "[alerts]" not in tpl.text()  # vRSI ships no rule of its own

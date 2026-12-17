@@ -1,0 +1,128 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "807 passed, 2 skipped in 70.98s (0:01:10)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 76 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "c324931ef7eb6eb98ab528c37237abdde80d630f533ceceb4f54e9b7cf71ce8f",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "updated"
+  },
+  "created": "2026-12-17T07:42:13Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "109c6c5b8e811f0947593238b64e42a3c1f73727a1d15237791f27c2abecfbbd",
+      "before": "d835192c19f35e4beeb226f864c2e018dd3cfa18c98d877873df3611a7ba0ba5"
+    },
+    "README.md": {
+      "after": "a6862d7df73e1376327ed7b1c93297943cb4bb1addc122300402f46611fe3b6b",
+      "before": "531ce64ee41f170fe8ca458f41448913682fe2d762e3954855d1019531fe6fd5"
+    },
+    "README.zh-CN.md": {
+      "after": "bcadefa55a745be7590bd318d01a045aba7abfaf6ca64a7276579c11cedb54b2",
+      "before": "4542efd9e888f8f6cc08c5fefb4a13d17d10f001b7a422a0d2c43dd88ee8d658"
+    },
+    "docs/kernel-optimisation.md": {
+      "after": "e37cfd7fc2334e221056c3b068dd4f637817c9afef7f6a30229bf8c68386a277",
+      "before": null
+    },
+    "docs/spec-card.md": {
+      "after": "3f7600ca1626dd66e4b3ca4679ac781132864af58461d9fa3a074cf83069b59c",
+      "before": "54739390e027a4827076c884b7da1928b71db78f795173e94a1d5781741c64fd"
+    },
+    "docs/templates.md": {
+      "after": "ee0ea0f56857846f4210d8ae71a76110f36ae22ca7b376736e680eadeac84ceb",
+      "before": "52f02ad5696c5bc21968acdf86d3a515346fcdec9a2f9a2281384403354782ee"
+    },
+    "docs/zh-CN/kernel-optimisation.md": {
+      "after": "bb7cb565865fbb11f85e3d9b8ef8276e0bb43e935bc1b4edb132c136d932d025",
+      "before": null
+    },
+    "docs/zh-CN/spec-card.md": {
+      "after": "2d807e54d2e9d0f5b117dd68a6e4afd6e397236e64420229fc28a19cac83d6d3",
+      "before": "2fb2ae4218653f8e7cef283a145a16dca20be8f1542b212b098e836c6350dff9"
+    },
+    "docs/zh-CN/templates.md": {
+      "after": "2cd020e27d14d2d6545579d634050f533a6bea58c579044ba39ad30b2ae85340",
+      "before": "61897aeac7aee2d8a85b70806b9e453ae526a1772d61b1ed60c227581d5b9a10"
+    },
+    "examples/kernel_opt/README.md": {
+      "after": "610a89716ab86303f89e703057d793540f763c913c6b3b2588231f9efa4b899a",
+      "before": null
+    },
+    "examples/kernel_opt/README.zh-CN.md": {
+      "after": "b276d5be7989959416219b4b514310e22f8f77e8231423fa1055364a8a1dfb01",
+      "before": null
+    },
+    "examples/kernel_opt/kernel_loop.py": {
+      "after": "7fa5f8840960fa3a47698b52329e2dd5ced9f704053c5af89df52d3d2e32f20a",
+      "before": null
+    },
+    "examples/kernel_opt/run_kernel_test.py": {
+      "after": "ace28af6e524f3a736119ac83873aafd6b4e097ee4dfb5c04b9242c75265afa5",
+      "before": null
+    },
+    "examples/kernel_opt/setup_env.sh": {
+      "after": "3d49e358fd5d2e177ad445b1ea0cb1f77f059b625791fa8b80c4311d7ad4bd95",
+      "before": null
+    },
+    "src/vrsi/dashboard/static/app.js": {
+      "after": "bb505f76231670edcf81c7ae5155cadd28d21a467a4f98c174a8b3077583dfe1",
+      "before": "90972ea831f93d49a8afe6e177f45d89d20f0ea51bd09fef1ac23f14b5d0a425"
+    },
+    "src/vrsi/dashboard/summary.py": {
+      "after": "3877305b1f6b4cb42c3536b4afd81c033e5c6b303af9a9f55465bee5ed887b3c",
+      "before": "3c22e66e0f051704c2895aad79664af8789724d1547f6e0980aa56dbd7c9f4ec"
+    },
+    "src/vrsi/templates/builtin/kernel-opt.csv": {
+      "after": "fa8a0fa1e7f618cf16a3cf809f725be756d21a093dcb741f087a19045c8d0c1b",
+      "before": null
+    },
+    "tests/dashboard/test_overview.py": {
+      "after": "a0440b2606e61afb926ddfbbf71756538b6a3c4b11dca7d76b5dc7714c01aef0",
+      "before": "800fde50e16b8f427b8a1480718671096fd17531a430d384200b55a0c13f70e6"
+    },
+    "tests/templates/test_alerts.py": {
+      "after": "82094f6d3839a1dd291e52ca8d44153d0fbf659ba98b33717c2900e29c8f72fc",
+      "before": "10555ed274f02fded8ca24000e2d35ddd6468b91c8120c96b40103530943bf02"
+    },
+    "tests/templates/test_cli.py": {
+      "after": "3f67200219cafdce0941752e5c10b5bbd690799c097c256f07b9246c06c2742c",
+      "before": "1a4e58cf218d9c05559fdfb2f024583157eb98cedbfddb673d99966e928aa433"
+    },
+    "tests/test_example_kernel_opt.py": {
+      "after": "8f3161f119aec9a58d2dced5108344a98715b8f0c03ff0c125185f4d9321828c",
+      "before": null
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261217-kernel-opt",
+  "kind": "change",
+  "reason": "Request of the project owner, 2026-12-17: support kernel (operator) optimisation loops in the next release and test it on their RTX 5070 Ti. Built without a format change or a new dependency, following the design reviewed that day: built-in template kernel-opt, docs/kernel-optimisation.md (en, zh-CN), examples/kernel_opt (NumPy on CPU, Triton on an NVIDIA GPU) with a test. Testing the example exposed a fault of the overview, which mixed the holdout means of different metrics; fixed in the same change (one series per split and metric).",
+  "review": null,
+  "title": "Kernel optimisation: template kernel-opt, guide and example; overview keeps the metrics of a split apart"
+}

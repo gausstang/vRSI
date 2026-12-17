@@ -44,8 +44,9 @@ with vrsi.attach("generic", "./store", run="exp-2") as run:
 | `hf-lora` | 用 Hugging Face Trainer 和 LoRA / QLoRA 的一次训练；也可导入已完成的适配器目录 | `hf-trainer`, `peft-dir` | `experimental` |
 | `claude-code` | 一次 Claude Code 会话的工具调用，按结果分类 | `claude-code` | `experimental` |
 | `sft-data` | 每轮一个数据配方的监督微调：数据、训练、权重、评测、决定；训练和评测可以从文件导入 | `record-api`, `hf-trainer`, `train-dir`, `scalar-log`, `lm-eval-samples` | `experimental` |
+| `kernel-opt` | 算子优化：算子版本、每个测试形状上的正确性和延迟、决定、holdout 形状上的正确性（[指南](kernel-optimisation.md)） | `record-api` | `experimental` |
 
-五个模板都标为 `experimental`：它们用到的适配器已经测试过（见[记录训练过程与工具调用](adapters.md)），但还没有哪个模板针对某个具体框架版本完整跑通。只有在 `tested_with` 写明该版本后，模板才标为 `verified`。
+六个模板都标为 `experimental`：它们用到的适配器已经测试过（见[记录训练过程与工具调用](adapters.md)），但还没有哪个模板针对某个具体框架版本完整跑通。只有在 `tested_with` 写明该版本后，模板才标为 `verified`。
 
 ## 3. 你自己的模板
 

@@ -1,0 +1,89 @@
+[template]
+key,value
+format,vrsi-template/1
+id,kernel-opt
+name,t_kernel_opt
+family,program
+status,experimental
+
+[sources]
+source,adapter,via,required,observes,roles
+loop,record-api,api,yes,artifact eval decision,
+
+[stages]
+stage,label,record_type,where,expected,icon,x,y,group
+candidate,s_kernels,artifact,kind=code,yes,candidate,0,1,
+correct,s_correct,eval,split=dev;metric=correct,yes,ok,1,1,dev
+error,s_error,eval,split=dev;metric=max_abs_err,optional,evaluate,2,1,dev
+latency,s_latency,eval,split=dev;metric=latency_us,yes,progress,3,1,dev
+compare,s_compare,stats,,optional,compare,4,1,
+decide,s_decide,decision,,yes,decide,5,1,
+accepted,s_accepted,decision,verdict=accept,optional,accepted,6,0,
+rejected,s_rejected,decision,verdict=reject,optional,denied,6,2,
+h_correct,s_h_correct,eval,split=holdout;metric=correct,optional,ok,1,3,holdout
+h_error,s_h_error,eval,split=holdout;metric=max_abs_err,optional,evaluate,2,3,holdout
+h_latency,s_h_latency,eval,split=holdout;metric=latency_us,optional,progress,3,3,holdout
+
+[edges]
+from,to,kind,label
+candidate,correct,flow,
+correct,error,flow,
+error,latency,flow,
+correct,latency,flow,
+latency,candidate,feedback,e_next_kernel
+latency,compare,flow,
+compare,decide,flow,
+decide,accepted,flow,
+decide,rejected,flow,
+accepted,compare,feedback,e_next_decision
+rejected,compare,feedback,e_next_decision
+accepted,candidate,feedback,e_parent
+rejected,candidate,feedback,e_next_round
+latency,h_correct,flow,e_unseen_shapes
+accepted,h_correct,flow,e_unseen_shapes
+rejected,h_correct,flow,e_unseen_shapes
+h_correct,h_error,flow,
+h_error,h_latency,flow,
+h_correct,h_latency,flow,
+h_latency,candidate,feedback,e_next_round
+
+[tiles]
+stage,metric,field,unit,order
+candidate,count,,u_records,1
+correct,count,,u_records,1
+correct,mean,mean,u_share_correct,2
+error,count,,u_records,1
+latency,count,,u_records,1
+latency,mean,mean,u_us,2
+compare,count,,u_records,1
+decide,count,,u_records,1
+accepted,count,,u_records,1
+rejected,count,,u_records,1
+h_correct,count,,u_records,1
+h_correct,mean,mean,u_share_correct,2
+h_error,count,,u_records,1
+h_latency,count,,u_records,1
+h_latency,mean,mean,u_us,2
+
+[labels]
+key,en,zh-CN,ja,ko,es,de,fr
+s_kernels,Kernel versions,算子版本,カーネルのバージョン,커널 버전,Versiones del kernel,Kernel-Versionen,Versions du noyau
+s_correct,Correct on dev shapes,开发集形状上是否正确,開発用形状での正しさ,개발 형상에서의 정확성,Correcto en formas de desarrollo,Korrekt auf Entwicklungsformen,Correct sur les formes de développement
+s_latency,Latency on dev shapes,开发集形状上的延迟,開発用形状での遅延,개발 형상에서의 지연,Latencia en formas de desarrollo,Latenz auf Entwicklungsformen,Latence sur les formes de développement
+s_compare,Compare,比较,比較,비교,Comparar,Vergleichen,Comparer
+s_decide,Decide,决定,判定,결정,Decidir,Entscheiden,Décider
+s_accepted,Accepted,已接受,採用済み,채택됨,Aceptados,Angenommen,Acceptés
+s_rejected,Rejected,已拒绝,不採用,거부됨,Rechazados,Abgelehnt,Rejetés
+s_error,Error on dev shapes,开发集形状上的误差,開発用形状での誤差,개발 형상에서의 오차,Error en formas de desarrollo,Fehler auf Entwicklungsformen,Erreur sur les formes de développement
+s_h_correct,Correct on holdout shapes,留出集形状上是否正确,ホールドアウト形状での正しさ,홀드아웃 형상에서의 정확성,Correcto en formas reservadas,Korrekt auf zurückgehaltenen Formen,Correct sur les formes réservées
+s_h_error,Error on holdout shapes,留出集形状上的误差,ホールドアウト形状での誤差,홀드아웃 형상에서의 오차,Error en formas reservadas,Fehler auf zurückgehaltenen Formen,Erreur sur les formes réservées
+s_h_latency,Latency on holdout shapes,留出集形状上的延迟,ホールドアウト形状での遅延,홀드아웃 형상에서의 지연,Latencia en formas reservadas,Latenz auf zurückgehaltenen Formen,Latence sur les formes réservées
+e_unseen_shapes,checked on unseen shapes,在未见过的形状上检查,未使用の形状で確認,보지 않은 형상에서 확인,comprobado en formas no vistas,auf ungesehenen Formen geprüft,vérifié sur des formes non vues
+e_next_kernel,next kernel,下一个算子,次のカーネル,다음 커널,siguiente kernel,nächster Kernel,noyau suivant
+e_next_decision,next decision,下一个决定,次の判定,다음 결정,siguiente decisión,nächste Entscheidung,décision suivante
+e_next_round,next round,下一轮,次のラウンド,다음 라운드,siguiente ronda,nächste Runde,tour suivant
+e_parent,becomes parent,成为父代,親になる,부모가 됨,pasa a ser padre,wird Elternteil,devient parent
+u_records,records,条记录,件,건,registros,Datensätze,enregistrements
+u_share_correct,mean share correct,平均正确比例,平均正解率,평균 정답 비율,proporción media correcta,mittlerer Anteil korrekt,part moyenne correcte
+u_us,µs mean latency,微秒平均延迟,µs 平均遅延,µs 평균 지연,µs de latencia media,µs mittlere Latenz,µs de latence moyenne
+t_kernel_opt,Kernel optimisation (correctness and latency per test shape),算子优化（每个测试形状的正确性和延迟）,カーネル最適化（テスト形状ごとの正しさと遅延）,커널 최적화(테스트 형상별 정확성과 지연),Optimización de kernels (corrección y latencia por forma de prueba),Kernel-Optimierung (Korrektheit und Latenz je Testform),Optimisation de noyaux (exactitude et latence par forme de test)
