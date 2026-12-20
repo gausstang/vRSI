@@ -168,6 +168,8 @@ gate = rec.reuse.holdout_gate(child, base=parent, metric="acc")   # 只返回 {"
 | `vrsi import-lm-eval STORE FILE --run R --artifact ID --split SPLIT` | 从 lm-evaluation-harness 的样本文件导入逐文档结果 |
 | `vrsi import-autoresearch STORE FILE --run R [--descriptions]` | 导入 autoresearch 类循环的实验日志（`results.tsv` 或 `.auto/log.jsonl`）：实验、测量、保留或丢弃（[指南](docs/zh-CN/adapters.md)） |
 | `vrsi import-penguin STORE scoreboard.yaml --run R` | 导入 PenguinHarness 记分板里的评测：每个用例每次运行的分数，不存文件里的平均分；需要 `vrsi[yaml]`（[指南](docs/zh-CN/adapters.md)） |
+| `vrsi import-openevolve STORE CHECKPOINT --run R [--trace FILE]` | 导入 OpenEvolve 检查点里的程序：代码哈希、谱系、每个程序一个分数；轨迹文件补上检查点丢掉的程序（[指南](docs/zh-CN/adapters.md)） |
+| `vrsi import-shinka STORE programs.sqlite --run R` | 导入 ShinkaEvolve 数据库里的程序：代码哈希、谱系、每个程序的分数和是否正确（[指南](docs/zh-CN/adapters.md)） |
 | `vrsi adapter new NAME [--dir DIR] [--via callback]` | 新建适配器：生成适配器类及其契约测试（[指南](docs/zh-CN/adapter-sdk.md)） |
 | `vrsi adapter list` | 列出已安装的包注册的适配器 |
 | `vrsi template list\|show\|validate\|new\|import\|export\|use` | 列出、查看、复制、导入、导出和使用模板：每类 RSI 循环一个 CSV 文件（[指南](docs/zh-CN/templates.md)） |

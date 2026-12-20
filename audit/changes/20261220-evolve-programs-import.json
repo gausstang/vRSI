@@ -1,0 +1,216 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "876 passed, 2 skipped in 62.07s (0:01:02)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 82 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "139e5585b515e42cdf66a47bbe97c690e840b453948a3615c1a03e91ca70bfe6",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "updated"
+  },
+  "created": "2026-12-20T13:47:36Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "5cdf80b40ab87a9920d1db4357926c328af041554e901e11336d626f8b661622",
+      "before": "8bf55189db50ac8be98ba47719c8b242b8519c5be7dd3e653fa488bc2cf701c8"
+    },
+    "README.md": {
+      "after": "773eb5ef774b280e6afadeaf0eaec49306df7167335bec61de1a48f1d8fa9dbc",
+      "before": "8c75f6f06b042298b046553d4ff582e2689c6a41321446f7861b5f13018328ba"
+    },
+    "README.zh-CN.md": {
+      "after": "7c308ae5b83cde6af39aaf6008aa896630c26466ce0928c7f3fbc8953dc9cf0b",
+      "before": "665d07ef2ba729088aa5d270ed4508666fa64ebe869378bac9c68d6f137fe87f"
+    },
+    "docs/adapters.md": {
+      "after": "edbf8ca40da52f994ab8f1a20f031bdeb737e807dc8b1dc524df284b919e4b18",
+      "before": "e75c2ea9c1c3da2ce79c9013ba927528a8f6eebd3f05f75b9b906a00554ae685"
+    },
+    "docs/spec-card.md": {
+      "after": "f75e9bf2e8a11d873fbde8f26136e104e6eacf89998df75589b68bcb6681afa0",
+      "before": "b45c941a0c232a99dc432c5156afc53fdb8116eafee1f03be6acadf372231127"
+    },
+    "docs/zh-CN/adapters.md": {
+      "after": "858aafbe07d9a388b9f83b7c19b5772a44f56a8d0cf394ba00162d1a3737f909",
+      "before": "f6df5e59b169e7a909f6e9587c88b8f071ee5e4595e2e8fbb73431236d5c356d"
+    },
+    "docs/zh-CN/spec-card.md": {
+      "after": "d68889c3fd66af19006984742b4293d2b28d01d269a617aa3f3b4708ef3c7071",
+      "before": "b87e024e0cadd7ad26174eb3b21303ada50fa30c5824b4b87d15414acc444c59"
+    },
+    "src/vrsi/adapters/openevolve.py": {
+      "after": "cafeb8e41c7ee26809e9b5da8a6f1cbbd6519be09a7d311bd8cb87afa6444c6a",
+      "before": null
+    },
+    "src/vrsi/adapters/programs.py": {
+      "after": "63f5cc08d4e9efda26ac1951d817a788da0ecbe594973ca423fee89d43709070",
+      "before": null
+    },
+    "src/vrsi/adapters/shinka.py": {
+      "after": "bc92a2e64be57e3b408c8c28a6a7b71d068223eb0e1e1c8a98acacd34e109a3e",
+      "before": null
+    },
+    "src/vrsi/cli/imports.py": {
+      "after": "bf6f62f544f17f12bb9434e6ce5b0970d8def1c49b46a2d11a42addcbc6e0870",
+      "before": "ba756a130dc6706fdf9c6badf201732b2c4ca82e9dd9e96fd2235a11d754fd1c"
+    },
+    "src/vrsi/locale/de.json": {
+      "after": "75f0aaa7b4c716f54731de5c2b45c53c4ff2cca55db29854a40d14d33eb6e7e6",
+      "before": "7a4a05ed5b93ee9ac76b030cdba1267e14409c056cc5faa6eed408380b4b13ad"
+    },
+    "src/vrsi/locale/es.json": {
+      "after": "603e82147564c9ccf2c15152d50902db96a68fa8880943b25304c3d33645bb53",
+      "before": "604e9978d59f26e4b9c4d55fdb511a2b59234dce756af89b772fd3c7e3fdd35f"
+    },
+    "src/vrsi/locale/fr.json": {
+      "after": "b891c4bb6bc660109f477095d1dbf5b1727351a519491753c9fb6529af5a7734",
+      "before": "d7c2017ffc737aed5368f798a05f6261ed6f5a0dbb6296ab868b09642666174c"
+    },
+    "src/vrsi/locale/ja.json": {
+      "after": "c7920220c91c44f18e47275587d795a10df1ec4b6128f25b607db43629648698",
+      "before": "9d299374a518eab41d0f53d4921491325d7b1edc8fc7a2ba3a2c226e84192c13"
+    },
+    "src/vrsi/locale/ko.json": {
+      "after": "63f26181a7be3f23fd3065b7f33f15a087cb9e316b781518e1f3101627f0db4f",
+      "before": "575fd323fde39468418a583072ff6c0105c16d3ffa3051a5728db214a18ade55"
+    },
+    "src/vrsi/locale/zh-CN.json": {
+      "after": "d5f71643fd7d589da9a5d2a3436f477da79181acfb3e4f7fc3d8f28cc4a61d2b",
+      "before": "beaf8b440b8decae92700345ed39496fbe4a321faa695e4ff8447bce7c1f6c45"
+    },
+    "src/vrsi/skill/vrsi/references/commands.md": {
+      "after": "70e532eec921876c5896b2f768edc2c395044a0e71c617c30f157765723cfd87",
+      "before": "354666edd8e0c1a4b3f5f3bfebb80d5bd58fc610ce2bf85a76d53d783a0a8535"
+    },
+    "src/vrsi/skill/vrsi/references/training-and-tools.md": {
+      "after": "d2dbb7b6df413c35237db28a97aad5178d9c8f2bff6cdc23f142ca210644ba3c",
+      "before": "e839493a151223dec2726ad81efb18d099d5a8be01a64503143b05e64cef4507"
+    },
+    "src/vrsi/templates/resolve.py": {
+      "after": "7503da3d54c4055ef8f924e6fce2091848610a29aa38d917d29bcc5ff410da7f",
+      "before": "a785070859d5d86da207937e4cf5f0b7fcaff16072c1fd88102b89cd0c7f945b"
+    },
+    "tests/adapters/data/README.md": {
+      "after": "7279518d6490af071575dc2c07b904eca745a3edcb2baf909b2c701d7feef2ab",
+      "before": "4d76ee7739667c42cad08b7e3ced4ed58f43b1726866de0b50ff47c3ff4e8642"
+    },
+    "tests/adapters/data/openevolve/checkpoint_12/best_program.py": {
+      "after": "680874a350f136d7ca4a2c7a55f35eb4cc7c87cfb41f248e6eba26b78d3a1c5a",
+      "before": null
+    },
+    "tests/adapters/data/openevolve/checkpoint_12/best_program_info.json": {
+      "after": "f82426d74d4935398f3c68212f9e9a502dee45454db4e36da8a3e28d401a2b1b",
+      "before": null
+    },
+    "tests/adapters/data/openevolve/checkpoint_12/metadata.json": {
+      "after": "8acc5f0491ac3f8ca2e7e147675ec19c076a3fd77e3ff92bef295450907cce5d",
+      "before": null
+    },
+    "tests/adapters/data/openevolve/checkpoint_12/programs/0579cd22-7c70-4fbd-80a9-87c35c91297f.json": {
+      "after": "9373fbad5750f347e6853592a7c48b5fa8262293a8cf57dd2a26dde9f9f7f0c6",
+      "before": null
+    },
+    "tests/adapters/data/openevolve/checkpoint_12/programs/4ac497c8-4f50-40a7-84eb-e7b64e2ab9c8.json": {
+      "after": "6a4790fac0cdcbc7536ef52d7a3842b23fc0c579775a6946e01c4bea6753ba04",
+      "before": null
+    },
+    "tests/adapters/data/openevolve/checkpoint_12/programs/4fa3d62a-ad0c-4432-a817-dbe43ff4ed87.json": {
+      "after": "ea33ca674ade54d89a6edf0a729cabe3057f1360c9fdb2d04aa76b76ccd7f599",
+      "before": null
+    },
+    "tests/adapters/data/openevolve/checkpoint_12/programs/58f5f43f-f129-4140-bb09-900bb4527c70.json": {
+      "after": "f4bf816098a89713a62b17ccded4ae9cee16e03374512907a2605d62d6c8851e",
+      "before": null
+    },
+    "tests/adapters/data/openevolve/checkpoint_12/programs/6b1dec91-fb8b-4353-ab9d-486ba7e5940e.json": {
+      "after": "8efbef4a9b6d0023951bb334ff65fe351c57e2fa449fc39d15823d7a8c836609",
+      "before": null
+    },
+    "tests/adapters/data/openevolve/checkpoint_12/programs/8589da71-9afa-4bd7-9240-d1f61d57fad1.json": {
+      "after": "d2d77d5382deecdd5f088ca52d2d581fb6e59c9d8ff2a505ed764c657d186ab7",
+      "before": null
+    },
+    "tests/adapters/data/openevolve/evolution_trace.jsonl": {
+      "after": "3fc839cf5a6bd3569fffd380bcd8189170c367f540d86344b383a2d408cdce5d",
+      "before": null
+    },
+    "tests/adapters/data/openevolve/task/config.yaml": {
+      "after": "3e04b8d89e9c4943838302f734a113161300632c6f882a587a1a8bca5d367913",
+      "before": null
+    },
+    "tests/adapters/data/openevolve/task/evaluator.py": {
+      "after": "834a41b923042ebee13dacb3f42dd9b636fbd5905cf4c7c62f3df98f3c3ffac6",
+      "before": null
+    },
+    "tests/adapters/data/openevolve/task/initial_program.py": {
+      "after": "d84dace16857f2d14cb5072822b3646d5c9dcb5bc991495fef92e8bb9066de42",
+      "before": null
+    },
+    "tests/adapters/data/openevolve/task/stub_llm.py": {
+      "after": "64866ecf4559c98c08de461e9fd641574a81f3c41d3ce88d595f3bd5e4af9b16",
+      "before": null
+    },
+    "tests/adapters/data/shinka/programs.sqlite": {
+      "after": "57d7497f0d43d8637086a2a222e8ac68016de282e18dc598a1f25c2cb2ac7d75",
+      "before": null
+    },
+    "tests/adapters/data/shinka/programs.sqlite-shm": {
+      "after": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "before": null
+    },
+    "tests/adapters/data/shinka/programs.sqlite-wal": {
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "before": null
+    },
+    "tests/adapters/data/shinka/task/evaluate.py": {
+      "after": "99906ca987981f6171e9b4a6335ad101cad1d9a2a2749094b336169558512297",
+      "before": null
+    },
+    "tests/adapters/data/shinka/task/initial.py": {
+      "after": "396e81a695dddd8a82ccaad40c3fe5dad919ef2964325ce8623b3e9f17307c83",
+      "before": null
+    },
+    "tests/adapters/data/shinka/task/run.py": {
+      "after": "6274cdbe0e6d69bee0f1fe063fb8039f4baa7261f8a93f21bedd1ccd3f51f945",
+      "before": null
+    },
+    "tests/adapters/data/shinka/task/stub_llm.py": {
+      "after": "f1a0827d7920bf15f2c45bce5762a0c337c46e5ec6d6d5676c931b19bfe202b4",
+      "before": null
+    },
+    "tests/adapters/test_import_evolve.py": {
+      "after": "ebb77e631b55cfee7c05dd8991579fcb82035201ca050b0437043f4e1c56e7f5",
+      "before": null
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261220-evolve-programs-import",
+  "kind": "change",
+  "reason": "Request of the project owner, 2026-12-20: adapters for the RSI frameworks vRSI can serve but was never tried on. Both frameworks keep programs in files anyone can edit; the import puts code hashes, lineage and stored scores into the hash-chained log, and brings back programs an OpenEvolve checkpoint no longer holds.",
+  "review": null,
+  "title": "Import of the programs of an OpenEvolve checkpoint and of a ShinkaEvolve database (run against 0.4.1 and 0.0.8)"
+}

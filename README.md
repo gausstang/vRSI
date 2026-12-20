@@ -188,6 +188,8 @@ Each evidence result lists **why the next level is not reached**, so the dashboa
 | `vrsi import-lm-eval STORE FILE --run R --artifact ID --split SPLIT` | import per-document results from an lm-evaluation-harness samples file |
 | `vrsi import-autoresearch STORE FILE --run R [--descriptions]` | import the experiment log of an autoresearch loop (`results.tsv` or `.auto/log.jsonl`): experiments, measurements, keep or discard ([guide](docs/adapters.md)) |
 | `vrsi import-penguin STORE scoreboard.yaml --run R` | import the evaluations of a PenguinHarness scoreboard: the score of every run per case, no stored average; needs `vrsi[yaml]` ([guide](docs/adapters.md)) |
+| `vrsi import-openevolve STORE CHECKPOINT --run R [--trace FILE]` | import the programs of an OpenEvolve checkpoint: code hashes, lineage, one score per program; the trace adds programs the checkpoint lost ([guide](docs/adapters.md)) |
+| `vrsi import-shinka STORE programs.sqlite --run R` | import the programs of a ShinkaEvolve database: code hashes, lineage, score and correctness per program ([guide](docs/adapters.md)) |
 | `vrsi adapter new NAME [--dir DIR] [--via callback]` | start a new adapter: an adapter class and its contract test ([guide](docs/adapter-sdk.md)) |
 | `vrsi adapter list` | list adapters registered by installed packages |
 | `vrsi template list\|show\|validate\|new\|import\|export\|use` | list, inspect, copy, import, export and use templates: one CSV file per kind of RSI loop ([guide](docs/templates.md)) |

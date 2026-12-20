@@ -234,3 +234,40 @@ What is written, all marked as imported:
 * Not imported: cost, duration, session ids, summaries and the time of each evaluation (the records carry the time of the import; the order of the file is kept).
 * An entry that PenguinHarness's own reader drops as out of shape is skipped by the same rules, and so is an entry that lists a Case twice. The command prints how many.
 * The pairing of Run 1 with Run 1 in a comparison of two versions follows the position in the file; the Runs are independent repetitions, so another pairing is as valid.
+
+## 7. Programs of an evolutionary search
+
+OpenEvolve and ShinkaEvolve keep what a search produced as a set of programs: each with an id, its code, the id of its parent and the numbers its evaluation returned. Both are imported after the fact, into the same records.
+
+```bash
+vrsi import-openevolve STORE out/checkpoints/checkpoint_100 --run NAME [--trace out/evolution_trace.jsonl] [--metric combined_score] [--lower-is-better]
+vrsi import-shinka     STORE results/programs.sqlite        --run NAME
+```
+
+What is written, all marked as imported:
+
+* One `artifact` of kind `code` per program. **The id is the SHA-256 of the program's code**, which both frameworks store. Two programs with the same code are one artifact. The parent is the one the framework wrote down.
+* One `eval` per program and metric: the number the framework stored, on an item index with one item. **These frameworks keep one number per program, not a result per test case**, so a comparison of two programs rests on one measurement per side (`n` = 1). vRSI adds no estimate of the noise.
+* One `decision` for the program the framework tracks as its best (`best_program_id`), against the oldest ancestor of it that the files hold.
+
+### 7.1 OpenEvolve
+
+A checkpoint directory holds the programs **in the population at that moment**. A program that the population limit removed is gone from it, and a program in the checkpoint can name a parent that is no longer there; the command prints how many do.
+
+If the run had `evolution_trace.enabled: true`, pass its `evolution_trace.jsonl` with `--trace`. Each of its lines names a parent, a child and the metrics of both, so the programs the checkpoint lost come back with their scores and their place in the lineage. The trace holds their code only when the run set `include_code: true`; without it such a program is recorded by its id (the artifact id is then the hash of a name, and the label says so).
+
+One metric is imported, `combined_score` unless you name another with `--metric`. OpenEvolve ranks by `combined_score` and a higher value is better; for another metric the files do not say which direction is better, so say it with `--lower-is-better` where it applies.
+
+### 7.2 ShinkaEvolve
+
+`programs.sqlite` keeps every program of the run, correct or not. Two metrics are imported per program as stored: `combined_score` and `correct` (whether the program passed the task's validation). The copy of the first program that ShinkaEvolve makes for another island is the same code and was not evaluated again; it adds no artifact and no measurement. The database is opened read-only.
+
+### 7.3 Limits
+
+* Run against OpenEvolve 0.4.1 and ShinkaEvolve 0.0.8 (PyPI `shinka-evolve`): one real search each on a toy task, 12 iterations with `openevolve-run` and 10 generations with `ShinkaEvolveRunner`, with a local stand-in for the language model that answers every request with a fixed edit. The checkpoint, trace and database those runs wrote are the test data (`tests/adapters/data`). **Not yet run on the output of a search with a real language model or a real task.** For ShinkaEvolve embeddings, meta-recommendations and prompt evolution were off.
+* The import is a record made after the fact. The hash chain protects what was imported from the moment of the import; it cannot show whether the files were edited before.
+* Importing the same files again adds their measurements a second time. Import a checkpoint or database once, into a new run.
+* No decision per program is written: neither framework accepts or rejects a single program, it adds every evaluated program to its population. The one decision recorded is the framework's choice of its best program.
+* Not imported: prompts, model responses, change descriptions and diffs, evaluator artifacts and text feedback, embeddings, islands, archives and feature grids, model names, token use, cost and times. For ShinkaEvolve also the public and private metrics, which are free maps the task defines. For OpenEvolve every metric but the one chosen.
+* OpenEvolve's trace is read as uncompressed JSONL; its JSON, HDF5 and compressed forms and its file of failed iterations are not read.
+* A program whose code equals its parent's is the same artifact as the parent.

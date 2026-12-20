@@ -12,6 +12,17 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
   GEPA stays out of the package's dependencies and extras.
 
 ### Added
+- **Import of the programs of an OpenEvolve or ShinkaEvolve search** (request of the project owner, 2026-12-20):
+  `vrsi import-openevolve STORE CHECKPOINT --run NAME [--trace evolution_trace.jsonl]` and `vrsi import-shinka
+  STORE programs.sqlite --run NAME`. Per program one `artifact` of kind `code` whose id is the SHA-256 of the
+  program's code, with the parent the framework wrote down, and one `eval` per metric with the number the
+  framework stored (OpenEvolve: `combined_score` or the metric named; ShinkaEvolve: `combined_score` and
+  `correct`); one `decision` for the program the framework tracks as its best. These frameworks keep one number
+  per program, so a comparison rests on one measurement per side. An OpenEvolve checkpoint holds only the
+  programs still in its population; the evolution trace, where the run wrote one, adds the others. Run against
+  OpenEvolve 0.4.1 and ShinkaEvolve 0.0.8: one real search each on a toy task with a local stand-in for the
+  language model; not yet run on a search with a real language model or task. No new dependency; the data format
+  is unchanged. Guide in English and Simplified Chinese (`docs/adapters.md`, section 7).
 - **Import of a PenguinHarness scoreboard** (request of the project owner, 2026-12-20): `vrsi import-penguin STORE
   scoreboard.yaml --run NAME` reads the evaluations of one agent on one model setting. Per Agent State version it
   writes one `artifact` (the hash of the agent id and version: the file holds no content), and per evaluation one
