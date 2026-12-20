@@ -42,12 +42,17 @@ vrsi import-adapter STORE path/to/adapter --run sft-1 [--quant-bits 4]      # PE
 vrsi import-train   STORE path/to/output  --run sft-1 [--base-model NAME]   # full fine-tuning output directory
 vrsi import-scalars STORE train_log.jsonl --run sft-1 [--step iteration]    # numbers per step, JSONL or CSV
 vrsi import-lm-eval STORE samples_TASK.jsonl --run sft-1 --artifact sha256:... --split dev
+vrsi import-autoresearch STORE results.tsv --run NAME                        # or .auto/log.jsonl of pi-autoresearch
 ```
 
 * Imported records are marked as imported. An adapter directory does not say whether the base was quantised:
   pass `--quant-bits` only when the user confirms it.
 * `import-lm-eval` needs the artifact recorded first (for example by `import-train`) and `--split`: ask the user
   whether the documents were used for selection (`dev`) or held out (`holdout`).
+* `import-autoresearch` reads the experiment log of an autoresearch loop (`results.tsv` of karpathy/autoresearch,
+  `.auto/log.jsonl` of pi-autoresearch). The log holds no code: artifact ids are hashes of the commit id or the run
+  number, and every comparison rests on one measurement per side. Descriptions are stored only with
+  `--descriptions`. For `results.tsv` ask the user whether a lower number is better (the default) before importing.
 * TensorBoard event files, Weights & Biases runs and OpenCompass directories are not read. Export numbers to
   JSONL or CSV and use `import-scalars`, or record through `rec.eval`.
 

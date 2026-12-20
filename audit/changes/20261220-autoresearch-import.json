@@ -1,0 +1,132 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "819 passed, 2 skipped in 63.92s (0:01:03)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 77 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "c5da773920038cce1f80311336e8d318ebbb1ce44f30d5994e94a9bd1b485419",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "updated"
+  },
+  "created": "2026-12-20T13:14:52Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "83a57d25320423e08a71150eb649d4ea908d43fd9c5c4dca9273c4110305a5d7",
+      "before": "4f35738c0a59ac15dfce847cee568c76dd1cb3e3ee89eb1487f78635bd2fd74b"
+    },
+    "README.md": {
+      "after": "ecb34c082b033984b40d7fe2be7b760ea2521d6386f3e7c02566e5a5bcec2f28",
+      "before": "c6c006023ab247761bc522788ac6f95b61a43bdaa417d023725d8d0998a29cea"
+    },
+    "README.zh-CN.md": {
+      "after": "14cd2943507d841807c0e929fa53501ed47e29fb1bec1f262d586a6fc066af07",
+      "before": "125226255164ac91bd1fb1765b45ef35a3d194adcfe30c0e1320dfbfa3e77420"
+    },
+    "docs/adapters.md": {
+      "after": "aa588c9f66844897835e97b96733f1513e70f467dcd43c5c2245844b7dcca69b",
+      "before": "9c6034ce7f2c259343114fb4dede1100b3dc007a8cd321284bdd62c82f120337"
+    },
+    "docs/spec-card.md": {
+      "after": "c73e4b8f9aaf2e205160e947bf23df8f8eb2e01b9a0b7ba062c58196fa316b4c",
+      "before": "adc33f46319d060f72d76137ca7ae985f0087722deb224bd7bf8a247375f1631"
+    },
+    "docs/zh-CN/adapters.md": {
+      "after": "5f06c50b7b663070dc7629064ac9116c3c2592b2c39b65887113d9d87740a8f8",
+      "before": "97db62f67d6aba3be755bd5b2619791fa0b046cd62b98b3b6e9ce3e68d6424fd"
+    },
+    "docs/zh-CN/spec-card.md": {
+      "after": "d697283a423c86ff12c990e540e193c53024f5cb9694be6f4fa0d09aba8af622",
+      "before": "366bb11a2bfd79dd75d99609d386705671338c58da7b71f8c58795592653d0e4"
+    },
+    "src/vrsi/adapters/autoresearch.py": {
+      "after": "6246545db4577c11e3d688cb8a5f831f9ff7fee2ce913eaec20eea6f147a884c",
+      "before": null
+    },
+    "src/vrsi/cli/imports.py": {
+      "after": "882ca0786a73eb22863db9bf2ba105d4f85fa8c2911612db89e8f81155fb8be0",
+      "before": "9c7030e98f94e29c9b0be81beeaa6a01ffde55d8c3bcd06342f9972fc49cc296"
+    },
+    "src/vrsi/locale/de.json": {
+      "after": "17f7914a377d2d3cdfb047417397f86a7ba42754feab7dc93ba15205d8a3e3d6",
+      "before": "a90c83a423944fb48ca4a1748f7998a9907b60d28f1e7c290049dc1659500bbc"
+    },
+    "src/vrsi/locale/es.json": {
+      "after": "ba13c60321baeddc8e5f3ee44c48f85793da5487025466da2714e13576d746ad",
+      "before": "9a4503f3ded573ae1755ed133c57727625202e0042cb429a3236f5052137060f"
+    },
+    "src/vrsi/locale/fr.json": {
+      "after": "f3bdd16cc9601a9788bd6d7ebf56dc52acb4f96c8d8bfa164f6b66582ef46108",
+      "before": "e2025d189e4297aede838d5c5905dfc455e27ba636caad4faaa86f8db4f71c28"
+    },
+    "src/vrsi/locale/ja.json": {
+      "after": "11c2b86e7843497465cf661b15aa89ffb727ea5a34ae23392a81fbdc439e2d9a",
+      "before": "adefe226c563ad67e6c9ed3366c06f16ce1cca214ccb2cbe3bc56c5e7adb7290"
+    },
+    "src/vrsi/locale/ko.json": {
+      "after": "a1508e73195e2ef83d8e5252ce9e28152515211ad105c6f38fa06fe4a7471fd7",
+      "before": "e3e26486f7ca7ba8a3ac237b5db38e535af9db542c4eed2c3b1789755e9341d9"
+    },
+    "src/vrsi/locale/zh-CN.json": {
+      "after": "06884ff6ece407abf37eafde73190e5821584f5bb6cb39b0e28cdc599d92e7bc",
+      "before": "4f78491d5e63a3e18ce804f1b37e49b7ada284ebaf86c151be155d7d17f949da"
+    },
+    "src/vrsi/skill/vrsi/references/commands.md": {
+      "after": "8150c5c09fb5947f50554b59b132c29a695d43500f856546a381468bc69a918a",
+      "before": "656688499f2b404dd5e9377ef104a5496631841ed2dd1641bb96cafb4f7522f6"
+    },
+    "src/vrsi/skill/vrsi/references/training-and-tools.md": {
+      "after": "037af4ea9631a2ad79f570a5dbd8120655d6ac8d0abb7985473e7224c449b56a",
+      "before": "3e0473f03e392db2ee80c05310cd63dae83d265d6b717a6bed14d4af4b86cedd"
+    },
+    "src/vrsi/templates/resolve.py": {
+      "after": "0fb15f7d9f15a5a614da5b1fab9a00e34c4be4b222f0178a6e91d1bb9d85dc35",
+      "before": "cb20142685334e399032990b499d11c273847d82909127356d86d4979018e489"
+    },
+    "tests/adapters/data/README.md": {
+      "after": "c0db988bee2d14005a453deef32fdb235a6a20eaeddaa06e9866cf6549e804b3",
+      "before": "2315c362979667919256bd67c101b1c4539d60924841b6b6c6cbcfe38e6e11ad"
+    },
+    "tests/adapters/data/autoresearch/log.jsonl": {
+      "after": "137401b662d085b81116038c5c3715d62920d01ed0aecfa2ce1f76da333d96ae",
+      "before": null
+    },
+    "tests/adapters/data/autoresearch/results.tsv": {
+      "after": "97470a4326e421c3a58c7b2f574692c8857d03f6d8ead4fd19fccefb3494739d",
+      "before": null
+    },
+    "tests/adapters/test_import_autoresearch.py": {
+      "after": "ea816af36667392ff56a0f6dd2802d1f26681764abe6e01b30f3783c57cce998",
+      "before": null
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261220-autoresearch-import",
+  "kind": "change",
+  "reason": "Request of the project owner, 2026-12-20: adapters for the RSI frameworks vRSI can serve but was never tried on, starting with autoresearch-style loops. Read-only importer: one artifact, one measurement and one decision per experiment, marked as imported; no format change, no new dependency. Experimental: not yet run on a log from a real session.",
+  "review": null,
+  "title": "Import of autoresearch experiment logs (results.tsv, .auto/log.jsonl)"
+}

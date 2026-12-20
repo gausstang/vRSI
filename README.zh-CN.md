@@ -163,6 +163,7 @@ gate = rec.reuse.holdout_gate(child, base=parent, metric="acc")   # 只返回 {"
 | `vrsi import-train STORE DIR --run R [--base-model NAME]` | 导入全量微调的输出目录：损失曲线、权重文件哈希 |
 | `vrsi import-scalars STORE FILE --run R [--step COLUMN] [--train ID]` | 从 JSONL 或 CSV 文件导入按步记录数值的训练日志 |
 | `vrsi import-lm-eval STORE FILE --run R --artifact ID --split SPLIT` | 从 lm-evaluation-harness 的样本文件导入逐文档结果 |
+| `vrsi import-autoresearch STORE FILE --run R [--descriptions]` | 导入 autoresearch 类循环的实验日志（`results.tsv` 或 `.auto/log.jsonl`）：实验、测量、保留或丢弃（[指南](docs/zh-CN/adapters.md)） |
 | `vrsi adapter new NAME [--dir DIR] [--via callback]` | 新建适配器：生成适配器类及其契约测试（[指南](docs/zh-CN/adapter-sdk.md)） |
 | `vrsi adapter list` | 列出已安装的包注册的适配器 |
 | `vrsi template list\|show\|validate\|new\|import\|export\|use` | 列出、查看、复制、导入、导出和使用模板：每类 RSI 循环一个 CSV 文件（[指南](docs/zh-CN/templates.md)） |

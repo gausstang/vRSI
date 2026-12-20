@@ -2,7 +2,7 @@
 
 **English** · [简体中文](zh-CN/spec-card.md) · [日本語](ja/spec-card.md) · [한국어](ko/spec-card.md) · [Español](es/spec-card.md) · [Deutsch](de/spec-card.md) · [Français](fr/spec-card.md)
 
-**vRSI 0.1.0a5** (alpha, released 2026-12-17) · card of 2026-12-17 · updated with every change
+**vRSI 0.1.0a5** (alpha, released 2026-12-17) · card of 2026-12-20 · updated with every change
 ([engineering.md](engineering.md), R14) · what changed: [CHANGELOG](../CHANGELOG.md)
 
 "Measured" below means: `python tools/audit/footprint.py` on one cloud machine (4 virtual cores Intel Xeon 2.30 GHz,
@@ -100,6 +100,7 @@ Windows, macOS and ARM numbers; real loops with model calls (the measured loop r
 | Models called through an API; text and vision-language models evaluated on items | **supported**; vRSI calls no model itself and needs no GPU, no local model and no API key |
 | Training (full fine-tuning, LoRA, QLoRA) and tool calls | **supported**, recorded live or imported |
 | Kernel optimisation (correctness and latency of each kernel version per test shape) | **supported** through the template `kernel-opt` ([guide](kernel-optimisation.md)); vRSI does not compile, run or time a kernel and needs no GPU library |
+| Experiment logs of autoresearch loops (`results.tsv` of karpathy/autoresearch, `.auto/log.jsonl` of pi-autoresearch) | **imported after the fact, experimental** ([guide](adapters.md), section 4): not yet run on a log either tool wrote in a real session; the log holds no code, so artifact ids are hashes of commit ids or run numbers |
 | Open-ended loops (no fixed evaluation; driven by novelty or an archive) | can be recorded; **no dashboard view** for novelty, archive coverage or behavioural diversity |
 | Robots, embodied vision-language-action models, edge devices | **reserved interfaces only**, nothing implemented: no adapter; action trajectories, sensor data and real-robot episodes are not recorded |
 | Ready-made adapter for OpenAI or Anthropic SDK calls | none; one line `rec.model_call(...)` after each call |

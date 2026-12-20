@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Any, Callable, Dict, List, Optional, Sequence, Union
 
 from .. import sdk
-from ..adapters import hf, lm_eval, peft, scalars, train_dir
+from ..adapters import autoresearch, hf, lm_eval, peft, scalars, train_dir
 from ..core.recorder import Recorder
 from ..hooks import claude_code
 from .format import Template
@@ -33,6 +33,7 @@ BUILTIN: Dict[str, Dict[str, Any]] = {
     scalars.ADAPTER_NAME: {"via": "files", "command": "vrsi import-scalars {store} FILE --run {run}"},
     lm_eval.ADAPTER_NAME: {"via": "files", "command": "vrsi import-lm-eval {store} FILE --run {run} "
                                                       "--artifact ID --split SPLIT"},
+    autoresearch.ADAPTER_NAME: {"via": "files", "command": "vrsi import-autoresearch {store} FILE --run {run}"},
     claude_code.HARNESS: {"via": "callback", "command": "vrsi hook claude-code {store} --run {run} --settings"},
 }
 

@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · **简体中文** · [日本語](../ja/spec-card.md) · [한국어](../ko/spec-card.md) · [Español](../es/spec-card.md) · [Deutsch](../de/spec-card.md) · [Français](../fr/spec-card.md)
 
-**vRSI 0.1.0a5**（alpha 版，2026-12-17 发布）· 本卡日期 2026-12-17 · 每次变更都要更新本卡
+**vRSI 0.1.0a5**（alpha 版，2026-12-17 发布）· 本卡日期 2026-12-20 · 每次变更都要更新本卡
 （[engineering.md](engineering.md)，R14）· 改了什么：[CHANGELOG](../../CHANGELOG.md)
 
 下文的“实测”指：在一台云主机上运行 `python tools/audit/footprint.py`（4 个虚拟核 Intel Xeon 2.30 GHz，16 GB，
@@ -98,6 +98,7 @@ Ubuntu 24.04，Python 3.13.18，本地磁盘）。换一台机器数字会不同
 | 通过 API 调用的模型；在题目集上评测的文本模型和视觉语言模型 | **支持**；vRSI 自己不调用模型，不需要 GPU、本地模型或 API 密钥 |
 | 训练（全量微调、LoRA、QLoRA）和工具调用 | **支持**，可实时记录或事后导入 |
 | 算子优化（每个算子版本在每个测试形状上的正确性和延迟） | 通过模板 `kernel-opt` **支持**（[指南](kernel-optimisation.md)）；vRSI 不编译、不运行、不计时算子，也不需要任何 GPU 库 |
+| autoresearch 类循环的实验日志（karpathy/autoresearch 的 `results.tsv`，pi-autoresearch 的 `.auto/log.jsonl`） | **事后导入，实验性**（[指南](adapters.md) 第 4 节）：还没有在这两个工具真实运行写出的日志上跑过；日志里没有代码，所以产物 id 是提交号或运行序号的哈希 |
 | 开放式循环（没有固定评测，靠新颖性或存档驱动） | 可以记录；面板**没有**新颖度、存档覆盖和行为多样性的**视图** |
 | 机器人、具身视觉语言动作模型、边缘设备 | **只预留了接口**，没有实现：没有适配器；不记录动作轨迹、传感器数据和真机回合 |
 | 现成的 OpenAI 或 Anthropic SDK 调用适配器 | 没有；每次调用后加一行 `rec.model_call(...)` |
