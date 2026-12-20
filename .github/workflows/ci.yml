@@ -99,7 +99,8 @@ jobs:
             crypto) SPEC="$WHEEL[crypto]" ;;
             all)    SPEC="$WHEEL[all]" ;;
           esac
-          EXTRA=""; [ "${{ matrix.extras }}" = all ] && EXTRA=jsonschema
+          # GEPA at the version the adapter was run against: its real searches are tests of vrsi.adapters.gepa
+          EXTRA=""; [ "${{ matrix.extras }}" = all ] && EXTRA="jsonschema gepa==0.1.4"
           uv pip install --python .venv-test "$SPEC" dist/vrsi_center-*.whl pytest $EXTRA
       - name: Doctor and tests
         shell: bash

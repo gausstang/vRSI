@@ -197,7 +197,7 @@ For a finished run that was not recorded live, `tools/replay/import_gepa_state.p
 
 ### 5.2 Limits
 
-* Run against GEPA 0.1.4 with a real `gepa.optimize` search on a toy task without a language model: one proposal per iteration, several proposals per iteration with a selection strategy, and merges. The validation scores, lineage and best candidate in the store equal what GEPA returns (`tests/adapters/test_gepa_live.py`; the test runs where GEPA is installed). **Not yet run with a language model, through `optimize_anything` or inside DSPy.**
+* Run against GEPA 0.1.4 with a real `gepa.optimize` search on a toy task without a language model: one proposal per iteration, several proposals per iteration with a selection strategy, and merges. The validation scores, lineage and best candidate in the store equal what GEPA returns (`tests/adapters/test_gepa_live.py`; CI runs it in the jobs with the `all` extras, which install GEPA 0.1.4; elsewhere it runs where GEPA is installed). **Not yet run with a language model, through `optimize_anything` or inside DSPy.**
 * Not recorded: prompts, model outputs, trajectories, the reflective dataset, token cost and budget, a minibatch evaluation after which GEPA made no proposal, and the minibatch scores of a merge.
 * The scores of an iteration are read from GEPA's own record of it (`state.full_program_trace`) when the iteration ends. If that record and the events of the iteration disagree, nothing of the iteration is written and the failure is counted in `adapter.errors`.
 * Two candidates with the same text are one artifact; it keeps the parents it was first recorded with.
