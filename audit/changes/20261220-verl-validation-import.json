@@ -1,0 +1,136 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "883 passed, 2 skipped in 66.72s (0:01:06)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 83 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "40f2ff89a3c77f396195d523e2bd1b12bf1ecf9dad94f9ca1862b71a898a8819",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "updated"
+  },
+  "created": "2026-12-20T13:52:56Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "4d4ea013f675f900ae16e7037021e3d4e553acbed3b6744fe95a156b23521c32",
+      "before": "5cdf80b40ab87a9920d1db4357926c328af041554e901e11336d626f8b661622"
+    },
+    "README.md": {
+      "after": "257b52df490450e53bb4ed461dffaa09b1ff43dd4a3ab401080f8db72257302d",
+      "before": "773eb5ef774b280e6afadeaf0eaec49306df7167335bec61de1a48f1d8fa9dbc"
+    },
+    "README.zh-CN.md": {
+      "after": "c3c111bf11587cadd5b22151596935256720ef9c50c6f423114cba18715af1cb",
+      "before": "7c308ae5b83cde6af39aaf6008aa896630c26466ce0928c7f3fbc8953dc9cf0b"
+    },
+    "docs/adapters.md": {
+      "after": "410fc9e0478111d28c994fa7d3e8ac6df88d5f4d3fd58f58adf1ef17c0ca8e30",
+      "before": "edbf8ca40da52f994ab8f1a20f031bdeb737e807dc8b1dc524df284b919e4b18"
+    },
+    "docs/spec-card.md": {
+      "after": "a1063522f2d6ce114163fa5df1ca3a0869318063a0b09e6b19e13ae8c4dc81f8",
+      "before": "f75e9bf2e8a11d873fbde8f26136e104e6eacf89998df75589b68bcb6681afa0"
+    },
+    "docs/zh-CN/adapters.md": {
+      "after": "c8ca3fc8878cd0cd111586a8ecaffee3bfa7dc1c1c0166d646787cb5f863a1f9",
+      "before": "858aafbe07d9a388b9f83b7c19b5772a44f56a8d0cf394ba00162d1a3737f909"
+    },
+    "docs/zh-CN/spec-card.md": {
+      "after": "62d1c29ac7bf0c9f67b829595a3ecd735b3d97b6d27c7f48f4b3487d86f63651",
+      "before": "d68889c3fd66af19006984742b4293d2b28d01d269a617aa3f3b4708ef3c7071"
+    },
+    "src/vrsi/adapters/verl.py": {
+      "after": "1db6f9f9dfb58c258c601cbd97f20aa3c839b22e100ce0ee0f2f971e2fd796eb",
+      "before": null
+    },
+    "src/vrsi/cli/imports.py": {
+      "after": "476471f613845f2dd8cfe933fa9334a08672d6e994e059fbe51160ef3034eec4",
+      "before": "bf6f62f544f17f12bb9434e6ce5b0970d8def1c49b46a2d11a42addcbc6e0870"
+    },
+    "src/vrsi/locale/de.json": {
+      "after": "d6bafd5de64b89f0eda8e568f89fef2af95e9f326b61b9cf5f124b1337bf173a",
+      "before": "75f0aaa7b4c716f54731de5c2b45c53c4ff2cca55db29854a40d14d33eb6e7e6"
+    },
+    "src/vrsi/locale/es.json": {
+      "after": "f7d4567574613bb6347afa320668669faef6a663ad2fc6e1e78e6fe8b53d8092",
+      "before": "603e82147564c9ccf2c15152d50902db96a68fa8880943b25304c3d33645bb53"
+    },
+    "src/vrsi/locale/fr.json": {
+      "after": "6123edf00a8ea25e7fb11154b9a3073ed80f0532464ba5b375be35d25d6471f1",
+      "before": "b891c4bb6bc660109f477095d1dbf5b1727351a519491753c9fb6529af5a7734"
+    },
+    "src/vrsi/locale/ja.json": {
+      "after": "10211121f9322caaae4719595f664ba29589d1468f09f112cc42f4984ddf9f19",
+      "before": "c7920220c91c44f18e47275587d795a10df1ec4b6128f25b607db43629648698"
+    },
+    "src/vrsi/locale/ko.json": {
+      "after": "8b5c3162386bdc7bffce04d5bfeb557c21666df14b5edd74fa7e1346aaa0f91c",
+      "before": "63f26181a7be3f23fd3065b7f33f15a087cb9e316b781518e1f3101627f0db4f"
+    },
+    "src/vrsi/locale/zh-CN.json": {
+      "after": "421fdcad26ea4937eb4ae4d49080e738a45b12e9663ba85c466c2d98b1e1d2cf",
+      "before": "d5f71643fd7d589da9a5d2a3436f477da79181acfb3e4f7fc3d8f28cc4a61d2b"
+    },
+    "src/vrsi/skill/vrsi/references/commands.md": {
+      "after": "3b3c74943ab61e9ba0f4a47dff11d8ad971441a5a3b33c943e1c82970dfb68c5",
+      "before": "70e532eec921876c5896b2f768edc2c395044a0e71c617c30f157765723cfd87"
+    },
+    "src/vrsi/skill/vrsi/references/training-and-tools.md": {
+      "after": "29e84b9fe1ab38017c3a2c384f1ea9b6f3a97bf55793dafaebe640de37140458",
+      "before": "d2dbb7b6df413c35237db28a97aad5178d9c8f2bff6cdc23f142ca210644ba3c"
+    },
+    "src/vrsi/templates/resolve.py": {
+      "after": "0f93d22b0551b7cc8aafc251b0de39be13c7c42c497b4106976fb226babfa0b1",
+      "before": "7503da3d54c4055ef8f924e6fce2091848610a29aa38d917d29bcc5ff410da7f"
+    },
+    "tests/adapters/data/README.md": {
+      "after": "5fae010c55d05c327e79f72c5644abfb07eed84e60b9c1b542929c2fb7a1a5d8",
+      "before": "7279518d6490af071575dc2c07b904eca745a3edcb2baf909b2c701d7feef2ab"
+    },
+    "tests/adapters/data/verl/validation/0.jsonl": {
+      "after": "9564324dcdccbd5f292fe6040c7de1ef772d2febaaec6d7e8b68b23c20001946",
+      "before": null
+    },
+    "tests/adapters/data/verl/validation/100.jsonl": {
+      "after": "e777c68a026b7458c0465b25000687bbe232b124f1bbe43ccbf68cdc4bfa8c51",
+      "before": null
+    },
+    "tests/adapters/data/verl/validation/200.jsonl": {
+      "after": "8f9d8e0f6885d0794bef255ae376b7bd6ab5cdc5f3eac136ceecd2749aecde01",
+      "before": null
+    },
+    "tests/adapters/test_import_verl.py": {
+      "after": "53a8121db4660958e7c7ef22cf7920eacc17a3b4b4eec4cb31cd2ff05d5e915d",
+      "before": null
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261220-verl-validation-import",
+  "kind": "change",
+  "reason": "Request of the project owner, 2026-12-20: adapters for the RSI frameworks vRSI can serve but was never tried on. For verl only the path of each validation sample over the training steps is imported, no curves.",
+  "review": null,
+  "title": "Import of the per-sample validation files of a verl training: each sample over the steps (experimental)"
+}

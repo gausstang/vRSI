@@ -271,3 +271,31 @@ One metric is imported, `combined_score` unless you name another with `--metric`
 * Not imported: prompts, model responses, change descriptions and diffs, evaluator artifacts and text feedback, embeddings, islands, archives and feature grids, model names, token use, cost and times. For ShinkaEvolve also the public and private metrics, which are free maps the task defines. For OpenEvolve every metric but the one chosen.
 * OpenEvolve's trace is read as uncompressed JSONL; its JSON, HDF5 and compressed forms and its file of failed iterations are not read.
 * A program whose code equals its parent's is the same artifact as the parent.
+
+## 8. Validation samples over the steps of a training
+
+### 8.1 verl
+
+With `trainer.validation_data_dir` set, verl writes `<global step>.jsonl` into that directory at every validation: one line per generated sample with `input` (the prompt), `output`, `gts`, `score` (the reward of the sample) and the extra numbers the reward function returned. The directory is imported after the fact:
+
+```bash
+vrsi import-verl STORE path/to/validation_data_dir --run NAME [--metric score] [--lower-is-better]
+vrsi items STORE --run NAME --metric score      # each sample over the steps
+```
+
+What it gives is the path of each validation sample over the training: wrong at step 0, right from step 100 on, wrong again at step 200. It does not import a loss or reward curve.
+
+What is written, all marked as imported:
+
+* The lines carry no sample id, so **a sample is known by its prompt**: the item id is the SHA-256 of the `input` text, stored as a keyed pseudonym like every item id. The prompt, the output and the ground truth are never stored. The files may list the samples in a different order at each step; the same set of prompts is one item index.
+* One `artifact` of kind `weights` per step. **The files hold no weights, so the artifact id is the hash of a name** (run name and step); the label says so. The parent is the step before it in the directory; the files do not state it, so `parents` is marked as inferred.
+* One `eval` per step with the number of every sample. Where a prompt occurs several times in one step (`val_kwargs.n` above 1, or a prompt that is in the data twice), each further occurrence goes into a further `eval`, and `seed` holds the position of the occurrence (1, 2, ...).
+
+### 8.2 Limits
+
+* Experimental: written against the source of verl 0.9.0 (`RayPPOTrainer._write_generations`; the v1 trainer writes the same fields) and tested with a directory built by hand in the form that code writes. **Not yet run on files a verl training wrote**; a verl run needs a GPU and a model, which were not available where this was built.
+* Two different samples with the same prompt text cannot be told apart; they are read as two occurrences of one sample.
+* A sample whose prompt changes between steps (for example a system prompt that carries the date) is a different sample at each step and has no path.
+* No `decision` is written: verl makes none. The import is a record made after the fact; the hash chain protects what was imported from the moment of the import.
+* One number per sample is imported: `score`, or the field named with `--metric`. Not imported: the generated output, the ground truth and the other fields. A value verl wrote as text (it does so for some number types of the reward function's extras) is not read as a number; such lines are counted as skipped.
+* Importing the same directory again adds its measurements a second time. Import it once, into a new run.

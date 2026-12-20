@@ -1,0 +1,5 @@
+{"input": "<|im_start|>user\nWhat is 9 * 9?<|im_end|>\n<|im_start|>assistant\n", "output": "#### 81", "gts": "81", "score": 1.0, "step": 100, "reward": 1.0, "acc": 1.0}
+{"input": "<|im_start|>user\nWhat is 12 + 30?<|im_end|>\n<|im_start|>assistant\n", "output": "#### 42", "gts": "42", "score": 1.0, "step": 100, "reward": 1.0, "acc": 1.0}
+{"input": "<|im_start|>user\nWhat is 144 / 12?<|im_end|>\n<|im_start|>assistant\n", "output": "#### 12", "gts": "12", "score": 1.0, "step": 100, "reward": 1.0, "acc": 1.0}
+{"input": "<|im_start|>user\nWhat is 7 * 6?<|im_end|>\n<|im_start|>assistant\n", "output": "#### 42", "gts": "42", "score": 1.0, "step": 100, "reward": 1.0, "acc": 1.0}
+{"input": "<|im_start|>user\nWhat is 100 - 58?<|im_end|>\n<|im_start|>assistant\n", "output": "#### 40", "gts": "42", "score": 0.0, "step": 100, "reward": 0.0, "acc": 0.0}
