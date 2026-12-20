@@ -136,3 +136,36 @@ This writes one `eval` record per metric, with the result of every document, for
 ### 3.2 Limits
 
 * OpenCompass result directories are not read yet. Any evaluator can record through `rec.eval`.
+
+## 4. Experiment logs of a loop
+
+### 4.1 autoresearch loops
+
+An autoresearch loop lets a coding agent change a program, run one benchmark and keep the change when the number got better. Its log is imported after the fact:
+
+```bash
+vrsi import-autoresearch STORE results.tsv     --run NAME [--metric COLUMN] [--higher-is-better] [--descriptions]
+vrsi import-autoresearch STORE .auto/log.jsonl --run NAME [--descriptions]
+```
+
+* `results.tsv` is the file `program.md` of karpathy/autoresearch tells the agent to write: columns `commit`, the metric (`val_bpb`), `memory_gb`, `status` (`keep`, `discard`, `crash`) and `description`. The file does not say which column is the metric or which direction is better: the first column that is not `commit`, `status` or `description` is taken and a lower number counts as better, unless you say otherwise.
+* `.auto/log.jsonl` is the log of pi-autoresearch. It names its metric and direction itself. A `config` line starts a new baseline segment, as in the tool.
+
+What is written, all marked as imported:
+
+* One `artifact` of kind `code` per experiment. **The log does not hold the code, so the artifact id is the hash of a name, not of the code**: of the commit id where the row has a commit of its own, else of the run's name and number (pi-autoresearch commits only what it keeps). The label says which. The parent is the experiment kept last before the row; the log does not state it, so `parents` is marked as inferred.
+* One `eval` per row that holds a measurement: the single number the benchmark gave, on an item index with one item. A crashed run has no measurement and gets no `eval`.
+* One `decision` per row: `keep` as accept, every other status as reject, with the run number and the status in the reason. The comparison recorded with a decision is the pair of single measurements, so it says `n` = 1. A row that measured the kept code again adds a second evaluation of the same artifact.
+
+What this shows that the log alone does not: `vrsi items STORE --metric val_bpb` lists every measurement in order, each decision names the two evaluations it rests on, and every one of them is one measurement against one measurement. vRSI adds no estimate of the noise.
+
+### 4.2 Limits
+
+* Experimental: written against `program.md` of karpathy/autoresearch (as of 2026-12-20) and the source of pi-autoresearch 2.4.0, and tested with the example table of `program.md` and a log file built by hand in the form that source writes. **Not yet run on a log that either tool wrote in a real session.**
+* The import is a record made after the fact. The hash chain protects what was imported from the moment of the import; it cannot show whether the log file was edited before.
+* The description of a row is free text the agent wrote; it is stored only with `--descriptions`, in the artifact label, cut to 200 characters.
+* pi-autoresearch's `confidence` is its own number. It is copied into the reason of the decision and named as such; vRSI does not recompute it.
+* Not imported: memory use, timing, secondary metrics, hook lines, the reasons the agent gave, and the time of each experiment (the records carry the time of the import). The output names what was left out.
+* In pi-autoresearch's mode with several objectives only the number in `metric` is imported.
+* A rewind of the branch by hand cannot be seen in either log; the inferred parent is then wrong for the rows after it.
+* A log in which one metric name is lower-is-better in one part and higher-is-better in another is refused.

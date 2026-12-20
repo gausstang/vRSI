@@ -5,6 +5,20 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 
 ## [Unreleased]
 
+### Added
+- **Import of autoresearch experiment logs** (request of the project owner, 2026-12-20): `vrsi import-autoresearch
+  STORE FILE --run NAME` reads `results.tsv` as `program.md` of karpathy/autoresearch has the agent write it, and
+  `.auto/log.jsonl` of pi-autoresearch. Per experiment it writes one `artifact` of kind `code`, one `eval` with the
+  single number the benchmark gave (none for a crashed run) and one `decision` (`keep` as accept, any other status
+  as reject), all marked as imported; the comparison recorded with a decision says that it rests on one measurement
+  per side. The log holds no code, so an artifact id is the hash of the commit id or of the run's name and number,
+  and the parent (the experiment kept last before the row) is marked as inferred. Descriptions are stored only with
+  `--descriptions`; memory use, timing, secondary metrics and hook lines are not imported, and pi-autoresearch's
+  `confidence` is copied into the decision's reason as its own number. Experimental: tested with the example table
+  of `program.md` and a hand-built log in the form of pi-autoresearch 2.4.0, not yet run on a log from a real
+  session. Read-only, no new dependency; the data format is unchanged (`vrsi/0.1`). Command texts in all seven
+  languages; guide in English and Simplified Chinese (`docs/adapters.md`, section 4).
+
 ## [0.1.0a5] - 2026-12-17
 
 Fifth alpha. Support for loops that optimise a compute kernel: a built-in template, a guide and an example, tried

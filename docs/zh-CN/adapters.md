@@ -136,3 +136,36 @@ vrsi import-lm-eval STORE out/.../samples_TASK_<time>.jsonl --run sft-1 --artifa
 ### 3.2 限制
 
 * 还不能读取 OpenCompass 的结果目录。任何评测器都可以通过 `rec.eval` 记录。
+
+## 4. 循环的实验日志
+
+### 4.1 autoresearch 类循环
+
+autoresearch 类循环让编码智能体修改一个程序，跑一次基准测试，数值变好就保留这次修改。它的日志可以事后导入：
+
+```bash
+vrsi import-autoresearch STORE results.tsv     --run NAME [--metric COLUMN] [--higher-is-better] [--descriptions]
+vrsi import-autoresearch STORE .auto/log.jsonl --run NAME [--descriptions]
+```
+
+* `results.tsv` 是 karpathy/autoresearch 的 `program.md` 要求智能体写的文件：列为 `commit`、指标（`val_bpb`）、`memory_gb`、`status`（`keep`、`discard`、`crash`）和 `description`。文件本身不说明哪一列是指标、哪个方向更好：默认取第一个不是 `commit`、`status`、`description` 的列，并按数值越低越好处理，除非你另行指定。
+* `.auto/log.jsonl` 是 pi-autoresearch 的日志。它自己写明了指标和方向。和该工具一样，一条 `config` 行开始一个新的基线段。
+
+写入的内容，全部标记为“导入”：
+
+* 每次实验一条 `code` 类型的 `artifact`。**日志里没有代码，所以产物 id 是一个名字的哈希，不是代码的哈希**：这一行有自己的提交时用提交号，否则用运行名加序号（pi-autoresearch 只提交它保留的修改）。标签里写明是哪一种。父产物取这一行之前最后一个被保留的实验；日志没有写明这一点，所以 `parents` 标记为“推断”。
+* 每个有测量值的行一条 `eval`：基准测试给出的那一个数，记在只有一个条目的条目索引上。崩溃的运行没有测量值，不写 `eval`。
+* 每一行一条 `decision`：`keep` 记为接受，其他状态都记为拒绝，理由里写运行序号和状态。随决定记录的对比就是这一对单次测量，所以它写着 `n` = 1。对已保留代码的再次测量，会给同一个产物多加一条评测。
+
+这样能看到日志本身看不到的事：`vrsi items STORE --metric val_bpb` 按顺序列出每一次测量，每个决定都写明它依据的两条评测，而且每一个都是一次测量对一次测量。vRSI 不添加任何对噪声的估计。
+
+### 4.2 限制
+
+* 实验性：对照 karpathy/autoresearch 的 `program.md`（2026-12-20 的版本）和 pi-autoresearch 2.4.0 的源码编写，用 `program.md` 里的示例表和一份按该源码的写法手工构造的日志文件测试。**还没有在这两个工具真实运行写出的日志上跑过。**
+* 导入是事后做的记录。哈希链从导入那一刻起保护已导入的内容；它无法说明日志文件在导入前是否被改过。
+* 每一行的描述是智能体写的自由文本；只有加 `--descriptions` 才保存，存在产物标签里，截到 200 个字符。
+* pi-autoresearch 的 `confidence` 是它自己算的数。它被照抄进决定的理由并注明出处；vRSI 不重新计算。
+* 不导入：内存用量、计时、次要指标、hook 行、智能体给出的理由，以及每次实验的时间（记录里的时间是导入的时间）。输出会列出没有导入的内容。
+* pi-autoresearch 的多目标模式下，只导入 `metric` 里的那个数。
+* 手工回退分支在两种日志里都看不出来；这之后各行推断出的父产物就是错的。
+* 同一个指标名在日志的一部分是越低越好、另一部分是越高越好时，拒绝导入。

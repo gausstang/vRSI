@@ -70,6 +70,23 @@ def cmd_import_lm_eval(a: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def cmd_import_autoresearch(a: argparse.Namespace) -> int:
+    from ..adapters.autoresearch import read_autoresearch, record_autoresearch
+    # the file is read first: its metrics and their direction are declared when the run is created
+    got = read_autoresearch(a.file, fmt=a.format, metric=a.metric, higher_is_better=a.higher_is_better)
+    with Recorder(a.store, run=a.run, source="imp", passphrase=read_secret(a), zero_trust=read_policy(a),
+                  metrics=got["metrics"]) as rec:
+        out = record_autoresearch(rec, got, descriptions=a.descriptions)
+    print(_("%d experiments: %d artifacts, %d measurements, %d kept, %d not kept")
+          % (out["rows"], out["artifacts"], out["evals"], out["accepted"], out["rejected"]))
+    print(_("%d decisions have a recorded comparison; each rests on one measurement per side") % out["compared"])
+    if got["skipped"]:
+        print(_("%d lines skipped: not a usable experiment entry") % got["skipped"])
+    for what, value in got["left_out"].items():
+        print(_("not imported: %s") % ("%s (%s)" % (what, value if isinstance(value, int) else ", ".join(value))))
+    return EXIT_OK
+
+
 def register(sub: Any) -> None:
     """Add the ``import-*`` commands to the top-level subparsers."""
 
@@ -124,3 +141,16 @@ def register(sub: Any) -> None:
     sp.add_argument("--filter", help=_("comma-separated lm-eval filters to import (default: all)"))
     sp.add_argument("--scores", action="store_true",
                     help=_("record every metric as scores, also one whose values are all 0 or 1"))
+
+    sp = command("import-autoresearch", _(
+        "import the experiment log of an autoresearch loop: results.tsv or .auto/log.jsonl"),
+        cmd_import_autoresearch)
+    sp.add_argument("file", help=_("results.tsv of karpathy/autoresearch or .auto/log.jsonl of pi-autoresearch"))
+    sp.add_argument("--run", required=True)
+    sp.add_argument("--format", choices=["tsv", "jsonl"], help=_("file format (default: by the file extension)"))
+    sp.add_argument("--metric", help=_(
+        "TSV column holding the number (default: the first column that is not commit, status or description)"))
+    sp.add_argument("--higher-is-better", action="store_true",
+                    help=_("a higher number is the better one (TSV; default: a lower one)"))
+    sp.add_argument("--descriptions", action="store_true",
+                    help=_("store the description of each row in the artifact label (default: not stored)"))
