@@ -56,6 +56,13 @@ vrsi import-autoresearch STORE results.tsv --run NAME                        # o
 * TensorBoard event files, Weights & Biases runs and OpenCompass directories are not read. Export numbers to
   JSONL or CSV and use `import-scalars`, or record through `rec.eval`.
 
+## A running GEPA search
+
+Create `adapter = GepaAdapter("./vrsi-store", run="gepa-1")` (from `vrsi.adapters.gepa`), pass it to GEPA as
+`callbacks=[adapter]` and call `adapter.close()` after the search. It records every candidate and proposal (hash
+only), per-item minibatch and validation scores and GEPA's decisions while the search runs. It only listens. Pass
+`kind="code"` or `kind="skill"` when the candidates are not prompts.
+
 ## Serving engines (vLLM, SGLang, llama.cpp, Ollama)
 
 To record a request the loop sends to a serving engine, call `rec.model_call(provider, model, tok=...,

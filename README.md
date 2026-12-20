@@ -47,6 +47,8 @@ Stated for 0.1.0a5. The same table is on the [product card](docs/spec-card.md), 
   changes a prompt, a memory, a skill, a configuration or the weights.
 * Record training (full fine-tuning, LoRA, QLoRA) and import finished training directories, logs of numbers per step
   and lm-evaluation-harness results ([guide](docs/adapters.md)).
+* Record a running GEPA search through its callbacks, and import the experiment log of an autoresearch loop
+  ([guide](docs/adapters.md), sections 4 and 5).
 * Record kernel optimisation: each kernel version with its correctness and latency per test shape, through the
   template `kernel-opt` ([guide](docs/kernel-optimisation.md)). vRSI does not compile, run or time a kernel.
 * Check a store (`vrsi verify`), export it (JSON lines, CSV, SQLite, Parquet, Grafana), and send metrics only to a

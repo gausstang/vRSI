@@ -169,3 +169,37 @@ What this shows that the log alone does not: `vrsi items STORE --metric val_bpb`
 * In pi-autoresearch's mode with several objectives only the number in `metric` is imported.
 * A rewind of the branch by hand cannot be seen in either log; the inferred parent is then wrong for the rows after it.
 * A log in which one metric name is lower-is-better in one part and higher-is-better in another is refused.
+
+## 5. A running search
+
+### 5.1 GEPA
+
+GEPA (`gepa.optimize`, `optimize_anything`, the GEPA optimiser of DSPy) calls the objects in its `callbacks` list at every step. vRSI's adapter is such an object:
+
+```python
+from vrsi.adapters.gepa import GepaAdapter
+
+with GepaAdapter("./vrsi-store", run="gepa-1") as adapter:      # kind="prompt" by default; "code", "skill" ...
+    result = gepa.optimize(seed_candidate=..., trainset=..., valset=..., callbacks=[adapter], ...)
+```
+
+It only listens: nothing it does reaches the search, and GEPA itself catches whatever a callback raises. Written while the search runs:
+
+* One `artifact` per candidate and per proposal, **also for a proposal GEPA rejects**. The id is the SHA-256 of the candidate's canonical JSON (component name and text); the text is never stored. GEPA's own state file does not keep the text of a rejected proposal, so its hash exists only when the run was recorded live.
+* Per proposal: the scores of the parent and of the proposal on the same minibatch, item by item (split `search`), and GEPA's decision with the reason GEPA gave, for example "New subsample score 1.0 not better than old score 3.0" or "Passed acceptance ... but was not selected by the selection strategy".
+* Per candidate added to GEPA's pool: its score on every validation item it was evaluated on (split `dev`).
+* Per merge: the merged candidate with both parents, and whether it was added.
+* At the end: the candidate GEPA returns as best against the seed, with every other validation-scored candidate as the family of that selection.
+
+GEPA's W&B and MLflow tracking shows these numbers; here each of them is a line of a hash-chained log that anyone can recompute from: `vrsi verify`, `vrsi compare`, `vrsi items STORE --metric score`.
+
+For a finished run that was not recorded live, `tools/replay/import_gepa_state.py` reads GEPA's `gepa_state.bin`; a candidate gets the same artifact id either way.
+
+### 5.2 Limits
+
+* Run against GEPA 0.1.4 with a real `gepa.optimize` search on a toy task without a language model: one proposal per iteration, several proposals per iteration with a selection strategy, and merges. The validation scores, lineage and best candidate in the store equal what GEPA returns (`tests/adapters/test_gepa_live.py`; the test runs where GEPA is installed). **Not yet run with a language model, through `optimize_anything` or inside DSPy.**
+* Not recorded: prompts, model outputs, trajectories, the reflective dataset, token cost and budget, a minibatch evaluation after which GEPA made no proposal, and the minibatch scores of a merge.
+* The scores of an iteration are read from GEPA's own record of it (`state.full_program_trace`) when the iteration ends. If that record and the events of the iteration disagree, nothing of the iteration is written and the failure is counted in `adapter.errors`.
+* Two candidates with the same text are one artifact; it keeps the parents it was first recorded with.
+* Ids of training and validation examples are stored as keyed hashes; `public_ids=True` stores them in clear.
+* An example drawn twice in one minibatch is recorded once (its first score), as in the importer of the state file.
