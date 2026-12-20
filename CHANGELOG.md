@@ -5,6 +5,12 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 
 ## [Unreleased]
 
+### Changed
+- **CI runs the real GEPA searches** (request of the project owner, 2026-12-20): the test jobs with the `all`
+  extras (Python 3.12 on x86-64 and ARM Linux) install GEPA 0.1.4, the version the adapter was run against, so
+  the four tests of `tests/adapters/test_gepa_live.py` that run `gepa.optimize` are no longer skipped there.
+  GEPA stays out of the package's dependencies and extras.
+
 ### Added
 - **Live recording of a GEPA search** (request of the project owner, 2026-12-20): `vrsi.adapters.gepa.GepaAdapter`
   is an object for GEPA's `callbacks` list. While the search runs it writes one `artifact` per candidate and per

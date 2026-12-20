@@ -1,0 +1,70 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "829 passed, 2 skipped in 66.79s (0:01:06)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 78 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "2339a8ea29da701dfe7a8b63a640fba24ce81128d2e934f491086f5ec3485ba4",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "unchanged: Only the CI test environment changes; nothing in the product, its requirements or its footprint does"
+  },
+  "created": "2026-12-20T13:29:31Z",
+  "files": {
+    ".github/workflows/ci.yml": {
+      "after": "5d615ae17d7ccf8f8816f1fbec8ba934c668a143928d8041d99ade7116487b5d",
+      "before": "c373b31a6dd6e2082efe4fa7e3e4718c4906fd5930d5bc99b8c856572108874f"
+    },
+    "CHANGELOG.md": {
+      "after": "0d1a2fc52e46570d5ce510a00ec90c81ab2c02f1cc2214bde52bb540a04bcdfc",
+      "before": "32caab38fffebe5f0abebb12bdbafc59d0bc93f40b706a19177933d76a5fa504"
+    },
+    "docs/adapters.md": {
+      "after": "50db1650a37cf523808adfb6c4ee7116738f59a7e3f5b08b7e49c9d861b1f6ce",
+      "before": "e4fb7d0e71f8e2a949d5b966720312bec7cb9cd1e86c4abdab50bf2282ad4c6a"
+    },
+    "docs/test-environment.md": {
+      "after": "bfa85fddcdcc42f901efc1d350c7db02502c04d1cd0e8c0a585e658dcd3b1c0e",
+      "before": "5df69de20fcdcdd5f4f19cbc6846209a5d58c06bef1997769167783ada431101"
+    },
+    "docs/zh-CN/adapters.md": {
+      "after": "4e07d38022f01208358de346fb443860ca8b86ccb411a47d481b28e235a4f0bb",
+      "before": "30ed11224cb84ef679ce0d50eca46f47cb19b4afb84ba671814cd95f3bdb9235"
+    },
+    "docs/zh-CN/test-environment.md": {
+      "after": "34e8128d34514dffbe82ab079dfcdf5763c17704557c68b6c66667c0ed997ac1",
+      "before": "9f0052a1257e73da2b7698203470541c653cb809cb30f6d23a9791b78f5c6512"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    ".github/workflows/ci.yml"
+  ],
+  "id": "20261220-ci-gepa",
+  "kind": "change",
+  "reason": "Decision of the project owner, 2026-12-20: add gepa to the test dependencies of CI. Without it the four tests that run gepa.optimize against the adapter are skipped in CI.",
+  "review": null,
+  "title": "CI installs GEPA 0.1.4 in the jobs with all extras so the real GEPA searches run"
+}

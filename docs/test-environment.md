@@ -10,7 +10,7 @@ network access are needed** for any test; the demo and the tests use simulated d
 | component | requirement |
 |---|---|
 | Python | any of 3.8 – 3.14 (3.12 recommended) |
-| pip packages | `pip install -e ".[dev]"` → pytest, pytest-cov, ruff, mypy (+ `jsonschema` optional for schema tests) |
+| pip packages | `pip install -e ".[dev]"` → pytest, pytest-cov, ruff, mypy (+ `jsonschema` optional for schema tests, `gepa` optional for the real GEPA searches in `tests/adapters/test_gepa_live.py`; needs Python 3.10 or later) |
 | Node.js | 18, 20 or 22 for the npm package tests (`cd npm && npm test`), no npm dependencies |
 | disk / RAM | < 200 MB disk, < 512 MB RAM |
 | time | about a minute for the Python suite, a few seconds for the npm suite |

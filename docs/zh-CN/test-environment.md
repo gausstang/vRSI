@@ -9,7 +9,7 @@ vRSI 核心是纯 Python、零依赖，所以测试环境很小。**任何测试
 | 组件 | 要求 |
 |---|---|
 | Python | 3.8 – 3.14 任一版本（推荐 3.12） |
-| pip 包 | `pip install -e ".[dev]"` → pytest、pytest-cov、ruff、mypy（可选装 `jsonschema` 跑模式交叉测试） |
+| pip 包 | `pip install -e ".[dev]"` → pytest、pytest-cov、ruff、mypy（可选装 `jsonschema` 跑模式交叉测试；可选装 `gepa` 跑 `tests/adapters/test_gepa_live.py` 里的真实 GEPA 搜索，需要 Python 3.10 或更高） |
 | Node.js | 18、20 或 22，用于 npm 包测试（`cd npm && npm test`），无 npm 依赖 |
 | 磁盘 / 内存 | < 200 MB 磁盘，< 512 MB 内存 |
 | 耗时 | Python 测试约 1 分钟，npm 测试几秒 |
