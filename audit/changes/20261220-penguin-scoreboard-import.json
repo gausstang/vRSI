@@ -137,6 +137,12 @@
   "id": "20261220-penguin-scoreboard-import",
   "kind": "change",
   "reason": "Request of the project owner, 2026-12-20: adapters for the RSI frameworks vRSI can serve but was never tried on. PenguinHarness shows model-written averages without recomputing them; the import stores the run scores so every mean can be recomputed.",
-  "review": null,
+  "review": {
+    "date": "2026-12-20T14:43:31Z",
+    "notes": "Approved by the project owner on 2026-12-20",
+    "record_sha256": "e8ba45e9b79fcb01a4886af64d0596b71c525638bca11d98a982a49dcbd9cff7",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Import of a PenguinHarness scoreboard.yaml: run scores per case, no stored average (experimental)"
 }

@@ -127,6 +127,12 @@
   "id": "20261220-autoresearch-import",
   "kind": "change",
   "reason": "Request of the project owner, 2026-12-20: adapters for the RSI frameworks vRSI can serve but was never tried on, starting with autoresearch-style loops. Read-only importer: one artifact, one measurement and one decision per experiment, marked as imported; no format change, no new dependency. Experimental: not yet run on a log from a real session.",
-  "review": null,
+  "review": {
+    "date": "2026-12-20T14:43:30Z",
+    "notes": "Approved by the project owner on 2026-12-20",
+    "record_sha256": "4bd406d580249837c789e66970f3877d277f4e89264a5c29ab69f9bbe37a6205",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Import of autoresearch experiment logs (results.tsv, .auto/log.jsonl)"
 }

@@ -211,6 +211,12 @@
   "id": "20261220-evolve-programs-import",
   "kind": "change",
   "reason": "Request of the project owner, 2026-12-20: adapters for the RSI frameworks vRSI can serve but was never tried on. Both frameworks keep programs in files anyone can edit; the import puts code hashes, lineage and stored scores into the hash-chained log, and brings back programs an OpenEvolve checkpoint no longer holds.",
-  "review": null,
+  "review": {
+    "date": "2026-12-20T14:43:31Z",
+    "notes": "Approved by the project owner on 2026-12-20",
+    "record_sha256": "74adb8be162ed80b49d240fbf11e12b3461c3165035221ecd20eb450a1dae382",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Import of the programs of an OpenEvolve checkpoint and of a ShinkaEvolve database (run against 0.4.1 and 0.0.8)"
 }
