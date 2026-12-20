@@ -131,6 +131,12 @@
   "id": "20261220-verl-validation-import",
   "kind": "change",
   "reason": "Request of the project owner, 2026-12-20: adapters for the RSI frameworks vRSI can serve but was never tried on. For verl only the path of each validation sample over the training steps is imported, no curves.",
-  "review": null,
+  "review": {
+    "date": "2026-12-20T14:43:31Z",
+    "notes": "Approved by the project owner on 2026-12-20",
+    "record_sha256": "0d6a6b861e664f63427b94ac42ee11bffb480f8d0f33b6be19ff9fabfc100cc1",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Import of the per-sample validation files of a verl training: each sample over the steps (experimental)"
 }

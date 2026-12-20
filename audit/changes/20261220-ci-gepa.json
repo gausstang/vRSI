@@ -65,6 +65,12 @@
   "id": "20261220-ci-gepa",
   "kind": "change",
   "reason": "Decision of the project owner, 2026-12-20: add gepa to the test dependencies of CI. Without it the four tests that run gepa.optimize against the adapter are skipped in CI.",
-  "review": null,
+  "review": {
+    "date": "2026-12-20T14:43:31Z",
+    "notes": "Approved by the project owner on 2026-12-20",
+    "record_sha256": "3b08ffdcc572717f1731bd150f0e2a624efeac3c3b784797826004a086c159a2",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "CI installs GEPA 0.1.4 in the jobs with all extras so the real GEPA searches run"
 }

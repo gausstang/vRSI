@@ -83,6 +83,12 @@
   "id": "20261220-gepa-live-adapter",
   "kind": "change",
   "reason": "Request of the project owner, 2026-12-20: adapters for the RSI frameworks vRSI can serve but was never tried on; GEPA has the most users. A callback object that only listens: candidates and proposals (hashes, also of rejected proposals), per-item minibatch and validation scores, GEPA's decisions and reasons, merges, final selection. No format change, no new dependency. Run against GEPA 0.1.4 on a toy task without a language model.",
-  "review": null,
+  "review": {
+    "date": "2026-12-20T14:43:31Z",
+    "notes": "Approved by the project owner on 2026-12-20",
+    "record_sha256": "e42f9fc797753c80240f2e82261c7534178540a224992d4bd637a3e270b0dd5c",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Live recording of a GEPA search through its callbacks"
 }
