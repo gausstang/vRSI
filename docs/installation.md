@@ -21,7 +21,8 @@ Optional extras:
 |---|---|---|---|
 | `vrsi[crypto]` | `cryptography>=49` (`>=47` on Python 3.8) | at-rest encryption (AES-256-GCM / ChaCha20-Poly1305, Argon2id or scrypt) | wheels for x86-64 and aarch64 on Linux (glibc and musl), macOS, Windows |
 | `vrsi[parquet]` | `pyarrow>=14.0.1` | Hive-partitioned Parquet export for Spark/Hive/Trino | recent pyarrow needs Python ≥ 3.10 (pyarrow 26 needs ≥ 3.11); aarch64 wheels exist |
-| `vrsi[all]` | both | | |
+| `vrsi[yaml]` | `pyyaml>=6.0.1` | reading a PenguinHarness `scoreboard.yaml` (`vrsi import-penguin`) | pure-Python fallback where no wheel exists |
+| `vrsi[all]` | all three | | |
 
 The centre node and the command with which a sub-node sends its metrics are a separate package, `vrsi-center`
 (`python -m pip install vrsi-center`, [Centre node](center.md)). `vrsi` without it has no code that connects to another
@@ -44,6 +45,7 @@ pip on an older interpreter refuse cleanly instead of failing at import time.
 python -m pip install vrsi              # core
 python -m pip install "vrsi[crypto]"    # + encryption
 python -m pip install "vrsi[parquet]"   # + Parquet
+python -m pip install "vrsi[yaml]"      # + reading YAML files
 vrsi doctor                             # check the environment
 ```
 

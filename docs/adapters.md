@@ -203,3 +203,34 @@ For a finished run that was not recorded live, `tools/replay/import_gepa_state.p
 * Two candidates with the same text are one artifact; it keeps the parents it was first recorded with.
 * Ids of training and validation examples are stored as keyed hashes; `public_ids=True` stores them in clear.
 * An example drawn twice in one minibatch is recorded once (its first score), as in the importer of the state file.
+
+## 6. A file of evaluations
+
+### 6.1 PenguinHarness scoreboard
+
+PenguinHarness keeps one `scoreboard.yaml` per Benchmark. Each entry is one evaluation of an Agent State version: the model it ran on and, per Case, the score of every Run (0 to 100) next to averages that the model wrote. PenguinHarness shows those averages as written; its reader states that nothing recomputes them. The file is imported after the fact:
+
+```bash
+pip install "vrsi[yaml]"                                  # reading YAML needs PyYAML
+vrsi import-penguin STORE scoreboard.yaml --run NAME [--agent ID] [--model PROVIDER/MODEL_ID@THINKING] [--split dev]
+```
+
+One run of the store takes the evaluations of one agent on one model setting, because scores of different agents or models do not measure the same thing. Where the file holds several, the command stops and lists them; choose with `--agent` and `--model`.
+
+What is written, all marked as imported:
+
+* One `artifact` of kind `other` per Agent State version. **The scoreboard holds no content of a version, so the artifact id is the hash of a name** (agent id and version); the label says so. The parent is the different version evaluated last before the version's first evaluation; the file does not state it, so `parents` is marked as inferred.
+* One item index per distinct list of Case ids.
+* Per evaluation, one `eval` per Run position, holding the score of that Run for every Case that has one. `seed` holds the Run's position in the Case's list (1, 2, ...): PenguinHarness has no seeds, and the position is what tells the Runs of one evaluation apart. `evaluator` holds the model setting.
+
+**No average of the file is stored.** Every mean in the store is computed from the Run scores, so `vrsi items STORE --metric score` and `vrsi compare` rest on numbers anyone can recompute. The command also prints how many averages of the file differ from the average of the scores they stand for by more than the rounding PenguinHarness prescribes (two decimals): a Case's score against its Runs, an evaluation's score against its Case scores. It counts; it does not refuse or correct anything.
+
+### 6.2 Limits
+
+* Experimental: written against the scoreboard format of `@penguinharness/rsi-workbench` 0.2.0 (its reader `scoreboard.ts` and its Skills) and tested with the scoreboard of the example Benchmark that package ships, which its own text calls example data, and with files built by hand. **Not yet run on a scoreboard that a real PenguinHarness evaluation wrote.**
+* No `decision` is written. The file holds evaluations, not decisions: whether a version was accepted is not in it, and a candidate that PenguinHarness rejected never enters it.
+* The import is a record made after the fact. The hash chain protects what was imported from the moment of the import; it cannot show whether the file was edited before.
+* Importing the same file again adds its evaluations a second time. Import a scoreboard once, into a new run.
+* Not imported: cost, duration, session ids, summaries and the time of each evaluation (the records carry the time of the import; the order of the file is kept).
+* An entry that PenguinHarness's own reader drops as out of shape is skipped by the same rules, and so is an entry that lists a Case twice. The command prints how many.
+* The pairing of Run 1 with Run 1 in a comparison of two versions follows the position in the file; the Runs are independent repetitions, so another pairing is as valid.

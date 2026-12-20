@@ -43,6 +43,7 @@ vrsi import-train   STORE path/to/output  --run sft-1 [--base-model NAME]   # fu
 vrsi import-scalars STORE train_log.jsonl --run sft-1 [--step iteration]    # numbers per step, JSONL or CSV
 vrsi import-lm-eval STORE samples_TASK.jsonl --run sft-1 --artifact sha256:... --split dev
 vrsi import-autoresearch STORE results.tsv --run NAME                        # or .auto/log.jsonl of pi-autoresearch
+vrsi import-penguin STORE scoreboard.yaml --run NAME                         # PenguinHarness; needs vrsi[yaml]
 ```
 
 * Imported records are marked as imported. An adapter directory does not say whether the base was quantised:
@@ -53,6 +54,9 @@ vrsi import-autoresearch STORE results.tsv --run NAME                        # o
   `.auto/log.jsonl` of pi-autoresearch). The log holds no code: artifact ids are hashes of the commit id or the run
   number, and every comparison rests on one measurement per side. Descriptions are stored only with
   `--descriptions`. For `results.tsv` ask the user whether a lower number is better (the default) before importing.
+* `import-penguin` reads a PenguinHarness `scoreboard.yaml`: the score of every run per case, never the averages
+  the file states. One run takes one agent on one model setting; where the file holds several the command lists
+  them, so ask the user which (`--agent`, `--model`). The file holds no decisions and no content of a version.
 * TensorBoard event files, Weights & Biases runs and OpenCompass directories are not read. Export numbers to
   JSONL or CSV and use `import-scalars`, or record through `rec.eval`.
 

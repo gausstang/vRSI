@@ -43,7 +43,8 @@ dependencies = []
 # release for Python 3.8, which cannot get the fixes made after it.
 crypto = ["cryptography>=49; python_version >= '3.9'", "cryptography>=47; python_version < '3.9'"]
 parquet = ["pyarrow>=14.0.1"]
-all = ["cryptography>=49; python_version >= '3.9'", "cryptography>=47; python_version < '3.9'", "pyarrow>=14.0.1"]
+yaml = ["pyyaml>=6.0.1"]
+all = ["cryptography>=49; python_version >= '3.9'", "cryptography>=47; python_version < '3.9'", "pyarrow>=14.0.1", "pyyaml>=6.0.1"]
 test = ["pytest>=7"]
 dev = [
   "pytest>=7",
@@ -126,5 +127,5 @@ files = ["src/vrsi", "packages/vrsi-center/src/vrsi_center"]
 mypy_path = ["src"]
 
 [[tool.mypy.overrides]]
-module = ["cryptography.*", "pyarrow.*", "msvcrt", "transformers"]
+module = ["cryptography.*", "pyarrow.*", "msvcrt", "transformers", "yaml"]
 ignore_missing_imports = true

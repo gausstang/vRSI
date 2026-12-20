@@ -25,7 +25,7 @@ Ubuntu 24.04，Python 3.13.18，本地磁盘）。换一台机器数字会不同
 |---|---|
 | Python | CPython 3.8 或更高 |
 | 必需的依赖包 | 无（只用标准库） |
-| 可选 | `cryptography`（落盘加密）、`pyarrow`（Parquet 导出）、`vrsi-center`（中心节点）、Node.js 18（npm 读取器） |
+| 可选 | `cryptography`（落盘加密）、`pyarrow`（Parquet 导出）、`pyyaml`（读取 PenguinHarness 记分板）、`vrsi-center`（中心节点）、Node.js 18（npm 读取器） |
 | 处理器 | 没有规定最低要求；第 5 节的数字只用了一个核 |
 | 内存 | 一个记录进程约 25 MiB（第 4 节）；存储越大，面板需要的内存越多 |
 | 磁盘 | 安装后 1.3 MB，另加存储本身（第 6 节） |
@@ -100,6 +100,7 @@ Ubuntu 24.04，Python 3.13.18，本地磁盘）。换一台机器数字会不同
 | 算子优化（每个算子版本在每个测试形状上的正确性和延迟） | 通过模板 `kernel-opt` **支持**（[指南](kernel-optimisation.md)）；vRSI 不编译、不运行、不计时算子，也不需要任何 GPU 库 |
 | autoresearch 类循环的实验日志（karpathy/autoresearch 的 `results.tsv`，pi-autoresearch 的 `.auto/log.jsonl`） | **事后导入，实验性**（[指南](adapters.md) 第 4 节）：还没有在这两个工具真实运行写出的日志上跑过；日志里没有代码，所以产物 id 是提交号或运行序号的哈希 |
 | 运行中的 GEPA 搜索 | 通过 GEPA 的 `callbacks` **实时记录**（[指南](adapters.md) 第 5 节）；已在 GEPA 0.1.4 上用不带语言模型的玩具任务跑过，还没有带语言模型或在 DSPy 里跑过 |
+| PenguinHarness `scoreboard.yaml` 里的评测 | **事后导入，实验性**（[指南](adapters.md) 第 6 节）：每个用例每次运行的分数，不存文件里的平均分；用 `@penguinharness/rsi-workbench` 0.2.0 自带的示例记分板测试过，还没有在真实评测写出的记分板上跑过；不写决定（文件里没有） |
 | 开放式循环（没有固定评测，靠新颖性或存档驱动） | 可以记录；面板**没有**新颖度、存档覆盖和行为多样性的**视图** |
 | 机器人、具身视觉语言动作模型、边缘设备 | **只预留了接口**，没有实现：没有适配器；不记录动作轨迹、传感器数据和真机回合 |
 | 现成的 OpenAI 或 Anthropic SDK 调用适配器 | 没有；每次调用后加一行 `rec.model_call(...)` |

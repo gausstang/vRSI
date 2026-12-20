@@ -203,3 +203,34 @@ GEPA 的 W&B 和 MLflow 跟踪能显示这些数；在这里，每个数都是�
 * 文本相同的两个候选是同一个产物；它保留第一次记录时的父候选。
 * 训练题和验证题的 id 保存为带密钥的哈希；`public_ids=True` 则明文保存。
 * 同一小批量里被抽到两次的题只记录一次（取第一次的分数），和状态文件导入器的做法一样。
+
+## 6. 一份评测结果文件
+
+### 6.1 PenguinHarness 记分板
+
+PenguinHarness 为每个 Benchmark 保存一份 `scoreboard.yaml`。每个条目是对某个 Agent State 版本的一次评测：它运行所用的模型，以及每个 Case 每次 Run 的分数（0 到 100），旁边是模型自己写下的平均分。PenguinHarness 按写下的样子显示这些平均分；它的读取代码写明不做任何复算。这个文件在事后导入：
+
+```bash
+pip install "vrsi[yaml]"                                  # 读取 YAML 需要 PyYAML
+vrsi import-penguin STORE scoreboard.yaml --run NAME [--agent ID] [--model PROVIDER/MODEL_ID@THINKING] [--split dev]
+```
+
+存储里的一次运行只收一个智能体在一种模型设置下的评测，因为不同智能体或不同模型的分数量的不是同一件事。文件里有多个时，命令会停下并列出它们；用 `--agent` 和 `--model` 选择。
+
+写入的内容，全部标记为“导入”：
+
+* 每个 Agent State 版本一个 `artifact`，类型为 `other`。**记分板里没有版本的内容，所以产物 id 是一个名字的哈希**（智能体 id 加版本号），标签里写明了这一点。父版本取该版本第一次评测之前最后被评测的另一个版本；文件没有写明，所以 `parents` 标记为推断。
+* 每种不同的 Case id 列表一个题目索引。
+* 每次评测按 Run 的位置各写一条 `eval`，内容是每个有这次 Run 的 Case 在这次 Run 的分数。`seed` 存的是这次 Run 在 Case 列表里的位置（1、2……）：PenguinHarness 没有随机种子，位置是区分同一次评测里各次 Run 的依据。`evaluator` 存模型设置。
+
+**文件里的平均分一个都不存。** 存储里的每个均值都由单次 Run 的分数算出，所以 `vrsi items STORE --metric score` 和 `vrsi compare` 依据的都是任何人能重算的数。命令还会打印文件里有多少个平均分与它所代表的分数的平均值不一致，差距超过 PenguinHarness 规定的取整（两位小数）才算：Case 的分数对它的各次 Run，评测的分数对它的各个 Case 分数。它只计数，不拒绝也不改正任何东西。
+
+### 6.2 限制
+
+* 实验性：依据 `@penguinharness/rsi-workbench` 0.2.0 的记分板格式（它的读取代码 `scoreboard.ts` 和它的 Skill）编写，用该包自带的示例 Benchmark 的记分板（它自己的文字说明这是示例数据）和手工构造的文件测试过。**还没有在真实 PenguinHarness 评测写出的记分板上跑过。**
+* 不写 `decision`。文件里是评测，不是决定：某个版本是否被接受不在文件里，被 PenguinHarness 拒绝的候选也从不进入文件。
+* 导入是事后做的记录。哈希链从导入那一刻起保护导入的内容；它无法说明文件在此之前是否被改过。
+* 同一个文件再导入一次，会把它的评测再加一遍。一份记分板只导入一次，导入到一个新的运行里。
+* 不导入：成本、耗时、会话 id、摘要和每次评测的时间（记录带的是导入的时间；文件里的顺序保留）。
+* PenguinHarness 自己的读取代码会因格式不符而丢弃的条目，这里按同样的规则跳过；把同一个 Case 列了两次的条目也跳过。命令会打印跳过了多少。
+* 比较两个版本时把 Run 1 对 Run 1，依据的是文件里的位置；各次 Run 是相互独立的重复，换一种配对同样成立。

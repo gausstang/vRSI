@@ -13,3 +13,6 @@
   No tool wrote it.
 * `autoresearch/log.jsonl`: a log in the form pi-autoresearch 2.4.0 writes `.auto/log.jsonl` (config, run, hook,
   ignore and unignore lines; field names from its source), built by hand. No session of the tool wrote it.
+* `penguin/scoreboard.yaml`: the scoreboard of the example Benchmark shipped in `@penguinharness/rsi-workbench`
+  0.2.0 (`workbenches/benchmark/seeds/example-benchmark/scoreboard.yaml`, Apache-2.0), unchanged. Its own text
+  says it is example data, not a real evaluation: three evaluations of versions 1 to 3, two Cases, two Runs each.

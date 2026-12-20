@@ -16,7 +16,7 @@
 | `vrsi report STORE --out FILE` | self-contained HTML report |
 | `vrsi template list` / `vrsi template use ID STORE --run R` | templates: how one kind of loop is shown |
 | `vrsi adapter new NAME` | start an adapter with its contract test |
-| `vrsi import-adapter`, `import-train`, `import-scalars`, `import-lm-eval`, `import-autoresearch` | see `training-and-tools.md` |
+| `vrsi import-adapter`, `import-train`, `import-scalars`, `import-lm-eval`, `import-autoresearch`, `import-penguin` | see `training-and-tools.md` |
 | `vrsi hook claude-code STORE --settings` | record Claude Code tool calls |
 | `vrsi gdpr record\|erase\|retention STORE` | GDPR tools |
 | `vrsi doctor` / `vrsi demo STORE` | environment check / simulated run |
