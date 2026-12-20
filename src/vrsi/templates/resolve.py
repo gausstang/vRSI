@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Any, Callable, Dict, List, Optional, Sequence, Union
 
 from .. import sdk
-from ..adapters import autoresearch, hf, lm_eval, peft, scalars, train_dir
+from ..adapters import autoresearch, gepa, hf, lm_eval, peft, scalars, train_dir
 from ..core.recorder import Recorder
 from ..hooks import claude_code
 from .format import Template
@@ -27,6 +27,7 @@ RECORD_API = "record-api"
 #: command, with ``{store}`` and ``{run}`` filled in.
 BUILTIN: Dict[str, Dict[str, Any]] = {
     RECORD_API: {"via": "api"},
+    gepa.GepaAdapter.name: {"via": "callback", "make": gepa.GepaAdapter},
     hf.ADAPTER_NAME: {"via": "callback", "make": hf.trainer_callback},
     peft.ADAPTER_NAME: {"via": "files", "command": "vrsi import-adapter {store} DIR --run {run}"},
     train_dir.ADAPTER_NAME: {"via": "files", "command": "vrsi import-train {store} DIR --run {run}"},

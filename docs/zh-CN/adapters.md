@@ -169,3 +169,37 @@ vrsi import-autoresearch STORE .auto/log.jsonl --run NAME [--descriptions]
 * pi-autoresearch 的多目标模式下，只导入 `metric` 里的那个数。
 * 手工回退分支在两种日志里都看不出来；这之后各行推断出的父产物就是错的。
 * 同一个指标名在日志的一部分是越低越好、另一部分是越高越好时，拒绝导入。
+
+## 5. 运行中的搜索
+
+### 5.1 GEPA
+
+GEPA（`gepa.optimize`、`optimize_anything`、DSPy 的 GEPA 优化器）在每一步都会调用 `callbacks` 列表里的对象。vRSI 的适配器就是这样一个对象：
+
+```python
+from vrsi.adapters.gepa import GepaAdapter
+
+with GepaAdapter("./vrsi-store", run="gepa-1") as adapter:      # 默认 kind="prompt"；也可以是 "code"、"skill" 等
+    result = gepa.optimize(seed_candidate=..., trainset=..., valset=..., callbacks=[adapter], ...)
+```
+
+它只旁听：它做的任何事都不会进入搜索，而且 GEPA 自己会接住回调抛出的任何异常。搜索运行期间写入：
+
+* 每个候选和每个提案一条 `artifact`，**被 GEPA 拒绝的提案也有**。id 是候选的规范 JSON（组件名和文本）的 SHA-256；文本本身从不保存。GEPA 自己的状态文件不保留被拒提案的文本，所以它的哈希只有在实时记录时才存在。
+* 每个提案：父候选和提案在同一个小批量上的逐题分数（划分 `search`），以及 GEPA 的决定和 GEPA 给出的理由，例如“New subsample score 1.0 not better than old score 3.0”或“Passed acceptance ... but was not selected by the selection strategy”。
+* 每个进入 GEPA 候选池的候选：它在被评测的每一道验证题上的分数（划分 `dev`）。
+* 每次合并：合并出的候选及其两个父候选，以及它是否被加入。
+* 结束时：GEPA 返回的最优候选相对种子的选择，其他所有在验证集上打过分的候选作为这次选择的族。
+
+GEPA 的 W&B 和 MLflow 跟踪能显示这些数；在这里，每个数都是哈希链日志里的一行，任何人都能据此重算：`vrsi verify`、`vrsi compare`、`vrsi items STORE --metric score`。
+
+没有实时记录的已结束运行，可以用 `tools/replay/import_gepa_state.py` 读取 GEPA 的 `gepa_state.bin`；两种方式下同一个候选的产物 id 相同。
+
+### 5.2 限制
+
+* 已在 GEPA 0.1.4 上用真实的 `gepa.optimize` 搜索跑过，任务是不用语言模型的玩具任务：每轮一个提案、每轮多个提案加选择策略、以及合并。存储里的验证分数、谱系和最优候选与 GEPA 返回的一致（`tests/adapters/test_gepa_live.py`；装了 GEPA 的环境才运行这个测试）。**还没有带语言模型跑过，也没有通过 `optimize_anything` 或在 DSPy 里跑过。**
+* 不记录：提示词、模型输出、轨迹、反思数据集、token 成本和预算、GEPA 没有据此提出提案的小批量评测，以及合并的小批量分数。
+* 一轮的分数在该轮结束时从 GEPA 自己对这一轮的记录（`state.full_program_trace`）读取。如果这份记录和该轮的事件对不上，这一轮什么都不写，并在 `adapter.errors` 里计一次失败。
+* 文本相同的两个候选是同一个产物；它保留第一次记录时的父候选。
+* 训练题和验证题的 id 保存为带密钥的哈希；`public_ids=True` 则明文保存。
+* 同一小批量里被抽到两次的题只记录一次（取第一次的分数），和状态文件导入器的做法一样。

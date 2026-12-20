@@ -1,0 +1,88 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "829 passed, 2 skipped in 64.34s (0:01:04)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 78 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "955c2b21622e40aba87efbddccb8b0f11159a9144e099dd3fa5d9fc33488c2e5",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "updated"
+  },
+  "created": "2026-12-20T13:25:05Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "32caab38fffebe5f0abebb12bdbafc59d0bc93f40b706a19177933d76a5fa504",
+      "before": "83a57d25320423e08a71150eb649d4ea908d43fd9c5c4dca9273c4110305a5d7"
+    },
+    "README.md": {
+      "after": "3185d17ec3a8ca573706d449c977a47e842ae1cbb6afcbc3f395d65e9bb27e79",
+      "before": "ecb34c082b033984b40d7fe2be7b760ea2521d6386f3e7c02566e5a5bcec2f28"
+    },
+    "README.zh-CN.md": {
+      "after": "64809ceb722101347ad4c66619234e6be7433d712b09692c45320b36a70c9746",
+      "before": "14cd2943507d841807c0e929fa53501ed47e29fb1bec1f262d586a6fc066af07"
+    },
+    "docs/adapters.md": {
+      "after": "e4fb7d0e71f8e2a949d5b966720312bec7cb9cd1e86c4abdab50bf2282ad4c6a",
+      "before": "aa588c9f66844897835e97b96733f1513e70f467dcd43c5c2245844b7dcca69b"
+    },
+    "docs/spec-card.md": {
+      "after": "fc2ee63d7727c9d2ae9dde7b747cd25b62ea452f629e4f2f5344aee5c6996830",
+      "before": "c73e4b8f9aaf2e205160e947bf23df8f8eb2e01b9a0b7ba062c58196fa316b4c"
+    },
+    "docs/zh-CN/adapters.md": {
+      "after": "30ed11224cb84ef679ce0d50eca46f47cb19b4afb84ba671814cd95f3bdb9235",
+      "before": "5f06c50b7b663070dc7629064ac9116c3c2592b2c39b65887113d9d87740a8f8"
+    },
+    "docs/zh-CN/spec-card.md": {
+      "after": "b8614669871c5e4a448fe2aaaccb11861ff0eff2fdb14c7fa0fb4b334b65378a",
+      "before": "d697283a423c86ff12c990e540e193c53024f5cb9694be6f4fa0d09aba8af622"
+    },
+    "src/vrsi/adapters/gepa.py": {
+      "after": "01aa87c4e78732a5a1a887dca5c597677b6d8e84cde285d786364fa334511553",
+      "before": null
+    },
+    "src/vrsi/skill/vrsi/references/training-and-tools.md": {
+      "after": "c542231bc72a2708528941e37fb1ca23a700ead4ad93bacbf90bc99736b7ae21",
+      "before": "037af4ea9631a2ad79f570a5dbd8120655d6ac8d0abb7985473e7224c449b56a"
+    },
+    "src/vrsi/templates/resolve.py": {
+      "after": "4f65cc81e470f0957adc76368db6a5dd5c510dc3d4aa0c61337cf24c3110b6f0",
+      "before": "0fb15f7d9f15a5a614da5b1fab9a00e34c4be4b222f0178a6e91d1bb9d85dc35"
+    },
+    "tests/adapters/test_gepa_live.py": {
+      "after": "e86840910347d70dc6fe48b343bc11e05a5412af16f01b82dfbdd6f381223bbe",
+      "before": null
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261220-gepa-live-adapter",
+  "kind": "change",
+  "reason": "Request of the project owner, 2026-12-20: adapters for the RSI frameworks vRSI can serve but was never tried on; GEPA has the most users. A callback object that only listens: candidates and proposals (hashes, also of rejected proposals), per-item minibatch and validation scores, GEPA's decisions and reasons, merges, final selection. No format change, no new dependency. Run against GEPA 0.1.4 on a toy task without a language model.",
+  "review": null,
+  "title": "Live recording of a GEPA search through its callbacks"
+}

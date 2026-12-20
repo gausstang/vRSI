@@ -6,6 +6,17 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 ## [Unreleased]
 
 ### Added
+- **Live recording of a GEPA search** (request of the project owner, 2026-12-20): `vrsi.adapters.gepa.GepaAdapter`
+  is an object for GEPA's `callbacks` list. While the search runs it writes one `artifact` per candidate and per
+  proposal (the hash of its text, also for a proposal GEPA rejects, whose text GEPA's state file does not keep),
+  the per-item minibatch scores of parent and proposal, GEPA's decision with the reason GEPA gave, the per-item
+  validation scores of every candidate added to the pool, merges with both parents, and at the end GEPA's choice
+  of the best candidate with the other scored candidates as its family. It only listens; a failure is counted and
+  never reaches the search. Candidate ids equal those of `tools/replay/import_gepa_state.py`. Run against GEPA
+  0.1.4 with real `gepa.optimize` searches on a toy task without a language model (one and several proposals per
+  iteration, merges): validation scores, lineage and best candidate in the store equal GEPA's result. Not yet run
+  with a language model or inside DSPy. No new dependency (vRSI does not import GEPA); the data format is
+  unchanged. Guide in English and Simplified Chinese (`docs/adapters.md`, section 5).
 - **Import of autoresearch experiment logs** (request of the project owner, 2026-12-20): `vrsi import-autoresearch
   STORE FILE --run NAME` reads `results.tsv` as `program.md` of karpathy/autoresearch has the agent write it, and
   `.auto/log.jsonl` of pi-autoresearch. Per experiment it writes one `artifact` of kind `code`, one `eval` with the

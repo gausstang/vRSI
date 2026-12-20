@@ -38,6 +38,8 @@
 * 文本模型和视觉语言模型都一样记录，只要是在题目集上评测，然后由循环去改提示词、记忆、技能、配置或权重。
 * 记录训练（全量微调、LoRA、QLoRA），并导入已完成的训练目录、逐步数值日志和 lm-evaluation-harness
   的结果（[说明](docs/zh-CN/adapters.md)）。
+* 通过回调记录运行中的 GEPA 搜索，并导入 autoresearch 类循环的实验日志
+  （[说明](docs/zh-CN/adapters.md) 第 4、5 节）。
 * 记录算子优化：通过模板 `kernel-opt`，记下每个算子版本在每个测试形状上的正确性和延迟
   （[指南](docs/zh-CN/kernel-optimisation.md)）。vRSI 不编译、不运行、不计时算子。
 * 校验一个存储（`vrsi verify`）、导出（JSON 行、CSV、SQLite、Parquet、Grafana），以及用单独的软件包 `vrsi-center`
