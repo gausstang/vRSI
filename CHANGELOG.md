@@ -12,6 +12,15 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
   GEPA stays out of the package's dependencies and extras.
 
 ### Added
+- **Import of the per-sample validation files of a verl training** (request of the project owner, 2026-12-20):
+  `vrsi import-verl STORE DIR --run NAME` reads the `<step>.jsonl` files verl writes with
+  `trainer.validation_data_dir` and records the score of every validation sample at every step, so `vrsi items`
+  shows each sample over the training. A sample is known by the SHA-256 of its prompt, stored as a keyed
+  pseudonym; no prompt, output or ground truth is stored and no curve is read. Per step one `artifact` of kind
+  `weights` (the hash of the run name and step: the files hold no weights). Experimental: written against the
+  source of verl 0.9.0 and tested with a directory built by hand in that form, not yet run on files a verl
+  training wrote. No new dependency; the data format is unchanged. Guide in English and Simplified Chinese
+  (`docs/adapters.md`, section 8).
 - **Import of the programs of an OpenEvolve or ShinkaEvolve search** (request of the project owner, 2026-12-20):
   `vrsi import-openevolve STORE CHECKPOINT --run NAME [--trace evolution_trace.jsonl]` and `vrsi import-shinka
   STORE programs.sqlite --run NAME`. Per program one `artifact` of kind `code` whose id is the SHA-256 of the

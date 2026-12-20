@@ -132,6 +132,19 @@ def cmd_import_shinka(a: argparse.Namespace) -> int:
     return _import_programs(a, read_shinka(a.database))
 
 
+def cmd_import_verl(a: argparse.Namespace) -> int:
+    from ..adapters.verl import read_verl, record_verl
+    got = read_verl(a.dir, metric=a.metric, lower_is_better=a.lower_is_better)
+    with Recorder(a.store, run=a.run, source="imp", passphrase=read_secret(a), zero_trust=read_policy(a),
+                  metrics=got["metrics"]) as rec:
+        out = record_verl(rec, got)
+    print(_("%d steps: %d artifacts, %d measurements holding %d sample scores of %d distinct samples")
+          % (out["steps"], out["artifacts"], out["evals"], out["scores"], got["samples"]))
+    if got["skipped"]:
+        print(_("%d lines skipped: no text input or no number in the field") % got["skipped"])
+    return EXIT_OK
+
+
 def register(sub: Any) -> None:
     """Add the ``import-*`` commands to the top-level subparsers."""
 
@@ -227,3 +240,12 @@ def register(sub: Any) -> None:
         cmd_import_shinka)
     sp.add_argument("database", help=_("programs.sqlite in the results directory of a ShinkaEvolve run"))
     sp.add_argument("--run", required=True)
+
+    sp = command("import-verl", _(
+        "import the per-sample validation files of a verl training: the score of every sample at every step"),
+        cmd_import_verl)
+    sp.add_argument("dir", help=_("validation_data_dir of a verl run (holds <step>.jsonl files)"))
+    sp.add_argument("--run", required=True)
+    sp.add_argument("--metric", default="score", help=_("field holding the number to import (default: score)"))
+    sp.add_argument("--lower-is-better", action="store_true",
+                    help=_("a lower number is the better one (default: a higher one)"))
