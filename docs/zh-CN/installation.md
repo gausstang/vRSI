@@ -20,7 +20,8 @@ vRSI **没有任何必需依赖**，核心只用 Python 标准库，所以在笔
 |---|---|---|---|
 | `vrsi[crypto]` | `cryptography>=49`（Python 3.8 上为 `>=47`） | 静态加密（AES-256-GCM / ChaCha20-Poly1305，Argon2id 或 scrypt） | Linux（glibc 和 musl）、macOS、Windows 的 x86-64 与 aarch64 均有预编译 wheel |
 | `vrsi[parquet]` | `pyarrow>=14.0.1` | 面向 Spark/Hive/Trino 的 Hive 分区 Parquet 导出 | 新版 pyarrow 需要 Python ≥ 3.10（pyarrow 26 需要 ≥ 3.11）；有 aarch64 wheel |
-| `vrsi[all]` | 以上两者 | | |
+| `vrsi[yaml]` | `pyyaml>=6.0.1` | 读取 PenguinHarness 的 `scoreboard.yaml`（`vrsi import-penguin`） | 没有 wheel 的平台回退到纯 Python 实现 |
+| `vrsi[all]` | 以上三者 | | |
 
 中心节点以及分节点发送指标的命令在一个独立的包 `vrsi-center` 里（`python -m pip install vrsi-center`，见[中心节点](center.md)）。
 不安装它时，`vrsi` 没有任何连接其他机器的代码。
@@ -37,6 +38,7 @@ Python 3.0 到 3.7 已全部停止维护（3.7 于 2023 年 6 月终止），现
 python -m pip install vrsi              # 核心
 python -m pip install "vrsi[crypto]"    # + 加密
 python -m pip install "vrsi[parquet]"   # + Parquet
+python -m pip install "vrsi[yaml]"      # + 读取 YAML 文件
 vrsi doctor                             # 检查环境
 ```
 

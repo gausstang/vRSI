@@ -87,6 +87,25 @@ def cmd_import_autoresearch(a: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def cmd_import_penguin(a: argparse.Namespace) -> int:
+    from ..adapters.penguin import METRICS, read_scoreboard, record_scoreboard
+    got = read_scoreboard(a.file, agent=a.agent, model=a.model)  # read first: nothing is written for a file that cannot be used
+    with Recorder(a.store, run=a.run, source="imp", passphrase=read_secret(a), zero_trust=read_policy(a),
+                  metrics=METRICS) as rec:
+        out = record_scoreboard(rec, got, split=a.split)
+    print(_("%d evaluations of %s on %s: %d versions, %d measurements holding %d run scores")
+          % (out["evaluations"], got["agent"], got["model"], out["artifacts"], out["evals"], out["runs"]))
+    print(_("averages in the file that differ from the average of the scores they stand for: "
+            "%d of %d cases, %d of %d evaluations")
+          % (got["differ"]["cases"], sum(len(e["cases"]) for e in got["evaluations"]),
+             got["differ"]["evaluations"], out["evaluations"]))
+    if got["skipped"]:
+        print(_("%d entries skipped: out of shape") % got["skipped"])
+    if got["other"]:
+        print(_("%d entries not imported: another agent or model setting") % got["other"])
+    return EXIT_OK
+
+
 def register(sub: Any) -> None:
     """Add the ``import-*`` commands to the top-level subparsers."""
 
@@ -154,3 +173,14 @@ def register(sub: Any) -> None:
                     help=_("a higher number is the better one (TSV; default: a lower one)"))
     sp.add_argument("--descriptions", action="store_true",
                     help=_("store the description of each row in the artifact label (default: not stored)"))
+
+    sp = command("import-penguin", _(
+        "import the evaluations of a PenguinHarness scoreboard.yaml: the score of every run per case"),
+        cmd_import_penguin)
+    sp.add_argument("file", help=_("scoreboard.yaml of a PenguinHarness benchmark"))
+    sp.add_argument("--run", required=True)
+    sp.add_argument("--agent", help=_(
+        "agent to import, where the scoreboard holds several (an entry without agent_id is named -)"))
+    sp.add_argument("--model", help=_(
+        "model setting to import, as provider/model_id@thinking_level, where the scoreboard holds several"))
+    sp.add_argument("--split", default="dev", help=_("split the cases count as in this run (default: dev)"))

@@ -12,6 +12,17 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
   GEPA stays out of the package's dependencies and extras.
 
 ### Added
+- **Import of a PenguinHarness scoreboard** (request of the project owner, 2026-12-20): `vrsi import-penguin STORE
+  scoreboard.yaml --run NAME` reads the evaluations of one agent on one model setting. Per Agent State version it
+  writes one `artifact` (the hash of the agent id and version: the file holds no content), and per evaluation one
+  `eval` per Run position with the score of that Run for every Case. No average of the file is stored: every mean
+  in the store is computed from the Run scores, and the command prints how many averages of the file differ from
+  the average of the scores they stand for. No `decision` is written, because the file holds none. Experimental:
+  written against the format of `@penguinharness/rsi-workbench` 0.2.0 and tested with the example scoreboard
+  that package ships and with files built by hand, not yet run on a scoreboard a real evaluation wrote. Reading
+  YAML needs the new optional extra `vrsi[yaml]` (PyYAML, also part of `vrsi[all]`); the core stays without
+  dependencies and the data format is unchanged. Guide in English and Simplified Chinese (`docs/adapters.md`,
+  section 6).
 - **Live recording of a GEPA search** (request of the project owner, 2026-12-20): `vrsi.adapters.gepa.GepaAdapter`
   is an object for GEPA's `callbacks` list. While the search runs it writes one `artifact` per candidate and per
   proposal (the hash of its text, also for a proposal GEPA rejects, whose text GEPA's state file does not keep),

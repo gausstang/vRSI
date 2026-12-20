@@ -78,6 +78,7 @@ pip install --pre vrsi                    # 核心，无任何依赖（alpha 版
 uv pip install --prerelease=allow vrsi    # 用 uv 也一样
 pip install --pre "vrsi[crypto]"          # 加上可选的静态加密（cryptography）
 pip install --pre "vrsi[parquet]"         # 加上 Parquet 导出（pyarrow）
+pip install --pre "vrsi[yaml]"            # 加上读取 YAML 文件，例如 PenguinHarness 记分板（PyYAML）
 npm install @vrsi/vrsi                    # Node.js 校验器和命令行前端（其余命令转给 Python）
 ```
 
@@ -166,6 +167,7 @@ gate = rec.reuse.holdout_gate(child, base=parent, metric="acc")   # 只返回 {"
 | `vrsi import-scalars STORE FILE --run R [--step COLUMN] [--train ID]` | 从 JSONL 或 CSV 文件导入按步记录数值的训练日志 |
 | `vrsi import-lm-eval STORE FILE --run R --artifact ID --split SPLIT` | 从 lm-evaluation-harness 的样本文件导入逐文档结果 |
 | `vrsi import-autoresearch STORE FILE --run R [--descriptions]` | 导入 autoresearch 类循环的实验日志（`results.tsv` 或 `.auto/log.jsonl`）：实验、测量、保留或丢弃（[指南](docs/zh-CN/adapters.md)） |
+| `vrsi import-penguin STORE scoreboard.yaml --run R` | 导入 PenguinHarness 记分板里的评测：每个用例每次运行的分数，不存文件里的平均分；需要 `vrsi[yaml]`（[指南](docs/zh-CN/adapters.md)） |
 | `vrsi adapter new NAME [--dir DIR] [--via callback]` | 新建适配器：生成适配器类及其契约测试（[指南](docs/zh-CN/adapter-sdk.md)） |
 | `vrsi adapter list` | 列出已安装的包注册的适配器 |
 | `vrsi template list\|show\|validate\|new\|import\|export\|use` | 列出、查看、复制、导入、导出和使用模板：每类 RSI 循环一个 CSV 文件（[指南](docs/zh-CN/templates.md)） |

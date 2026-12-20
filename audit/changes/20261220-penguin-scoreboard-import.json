@@ -1,0 +1,142 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "858 passed, 2 skipped in 66.68s (0:01:06)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 79 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "cf9e1e0ff72e9011300a07f12efd8d246b1b193343f841d3edd761d1cfa7b02c",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "updated"
+  },
+  "created": "2026-12-20T13:36:09Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "8bf55189db50ac8be98ba47719c8b242b8519c5be7dd3e653fa488bc2cf701c8",
+      "before": "0d1a2fc52e46570d5ce510a00ec90c81ab2c02f1cc2214bde52bb540a04bcdfc"
+    },
+    "README.md": {
+      "after": "8c75f6f06b042298b046553d4ff582e2689c6a41321446f7861b5f13018328ba",
+      "before": "3185d17ec3a8ca573706d449c977a47e842ae1cbb6afcbc3f395d65e9bb27e79"
+    },
+    "README.zh-CN.md": {
+      "after": "665d07ef2ba729088aa5d270ed4508666fa64ebe869378bac9c68d6f137fe87f",
+      "before": "64809ceb722101347ad4c66619234e6be7433d712b09692c45320b36a70c9746"
+    },
+    "docs/adapters.md": {
+      "after": "e75c2ea9c1c3da2ce79c9013ba927528a8f6eebd3f05f75b9b906a00554ae685",
+      "before": "50db1650a37cf523808adfb6c4ee7116738f59a7e3f5b08b7e49c9d861b1f6ce"
+    },
+    "docs/installation.md": {
+      "after": "1f50023545ce75f6613a6f790ec551492cd5a685870f2eb64e4f8c9b47105b1c",
+      "before": "d48e02f78dbdbf5b3c03245ac8dcda6e2a94c6ec647c3b4d57604e9fb46ded46"
+    },
+    "docs/spec-card.md": {
+      "after": "b45c941a0c232a99dc432c5156afc53fdb8116eafee1f03be6acadf372231127",
+      "before": "fc2ee63d7727c9d2ae9dde7b747cd25b62ea452f629e4f2f5344aee5c6996830"
+    },
+    "docs/zh-CN/adapters.md": {
+      "after": "f6df5e59b169e7a909f6e9587c88b8f071ee5e4595e2e8fbb73431236d5c356d",
+      "before": "4e07d38022f01208358de346fb443860ca8b86ccb411a47d481b28e235a4f0bb"
+    },
+    "docs/zh-CN/installation.md": {
+      "after": "227bb9729773835fb8dd3a3c581da062062fc92b67c0b064e14bdafd6e35227d",
+      "before": "f5b574733fbbfd75401725fcf31b1b5b6a2cc5ec83249bfe9c80da4e44b88404"
+    },
+    "docs/zh-CN/spec-card.md": {
+      "after": "b87e024e0cadd7ad26174eb3b21303ada50fa30c5824b4b87d15414acc444c59",
+      "before": "b8614669871c5e4a448fe2aaaccb11861ff0eff2fdb14c7fa0fb4b334b65378a"
+    },
+    "pyproject.toml": {
+      "after": "13911192a1d0902caffa8ec7b80365c95389705a283fbe3d2df329bea354f0e4",
+      "before": "23f115f7e87637b2858e5e7bb81f4b4fdc34f254ff4a2476a1aa8ca14411e9be"
+    },
+    "src/vrsi/adapters/penguin.py": {
+      "after": "7aed9d5ef7731a7101a75673ab79500a2b94b857bf3b069be02143434e72f772",
+      "before": null
+    },
+    "src/vrsi/cli/imports.py": {
+      "after": "ba756a130dc6706fdf9c6badf201732b2c4ca82e9dd9e96fd2235a11d754fd1c",
+      "before": "882ca0786a73eb22863db9bf2ba105d4f85fa8c2911612db89e8f81155fb8be0"
+    },
+    "src/vrsi/locale/de.json": {
+      "after": "7a4a05ed5b93ee9ac76b030cdba1267e14409c056cc5faa6eed408380b4b13ad",
+      "before": "17f7914a377d2d3cdfb047417397f86a7ba42754feab7dc93ba15205d8a3e3d6"
+    },
+    "src/vrsi/locale/es.json": {
+      "after": "604e9978d59f26e4b9c4d55fdb511a2b59234dce756af89b772fd3c7e3fdd35f",
+      "before": "ba13c60321baeddc8e5f3ee44c48f85793da5487025466da2714e13576d746ad"
+    },
+    "src/vrsi/locale/fr.json": {
+      "after": "d7c2017ffc737aed5368f798a05f6261ed6f5a0dbb6296ab868b09642666174c",
+      "before": "f3bdd16cc9601a9788bd6d7ebf56dc52acb4f96c8d8bfa164f6b66582ef46108"
+    },
+    "src/vrsi/locale/ja.json": {
+      "after": "9d299374a518eab41d0f53d4921491325d7b1edc8fc7a2ba3a2c226e84192c13",
+      "before": "11c2b86e7843497465cf661b15aa89ffb727ea5a34ae23392a81fbdc439e2d9a"
+    },
+    "src/vrsi/locale/ko.json": {
+      "after": "575fd323fde39468418a583072ff6c0105c16d3ffa3051a5728db214a18ade55",
+      "before": "a1508e73195e2ef83d8e5252ce9e28152515211ad105c6f38fa06fe4a7471fd7"
+    },
+    "src/vrsi/locale/zh-CN.json": {
+      "after": "beaf8b440b8decae92700345ed39496fbe4a321faa695e4ff8447bce7c1f6c45",
+      "before": "06884ff6ece407abf37eafde73190e5821584f5bb6cb39b0e28cdc599d92e7bc"
+    },
+    "src/vrsi/skill/vrsi/references/commands.md": {
+      "after": "354666edd8e0c1a4b3f5f3bfebb80d5bd58fc610ce2bf85a76d53d783a0a8535",
+      "before": "8150c5c09fb5947f50554b59b132c29a695d43500f856546a381468bc69a918a"
+    },
+    "src/vrsi/skill/vrsi/references/training-and-tools.md": {
+      "after": "e839493a151223dec2726ad81efb18d099d5a8be01a64503143b05e64cef4507",
+      "before": "c542231bc72a2708528941e37fb1ca23a700ead4ad93bacbf90bc99736b7ae21"
+    },
+    "src/vrsi/templates/resolve.py": {
+      "after": "a785070859d5d86da207937e4cf5f0b7fcaff16072c1fd88102b89cd0c7f945b",
+      "before": "4f65cc81e470f0957adc76368db6a5dd5c510dc3d4aa0c61337cf24c3110b6f0"
+    },
+    "tests/adapters/data/README.md": {
+      "after": "4d76ee7739667c42cad08b7e3ced4ed58f43b1726866de0b50ff47c3ff4e8642",
+      "before": "c0db988bee2d14005a453deef32fdb235a6a20eaeddaa06e9866cf6549e804b3"
+    },
+    "tests/adapters/data/penguin/scoreboard.yaml": {
+      "after": "eeade2a9c592f18c7e352447804b2d5e0329789e6f6ba800240d24dde9105c95",
+      "before": null
+    },
+    "tests/adapters/test_import_penguin.py": {
+      "after": "5c39fcd397f6b0a7542a61b25ed632d2ce005031fb8f2b8ae904b2de838c55ab",
+      "before": null
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    "pyproject.toml"
+  ],
+  "id": "20261220-penguin-scoreboard-import",
+  "kind": "change",
+  "reason": "Request of the project owner, 2026-12-20: adapters for the RSI frameworks vRSI can serve but was never tried on. PenguinHarness shows model-written averages without recomputing them; the import stores the run scores so every mean can be recomputed.",
+  "review": null,
+  "title": "Import of a PenguinHarness scoreboard.yaml: run scores per case, no stored average (experimental)"
+}

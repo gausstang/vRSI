@@ -25,7 +25,7 @@
 |---|---|
 | Python | CPython 3.8 or later |
 | Required packages | none (standard library only) |
-| Optional | `cryptography` (encryption at rest), `pyarrow` (Parquet export), `vrsi-center` (centre node), Node.js 18 (npm reader) |
+| Optional | `cryptography` (encryption at rest), `pyarrow` (Parquet export), `pyyaml` (reading a PenguinHarness scoreboard), `vrsi-center` (centre node), Node.js 18 (npm reader) |
 | Processor | no minimum stated; one core is enough for the numbers in section 5 |
 | Memory | about 25 MiB for a recording process (section 4); the dashboard needs more as the store grows |
 | Disk | 1.3 MB installed, plus the store (section 6) |
@@ -102,6 +102,7 @@ Windows, macOS and ARM numbers; real loops with model calls (the measured loop r
 | Kernel optimisation (correctness and latency of each kernel version per test shape) | **supported** through the template `kernel-opt` ([guide](kernel-optimisation.md)); vRSI does not compile, run or time a kernel and needs no GPU library |
 | Experiment logs of autoresearch loops (`results.tsv` of karpathy/autoresearch, `.auto/log.jsonl` of pi-autoresearch) | **imported after the fact, experimental** ([guide](adapters.md), section 4): not yet run on a log either tool wrote in a real session; the log holds no code, so artifact ids are hashes of commit ids or run numbers |
 | A running GEPA search | **recorded live** through GEPA's `callbacks` ([guide](adapters.md), section 5); run against GEPA 0.1.4 on a toy task without a language model, not yet with a language model or inside DSPy |
+| Evaluations in a PenguinHarness `scoreboard.yaml` | **imported after the fact, experimental** ([guide](adapters.md), section 6): the score of every run per case, no stored average; tested with the example scoreboard shipped in `@penguinharness/rsi-workbench` 0.2.0, not yet run on a scoreboard a real evaluation wrote; no decisions (the file holds none) |
 | Open-ended loops (no fixed evaluation; driven by novelty or an archive) | can be recorded; **no dashboard view** for novelty, archive coverage or behavioural diversity |
 | Robots, embodied vision-language-action models, edge devices | **reserved interfaces only**, nothing implemented: no adapter; action trajectories, sensor data and real-robot episodes are not recorded |
 | Ready-made adapter for OpenAI or Anthropic SDK calls | none; one line `rec.model_call(...)` after each call |
