@@ -234,3 +234,40 @@ vrsi import-penguin STORE scoreboard.yaml --run NAME [--agent ID] [--model PROVI
 * 不导入：成本、耗时、会话 id、摘要和每次评测的时间（记录带的是导入的时间；文件里的顺序保留）。
 * PenguinHarness 自己的读取代码会因格式不符而丢弃的条目，这里按同样的规则跳过；把同一个 Case 列了两次的条目也跳过。命令会打印跳过了多少。
 * 比较两个版本时把 Run 1 对 Run 1，依据的是文件里的位置；各次 Run 是相互独立的重复，换一种配对同样成立。
+
+## 7. 进化搜索产生的程序
+
+OpenEvolve 和 ShinkaEvolve 把一次搜索的产出保存为一组程序：每个程序有 id、代码、父程序的 id，以及评测返回的数值。两者都在事后导入，写成同样的记录。
+
+```bash
+vrsi import-openevolve STORE out/checkpoints/checkpoint_100 --run NAME [--trace out/evolution_trace.jsonl] [--metric combined_score] [--lower-is-better]
+vrsi import-shinka     STORE results/programs.sqlite        --run NAME
+```
+
+写入的内容，全部标记为“导入”：
+
+* 每个程序一个 `artifact`，类型为 `code`。**id 是程序代码的 SHA-256**，两个框架都保存了代码。代码相同的两个程序是同一个产物。父程序取框架自己记下的那一个。
+* 每个程序每个指标一条 `eval`：框架保存的那个数，题目索引只有一个题目。**这两个框架为每个程序只保存一个数，不保存逐条测试用例的结果**，所以两个程序之间的比较，每一边都只有一次测量（`n` = 1）。vRSI 不添加任何噪声估计。
+* 为框架记为最优的那个程序（`best_program_id`）写一条 `decision`，比较对象是文件里它最早的祖先。
+
+### 7.1 OpenEvolve
+
+检查点目录里是**那一刻种群里的**程序。被种群上限淘汰的程序不在其中，检查点里的程序也可能指向一个已经不在的父程序；命令会打印有多少个这样的程序。
+
+如果运行时设置了 `evolution_trace.enabled: true`，用 `--trace` 给出它的 `evolution_trace.jsonl`。其中每一行写明父程序、子程序和两者的指标，于是检查点丢掉的程序连同分数和在谱系里的位置都能补回来。只有运行时设置了 `include_code: true`，轨迹里才有它们的代码；否则这样的程序按 id 记录（产物 id 是一个名字的哈希，标签里写明）。
+
+只导入一个指标，默认是 `combined_score`，可以用 `--metric` 换成别的。OpenEvolve 按 `combined_score` 排序，越高越好；换成别的指标时文件里没有写明哪个方向更好，需要时用 `--lower-is-better` 说明。
+
+### 7.2 ShinkaEvolve
+
+`programs.sqlite` 保存运行中的每一个程序，无论是否正确。每个程序按保存的样子导入两个指标：`combined_score` 和 `correct`（程序是否通过了任务的校验）。ShinkaEvolve 为另一个岛复制的第一个程序是同一份代码，没有再评测；它不增加产物，也不增加测量。数据库以只读方式打开。
+
+### 7.3 限制
+
+* 已在 OpenEvolve 0.4.1 和 ShinkaEvolve 0.0.8（PyPI 上的 `shinka-evolve`）上跑过：各做了一次真实搜索，任务是玩具任务，`openevolve-run` 跑 12 轮，`ShinkaEvolveRunner` 跑 10 代，语言模型用本地替身代替，它对每个请求都回答一个固定的修改。这两次运行写出的检查点、轨迹和数据库就是测试数据（`tests/adapters/data`）。**还没有在使用真实语言模型或真实任务的搜索输出上跑过。** ShinkaEvolve 的嵌入、元建议和提示词进化当时是关闭的。
+* 导入是事后做的记录。哈希链从导入那一刻起保护导入的内容；它无法说明文件在此之前是否被改过。
+* 同样的文件再导入一次，会把它们的测量再加一遍。一个检查点或数据库只导入一次，导入到一个新的运行里。
+* 不为每个程序写决定：两个框架都不接受或拒绝单个程序，而是把每个评测过的程序加入种群。唯一记录的决定是框架对最优程序的选择。
+* 不导入：提示词、模型回复、修改说明和差异、评测产物和文字反馈、嵌入、岛、归档和特征网格、模型名、token 用量、成本和时间。ShinkaEvolve 还不导入公开和私有指标，它们是任务自己定义的自由映射。OpenEvolve 不导入所选指标以外的指标。
+* OpenEvolve 的轨迹只读未压缩的 JSONL；它的 JSON、HDF5 和压缩形式以及失败轮次的文件都不读。
+* 代码与父程序相同的程序，与父程序是同一个产物。

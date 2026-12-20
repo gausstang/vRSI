@@ -1,0 +1,19 @@
+max_iterations: 12
+checkpoint_interval: 6
+random_seed: 7
+llm:
+  api_base: "http://127.0.0.1:8765/v1"
+  api_key: "none"
+  models:
+    - name: "stub"
+      weight: 1.0
+  retries: 0
+  timeout: 20
+database:
+  num_islands: 2
+  population_size: 6
+evaluator:
+  cascade_evaluation: false
+  parallel_evaluations: 1
+evolution_trace:
+  enabled: true

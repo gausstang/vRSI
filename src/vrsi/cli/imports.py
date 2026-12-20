@@ -106,6 +106,32 @@ def cmd_import_penguin(a: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _import_programs(a: argparse.Namespace, got: Any) -> int:
+    """Write the programs a reader returned and say what was written."""
+    from ..adapters.programs import record_programs
+    with Recorder(a.store, run=a.run, source="imp", passphrase=read_secret(a), zero_trust=read_policy(a),
+                  metrics=got["metrics"]) as rec:
+        out = record_programs(rec, got)
+    print(_("%d programs: %d artifacts, %d measurements, %d decisions; %d known by id only (no code in the files)")
+          % (out["programs"], out["artifacts"], out["evals"], out["decisions"], out["by_id_only"]))
+    if out["parent_missing"]:
+        print(_("%d programs name a parent that is not in the files") % out["parent_missing"])
+    if got["skipped"]:
+        print(_("%d entries skipped: not a usable program") % got["skipped"])
+    return EXIT_OK
+
+
+def cmd_import_openevolve(a: argparse.Namespace) -> int:
+    from ..adapters.openevolve import read_openevolve
+    return _import_programs(a, read_openevolve(a.checkpoint, trace=a.trace, metric=a.metric,
+                                               lower_is_better=a.lower_is_better))
+
+
+def cmd_import_shinka(a: argparse.Namespace) -> int:
+    from ..adapters.shinka import read_shinka
+    return _import_programs(a, read_shinka(a.database))
+
+
 def register(sub: Any) -> None:
     """Add the ``import-*`` commands to the top-level subparsers."""
 
@@ -184,3 +210,20 @@ def register(sub: Any) -> None:
     sp.add_argument("--model", help=_(
         "model setting to import, as provider/model_id@thinking_level, where the scoreboard holds several"))
     sp.add_argument("--split", default="dev", help=_("split the cases count as in this run (default: dev)"))
+
+    sp = command("import-openevolve", _(
+        "import the programs of an OpenEvolve checkpoint: code hashes, lineage and the score of each program"),
+        cmd_import_openevolve)
+    sp.add_argument("checkpoint", help=_("checkpoint_<N> directory of an OpenEvolve run (holds programs/ and metadata.json)"))
+    sp.add_argument("--run", required=True)
+    sp.add_argument("--trace", help=_(
+        "evolution_trace.jsonl of the same run: adds the programs that are no longer in the checkpoint"))
+    sp.add_argument("--metric", default="combined_score", help=_("metric to import (default: combined_score)"))
+    sp.add_argument("--lower-is-better", action="store_true",
+                    help=_("a lower number is the better one (default: a higher one)"))
+
+    sp = command("import-shinka", _(
+        "import the programs of a ShinkaEvolve database: code hashes, lineage, score and correctness of each program"),
+        cmd_import_shinka)
+    sp.add_argument("database", help=_("programs.sqlite in the results directory of a ShinkaEvolve run"))
+    sp.add_argument("--run", required=True)

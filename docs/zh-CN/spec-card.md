@@ -101,6 +101,7 @@ Ubuntu 24.04，Python 3.13.18，本地磁盘）。换一台机器数字会不同
 | autoresearch 类循环的实验日志（karpathy/autoresearch 的 `results.tsv`，pi-autoresearch 的 `.auto/log.jsonl`） | **事后导入，实验性**（[指南](adapters.md) 第 4 节）：还没有在这两个工具真实运行写出的日志上跑过；日志里没有代码，所以产物 id 是提交号或运行序号的哈希 |
 | 运行中的 GEPA 搜索 | 通过 GEPA 的 `callbacks` **实时记录**（[指南](adapters.md) 第 5 节）；已在 GEPA 0.1.4 上用不带语言模型的玩具任务跑过，还没有带语言模型或在 DSPy 里跑过 |
 | PenguinHarness `scoreboard.yaml` 里的评测 | **事后导入，实验性**（[指南](adapters.md) 第 6 节）：每个用例每次运行的分数，不存文件里的平均分；用 `@penguinharness/rsi-workbench` 0.2.0 自带的示例记分板测试过，还没有在真实评测写出的记分板上跑过；不写决定（文件里没有） |
+| OpenEvolve 检查点（及其进化轨迹）和 ShinkaEvolve `programs.sqlite` 里的程序 | **事后导入**（[指南](adapters.md) 第 7 节）：代码哈希、谱系、每个程序每个指标一个数、框架选出的最优程序；已在 OpenEvolve 0.4.1 和 ShinkaEvolve 0.0.8 上用玩具任务和语言模型替身跑过，还没有用真实语言模型或真实任务跑过 |
 | 开放式循环（没有固定评测，靠新颖性或存档驱动） | 可以记录；面板**没有**新颖度、存档覆盖和行为多样性的**视图** |
 | 机器人、具身视觉语言动作模型、边缘设备 | **只预留了接口**，没有实现：没有适配器；不记录动作轨迹、传感器数据和真机回合 |
 | 现成的 OpenAI 或 Anthropic SDK 调用适配器 | 没有；每次调用后加一行 `rec.model_call(...)` |

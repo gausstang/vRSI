@@ -44,6 +44,8 @@ vrsi import-scalars STORE train_log.jsonl --run sft-1 [--step iteration]    # nu
 vrsi import-lm-eval STORE samples_TASK.jsonl --run sft-1 --artifact sha256:... --split dev
 vrsi import-autoresearch STORE results.tsv --run NAME                        # or .auto/log.jsonl of pi-autoresearch
 vrsi import-penguin STORE scoreboard.yaml --run NAME                         # PenguinHarness; needs vrsi[yaml]
+vrsi import-openevolve STORE out/checkpoints/checkpoint_N --run NAME         # add --trace out/evolution_trace.jsonl
+vrsi import-shinka STORE results/programs.sqlite --run NAME                  # ShinkaEvolve
 ```
 
 * Imported records are marked as imported. An adapter directory does not say whether the base was quantised:
@@ -57,6 +59,10 @@ vrsi import-penguin STORE scoreboard.yaml --run NAME                         # P
 * `import-penguin` reads a PenguinHarness `scoreboard.yaml`: the score of every run per case, never the averages
   the file states. One run takes one agent on one model setting; where the file holds several the command lists
   them, so ask the user which (`--agent`, `--model`). The file holds no decisions and no content of a version.
+* `import-openevolve` and `import-shinka` read the programs of an evolutionary search: the hash of each program's
+  code, its parent and the one number the framework stored for it, so every comparison rests on one measurement
+  per side. An OpenEvolve checkpoint holds only the programs still in the population; if the run wrote
+  `evolution_trace.jsonl`, pass it with `--trace` to get the others back.
 * TensorBoard event files, Weights & Biases runs and OpenCompass directories are not read. Export numbers to
   JSONL or CSV and use `import-scalars`, or record through `rec.eval`.
 

@@ -16,3 +16,14 @@
 * `penguin/scoreboard.yaml`: the scoreboard of the example Benchmark shipped in `@penguinharness/rsi-workbench`
   0.2.0 (`workbenches/benchmark/seeds/example-benchmark/scoreboard.yaml`, Apache-2.0), unchanged. Its own text
   says it is example data, not a real evaluation: three evaluations of versions 1 to 3, two Cases, two Runs each.
+
+# Test data written by real runs on a toy task
+
+The task: a program `f()` that returns a number; the score is that number divided by 10. In place of a language
+model, `stub_llm.py` (kept next to the data) answers every request with one edit of the returned number.
+
+* `openevolve/checkpoint_12/` and `openevolve/evolution_trace.jsonl`: written by `openevolve-run` of OpenEvolve
+  0.4.1, 12 iterations, 2 islands, population limit 6, with the files in `openevolve/task/`, unchanged.
+* `shinka/programs.sqlite`: written by `ShinkaEvolveRunner` of ShinkaEvolve 0.0.8 (PyPI `shinka-evolve`),
+  10 generations, 2 islands, with the files in `shinka/task/`, unchanged. The task declares the program that
+  returns 3 invalid, so the database holds one program that is not correct.
