@@ -13,7 +13,8 @@
    `0.1.0-alpha.1`，有测试和 Release 工作流检查）；把 `CHANGELOG.md` 里的
    “Unreleased” 移到带日期的新版本下。把日文、韩文、西班牙文、德文、法文的文档更新到与英文一致（两次发布之间只保持
    英文和简体中文为最新，见 [engineering.md](engineering.md)）；代码块在所有语言里保持相同。在产品规格卡
-   （[spec-card.md](spec-card.md)）上写上新版本号和日期，并重新实测上面的数字（`python tools/audit/footprint.py`）。
+   （[spec-card.md](spec-card.md)）上写上新版本号和日期，并重新实测上面的数字（`python tools/audit/footprint.py`）。把
+   `src/vrsi/skill/navigator.md` 里写版本号的两处改成新版本（有测试检查）。
 4. 构建并检查：
    ```bash
    python -m build && python -m build --outdir dist packages/vrsi-center && python -m twine check dist/*

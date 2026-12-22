@@ -223,7 +223,7 @@ ShinkaEvolve 数据库和 verl 验证文件，用[命令行](#命令行)表中�
 | `vrsi adapter new NAME [--dir DIR] [--via callback]` | 新建适配器：生成适配器类及其契约测试（[指南](docs/zh-CN/adapter-sdk.md)） |
 | `vrsi adapter list` | 列出已安装的包注册的适配器 |
 | `vrsi template list\|show\|validate\|new\|import\|export\|use` | 列出、查看、复制、导入、导出和使用模板：每类 RSI 循环一个 CSV 文件（[指南](docs/zh-CN/templates.md)） |
-| `vrsi skill list\|install\|plugin` | 把面向编程助手的 vRSI 技能（记录循环、编写适配器）放到 Codex、Claude Code、WorkBuddy、opencode、VS Code、Trae、Antigravity 或 Gemini CLI 读取的位置，或生成插件（[指南](docs/zh-CN/coding-tools.md)） |
+| `vrsi skill list\|install\|plugin\|navigator` | 写出 `navigator.md`（告诉任何编程助手如何使用 vRSI 的单个文件），或把面向编程助手的 vRSI 技能（记录循环、编写适配器）放到 Codex、Claude Code、WorkBuddy、opencode、VS Code、Trae、Antigravity 或 Gemini CLI 读取的位置，或生成插件（[指南](docs/zh-CN/coding-tools.md)） |
 | `vrsi metrics STORE [--out FILE]` | 把存储的指标输出为一张 CSV 表：只有数字，不含记录内容 |
 | `vrsi-center serve DIR` · `vrsi-center uplink STORE --center HOST:PORT ...` · `vrsi-center cert NAME` | 多个分节点的中心节点、分节点上的发送进程，以及两者之间链路用的密钥和证书（[指南](docs/zh-CN/center.md)） |
 | `vrsi hook claude-code STORE --settings` | 通过钩子记录 Claude Code 的工具调用（[说明](docs/zh-CN/adapters.md)） |

@@ -20,7 +20,7 @@
 | `vrsi hook claude-code STORE --settings` | record Claude Code tool calls |
 | `vrsi gdpr record\|erase\|retention STORE` | GDPR tools |
 | `vrsi doctor` / `vrsi demo STORE` | environment check / simulated run |
-| `vrsi skill list\|install\|plugin` | install this skill for a coding tool |
+| `vrsi skill list\|install\|plugin\|navigator` | install this skill for a coding tool, or write `navigator.md` (one file for any assistant) |
 
 Use `vrsi <command> --help` for the options; do not invent flags.
 

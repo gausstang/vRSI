@@ -10,6 +10,24 @@ skills serve every tool below; `vrsi skill` puts both where each tool reads them
 that fits the request. Nothing is downloaded and nothing is published: the files come out of the installed `vrsi`
 package.
 
+## No skills needed: navigator.md
+
+Any assistant can also learn vRSI from **one Markdown file**, `navigator.md`, without a plugin, a skills directory
+or a framework. It holds what the assistant must know: what vRSI does and does not do, where to download it and
+how to check a package, the rules of an integration, the minimal recording code, how to prove the result, where
+errors, debug output and crash dumps go, how to report a bug or a security problem, and where the two skills are
+for the details. It is written for the installed version and ships inside the `vrsi` package:
+
+```bash
+vrsi skill navigator                       # writes ./navigator.md
+vrsi skill navigator --to docs/navigator.md
+```
+
+Then point the assistant to it, for example with one line in `AGENTS.md` or `CLAUDE.md`: "Before writing code that
+uses vRSI, read navigator.md." An edited copy is not replaced unless `--force` is given. `navigator.md` is checked by
+the same tests as the skills (its example runs, every command and option it names exists, its version is the
+package's).
+
 ## 1. Install the skills
 
 ```bash
@@ -101,7 +119,7 @@ option they name is checked against the command line, so a skill cannot drift fr
 
 ## 4. Limits
 
-* The skills are written in English only, because the assistant reads it, not the user.
+* The skills and `navigator.md` are written in English only, because the assistant reads them, not the user.
 * WorkBuddy's desktop application was not run. The directories above are those of CodeBuddy Code, the command-line
   program WorkBuddy's documentation describes. If your WorkBuddy reads another directory, use `--to`.
 * VS Code, Trae and Antigravity were not run; their directories come from their documentation. Trae's

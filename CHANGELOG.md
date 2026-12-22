@@ -5,6 +5,19 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 
 ## [Unreleased]
 
+### Added
+- **`navigator.md`: one file that tells any coding assistant how to use vRSI** (request of the project owner,
+  2026-12-22). No plugin, skills directory or framework is needed: the developer puts the file in the project and
+  points the assistant to it (for example one line in `AGENTS.md` or `CLAUDE.md`). It says what vRSI does and does
+  not do, where to download it and how to check a package, the rules of an integration, the minimal recording code,
+  how to prove the result, where errors, debug output and crash dumps go, how to report a bug or a security
+  problem, and where the two skills hold the details. It ships inside the package; `vrsi skill navigator [--to FILE]
+  [--force]` writes it (default `./navigator.md`) and never replaces an edited copy without `--force`. The tests of
+  the skills also check it: its example runs and its store verifies, every command and option it names exists, its
+  lists of kinds and verdicts are the format's, the files it names exist, it names the package's version, and it
+  stays at 200 lines or fewer, so that an assistant reads all of it.
+  English only, like the skills. The data format, recording and the dashboard are unchanged.
+
 ### Changed
 - **One log format for the whole package** (request of the project owner, 2026-12-27): output now follows one rule
   (requirement R15 in `docs/engineering.md`). A command prints its result on standard output and its errors on

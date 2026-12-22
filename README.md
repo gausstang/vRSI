@@ -246,7 +246,7 @@ Each evidence result lists **why the next level is not reached**, so the dashboa
 | `vrsi adapter new NAME [--dir DIR] [--via callback]` | start a new adapter: an adapter class and its contract test ([guide](docs/adapter-sdk.md)) |
 | `vrsi adapter list` | list adapters registered by installed packages |
 | `vrsi template list\|show\|validate\|new\|import\|export\|use` | list, inspect, copy, import, export and use templates: one CSV file per kind of RSI loop ([guide](docs/templates.md)) |
-| `vrsi skill list\|install\|plugin` | put the vRSI skills for coding assistants (recording a loop, writing an adapter) where Codex, Claude Code, WorkBuddy, opencode, VS Code, Trae, Antigravity or Gemini CLI reads them, or write them as a plugin ([guide](docs/coding-tools.md)) |
+| `vrsi skill list\|install\|plugin\|navigator` | write `navigator.md`, the one file that tells any coding assistant how to use vRSI, or put the vRSI skills for coding assistants (recording a loop, writing an adapter) where Codex, Claude Code, WorkBuddy, opencode, VS Code, Trae, Antigravity or Gemini CLI reads them, or write them as a plugin ([guide](docs/coding-tools.md)) |
 | `vrsi metrics STORE [--out FILE]` | the store's metrics as one CSV table: numbers only, nothing of a record's content |
 | `vrsi-center serve DIR` · `vrsi-center uplink STORE --center HOST:PORT ...` · `vrsi-center cert NAME` | centre node for many sub-nodes, the sender on a sub-node, and a key with certificate for the link between them ([guide](docs/center.md)) |
 | `vrsi hook claude-code STORE --settings` | record Claude Code tool calls through its hooks ([guide](docs/adapters.md)) |
