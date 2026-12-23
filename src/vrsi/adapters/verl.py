@@ -5,8 +5,9 @@ that directory at every validation: one line per generated sample with ``input``
 (the prompt text), ``output``, ``gts``, ``score`` (the reward of the sample),
 ``step`` and the extra numbers the reward function returned.
 
-The lines carry no sample id, so a sample is known by its prompt: the item id is
-the SHA-256 of the ``input`` text, and the text itself is never stored. What is
+The lines carry no id that stays with a sample over the steps (the ``uid`` of verl
+0.11.0.dev is a new value at every validation), so a sample is known by its prompt:
+the item id is the SHA-256 of the ``input`` text, and the text itself is never stored. What is
 written, all marked as imported:
 
 * One ``artifact`` of kind ``weights`` per step. The files hold no weights, so the

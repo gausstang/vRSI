@@ -161,7 +161,8 @@ What this shows that the log alone does not: `vrsi items STORE --metric val_bpb`
 
 ### 4.2 Limits
 
-* Experimental: written against `program.md` of karpathy/autoresearch (as of 2026-12-20) and the source of pi-autoresearch 2.4.0, and tested with the example table of `program.md` and a log file built by hand in the form that source writes. **Not yet run on a log that either tool wrote in a real session.**
+* `results.tsv` was run on a file a real session wrote: karpathy/autoresearch at commit `228791fb`, driven by opencode 2.6.7 on 2026-12-22 on one RTX 5070 Ti with 16 GB, a baseline and four experiments (three kept, two discarded). `train.py` was changed before the baseline so that it runs on that GPU: a smaller batch, and PyTorch's attention in place of the precompiled kernel, which has no build for it. The five stored values and the five decisions equal the file. Not in that file: a crashed experiment. The reader was written against `program.md` of karpathy/autoresearch (as of 2026-12-20).
+* `.auto/log.jsonl` is experimental: written against the source of pi-autoresearch 2.4.0 and tested with a log file built by hand in the form that source writes. **Not yet run on a log that pi-autoresearch wrote in a real session.**
 * The import is a record made after the fact. The hash chain protects what was imported from the moment of the import; it cannot show whether the log file was edited before.
 * The description of a row is free text the agent wrote; it is stored only with `--descriptions`, in the artifact label, cut to 200 characters.
 * pi-autoresearch's `confidence` is its own number. It is copied into the reason of the decision and named as such; vRSI does not recompute it.
@@ -287,13 +288,13 @@ What it gives is the path of each validation sample over the training: wrong at 
 
 What is written, all marked as imported:
 
-* The lines carry no sample id, so **a sample is known by its prompt**: the item id is the SHA-256 of the `input` text, stored as a keyed pseudonym like every item id. The prompt, the output and the ground truth are never stored. The files may list the samples in a different order at each step; the same set of prompts is one item index.
+* The lines carry no id that stays with a sample over the steps (verl 0.11.0.dev writes a `uid`, but it is a new value at every validation), so **a sample is known by its prompt**: the item id is the SHA-256 of the `input` text, stored as a keyed pseudonym like every item id. The prompt, the output and the ground truth are never stored. The files may list the samples in a different order at each step; the same set of prompts is one item index.
 * One `artifact` of kind `weights` per step. **The files hold no weights, so the artifact id is the hash of a name** (run name and step); the label says so. The parent is the step before it in the directory; the files do not state it, so `parents` is marked as inferred.
 * One `eval` per step with the number of every sample. Where a prompt occurs several times in one step (`val_kwargs.n` above 1, or a prompt that is in the data twice), each further occurrence goes into a further `eval`, and `seed` holds the position of the occurrence (1, 2, ...).
 
 ### 8.2 Limits
 
-* Experimental: written against the source of verl 0.9.0 (`RayPPOTrainer._write_generations`; the v1 trainer writes the same fields) and tested with a directory built by hand in the form that code writes. **Not yet run on files a verl training wrote**; a verl run needs a GPU and a model, which were not available where this was built.
+* Run on files a verl training wrote: verl 0.11.0.dev at commit `531dd74a` (2026-12-22), `main_ppo` with GRPO on GSM8K, Qwen2.5-0.5B-Instruct, 6 training steps on one RTX 5070 Ti with 16 GB; four files of 100 lines. Every line was read, and the 400 stored scores equal the files line by line. **In that run verl scored every sample 0**: its GSM8K scorer accepts an answer only in the form `#### number`, which this small model does not write. Equal zeros do not show that a score went to the right sample, so that was checked on the same files with the `score` field computed again by verl's own GSM8K scorer in its `flexible` mode: 162 of the 400 scores are 1, all 400 stored scores equal the files, and a pairing that is off by one line would differ in 198 places. Not run: a verl training whose own scores differ between samples, other reward functions, `val_kwargs.n` above 1, the other trainers of verl. The importer was first written against the source of verl 0.9.0 (`RayPPOTrainer._write_generations`).
 * Two different samples with the same prompt text cannot be told apart; they are read as two occurrences of one sample.
 * A sample whose prompt changes between steps (for example a system prompt that carries the date) is a different sample at each step and has no path.
 * No `decision` is written: verl makes none. The import is a record made after the fact; the hash chain protects what was imported from the moment of the import.

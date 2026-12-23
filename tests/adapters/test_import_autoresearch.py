@@ -52,6 +52,26 @@ def test_read_results_tsv():
     assert all(r["segment"] == 0 and r["confidence"] is None and not r["ignored"] for r in got["rows"])
 
 
+def test_results_tsv_of_a_real_session(store_path):
+    # written by karpathy/autoresearch (commit 228791fb) driven by opencode 2.6.7, 2026-12-22
+    path = os.path.join(DATA, "results_5070ti.tsv")
+    with open(path, encoding="utf-8") as fh:
+        raw = [line.rstrip("\n").split("\t") for line in fh][1:]
+    assert len(raw) == 5 and all(len(cells) == 5 for cells in raw)
+    got, out = _import(store_path, path, "ar")
+    assert (got["skipped"], out) == (0, {"rows": 5, "artifacts": 5, "evals": 5, "accepted": 3, "rejected": 2,
+                                         "compared": 4})
+    assert Store(store_path).verify().ok
+    evals = {e["artifact"]: e["scores"] for e in _records(store_path, "eval")}
+    verdicts = {d["artifact"]: d["verdict"] for d in _records(store_path, "decision")}
+    for commit, value, _memory, status, _text in raw:
+        assert evals[_commit(commit)] == [float(value)]
+        assert verdicts[_commit(commit)] == ("accept" if status == "keep" else "reject")
+    # each experiment is compared with the one kept last before it: 2**16 and the larger batch both with 996b81f
+    assert [x["parents"] for x in _records(store_path, "artifact")] == [
+        [], [_commit("5d5ac55")], [_commit("fa0f56a")], [_commit("996b81f")], [_commit("996b81f")]]
+
+
 def test_read_tsv_skips_what_is_not_an_experiment(tmp_path):
     rows = ["a1\t1.5\t1.0\tkeep\tbase", "a2\tfast\t1.0\tkeep\tno number", "a3\t1.4\t1.0\tmaybe\tunknown status",
             "a4\t1.3\tkeep\ttoo few cells", "", "a5\tnan\t1.0\tdiscard\tnot finite", "a6\toom\t0.0\tcrash\tno number needed",

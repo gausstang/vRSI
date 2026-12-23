@@ -1,0 +1,6 @@
+commit	val_bpb	memory_gb	status	description
+5d5ac55	1.341016	6.0	keep	baseline
+fa0f56a	1.237681	6.0	keep	reduce TOTAL_BATCH_SIZE to 2**18
+996b81f	1.200477	6.0	keep	reduce TOTAL_BATCH_SIZE to 2**17
+0433121	1.227514	6.0	discard	reduce TOTAL_BATCH_SIZE to 2**16
+ac4b020	1.236538	11.4	discard	increase DEVICE_BATCH_SIZE to 32

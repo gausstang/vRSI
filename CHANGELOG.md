@@ -10,6 +10,19 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
   extras (Python 3.12 on x86-64 and ARM Linux) install GEPA 0.1.4, the version the adapter was run against, so
   the four tests of `tests/adapters/test_gepa_live.py` that run `gepa.optimize` are no longer skipped there.
   GEPA stays out of the package's dependencies and extras.
+- **autoresearch import run on the `results.tsv` of a real session** (test of the project owner, 2026-12-22):
+  karpathy/autoresearch at commit `228791fb`, driven by opencode 2.6.7 on one RTX 5070 Ti, a baseline and four
+  experiments; `train.py` was changed before the baseline to run on that GPU. The five stored values and
+  decisions equal the file, which is test data now. The guide and the product card say this for `results.tsv`;
+  the `.auto/log.jsonl` reader stays experimental. No change to the importer's behaviour.
+- **verl import run on the files of a real training** (test of the project owner, 2026-12-22): verl
+  0.11.0.dev at commit `531dd74a`, GRPO on GSM8K with Qwen2.5-0.5B-Instruct, four validation files of 100
+  lines. All lines were read and the 400 stored scores equal the files. verl scored every sample 0 in that
+  run, so the pairing of score and sample was checked on the same files scored again with verl's own GSM8K
+  scorer (`flexible` mode): 400 of 400 equal. The guide and the product card say this instead of
+  "experimental"; six real samples are test data now. Found on the real files and written into the guide:
+  verl's `uid` is a new value at every validation, so it cannot follow a sample. No change to the importer's
+  behaviour or to the data format.
 
 ### Added
 - **Import of the per-sample validation files of a verl training** (request of the project owner, 2026-12-20):
