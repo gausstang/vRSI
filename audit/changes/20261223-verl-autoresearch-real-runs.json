@@ -111,6 +111,12 @@
   "id": "20261223-verl-autoresearch-real-runs",
   "kind": "change",
   "reason": "Test of the project owner on 2026-12-22/23 (RTX 5070 Ti): verl 0.11.0.dev at 531dd74a wrote four validation files, karpathy/autoresearch at 228791fb driven by opencode 2.6.7 wrote a results.tsv. Stored values equal the files. verl scored every sample 0, so the pairing of score and sample was checked on the same files scored again with verl's own scorer; the documents say so. Real samples added as test data. No change to behaviour or format.",
-  "review": null,
+  "review": {
+    "date": "2026-12-23T07:07:54Z",
+    "notes": "Approved by the project owner on 2026-12-23",
+    "record_sha256": "a07a2a8b63d952f044ca00467e1169a1c5a3d5978c22b0be33f8f272594628a0",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "verl and autoresearch imports run on files of real runs; guide and product card say what was run"
 }
