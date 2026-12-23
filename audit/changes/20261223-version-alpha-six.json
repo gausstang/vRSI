@@ -289,6 +289,12 @@
   "id": "20261223-version-alpha-six",
   "kind": "release",
   "reason": "Release of 0.1.0a6 asked for by the project owner on 2026-12-23 ('ok a6'): version 0.1.0a6 for vrsi, vrsi-center and npm (0.1.0-alpha.6), CHANGELOG dated, conformance manifests regenerated, quickstart re-run, installed size re-measured, the README sections for the journal's code check, the adapter guide sections 4 to 8, the vrsi[yaml] extra and the new product card rows in ja, ko, es, de, fr.",
-  "review": null,
+  "review": {
+    "date": "2026-12-23T12:56:53Z",
+    "notes": "Approved on the decision card in the project thread, 2026-12-23.",
+    "record_sha256": "a9c054d344f8ad4bd9f0006d47e81bcc411eab8820b86ffbd69eb4033035963a",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Version 0.1.0a6: framework adapters and README sections in seven languages"
 }
