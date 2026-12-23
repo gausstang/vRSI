@@ -14,7 +14,13 @@
 [パッケージの検証](docs/ja/verify-package.md) · [エンジニアリング手引き](docs/ja/engineering.md) ·
 [製品カード](docs/ja/spec-card.md) · [FAQ](docs/ja/faq.md)
 
-> 状態: **0.1.0a5（アルファ）**。データ形式 `vrsi/0.1` はドラフトです。マイナーバージョンでは任意フィールドの追加だけを行います。
+> 状態: **0.1.0a6（アルファ）**。データ形式 `vrsi/0.1` はドラフトです。マイナーバージョンでは任意フィールドの追加だけを行います。
+
+**目次:** [概要](#概要) · [vRSI にできること、できないこと](#vrsi-にできることできないこと) · [動作要件](#動作要件) ·
+[インストール](#インストール) · [使い方](#使い方) · [コードの情報](#コードの情報) · [データセットの情報](#データセットの情報) ·
+[方法](#方法) · [証拠レベル](#証拠レベル) · [CLI](#cli) · [開発](#開発) · [引用](#引用) · [ライセンスと貢献](#ライセンスと貢献)
+
+## 概要
 
 再帰的自己改善（RSI）ループは、候補（プロンプト、メモリ、スキル、設定、アダプターなど）を提案し、アイテムごとに評価し、
 採用するか却下するかを決めます。vRSI はそのループを、追記専用でハッシュチェーンでつながったログとして記録し、
@@ -29,7 +35,7 @@
 
 ## vRSI にできること、できないこと
 
-0.1.0a5 についての記述です。同じ表が[製品カード](docs/ja/spec-card.md)の 8 節にもあります。
+0.1.0a6 についての記述です。同じ表が[製品カード](docs/ja/spec-card.md)の 8 節にもあります。
 
 **現在できること**
 
@@ -43,6 +49,8 @@
   視覚言語モデルも同じように記録します。
 * 学習（フルファインチューニング、LoRA、QLoRA）を記録し、完了した学習ディレクトリ、ステップごとの数値ログ、
   lm-evaluation-harness の結果を取り込みます（[ガイド](docs/ja/adapters.md)）。
+* 実行中の GEPA 探索をそのコールバック経由で記録し、autoresearch ループの実験ログを取り込みます
+  （[ガイド](docs/ja/adapters.md) の 4 節と 5 節）。
 * カーネル最適化を記録します: テンプレート `kernel-opt` で、カーネルの各バージョンのテスト形状ごとの正しさと遅延を残します
   （[ガイド](docs/ja/kernel-optimisation.md)）。vRSI はカーネルをコンパイル、実行、計時しません。
 * ストアを検査し（`vrsi verify`）、エクスポートし（JSON Lines、CSV、SQLite、Parquet、Grafana）、別パッケージ
@@ -80,6 +88,18 @@ vRSI は法的助言ではありません。データの管理者は引き続き
 * **必要なときにゼロトラスト。** 厳格モード（既定はオフなので、デバッグは簡単なまま）は、読み取りのたびに再検証し、
   ストアの外に置いた鍵で履歴をアンカーし、最小権限を強制し、失敗時には閉じます（フェイルクローズ）。
 
+## 動作要件
+
+| | |
+|---|---|
+| Python | CPython 3.8 から 3.15。PyPy でも動くはずですが、テストしていません |
+| 必須の Python パッケージ | **なし**: コアは標準ライブラリだけを使います |
+| 任意の Python パッケージ | 保存時の暗号化に `cryptography>=49`（Python 3.8 では `>=47`）、extra `crypto`。Parquet エクスポートに `pyarrow>=14.0.1`、extra `parquet`。PenguinHarness のスコアボードの読み取りに `pyyaml>=6.0.1`、extra `yaml`。中央ノードには別パッケージ `vrsi-center` |
+| Node.js（任意） | 18 以降。npm パッケージ `@vrsi/vrsi`（2 つ目の独立した検証器）にだけ必要で、依存関係はありません |
+| OS | Linux、macOS、Windows。x86-64 と ARM64 |
+| ハードウェア | GPU、ネットワーク、モデル、API キーはいずれも不要。記録するプロセスには CPU 1 コアと約 25 MiB のメモリ。ディスクは 1.4 MB とストア自体（実測値: [製品カード](docs/ja/spec-card.md)） |
+| 開発 | `pip install -e ".[dev]"` で pytest、pytest-cov、ruff、mypy、build、twine、bandit、pip-audit が入ります |
+
 ## インストール
 
 ```bash
@@ -87,13 +107,18 @@ pip install --pre vrsi                    # core: no dependencies (--pre because
 uv pip install --prerelease=allow vrsi    # the same with uv
 pip install --pre "vrsi[crypto]"          # + optional at-rest encryption (cryptography)
 pip install --pre "vrsi[parquet]"         # + Parquet export (pyarrow)
+pip install --pre "vrsi[yaml]"            # + reading YAML files such as a PenguinHarness scoreboard (PyYAML)
 npm install @vrsi/vrsi                    # Node.js verifier + CLI front-end (forwards to Python)
 ```
 
 5 分で始める：[docs/ja/quickstart.md](docs/ja/quickstart.md)。
 詳細、オフラインインストール、エッジデバイスについては [docs/ja/installation.md](docs/ja/installation.md) を参照してください。
 
-## GPU もモデルも API キーもなしで試す
+## 使い方
+
+複数のプロセスが 1 つのストアに書き込む場合も含めた詳しい手順は [docs/ja/quickstart.md](docs/ja/quickstart.md) にあります。
+
+### 1. GPU もモデルも API キーもなしで試す
 
 ```bash
 vrsi demo ./demo-store          # a simulated RSI run (synthetic data, labelled simulated=true)
@@ -107,7 +132,7 @@ vrsi report ./demo-store --aggregate-only --out overview.html   # cross-run coun
 ダッシュボード、レポート、コマンドラインの出力は en、zh-CN、ja、ko、es、de、fr に対応しています。ページ内で切り替えるか、
 `--lang` または環境変数 `VRSI_LANG` で指定します。
 
-## ループに組み込む
+### 2. ループに組み込む
 
 ```python
 import vrsi
@@ -127,7 +152,7 @@ with vrsi.Recorder("./vrsi-store", run="exp-1",
     rec.decide(child, "accept" if accept else "reject", base=parent, metric="acc")
 ```
 
-既存の評価器を、挙動を変えずにラップします。
+### 3. 既存の評価関数を、動作を変えずにラップする
 
 ```python
 @rec.evaluator(dev, metric="acc", name="exact-match")
@@ -135,7 +160,7 @@ def evaluate(prompt):            # returns list[bool] aligned with `dev`, or {it
     ...
 ```
 
-再利用モード（機能ごとにオプトイン）:
+### 4. 再利用モード（明示的に有効化、機能ごと）
 
 ```python
 rec = vrsi.Recorder("./store", mode="reuse", holdout_budget=5,
@@ -145,6 +170,34 @@ if adv.ok:                       # timeouts/errors return outcome != "ok" and th
     feedback = adv.value["fixed_ids"], adv.value["broken_ids"]
 gate = rec.reuse.holdout_gate(child, base=parent, metric="acc")   # only {"pass": bool}, spends budget
 ```
+
+### 5. 記録したデータを読み込む
+
+ストアはプレーンな JSON Lines ファイル（`log/NNNNNN.jsonl`、1 行に 1 レコード）が入ったディレクトリで、どの JSON
+リーダーでも読めます。検査付きで読む場合や、ほかのツールに渡す場合は次のようにします。
+
+```bash
+vrsi verify ./vrsi-store --json                        # integrity check first (exit code 1 on failure)
+vrsi cat ./vrsi-store --type eval                      # the records of one type
+vrsi export ./vrsi-store --format csv --out ./export   # also jsonl, sqlite, parquet, grafana; with SQL table definitions
+vrsi metrics ./vrsi-store --out metrics.csv            # numbers only, one table
+```
+
+```python
+import csv, glob                                       # any tool that reads CSV works the same way
+for path in sorted(glob.glob("export/eval-*.csv")):    # one file per record type and range of sequence numbers
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        evals = list(csv.DictReader(f))
+```
+
+各レコード型のフィールドは [docs/ja/data-format.md](docs/ja/data-format.md) と JSON Schema
+[schema/vrsi-0.1.schema.json](schema/vrsi-0.1.schema.json) に定められています。
+
+### 6. フレームワークがすでに書いたものを取り込む
+
+完了した学習ディレクトリ、lm-evaluation-harness のサンプル、autoresearch のログ、PenguinHarness のスコアボード、
+OpenEvolve のチェックポイント、ShinkaEvolve のデータベース、verl の検証ファイルは、[CLI](#cli) の表にある
+`vrsi import-*` コマンドで読み込みます（[ガイド](docs/ja/adapters.md)）。
 
 ## 証拠レベル
 
@@ -180,6 +233,11 @@ gate = rec.reuse.holdout_gate(child, base=parent, metric="acc")   # only {"pass"
 | `vrsi import-train STORE DIR --run R [--base-model NAME]` | フルファインチューニングの出力ディレクトリを取り込む: 損失曲線、重みファイルのハッシュ |
 | `vrsi import-scalars STORE FILE --run R [--step COLUMN] [--train ID]` | JSONL または CSV ファイルからステップごとの数値の学習ログを取り込む |
 | `vrsi import-lm-eval STORE FILE --run R --artifact ID --split SPLIT` | lm-evaluation-harness のサンプルファイルから文書ごとの結果を取り込む |
+| `vrsi import-autoresearch STORE FILE --run R [--descriptions]` | autoresearch ループの実験ログ（`results.tsv` または `.auto/log.jsonl`）を取り込む: 実験、測定値、保持か破棄か（[ガイド](docs/ja/adapters.md)） |
+| `vrsi import-penguin STORE scoreboard.yaml --run R` | PenguinHarness のスコアボードの評価を取り込む: ケースごとの各実行のスコア、保存された平均は取り込まない。`vrsi[yaml]` が必要（[ガイド](docs/ja/adapters.md)） |
+| `vrsi import-openevolve STORE CHECKPOINT --run R [--trace FILE]` | OpenEvolve のチェックポイントのプログラムを取り込む: コードのハッシュ、系譜、プログラムごとに 1 つのスコア。トレースでチェックポイントから失われたプログラムを補う（[ガイド](docs/ja/adapters.md)） |
+| `vrsi import-shinka STORE programs.sqlite --run R` | ShinkaEvolve のデータベースのプログラムを取り込む: コードのハッシュ、系譜、プログラムごとのスコアと正しさ（[ガイド](docs/ja/adapters.md)） |
+| `vrsi import-verl STORE DIR --run R` | verl 学習のサンプルごとの検証ファイル（`<step>.jsonl`）を取り込む: 学習ステップをまたいだ各サンプル（[ガイド](docs/ja/adapters.md)） |
 | `vrsi adapter new NAME [--dir DIR] [--via callback]` | 新しいアダプターを始める：アダプタークラスとその契約テスト（[ガイド](docs/ja/adapter-sdk.md)） |
 | `vrsi adapter list` | インストール済みパッケージが登録したアダプターを一覧表示 |
 | `vrsi template list\|show\|validate\|new\|import\|export\|use` | テンプレートの一覧、表示、コピー、インポート、エクスポート、使用：RSI ループの種類ごとに CSV ファイル 1 つ（[ガイド](docs/ja/templates.md)） |
@@ -194,6 +252,72 @@ gate = rec.reuse.holdout_gate(child, base=parent, metric="acc")   # only {"pass"
 
 `vrsi` が動く場所ならどこでも `python -m vrsi ...` が使えます。グローバルフラグ: `--zero-trust`、`--require-encryption`、`--crash-dump`。
 
+## コードの情報
+
+vRSI は Python（標準ライブラリのみ）で書かれ、2 つ目の検証器が JavaScript で書かれています。ソースの構成:
+
+| パス | 内容 |
+|---|---|
+| `src/vrsi/core/` | レコーダー（`recorder.py`）、追記専用でハッシュ連鎖したストア（`store.py`）、RFC 8785 の正規 JSON（`canonical.py`）、ハッシュ・仮名・UUIDv7 の id（`ids.py`）、アイテムのビットセット（`bitset.py`）、対応のある統計（`stats.py`）、分割ごとの記録された事実（`facts.py`）、スキーマ検査（`schema.py`）、GDPR ツール（`gdpr.py`）、任意のペイロードストア（`payload.py`） |
+| `src/vrsi/cli/` | `vrsi` コマンドライン |
+| `src/vrsi/dashboard/` | ローカルのダッシュボードサーバー、プロセス図とその状態機械、オフラインレポート。Web ファイルは `static/` |
+| `src/vrsi/adapters/`、`src/vrsi/hooks/`、`src/vrsi/sdk/` | 学習ツールと RSI フレームワーク向けのインポーターとライブアダプター、Claude Code のフック、アダプター SDK とその契約テスト |
+| `src/vrsi/exporters/`、`src/vrsi/metrics/` | JSON Lines、CSV、SQLite、Parquet、Grafana へのエクスポート。指標の表 |
+| `src/vrsi/interpret/`、`src/vrsi/reuse/` | 任意の証拠レベルと、明示的に有効化する再利用モード。どちらもコアの外 |
+| `src/vrsi/security/` | ログイン、ゼロトラストモード、任意の暗号化 |
+| `src/vrsi/templates/`、`src/vrsi/icons/`、`src/vrsi/skill/`、`src/vrsi/locale/` | RSI ループの種類ごとのテンプレート（それぞれ 1 つの CSV ファイル）、アイコン、コーディングアシスタント向けのスキル、7 言語のメッセージ |
+| `packages/vrsi-center/` | 別パッケージ: 中央ノード、指標のアップリンク、TLS 1.3 接続用の証明書 |
+| `npm/` | Node.js パッケージ `@vrsi/vrsi`: リーダーと検証器、CLI フロントエンド |
+| `schema/`、`conformance/` | 形式の JSON Schema。両方の実装が合格しなければならない適合性スイート |
+| `examples/` | 実行できるループ: `live_selftrain`（CPU）、`live_llm`（ローカルのモデルサーバー）、`kernel_opt` |
+| `tests/` | pytest スイート。`tests/adapters/data/` には実際のツールのファイルがテストデータとして入っています |
+| `tools/` | 変更監査、堅牢性とフットプリントの監査、リリースのマニフェストと署名、パッケージ検査、論文 1.0 の再現 |
+| `audit/` | 変更ごとにレビュー済みの変更記録 1 件と、監査対象の全ファイルのベースライン |
+
+## データセットの情報
+
+vRSI はソフトウェアであり、データセットではありません。学習データや評価データを同梱せず、収集もしません。扱うデータは、
+あなた自身のループがローカルのストアに書く記録です。リポジトリには次のデータファイルがあります。
+
+| データ | 場所 | 内容 |
+|---|---|---|
+| シミュレーション実行 | `vrsi demo STORE` が生成 | 合成した RSI 実行（264 レコード）。すべてのレコードに `simulated=true` の印。vRSI を試すためだけのもの |
+| 適合性スイート | `conformance/` | 有効なストア 1 つ（2 セグメントに 31 レコード、最終のチェーンヘッドとレコード型は `valid/basic.expected.json`）、検証が失敗しなければならないストア 6 つ（フィールドの編集、行の削除、行の入れ替え、正規形でない行、末尾の破損、チェックポイントの切り詰め）、正規化とビットセットのテストベクター。`scripts/make_conformance.py` が生成 |
+| 実際のツールのテストデータ | `tests/adapters/data/` | 実際のツール（transformers、lm-evaluation-harness、autoresearch、verl、OpenEvolve、ShinkaEvolve、PenguinHarness）が書いたファイル、またはその形式で手作りしたファイル。各ファイルの出所、バージョン、ライセンスはその [README](tests/adapters/data/README.md) にあります |
+
+ストアがあなたの実行について保持するもの: 候補の SHA-256 ハッシュ（テキストは保持しない）、HMAC 仮名としてのアイテム id
+（既定）、すべての評価のアイテムごとの結果、決定、モデル呼び出しのトークン数、学習の数値、ツール呼び出しのメタデータ。
+生のテキストはログに書きません。ホスト名、ユーザー名、ディレクトリは、ログの外にある消去可能なローカルのコンテキスト
+ファイルに入ります。形式: [docs/ja/data-format.md](docs/ja/data-format.md)、データ保護: [docs/ja/gdpr.md](docs/ja/gdpr.md)。
+
+vRSI の論文で報告したテストの結果は、別途 Zenodo に保管しています:
+[doi:10.5281/zenodo.25226217](https://doi.org/10.5281/zenodo.25226217)。
+
+## 方法
+
+vRSI は記録して報告します。判断はしません。データに起こることを順に示します。
+
+1. **記録。** ループが `Recorder` を呼びます（またはアダプターが呼びます）。候補は内容の SHA-256 として、親と、
+   それを作った操作とともに保存します。評価は宣言されたアイテム索引に合わせてアイテムごとに保存します。真偽値は
+   ビットセット、整数はカウント、浮動小数点数はスコアです。アイテム id は、ストアの `keys/` ディレクトリにある鍵で
+   HMAC 仮名に置き換えます。
+2. **符号化。** 各レコードは正規 JSON（RFC 8785、数値は RFC 7493 のとおり）の 1 行で、UUIDv7 の id、シーケンス番号、
+   直前の行の SHA-256 である `prev` を持ちます。行はセグメントファイルに追記され、各セグメントはチェックポイント
+   レコードで閉じられます。書き込みはストアごとに 1 つの書き手にロックされます。
+3. **検証。** `vrsi verify` はすべての行を読み、順に検査します: 有効な JSON、正規のバイト列、`prev` が直前の行の
+   ハッシュと等しいこと、シーケンス番号、スキーマ、セグメント構造、チェックポイント。編集、削除、挿入、並べ替えの
+   あった行や末尾の破損はすべて報告されます。Python と JavaScript の検証器は別々に書かれ、どちらも適合性スイートに
+   バイト単位で合格します。
+4. **事実。** 同じアイテム上の候補とそのベースについて、vRSI は結果をアイテムごとに対にし、分割ごとに報告します:
+   アイテム数、両方のスコア、新たに正解・不正解になったアイテム、平均差とその 95 % 区間、片側 p 値（二値の指標には
+   不一致の対に対する正確な符号検定（McNemar）、連続値の指標には対応のある t 検定）。ループが候補のファミリーを
+   宣言した場合は、Benjamini-Hochberg で補正した p も示します。統計量は併合できる形（カウントと和）で保存するので、
+   複数の実行の結果を組み合わせられます。
+5. **表示とエクスポート。** ダッシュボード、オフラインレポート、`vrsi items`、エクスポートはログだけから計算し、
+   どの数値もその元になったログの行へたどれます。証拠レベルはこれらの事実の任意の読み方で、vRSI の解釈と明記されます。
+
+ループ自身の決定規則はループの中にとどまります。vRSI はループが下した決定を記録し、自分で決定することはありません。
+
 ## 開発
 
 ```bash
@@ -206,6 +330,30 @@ scripts/test-matrix.sh      # every local Python 3.8-3.15, with and without extr
 
 [CONTRIBUTING.md](CONTRIBUTING.md)、[SECURITY.md](SECURITY.md)、[docs/ja/test-environment.md](docs/ja/test-environment.md) を参照してください。
 
-## ライセンス
+## 引用
 
-Apache License 2.0。[LICENSE](LICENSE) と [NOTICE](NOTICE) を参照してください。研究で vRSI を使う場合は [CITATION.cff](CITATION.cff) を参照してください。
+研究で vRSI を使う場合は、ソフトウェアのアーカイブを引用してください。引用用のメタデータは [CITATION.cff](CITATION.cff)
+にあります（GitHub では「Cite this repository」に表示されます）。
+
+```bibtex
+@software{vrsi,
+  author    = {{vRSI contributors}},
+  title     = {{vRSI: Visible and Verifiable Recursive Self-Improvement}},
+  version   = {0.1.0a4},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25225469},
+  url       = {https://github.com/gausstang/vRSI}
+}
+```
+
+ソフトウェアとともに報告したテスト結果: [doi:10.5281/zenodo.25226217](https://doi.org/10.5281/zenodo.25226217)。
+
+## ライセンスと貢献
+
+vRSI は Apache License 2.0 のもとで提供されます。[LICENSE](LICENSE) と [NOTICE](NOTICE) を参照してください。
+
+貢献を歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md) に、開発環境の準備、変更が合格すべき検査（テスト、ruff、mypy、
+bandit）、すべての変更に必要な変更記録（[docs/ja/engineering.md](docs/ja/engineering.md)）を説明しています。バグの報告や
+機能の要望は [Issue トラッカー](https://github.com/gausstang/vRSI/issues) へ、セキュリティの問題は [SECURITY.md](SECURITY.md)
+に書かれた方法で非公開で報告してください。

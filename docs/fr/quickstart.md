@@ -6,7 +6,7 @@ Cinq minutes, sur n'importe quel portable. Il vous faut Python 3.8 ou plus réce
 local, ni clé d'API. vRSI n'appelle jamais de modèle lui-même. Votre boucle appelle le modèle, par une API ou de toute
 autre façon, et remet les résultats à vRSI.
 
-Chaque commande de cette page a été exécutée avec vRSI 0.1.0a5 sous Linux avec Python 3.13 le 2026-12-17.
+Chaque commande de cette page a été exécutée avec vRSI 0.1.0a6 sous Linux avec Python 3.13 le 2026-12-23.
 
 ## 1. Installer
 

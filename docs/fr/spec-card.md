@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · [简体中文](../zh-CN/spec-card.md) · [日本語](../ja/spec-card.md) · [한국어](../ko/spec-card.md) · [Español](../es/spec-card.md) · [Deutsch](../de/spec-card.md) · **Français**
 
-**vRSI 0.1.0a5** (alpha, publié le 2026-12-17) · fiche du 2026-12-17 · mise à jour à chaque modification
+**vRSI 0.1.0a6** (alpha, publié le 2026-12-23) · fiche du 2026-12-23 · mise à jour à chaque modification
 ([engineering.md](engineering.md), R14) · ce qui a changé : [CHANGELOG](../../CHANGELOG.md)
 
 « Mesuré » signifie ci-dessous : `python tools/audit/footprint.py` sur une machine cloud (4 cœurs virtuels Intel Xeon 2.30 GHz,
@@ -25,10 +25,10 @@
 |---|---|
 | Python | CPython 3.8 ou plus récent |
 | Paquets requis | aucun (bibliothèque standard seulement) |
-| Facultatif | `cryptography` (chiffrement au repos), `pyarrow` (export Parquet), `vrsi-center` (nœud central), Node.js 18 (lecteur npm) |
+| Facultatif | `cryptography` (chiffrement au repos), `pyarrow` (export Parquet), `pyyaml` (lecture d'un tableau de scores PenguinHarness), `vrsi-center` (nœud central), Node.js 18 (lecteur npm) |
 | Processeur | aucun minimum indiqué ; un cœur suffit pour les chiffres de la section 5 |
 | Mémoire | environ 25 MiB pour un processus qui enregistre (section 4) ; le tableau de bord en demande davantage à mesure que le magasin grandit |
-| Disque | 1.3 MB installé, plus le magasin (section 6) |
+| Disque | 1.4 MB installé, plus le magasin (section 6) |
 | Réseau, GPU | pas nécessaires |
 
 ## 3. Sécurité
@@ -82,7 +82,7 @@ demandé. `import vrsi` prend environ 30 ms.
 
 | | |
 |---|---|
-| `vrsi` installé | 1.32 MB, 110 fichiers (wheel : 0.44 MB) |
+| `vrsi` installé | 1.42 MB, 117 fichiers (wheel : 0.48 MB) |
 | `vrsi-center` installé | 0.07 MB, 23 fichiers |
 | Magasin | 2.2 KB par candidat tel que défini en section 4 (environ 0.55 KB par enregistrement) : 2.2 MB, 22 MB et 221 MB pour les trois tailles |
 | Croissance | lignes JSON en ajout seul, dans des segments de 64 MB ; non compressé ; rien n'est supprimé sauf si vous lancez les commandes d'effacement ou de conservation |
@@ -101,6 +101,11 @@ enregistre des résultats préparés).
 | Modèles appelés par une API ; modèles de texte et de vision-langage évalués sur des items | **pris en charge** ; vRSI n'appelle aucun modèle et n'a besoin ni de GPU, ni de modèle local, ni de clé d'API |
 | Entraînement (ajustement fin complet, LoRA, QLoRA) et appels d'outils | **pris en charge**, enregistrés en direct ou importés |
 | Optimisation de noyaux (exactitude et latence de chaque version du noyau par forme de test) | **pris en charge** via le modèle `kernel-opt` ([guide](kernel-optimisation.md)) ; vRSI ne compile, n'exécute ni ne chronomètre aucun noyau et n'a besoin d'aucune bibliothèque GPU |
+| Journaux d'expériences de boucles autoresearch (`results.tsv` de karpathy/autoresearch, `.auto/log.jsonl` de pi-autoresearch) | **importés après coup** ([guide](adapters.md), section 4) : `results.tsv` exécuté sur le fichier d'une session réelle (karpathy/autoresearch au commit `228791fb`, opencode 2.6.7, 2026-12-22) ; `.auto/log.jsonl` expérimental, pas encore exécuté sur un journal écrit par pi-autoresearch ; le journal ne contient pas de code, donc les id d'artefact sont des hachages d'id de commit ou de numéros d'exécution |
+| Une recherche GEPA en cours | **enregistrée en direct** via les `callbacks` de GEPA ([guide](adapters.md), section 5) ; exécuté avec GEPA 0.1.4 sur une tâche jouet sans modèle de langage, pas encore avec un modèle de langage ni dans DSPy |
+| Évaluations d'un `scoreboard.yaml` PenguinHarness | **importées après coup, expérimental** ([guide](adapters.md), section 6) : le score de chaque exécution par cas, aucune moyenne stockée ; testé avec le tableau de scores d'exemple fourni dans `@penguinharness/rsi-workbench` 0.2.0, pas encore exécuté sur un tableau de scores écrit par une vraie évaluation ; aucune décision (le fichier n'en contient pas) |
+| Programmes d'un checkpoint OpenEvolve (et de sa trace d'évolution) et d'un `programs.sqlite` ShinkaEvolve | **importés après coup** ([guide](adapters.md), section 7) : hachages du code, lignée, un nombre par programme et par métrique, le meilleur programme du framework ; exécuté avec OpenEvolve 0.4.1 et ShinkaEvolve 0.0.8 sur une tâche jouet avec un substitut du modèle de langage, pas encore avec un vrai modèle de langage ni une vraie tâche |
+| Fichiers de validation par échantillon d'un entraînement verl (`validation_data_dir`) | **importés après coup** ([guide](adapters.md), section 8) : chaque échantillon au fil des pas d'entraînement, aucune courbe ; exécuté sur les fichiers d'un entraînement verl 0.11.0.dev (commit `531dd74a`, 2026-12-22) dans lequel verl a noté chaque échantillon 0, et l'appariement score-échantillon vérifié sur les mêmes fichiers notés de nouveau avec le propre évaluateur de verl |
 | Boucles ouvertes (sans évaluation fixe ; guidées par la nouveauté ou par une archive) | peuvent être enregistrées ; le tableau de bord n'a **aucune vue** de la nouveauté, de la couverture de l'archive ou de la diversité des comportements |
 | Robots, modèles incarnés vision-langage-action, appareils en périphérie | **interfaces réservées seulement**, rien d'implémenté : pas d'adaptateur ; les trajectoires d'action, les données de capteurs et les épisodes sur robot réel ne sont pas enregistrés |
 | Adaptateur prêt à l'emploi pour les appels des SDK d'OpenAI ou d'Anthropic | aucun ; une ligne `rec.model_call(...)` après chaque appel |

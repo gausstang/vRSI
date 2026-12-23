@@ -11,7 +11,7 @@ simulées.
 | composant | exigence |
 |---|---|
 | Python | n'importe quelle version de 3.8 à 3.14 (3.12 recommandé) |
-| paquets pip | `pip install -e ".[dev]"` → pytest, pytest-cov, ruff, mypy (+ `jsonschema`, facultatif, pour les tests de schéma) |
+| paquets pip | `pip install -e ".[dev]"` → pytest, pytest-cov, ruff, mypy (+ `jsonschema`, facultatif, pour les tests de schéma ; `gepa`, facultatif, pour les vraies recherches GEPA de `tests/adapters/test_gepa_live.py` ; nécessite Python 3.10 ou plus récent) |
 | Node.js | 18, 20 ou 22 pour les tests du paquet npm (`cd npm && npm test`), aucune dépendance npm |
 | disque / RAM | < 200 Mo de disque, < 512 Mo de RAM |
 | durée | environ une minute pour la suite Python, quelques secondes pour la suite npm |

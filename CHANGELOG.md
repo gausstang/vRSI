@@ -5,7 +5,22 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 
 ## [Unreleased]
 
+## [0.1.0a6] - 2026-12-23
+
+Sixth alpha. Importers and one live adapter for the frameworks RSI loops are commonly built with: autoresearch,
+GEPA, PenguinHarness, OpenEvolve, ShinkaEvolve and verl. The verl and autoresearch (`results.tsv`) imports were run
+on files of real runs; the others are marked with what they were run against. The README has the sections a
+journal's code check asks for, in all seven languages. The data format is unchanged (`vrsi/0.1`); recording,
+statistics and decisions are unchanged.
+
 ### Changed
+- **Release 0.1.0a6** (approved by the project owner, 2026-12-23): version 0.1.0a6 for `vrsi`, `vrsi-center` and
+  npm (`0.1.0-alpha.6`); the README sections added for the journal's code check, the new adapter guide sections
+  (`docs/adapters.md`, sections 4 to 8), the `vrsi[yaml]` extra and the new rows of the product card in Japanese,
+  Korean, Spanish, German and French; conformance manifests regenerated, quickstart run again. Footprint measured
+  again: installed `vrsi` 1.42 MB in 117 files (wheel 0.48 MB), from 1.32 MB, because of the new importers. The
+  recording code did not change, so the card keeps its time and memory numbers (this run's times on the shared
+  cloud machine varied between 0.53 and 0.89 ms per candidate).
 - **README completed for a journal's code check** (request of the project owner, 2026-12-23): the English and
   Chinese READMEs now have the sections such a check asks for: a contents line, description, requirements (Python,
   optional packages with their lowest versions, Node.js, operating systems, hardware), usage instructions in
@@ -13,7 +28,7 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
   information (vRSI ships no dataset; what the demo, the conformance suite and the test data are, and what a store
   holds), methodology (recording, encoding, verification, paired statistics, display), citation with the Zenodo
   DOIs, and licence and contribution. `CITATION.cff` lists the two Zenodo DOIs. The other five
-  READMEs are not changed yet. No change to code or data format.
+  READMEs followed in the release. No change to code or data format.
 - **CI runs the real GEPA searches** (request of the project owner, 2026-12-20): the test jobs with the `all`
   extras (Python 3.12 on x86-64 and ARM Linux) install GEPA 0.1.4, the version the adapter was run against, so
   the four tests of `tests/adapters/test_gepa_live.py` that run `gepa.optimize` are no longer skipped there.

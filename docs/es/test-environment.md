@@ -10,7 +10,7 @@ clave de API ni acceso a la red** para ninguna prueba; la demostración y las pr
 | componente | requisito |
 |---|---|
 | Python | cualquiera de 3.8 – 3.14 (se recomienda 3.12) |
-| paquetes pip | `pip install -e ".[dev]"` → pytest, pytest-cov, ruff, mypy (+ `jsonschema`, opcional, para las pruebas de esquema) |
+| paquetes pip | `pip install -e ".[dev]"` → pytest, pytest-cov, ruff, mypy (+ `jsonschema`, opcional, para las pruebas de esquema; `gepa`, opcional, para las búsquedas reales de GEPA de `tests/adapters/test_gepa_live.py`; necesita Python 3.10 o posterior) |
 | Node.js | 18, 20 o 22 para las pruebas del paquete npm (`cd npm && npm test`), sin dependencias de npm |
 | disco / RAM | < 200 MB de disco, < 512 MB de RAM |
 | tiempo | alrededor de un minuto para la suite de Python, unos segundos para la de npm |

@@ -14,7 +14,7 @@
 [校验软件包](docs/zh-CN/verify-package.md) · [工程手册](docs/zh-CN/engineering.md) ·
 [产品规格卡](docs/zh-CN/spec-card.md) · [常见问题](docs/zh-CN/faq.md)
 
-> 状态：**0.1.0a5（alpha 版）**。数据格式 `vrsi/0.1` 仍是草案，小版本只会新增可选字段。
+> 状态：**0.1.0a6（alpha 版）**。数据格式 `vrsi/0.1` 仍是草案，小版本只会新增可选字段。
 >
 > 发布密钥指纹：`4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`（[如何校验软件包](docs/zh-CN/verify-package.md)）。
 
@@ -31,7 +31,7 @@
 
 ## vRSI 能做什么，不能做什么
 
-以下针对 0.1.0a5。同一张表也在[产品规格卡](docs/zh-CN/spec-card.md)第 8 节。
+以下针对 0.1.0a6。同一张表也在[产品规格卡](docs/zh-CN/spec-card.md)第 8 节。
 
 **现在能做的**
 
@@ -86,7 +86,7 @@ vRSI 不是法律意见：数据的控制者仍是你。
 | 可选的 Python 包 | `cryptography>=49`（Python 3.8 上 `>=47`），用于静态加密，扩展 `crypto`；`pyarrow>=14.0.1`，用于 Parquet 导出，扩展 `parquet`；`pyyaml>=6.0.1`，用于读取 PenguinHarness 记分板，扩展 `yaml`；独立的包 `vrsi-center`，用于中心节点 |
 | Node.js（可选） | 18 或更高，只用于 npm 包 `@vrsi/vrsi`（第二个独立实现的校验器），它没有任何依赖 |
 | 操作系统 | Linux、macOS、Windows；x86-64 和 ARM64 |
-| 硬件 | 不需要 GPU、网络、模型或 API 密钥；记录进程一个 CPU 核、约 25 MiB 内存即可；安装占 1.3 MB 磁盘，另加存储本身（实测数字见[产品规格卡](docs/zh-CN/spec-card.md)） |
+| 硬件 | 不需要 GPU、网络、模型或 API 密钥；记录进程一个 CPU 核、约 25 MiB 内存即可；安装占 1.4 MB 磁盘，另加存储本身（实测数字见[产品规格卡](docs/zh-CN/spec-card.md)） |
 | 开发 | `pip install -e ".[dev]"` 另装 pytest、pytest-cov、ruff、mypy、build、twine、bandit 和 pip-audit |
 
 ## 安装

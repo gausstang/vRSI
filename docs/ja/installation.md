@@ -21,7 +21,8 @@ vRSI には **必須の依存関係がありません**。コアは Python 標�
 |---|---|---|---|
 | `vrsi[crypto]` | `cryptography>=49` (Python 3.8 では `>=47`) | 保存時の暗号化（AES-256-GCM / ChaCha20-Poly1305、Argon2id または scrypt） | Linux（glibc と musl）、macOS、Windows の x86-64 と aarch64 向け wheel あり |
 | `vrsi[parquet]` | `pyarrow>=14.0.1` | Spark/Hive/Trino 向けの Hive パーティション付き Parquet エクスポート | 最近の pyarrow は Python ≥ 3.10 が必要（pyarrow 26 は ≥ 3.11）。aarch64 向け wheel あり |
-| `vrsi[all]` | 両方 | | |
+| `vrsi[yaml]` | `pyyaml>=6.0.1` | PenguinHarness の `scoreboard.yaml` の読み取り（`vrsi import-penguin`） | wheel がない環境では純 Python 版にフォールバック |
+| `vrsi[all]` | 3 つすべて | | |
 
 中央ノードと、サブノードがメトリクスを送るためのコマンドは、別のパッケージ `vrsi-center` です
 （`python -m pip install vrsi-center`、[中央ノード](center.md)）。これがなければ、`vrsi` には他のマシンに接続するコードはありません。
@@ -37,12 +38,13 @@ Python 3.0 から 3.7 はサポートが終了しており（3.7 は 2023 年 6 
 ## 2. PyPI から（公開後）
 
 > vRSI はアルファ版として PyPI と npm に公開されています。pip は指定したときだけプレリリースをインストールします。
-> 下のコマンドに `--pre` を付けるか、バージョンを指定してください（`vrsi==0.1.0a5`）。
+> 下のコマンドに `--pre` を付けるか、バージョンを指定してください（`vrsi==0.1.0a6`）。
 
 ```bash
 python -m pip install vrsi              # core
 python -m pip install "vrsi[crypto]"    # + encryption
 python -m pip install "vrsi[parquet]"   # + Parquet
+python -m pip install "vrsi[yaml]"      # + reading YAML files
 vrsi doctor                             # check the environment
 ```
 
@@ -82,7 +84,7 @@ python -m pytest
 ```bash
 # connected machine
 python -m pip install build
-python -m build                      # -> dist/vrsi-0.1.0a5-py3-none-any.whl and dist/vrsi-0.1.0a5.tar.gz
+python -m build                      # -> dist/vrsi-0.1.0a6-py3-none-any.whl and dist/vrsi-0.1.0a6.tar.gz
 # optional extras for the TARGET platform, e.g. an aarch64 board with Python 3.12:
 python -m pip download "cryptography>=49" -d wheelhouse \
     --only-binary=:all: --platform manylinux_2_28_aarch64 --python-version 3.12

@@ -21,7 +21,8 @@ ARM 엣지 보드에서 모두 같은 방법으로 설치합니다.
 |---|---|---|---|
 | `vrsi[crypto]` | `cryptography>=49` (Python 3.8에서는 `>=47`) | 저장 시 암호화(AES-256-GCM / ChaCha20-Poly1305, Argon2id 또는 scrypt) | Linux(glibc와 musl), macOS, Windows의 x86-64와 aarch64용 wheel 제공 |
 | `vrsi[parquet]` | `pyarrow>=14.0.1` | Spark/Hive/Trino용 Hive 파티션 Parquet 내보내기 | 최신 pyarrow는 Python ≥ 3.10 필요(pyarrow 26은 ≥ 3.11). aarch64 wheel 있음 |
-| `vrsi[all]` | 둘 다 | | |
+| `vrsi[yaml]` | `pyyaml>=6.0.1` | PenguinHarness `scoreboard.yaml` 읽기(`vrsi import-penguin`) | wheel이 없는 곳에서는 순수 Python 대체 구현 사용 |
+| `vrsi[all]` | 셋 모두 | | |
 
 중앙 노드와, 하위 노드가 메트릭을 보내는 명령은 별도의 패키지 `vrsi-center`입니다
 (`python -m pip install vrsi-center`, [중앙 노드](center.md)). 이 패키지가 없으면 `vrsi`에는 다른 컴퓨터에 연결하는 코드가 없습니다.
@@ -37,12 +38,13 @@ Python 3.0부터 3.7까지는 지원이 종료되었고(3.7은 2023년 6월), �
 ## 2. PyPI에서(릴리스 이후)
 
 > vRSI는 알파 버전으로 PyPI와 npm에 게시되어 있습니다. pip는 요청할 때만 사전 릴리스를 설치합니다.
-> 아래 명령에 `--pre`를 붙이거나 버전을 지정하세요(`vrsi==0.1.0a5`).
+> 아래 명령에 `--pre`를 붙이거나 버전을 지정하세요(`vrsi==0.1.0a6`).
 
 ```bash
 python -m pip install vrsi              # core
 python -m pip install "vrsi[crypto]"    # + encryption
 python -m pip install "vrsi[parquet]"   # + Parquet
+python -m pip install "vrsi[yaml]"      # + reading YAML files
 vrsi doctor                             # check the environment
 ```
 
@@ -82,7 +84,7 @@ python -m pytest
 ```bash
 # connected machine
 python -m pip install build
-python -m build                      # -> dist/vrsi-0.1.0a5-py3-none-any.whl and dist/vrsi-0.1.0a5.tar.gz
+python -m build                      # -> dist/vrsi-0.1.0a6-py3-none-any.whl and dist/vrsi-0.1.0a6.tar.gz
 # optional extras for the TARGET platform, e.g. an aarch64 board with Python 3.12:
 python -m pip download "cryptography>=49" -d wheelhouse \
     --only-binary=:all: --platform manylinux_2_28_aarch64 --python-version 3.12

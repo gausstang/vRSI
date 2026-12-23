@@ -136,3 +136,167 @@ La commande écrit un enregistrement `eval` par métrique, avec le résultat de 
 ### 3.2 Limites
 
 * Les répertoires de résultats d'OpenCompass ne sont pas encore lus. Tout évaluateur peut enregistrer via `rec.eval`.
+
+## 4. Journaux d'expériences d'une boucle
+
+### 4.1 Boucles autoresearch
+
+Une boucle autoresearch laisse un agent de programmation modifier un programme, lancer un benchmark et conserver la modification quand le nombre s'est amélioré. Son journal est importé après coup :
+
+```bash
+vrsi import-autoresearch STORE results.tsv     --run NAME [--metric COLUMN] [--higher-is-better] [--descriptions]
+vrsi import-autoresearch STORE .auto/log.jsonl --run NAME [--descriptions]
+```
+
+* `results.tsv` est le fichier que `program.md` de karpathy/autoresearch demande à l'agent d'écrire : colonnes `commit`, la métrique (`val_bpb`), `memory_gb`, `status` (`keep`, `discard`, `crash`) et `description`. Le fichier ne dit ni quelle colonne est la métrique ni quel sens est meilleur : la première colonne qui n'est pas `commit`, `status` ou `description` est prise, et un nombre plus petit compte comme meilleur, sauf indication contraire de votre part.
+* `.auto/log.jsonl` est le journal de pi-autoresearch. Il nomme lui-même sa métrique et son sens. Une ligne `config` commence un nouveau segment de référence, comme dans l'outil.
+
+Ce qui est écrit, le tout marqué comme importé :
+
+* Un `artifact` de type `code` par expérience. **Le journal ne contient pas le code, donc l'id de l'artefact est le hachage d'un nom, pas du code** : de l'id du commit quand la ligne a un commit à elle, sinon du nom de l'exécution et de son numéro (pi-autoresearch ne commite que ce qu'il conserve). L'étiquette dit lequel. Le parent est l'expérience conservée en dernier avant la ligne ; le journal ne l'indique pas, donc `parents` est marqué comme déduit.
+* Un `eval` par ligne contenant une mesure : le nombre unique donné par le benchmark, sur un index d'éléments à un élément. Une exécution qui a planté n'a pas de mesure et ne reçoit pas d'`eval`.
+* Une `decision` par ligne : `keep` comme acceptation, tout autre statut comme rejet, avec le numéro d'exécution et le statut dans le motif. La comparaison enregistrée avec une décision est la paire de mesures uniques, elle indique donc `n` = 1. Une ligne qui a mesuré de nouveau le code conservé ajoute une seconde évaluation du même artefact.
+
+Ce que cela montre et que le journal seul ne montre pas : `vrsi items STORE --metric val_bpb` liste chaque mesure dans l'ordre, chaque décision nomme les deux évaluations sur lesquelles elle repose, et chacune d'elles est une mesure contre une mesure. vRSI n'ajoute aucune estimation du bruit.
+
+### 4.2 Limites
+
+* `results.tsv` a été exécuté sur un fichier écrit par une session réelle : karpathy/autoresearch au commit `228791fb`, piloté par opencode 2.6.7 le 2026-12-22 sur une RTX 5070 Ti de 16 GB, une référence et quatre expériences (trois conservées, deux rejetées). `train.py` a été modifié avant la référence pour tourner sur ce GPU : un lot plus petit, et l'attention de PyTorch à la place du noyau précompilé, qui n'a pas de build pour lui. Les cinq valeurs stockées et les cinq décisions sont égales au fichier. Absent de ce fichier : une expérience plantée. Le lecteur a été écrit d'après `program.md` de karpathy/autoresearch (état du 2026-12-20).
+* `.auto/log.jsonl` est expérimental : écrit d'après le code source de pi-autoresearch 2.4.0 et testé avec un fichier de journal construit à la main sous la forme qu'écrit ce code. **Pas encore exécuté sur un journal que pi-autoresearch a écrit lors d'une session réelle.**
+* L'import est un enregistrement fait après coup. La chaîne de hachage protège ce qui a été importé à partir du moment de l'import ; elle ne peut pas montrer si le fichier de journal a été modifié avant.
+* La description d'une ligne est un texte libre écrit par l'agent ; elle n'est stockée qu'avec `--descriptions`, dans l'étiquette de l'artefact, coupée à 200 caractères.
+* La `confidence` de pi-autoresearch est son propre nombre. Elle est copiée dans le motif de la décision et nommée comme telle ; vRSI ne la recalcule pas.
+* Non importés : l'utilisation de la mémoire, les durées, les métriques secondaires, les lignes de hooks, les raisons données par l'agent et l'heure de chaque expérience (les enregistrements portent l'heure de l'import). La sortie nomme ce qui a été laissé de côté.
+* Dans le mode de pi-autoresearch à plusieurs objectifs, seul le nombre de `metric` est importé.
+* Un retour en arrière manuel de la branche n'est visible dans aucun des deux journaux ; le parent déduit est alors faux pour les lignes qui suivent.
+* Un journal dans lequel un même nom de métrique est « plus petit est meilleur » dans une partie et « plus grand est meilleur » dans une autre est refusé.
+
+## 5. Une recherche en cours
+
+### 5.1 GEPA
+
+GEPA (`gepa.optimize`, `optimize_anything`, l'optimiseur GEPA de DSPy) appelle à chaque pas les objets de sa liste `callbacks`. L'adaptateur de vRSI est un tel objet :
+
+```python
+from vrsi.adapters.gepa import GepaAdapter
+
+with GepaAdapter("./vrsi-store", run="gepa-1") as adapter:      # kind="prompt" by default; "code", "skill" ...
+    result = gepa.optimize(seed_candidate=..., trainset=..., valset=..., callbacks=[adapter], ...)
+```
+
+Il ne fait qu'écouter : rien de ce qu'il fait n'atteint la recherche, et GEPA intercepte lui-même ce qu'un callback lève. Pendant que la recherche tourne, sont écrits :
+
+* Un `artifact` par candidat et par proposition, **y compris pour une proposition que GEPA rejette**. L'id est le SHA-256 du JSON canonique du candidat (nom du composant et texte) ; le texte n'est jamais stocké. Le fichier d'état de GEPA ne garde pas le texte d'une proposition rejetée, donc son hachage n'existe que si l'exécution a été enregistrée en direct.
+* Par proposition : les scores du parent et de la proposition sur le même mini-lot, élément par élément (partition `search`), et la décision de GEPA avec le motif donné par GEPA, par exemple « New subsample score 1.0 not better than old score 3.0 » ou « Passed acceptance ... but was not selected by the selection strategy ».
+* Par candidat ajouté au réservoir de GEPA : son score sur chaque élément de validation sur lequel il a été évalué (partition `dev`).
+* Par fusion : le candidat fusionné avec ses deux parents, et s'il a été ajouté.
+* À la fin : le candidat que GEPA renvoie comme meilleur face à la graine, avec tous les autres candidats notés en validation comme famille de cette sélection.
+
+Le suivi de GEPA avec W&B et MLflow montre ces nombres ; ici chacun d'eux est une ligne d'un journal chaîné par hachage que chacun peut recalculer : `vrsi verify`, `vrsi compare`, `vrsi items STORE --metric score`.
+
+Pour une exécution terminée qui n'a pas été enregistrée en direct, `tools/replay/import_gepa_state.py` lit le `gepa_state.bin` de GEPA ; un candidat reçoit le même id d'artefact par les deux voies.
+
+### 5.2 Limites
+
+* Exécuté avec GEPA 0.1.4 sur une vraie recherche `gepa.optimize` d'une tâche jouet sans modèle de langage : une proposition par itération, plusieurs propositions par itération avec une stratégie de sélection, et des fusions. Les scores de validation, la lignée et le meilleur candidat du magasin sont égaux à ce que renvoie GEPA (`tests/adapters/test_gepa_live.py` ; la CI l'exécute dans les jobs avec les extras `all`, qui installent GEPA 0.1.4 ; ailleurs il s'exécute là où GEPA est installé). **Pas encore exécuté avec un modèle de langage, via `optimize_anything` ni dans DSPy.**
+* Non enregistrés : prompts, sorties du modèle, trajectoires, le jeu de données réflexif, coût en tokens et budget, une évaluation de mini-lot après laquelle GEPA n'a fait aucune proposition, et les scores de mini-lot d'une fusion.
+* Les scores d'une itération sont lus dans le propre enregistrement que GEPA en fait (`state.full_program_trace`) à la fin de l'itération. Si cet enregistrement et les événements de l'itération divergent, rien de l'itération n'est écrit et l'échec est compté dans `adapter.errors`.
+* Deux candidats de même texte sont un seul artefact ; il garde les parents avec lesquels il a été enregistré en premier.
+* Les id des exemples d'entraînement et de validation sont stockés sous forme de hachages à clé ; `public_ids=True` les stocke en clair.
+* Un exemple tiré deux fois dans un mini-lot est enregistré une fois (son premier score), comme dans l'importateur du fichier d'état.
+
+## 6. Un fichier d'évaluations
+
+### 6.1 Tableau de scores PenguinHarness
+
+PenguinHarness tient un `scoreboard.yaml` par Benchmark. Chaque entrée est une évaluation d'une version d'Agent State : le modèle sur lequel elle a tourné et, par Case, le score de chaque Run (0 à 100) à côté de moyennes écrites par le modèle. PenguinHarness affiche ces moyennes telles qu'écrites ; son lecteur précise que rien ne les recalcule. Le fichier est importé après coup :
+
+```bash
+pip install "vrsi[yaml]"                                  # reading YAML needs PyYAML
+vrsi import-penguin STORE scoreboard.yaml --run NAME [--agent ID] [--model PROVIDER/MODEL_ID@THINKING] [--split dev]
+```
+
+Une exécution du magasin reçoit les évaluations d'un agent sur un réglage de modèle, car les scores d'agents ou de modèles différents ne mesurent pas la même chose. Quand le fichier en contient plusieurs, la commande s'arrête et les liste ; choisissez avec `--agent` et `--model`.
+
+Ce qui est écrit, le tout marqué comme importé :
+
+* Un `artifact` de type `other` par version d'Agent State. **Le tableau de scores ne contient aucun contenu d'une version, donc l'id de l'artefact est le hachage d'un nom** (id de l'agent et version) ; l'étiquette le dit. Le parent est la version différente évaluée en dernier avant la première évaluation de la version ; le fichier ne l'indique pas, donc `parents` est marqué comme déduit.
+* Un index d'éléments par liste distincte d'id de Case.
+* Par évaluation, un `eval` par position de Run, contenant le score de ce Run pour chaque Case qui en a un. `seed` contient la position du Run dans la liste du Case (1, 2, ...) : PenguinHarness n'a pas de graines, et c'est la position qui distingue les Runs d'une évaluation. `evaluator` contient le réglage du modèle.
+
+**Aucune moyenne du fichier n'est stockée.** Chaque moyenne du magasin est calculée à partir des scores des Runs, de sorte que `vrsi items STORE --metric score` et `vrsi compare` reposent sur des nombres que chacun peut recalculer. La commande affiche aussi combien de moyennes du fichier diffèrent de la moyenne des scores qu'elles représentent de plus que l'arrondi prescrit par PenguinHarness (deux décimales) : le score d'un Case face à ses Runs, le score d'une évaluation face aux scores de ses Cases. Elle compte ; elle ne refuse ni ne corrige rien.
+
+### 6.2 Limites
+
+* Expérimental : écrit d'après le format de tableau de scores de `@penguinharness/rsi-workbench` 0.2.0 (son lecteur `scoreboard.ts` et ses Skills) et testé avec le tableau de scores du Benchmark d'exemple fourni par ce paquet, que son propre texte qualifie de données d'exemple, et avec des fichiers construits à la main. **Pas encore exécuté sur un tableau de scores écrit par une vraie évaluation PenguinHarness.**
+* Aucune `decision` n'est écrite. Le fichier contient des évaluations, pas des décisions : qu'une version ait été acceptée n'y figure pas, et un candidat que PenguinHarness a rejeté n'y entre jamais.
+* L'import est un enregistrement fait après coup. La chaîne de hachage protège ce qui a été importé à partir du moment de l'import ; elle ne peut pas montrer si le fichier a été modifié avant.
+* Importer de nouveau le même fichier ajoute ses évaluations une seconde fois. Importez un tableau de scores une seule fois, dans une nouvelle exécution.
+* Non importés : coût, durée, id de session, résumés et heure de chaque évaluation (les enregistrements portent l'heure de l'import ; l'ordre du fichier est conservé).
+* Une entrée que le propre lecteur de PenguinHarness écarte comme mal formée est ignorée selon les mêmes règles, de même qu'une entrée qui liste un Case deux fois. La commande affiche combien.
+* L'appariement du Run 1 avec le Run 1 dans une comparaison de deux versions suit la position dans le fichier ; les Runs sont des répétitions indépendantes, donc un autre appariement est tout aussi valable.
+
+## 7. Programmes d'une recherche évolutive
+
+OpenEvolve et ShinkaEvolve conservent ce qu'une recherche a produit sous forme d'un ensemble de programmes : chacun avec un id, son code, l'id de son parent et les nombres renvoyés par son évaluation. Les deux sont importés après coup, dans les mêmes enregistrements.
+
+```bash
+vrsi import-openevolve STORE out/checkpoints/checkpoint_100 --run NAME [--trace out/evolution_trace.jsonl] [--metric combined_score] [--lower-is-better]
+vrsi import-shinka     STORE results/programs.sqlite        --run NAME
+```
+
+Ce qui est écrit, le tout marqué comme importé :
+
+* Un `artifact` de type `code` par programme. **L'id est le SHA-256 du code du programme**, que les deux frameworks stockent. Deux programmes de même code sont un seul artefact. Le parent est celui que le framework a noté.
+* Un `eval` par programme et par métrique : le nombre stocké par le framework, sur un index d'éléments à un élément. **Ces frameworks gardent un nombre par programme, pas un résultat par cas de test**, donc une comparaison de deux programmes repose sur une mesure de chaque côté (`n` = 1). vRSI n'ajoute aucune estimation du bruit.
+* Une `decision` pour le programme que le framework suit comme son meilleur (`best_program_id`), face à son plus ancien ancêtre présent dans les fichiers.
+
+### 7.1 OpenEvolve
+
+Un répertoire de checkpoint contient les programmes **présents dans la population à ce moment-là**. Un programme que la limite de population a retiré n'y est plus, et un programme du checkpoint peut nommer un parent qui n'y est plus ; la commande affiche combien le font.
+
+Si l'exécution avait `evolution_trace.enabled: true`, passez son `evolution_trace.jsonl` avec `--trace`. Chacune de ses lignes nomme un parent, un enfant et les métriques des deux, si bien que les programmes perdus par le checkpoint reviennent avec leurs scores et leur place dans la lignée. La trace ne contient leur code que si l'exécution avait `include_code: true` ; sinon, un tel programme est enregistré par son id (l'id de l'artefact est alors le hachage d'un nom, et l'étiquette le dit).
+
+Une métrique est importée, `combined_score`, sauf si vous en nommez une autre avec `--metric`. OpenEvolve classe selon `combined_score` et une valeur plus grande est meilleure ; pour une autre métrique, les fichiers ne disent pas quel sens est meilleur, indiquez-le donc avec `--lower-is-better` le cas échéant.
+
+### 7.2 ShinkaEvolve
+
+`programs.sqlite` garde chaque programme de l'exécution, correct ou non. Deux métriques sont importées par programme telles que stockées : `combined_score` et `correct` (si le programme a réussi la validation de la tâche). La copie du premier programme que ShinkaEvolve fait pour une autre île est le même code et n'a pas été réévaluée ; elle n'ajoute ni artefact ni mesure. La base de données est ouverte en lecture seule.
+
+### 7.3 Limites
+
+* Exécuté avec OpenEvolve 0.4.1 et ShinkaEvolve 0.0.8 (PyPI `shinka-evolve`) : une vraie recherche chacun sur une tâche jouet, 12 itérations avec `openevolve-run` et 10 générations avec `ShinkaEvolveRunner`, avec un substitut local du modèle de langage qui répond à chaque requête par une modification fixe. Le checkpoint, la trace et la base de données écrits par ces exécutions sont les données de test (`tests/adapters/data`). **Pas encore exécuté sur la sortie d'une recherche avec un vrai modèle de langage ou une vraie tâche.** Pour ShinkaEvolve, les embeddings, les méta-recommandations et l'évolution des prompts étaient désactivés.
+* L'import est un enregistrement fait après coup. La chaîne de hachage protège ce qui a été importé à partir du moment de l'import ; elle ne peut pas montrer si les fichiers ont été modifiés avant.
+* Importer de nouveau les mêmes fichiers ajoute leurs mesures une seconde fois. Importez un checkpoint ou une base de données une seule fois, dans une nouvelle exécution.
+* Aucune décision par programme n'est écrite : aucun des deux frameworks n'accepte ni ne rejette un programme isolé, il ajoute chaque programme évalué à sa population. La seule décision enregistrée est le choix du meilleur programme par le framework.
+* Non importés : prompts, réponses du modèle, descriptions et diffs des modifications, artefacts et retours textuels de l'évaluateur, embeddings, îles, archives et grilles de caractéristiques, noms de modèles, consommation de tokens, coût et durées. Pour ShinkaEvolve également les métriques publiques et privées, qui sont des tables libres définies par la tâche. Pour OpenEvolve toutes les métriques sauf celle choisie.
+* La trace d'OpenEvolve est lue comme JSONL non compressé ; ses formes JSON, HDF5 et compressées ainsi que son fichier des itérations échouées ne sont pas lus.
+* Un programme dont le code est égal à celui de son parent est le même artefact que le parent.
+
+## 8. Échantillons de validation au fil des pas d'un entraînement
+
+### 8.1 verl
+
+Avec `trainer.validation_data_dir` défini, verl écrit `<global step>.jsonl` dans ce répertoire à chaque validation : une ligne par échantillon généré avec `input` (le prompt), `output`, `gts`, `score` (la récompense de l'échantillon) et les nombres supplémentaires renvoyés par la fonction de récompense. Le répertoire est importé après coup :
+
+```bash
+vrsi import-verl STORE path/to/validation_data_dir --run NAME [--metric score] [--lower-is-better]
+vrsi items STORE --run NAME --metric score      # each sample over the steps
+```
+
+Ce qu'il donne, c'est le parcours de chaque échantillon de validation au fil de l'entraînement : faux au pas 0, juste à partir du pas 100, de nouveau faux au pas 200. Il n'importe aucune courbe de perte ou de récompense.
+
+Ce qui est écrit, le tout marqué comme importé :
+
+* Les lignes ne portent aucun id qui suive un échantillon d'un pas à l'autre (verl 0.11.0.dev écrit un `uid`, mais c'est une nouvelle valeur à chaque validation), donc **un échantillon est reconnu par son prompt** : l'id d'élément est le SHA-256 du texte de `input`, stocké comme pseudonyme à clé comme tout id d'élément. Le prompt, la sortie et la vérité terrain ne sont jamais stockés. Les fichiers peuvent lister les échantillons dans un ordre différent à chaque pas ; le même ensemble de prompts forme un seul index d'éléments.
+* Un `artifact` de type `weights` par pas. **Les fichiers ne contiennent pas de poids, donc l'id de l'artefact est le hachage d'un nom** (nom de l'exécution et pas) ; l'étiquette le dit. Le parent est le pas précédent du répertoire ; les fichiers ne l'indiquent pas, donc `parents` est marqué comme déduit.
+* Un `eval` par pas avec le nombre de chaque échantillon. Quand un prompt apparaît plusieurs fois dans un pas (`val_kwargs.n` supérieur à 1, ou un prompt présent deux fois dans les données), chaque occurrence supplémentaire va dans un `eval` supplémentaire, et `seed` contient la position de l'occurrence (1, 2, ...).
+
+### 8.2 Limites
+
+* Exécuté sur des fichiers écrits par un entraînement verl : verl 0.11.0.dev au commit `531dd74a` (2026-12-22), `main_ppo` avec GRPO sur GSM8K, Qwen2.5-0.5B-Instruct, 6 pas d'entraînement sur une RTX 5070 Ti de 16 GB ; quatre fichiers de 100 lignes. Chaque ligne a été lue, et les 400 scores stockés sont égaux aux fichiers ligne par ligne. **Dans cette exécution, verl a noté chaque échantillon 0** : son évaluateur GSM8K n'accepte une réponse que sous la forme `#### number`, que ce petit modèle n'écrit pas. Des zéros égaux ne montrent pas qu'un score est allé au bon échantillon ; cela a donc été vérifié sur les mêmes fichiers avec le champ `score` recalculé par le propre évaluateur GSM8K de verl en mode `flexible` : 162 des 400 scores valent 1, les 400 scores stockés sont égaux aux fichiers, et un appariement décalé d'une ligne différerait en 198 endroits. Non exécuté : un entraînement verl dont les propres scores diffèrent entre échantillons, d'autres fonctions de récompense, `val_kwargs.n` supérieur à 1, les autres trainers de verl. L'importateur a d'abord été écrit d'après le code source de verl 0.9.0 (`RayPPOTrainer._write_generations`).
+* Deux échantillons différents de même texte de prompt ne peuvent pas être distingués ; ils sont lus comme deux occurrences d'un même échantillon.
+* Un échantillon dont le prompt change d'un pas à l'autre (par exemple un prompt système qui porte la date) est un échantillon différent à chaque pas et n'a pas de parcours.
+* Aucune `decision` n'est écrite : verl n'en prend aucune. L'import est un enregistrement fait après coup ; la chaîne de hachage protège ce qui a été importé à partir du moment de l'import.
+* Un nombre par échantillon est importé : `score`, ou le champ nommé avec `--metric`. Non importés : la sortie générée, la vérité terrain et les autres champs. Une valeur que verl a écrite sous forme de texte (il le fait pour certains types numériques des extras de la fonction de récompense) n'est pas lue comme un nombre ; ces lignes sont comptées comme ignorées.
+* Importer de nouveau le même répertoire ajoute ses mesures une seconde fois. Importez-le une seule fois, dans une nouvelle exécution.

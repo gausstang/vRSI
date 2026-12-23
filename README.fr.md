@@ -14,7 +14,15 @@
 [Vérifier un paquet](docs/fr/verify-package.md) · [Ingénierie](docs/fr/engineering.md) ·
 [Fiche produit](docs/fr/spec-card.md) · [FAQ](docs/fr/faq.md)
 
-> État : **0.1.0a5 (alpha)**. Le format de données `vrsi/0.1` est un brouillon ; les versions mineures n'ajoutent que des champs facultatifs.
+> État : **0.1.0a6 (alpha)**. Le format de données `vrsi/0.1` est un brouillon ; les versions mineures n'ajoutent que des champs facultatifs.
+
+**Sommaire :** [Description](#description) · [Ce que vRSI sait faire et ne sait pas faire](#ce-que-vrsi-sait-faire-et-ne-sait-pas-faire) ·
+[Prérequis](#prérequis) · [Installation](#installation) · [Mode d'emploi](#mode-demploi) ·
+[Informations sur le code](#informations-sur-le-code) · [Informations sur les données](#informations-sur-les-données) ·
+[Méthodologie](#méthodologie) · [Niveaux de preuve](#niveaux-de-preuve) · [CLI](#cli) · [Développement](#développement) ·
+[Citation](#citation) · [Licence et contribution](#licence-et-contribution)
+
+## Description
 
 Une boucle d'auto-amélioration récursive (RSI) propose un candidat (un prompt, une mémoire, une compétence, une
 configuration, un adaptateur...), l'évalue élément par élément, puis l'accepte ou le rejette. vRSI enregistre cette boucle
@@ -32,7 +40,7 @@ tôt ou tard par se tromper :
 
 ## Ce que vRSI sait faire et ne sait pas faire
 
-Valable pour 0.1.0a5. Le même tableau figure sur la [fiche produit](docs/fr/spec-card.md), section 8.
+Valable pour 0.1.0a6. Le même tableau figure sur la [fiche produit](docs/fr/spec-card.md), section 8.
 
 **Il sait, aujourd'hui**
 
@@ -49,6 +57,8 @@ Valable pour 0.1.0a5. Le même tableau figure sur la [fiche produit](docs/fr/spe
   d'items et que la boucle change ensuite un prompt, une mémoire, une skill, une configuration ou les poids.
 * Enregistrer l'entraînement (ajustement fin complet, LoRA, QLoRA) et importer des répertoires d'entraînement terminés,
   des journaux de nombres par pas et des résultats de lm-evaluation-harness ([guide](docs/fr/adapters.md)).
+* Enregistrer une recherche GEPA en cours via ses callbacks, et importer le journal d'expériences d'une boucle
+  autoresearch ([guide](docs/fr/adapters.md), sections 4 et 5).
 * Enregistrer l'optimisation de noyaux : chaque version du noyau avec son exactitude et sa latence par forme de test,
   via le modèle `kernel-opt` ([guide](docs/fr/kernel-optimisation.md)). vRSI ne compile, n'exécute ni ne chronomètre aucun noyau.
 * Vérifier un magasin (`vrsi verify`), l'exporter (JSON Lines, CSV, SQLite, Parquet, Grafana) et n'envoyer que des
@@ -91,6 +101,18 @@ vRSI n'est pas un conseil juridique : vous restez le responsable du traitement d
   à chaque lecture, ancre l'historique avec une clé conservée hors du magasin, impose le moindre privilège et échoue en
   mode fermé.
 
+## Prérequis
+
+| | |
+|---|---|
+| Python | CPython 3.8 à 3.15. PyPy devrait fonctionner mais n'est pas testé |
+| Paquets Python requis | **aucun** : le cœur n'utilise que la bibliothèque standard |
+| Paquets Python facultatifs | `cryptography>=49` (`>=47` sous Python 3.8) pour le chiffrement au repos, extra `crypto` ; `pyarrow>=14.0.1` pour l'export Parquet, extra `parquet` ; `pyyaml>=6.0.1` pour lire un tableau de scores PenguinHarness, extra `yaml` ; le paquet séparé `vrsi-center` pour le nœud central |
+| Node.js (facultatif) | 18 ou plus récent, uniquement pour le paquet npm `@vrsi/vrsi` (un second vérificateur indépendant) ; il n'a aucune dépendance |
+| Système d'exploitation | Linux, macOS, Windows ; x86-64 et ARM64 |
+| Matériel | ni GPU, ni réseau, ni modèle, ni clé d'API ; un cœur de processeur et environ 25 MiB de mémoire pour un processus qui enregistre ; 1.4 MB sur disque plus le magasin (chiffres mesurés : [fiche produit](docs/fr/spec-card.md)) |
+| Développement | `pip install -e ".[dev]"` ajoute pytest, pytest-cov, ruff, mypy, build, twine, bandit et pip-audit |
+
 ## Installation
 
 ```bash
@@ -98,13 +120,18 @@ pip install --pre vrsi                    # core: no dependencies (--pre because
 uv pip install --prerelease=allow vrsi    # the same with uv
 pip install --pre "vrsi[crypto]"          # + optional at-rest encryption (cryptography)
 pip install --pre "vrsi[parquet]"         # + Parquet export (pyarrow)
+pip install --pre "vrsi[yaml]"            # + reading YAML files such as a PenguinHarness scoreboard (PyYAML)
 npm install @vrsi/vrsi                    # Node.js verifier + CLI front-end (forwards to Python)
 ```
 
 Premiers pas en cinq minutes : [docs/fr/quickstart.md](docs/fr/quickstart.md).
 Détails, installations hors ligne et appareils en périphérie : [docs/fr/installation.md](docs/fr/installation.md).
 
-## L'essayer sans GPU, sans modèle et sans clé d'API
+## Mode d'emploi
+
+Un parcours plus long, y compris plusieurs processus qui écrivent dans un même magasin, se trouve dans [docs/fr/quickstart.md](docs/fr/quickstart.md).
+
+### 1. L'essayer sans GPU, sans modèle et sans clé d'API
 
 ```bash
 vrsi demo ./demo-store          # a simulated RSI run (synthetic data, labelled simulated=true)
@@ -118,7 +145,7 @@ vrsi report ./demo-store --aggregate-only --out overview.html   # cross-run coun
 Le tableau de bord, le rapport et la sortie de la ligne de commande existent en en, zh-CN, ja, ko, es, de et fr : changez
 de langue dans la page, ou utilisez `--lang` ou la variable d'environnement `VRSI_LANG`.
 
-## L'utiliser dans votre boucle
+### 2. L'utiliser dans votre boucle
 
 ```python
 import vrsi
@@ -138,7 +165,7 @@ with vrsi.Recorder("./vrsi-store", run="exp-1",
     rec.decide(child, "accept" if accept else "reject", base=parent, metric="acc")
 ```
 
-Envelopper un évaluateur existant sans modifier son comportement :
+### 3. Envelopper un évaluateur existant sans changer son comportement
 
 ```python
 @rec.evaluator(dev, metric="acc", name="exact-match")
@@ -146,7 +173,7 @@ def evaluate(prompt):            # returns list[bool] aligned with `dev`, or {it
     ...
 ```
 
-Mode de réutilisation (à activer fonction par fonction) :
+### 4. Mode de réutilisation (à activer explicitement, par fonction)
 
 ```python
 rec = vrsi.Recorder("./store", mode="reuse", holdout_budget=5,
@@ -156,6 +183,34 @@ if adv.ok:                       # timeouts/errors return outcome != "ok" and th
     feedback = adv.value["fixed_ids"], adv.value["broken_ids"]
 gate = rec.reuse.holdout_gate(child, base=parent, metric="acc")   # only {"pass": bool}, spends budget
 ```
+
+### 5. Charger les données enregistrées
+
+Un magasin est un répertoire de simples fichiers JSON Lines (`log/NNNNNN.jsonl`, un enregistrement par ligne) et peut
+être lu avec n'importe quel lecteur JSON. Pour le lire avec des vérifications, ou le transmettre à d'autres outils :
+
+```bash
+vrsi verify ./vrsi-store --json                        # integrity check first (exit code 1 on failure)
+vrsi cat ./vrsi-store --type eval                      # the records of one type
+vrsi export ./vrsi-store --format csv --out ./export   # also jsonl, sqlite, parquet, grafana; with SQL table definitions
+vrsi metrics ./vrsi-store --out metrics.csv            # numbers only, one table
+```
+
+```python
+import csv, glob                                       # any tool that reads CSV works the same way
+for path in sorted(glob.glob("export/eval-*.csv")):    # one file per record type and range of sequence numbers
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        evals = list(csv.DictReader(f))
+```
+
+Les champs de chaque type d'enregistrement sont spécifiés dans [docs/fr/data-format.md](docs/fr/data-format.md) et dans
+le JSON Schema [schema/vrsi-0.1.schema.json](schema/vrsi-0.1.schema.json).
+
+### 6. Importer ce qu'un framework a déjà écrit
+
+Les répertoires d'entraînements terminés, les échantillons de lm-evaluation-harness, les journaux autoresearch, les
+tableaux de scores PenguinHarness, les checkpoints OpenEvolve, les bases de données ShinkaEvolve et les fichiers de
+validation de verl se lisent avec les commandes `vrsi import-*` du tableau [CLI](#cli) ([guide](docs/fr/adapters.md)).
 
 ## Niveaux de preuve
 
@@ -192,6 +247,11 @@ vous dire exactement quoi exécuter ensuite.
 | `vrsi import-train STORE DIR --run R [--base-model NAME]` | importe le répertoire de sortie d'un affinage complet : courbe de perte, hachage du fichier de poids |
 | `vrsi import-scalars STORE FILE --run R [--step COLUMN] [--train ID]` | importe un journal d'entraînement de nombres par pas depuis un fichier JSONL ou CSV |
 | `vrsi import-lm-eval STORE FILE --run R --artifact ID --split SPLIT` | importe les résultats par document depuis un fichier d'échantillons de lm-evaluation-harness |
+| `vrsi import-autoresearch STORE FILE --run R [--descriptions]` | importer le journal d'expériences d'une boucle autoresearch (`results.tsv` ou `.auto/log.jsonl`) : expériences, mesures, conserver ou rejeter ([guide](docs/fr/adapters.md)) |
+| `vrsi import-penguin STORE scoreboard.yaml --run R` | importer les évaluations d'un tableau de scores PenguinHarness : le score de chaque exécution par cas, aucune moyenne stockée ; nécessite `vrsi[yaml]` ([guide](docs/fr/adapters.md)) |
+| `vrsi import-openevolve STORE CHECKPOINT --run R [--trace FILE]` | importer les programmes d'un checkpoint OpenEvolve : hachages du code, lignée, un score par programme ; la trace ajoute les programmes que le checkpoint a perdus ([guide](docs/fr/adapters.md)) |
+| `vrsi import-shinka STORE programs.sqlite --run R` | importer les programmes d'une base de données ShinkaEvolve : hachages du code, lignée, score et exactitude par programme ([guide](docs/fr/adapters.md)) |
+| `vrsi import-verl STORE DIR --run R` | importer les fichiers de validation par échantillon d'un entraînement verl (`<step>.jsonl`) : chaque échantillon au fil des pas d'entraînement ([guide](docs/fr/adapters.md)) |
 | `vrsi adapter new NAME [--dir DIR] [--via callback]` | démarre un nouvel adaptateur : une classe d'adaptateur et son test de contrat ([guide](docs/fr/adapter-sdk.md)) |
 | `vrsi adapter list` | liste les adaptateurs enregistrés par les paquets installés |
 | `vrsi template list\|show\|validate\|new\|import\|export\|use` | liste, affiche, copie, importe, exporte et utilise des modèles : un fichier CSV par type de boucle RSI ([guide](docs/fr/templates.md)) |
@@ -206,6 +266,79 @@ vous dire exactement quoi exécuter ensuite.
 
 `python -m vrsi ...` fonctionne partout où `vrsi` fonctionne. Options globales : `--zero-trust`, `--require-encryption`, `--crash-dump`.
 
+## Informations sur le code
+
+vRSI est écrit en Python (bibliothèque standard uniquement), avec un second vérificateur en JavaScript. Organisation des sources :
+
+| chemin | contenu |
+|---|---|
+| `src/vrsi/core/` | l'enregistreur (`recorder.py`), le magasin en ajout seul chaîné par hachage (`store.py`), le JSON canonique RFC 8785 (`canonical.py`), hachages, pseudonymes et identifiants UUIDv7 (`ids.py`), ensembles de bits d'éléments (`bitset.py`), statistiques appariées (`stats.py`), faits enregistrés par partition (`facts.py`), contrôles de schéma (`schema.py`), outils RGPD (`gdpr.py`), magasin de contenu facultatif (`payload.py`) |
+| `src/vrsi/cli/` | la ligne de commande `vrsi` |
+| `src/vrsi/dashboard/` | le serveur local du tableau de bord, le diagramme du processus et sa machine à états, le rapport hors ligne ; fichiers web dans `static/` |
+| `src/vrsi/adapters/`, `src/vrsi/hooks/`, `src/vrsi/sdk/` | importateurs et adaptateurs en direct pour les outils d'entraînement et les frameworks RSI, le hook Claude Code, le SDK d'adaptateurs et son test de contrat |
+| `src/vrsi/exporters/`, `src/vrsi/metrics/` | export vers JSON Lines, CSV, SQLite, Parquet et Grafana ; la table des métriques |
+| `src/vrsi/interpret/`, `src/vrsi/reuse/` | niveaux de preuve facultatifs et mode de réutilisation à activer explicitement, tous deux hors du cœur |
+| `src/vrsi/security/` | connexion, mode zéro confiance, chiffrement facultatif |
+| `src/vrsi/templates/`, `src/vrsi/icons/`, `src/vrsi/skill/`, `src/vrsi/locale/` | modèles par type de boucle RSI (un fichier CSV chacun), icônes, skills pour assistants de programmation, messages en 7 langues |
+| `packages/vrsi-center/` | paquet séparé : nœud central, envoi des métriques, certificats pour la liaison TLS 1.3 |
+| `npm/` | paquet Node.js `@vrsi/vrsi` : lecteur et vérificateur, interface en ligne de commande |
+| `schema/`, `conformance/` | JSON Schema du format ; suite de conformité que les deux implémentations doivent réussir |
+| `examples/` | boucles exécutables : `live_selftrain` (CPU), `live_llm` (un serveur de modèles local), `kernel_opt` |
+| `tests/` | suite pytest ; `tests/adapters/data/` contient des fichiers d'outils réels utilisés comme données de test |
+| `tools/` | audit des changements, audit de robustesse et d'empreinte, manifeste et signature de version, contrôle des paquets, rejeu de l'article 1.0 |
+| `audit/` | un enregistrement de changement revu par changement, et la base de référence de tous les fichiers audités |
+
+## Informations sur les données
+
+vRSI est un logiciel, pas un jeu de données. Il ne fournit aucune donnée d'entraînement ou d'évaluation et n'en collecte
+aucune. Les données qu'il traite sont l'enregistrement que votre propre boucle écrit dans un magasin local. Le dépôt
+contient ces fichiers de données :
+
+| données | où | ce que c'est |
+|---|---|---|
+| Exécution simulée | créée par `vrsi demo STORE` | une exécution RSI synthétique (264 enregistrements), chaque enregistrement marqué `simulated=true` ; uniquement pour essayer vRSI |
+| Suite de conformité | `conformance/` | un magasin valide (31 enregistrements en 2 segments, sa tête de chaîne finale et ses types d'enregistrement dans `valid/basic.expected.json`), six magasins dont la vérification doit échouer (champ modifié, ligne supprimée, lignes permutées, ligne non canonique, fin arrachée, checkpoint tronqué) et des vecteurs de test de canonicalisation et d'ensembles de bits ; générés par `scripts/make_conformance.py` |
+| Données de test d'outils réels | `tests/adapters/data/` | fichiers écrits par de vrais outils (transformers, lm-evaluation-harness, autoresearch, verl, OpenEvolve, ShinkaEvolve, PenguinHarness) ou construits à la main sous leur forme ; l'origine, la version et la licence de chaque fichier figurent dans son [README](tests/adapters/data/README.md) |
+
+Ce qu'un magasin contient de votre exécution : les hachages SHA-256 des candidats (jamais leur texte), les identifiants
+d'éléments sous forme de pseudonymes HMAC (par défaut), le résultat par élément de chaque évaluation, les décisions, les
+nombres de tokens des appels de modèle, les chiffres des entraînements et les métadonnées des appels d'outils. Le texte
+brut n'est jamais écrit dans le journal. Le nom d'hôte, le nom d'utilisateur et les répertoires vont dans un fichier de
+contexte local effaçable, hors du journal. Format : [docs/fr/data-format.md](docs/fr/data-format.md) ; protection des
+données : [docs/fr/gdpr.md](docs/fr/gdpr.md).
+
+Les résultats des tests présentés dans l'article sur vRSI sont archivés séparément sur Zenodo :
+[doi:10.5281/zenodo.25226217](https://doi.org/10.5281/zenodo.25226217).
+
+## Méthodologie
+
+vRSI enregistre et rend compte ; il ne décide pas. Ce qui arrive aux données, dans l'ordre :
+
+1. **Enregistrement.** La boucle appelle le `Recorder` (ou un adaptateur l'appelle). Un candidat est stocké comme le
+   SHA-256 de son contenu, avec ses parents et l'opération qui l'a produit. Une évaluation est stockée élément par
+   élément, alignée sur un index d'éléments déclaré : les booléens comme ensemble de bits, les entiers comme comptages,
+   les flottants comme scores. Les identifiants d'éléments sont remplacés par des pseudonymes HMAC avec une clé gardée
+   dans le répertoire `keys/` du magasin.
+2. **Encodage.** Chaque enregistrement est une ligne de JSON canonique (RFC 8785, nombres comme dans RFC 7493) avec un
+   identifiant UUIDv7, un numéro de séquence et `prev`, le SHA-256 de la ligne précédente. Les lignes sont ajoutées à des
+   fichiers de segment, et chaque segment est fermé par un enregistrement de checkpoint. L'écriture est verrouillée à un
+   seul écrivain par magasin.
+3. **Vérification.** `vrsi verify` lit chaque ligne et contrôle, dans l'ordre : JSON valide, octets canoniques, `prev`
+   égal au hachage de la ligne précédente, numéros de séquence, schéma, structure des segments et checkpoints. Toute
+   ligne modifiée, supprimée, insérée ou réordonnée, ainsi qu'une fin arrachée, est signalée. Les vérificateurs Python et
+   JavaScript sont écrits séparément et réussissent tous deux la suite de conformité octet par octet.
+4. **Faits.** Pour un candidat et sa base sur les mêmes éléments, vRSI apparie les résultats élément par élément et
+   rapporte, par partition : le nombre d'éléments, les deux scores, les éléments gagnés et perdus, la différence moyenne
+   avec son intervalle à 95 % et une valeur p unilatérale : le test exact des signes (McNemar) sur les paires discordantes
+   pour les métriques binaires, le test t apparié pour les continues. Quand la boucle déclare une famille de candidats,
+   le p ajusté par Benjamini-Hochberg est aussi affiché. Les statistiques sont stockées sous forme fusionnable (comptages
+   et sommes), de sorte que les résultats de plusieurs exécutions peuvent être combinés.
+5. **Affichage et export.** Le tableau de bord, le rapport hors ligne, `vrsi items` et les exports sont calculés à
+   partir du journal seul ; chaque nombre renvoie aux lignes du journal dont il provient. Les niveaux de preuve sont une
+   lecture facultative de ces faits et sont signalés comme interprétation de vRSI.
+
+La règle de décision de la boucle reste dans la boucle : vRSI enregistre la décision qu'elle a prise, il n'en prend jamais.
+
 ## Développement
 
 ```bash
@@ -218,6 +351,31 @@ scripts/test-matrix.sh      # every local Python 3.8-3.15, with and without extr
 
 Voir [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) et [docs/fr/test-environment.md](docs/fr/test-environment.md).
 
-## Licence
+## Citation
 
-Apache License 2.0. Voir [LICENSE](LICENSE) et [NOTICE](NOTICE). Si vous utilisez vRSI en recherche, voir [CITATION.cff](CITATION.cff).
+Si vous utilisez vRSI dans vos recherches, veuillez citer l'archive du logiciel. Les métadonnées de citation sont dans
+[CITATION.cff](CITATION.cff) (GitHub les affiche sous « Cite this repository »).
+
+```bibtex
+@software{vrsi,
+  author    = {{vRSI contributors}},
+  title     = {{vRSI: Visible and Verifiable Recursive Self-Improvement}},
+  version   = {0.1.0a4},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25225469},
+  url       = {https://github.com/gausstang/vRSI}
+}
+```
+
+Résultats de tests publiés avec le logiciel : [doi:10.5281/zenodo.25226217](https://doi.org/10.5281/zenodo.25226217).
+
+## Licence et contribution
+
+vRSI est distribué sous la Apache License 2.0. Voir [LICENSE](LICENSE) et [NOTICE](NOTICE).
+
+Les contributions sont les bienvenues. [CONTRIBUTING.md](CONTRIBUTING.md) explique la mise en place de l'environnement de
+développement, les contrôles qu'un changement doit réussir (tests, ruff, mypy, bandit) et l'enregistrement de changement
+dont chaque changement a besoin ([docs/fr/engineering.md](docs/fr/engineering.md)). Signalez les bogues et demandez des
+fonctionnalités via le [gestionnaire de tickets](https://github.com/gausstang/vRSI/issues) ; signalez les problèmes de
+sécurité en privé, comme décrit dans [SECURITY.md](SECURITY.md).

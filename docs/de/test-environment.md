@@ -10,7 +10,7 @@ Modell, API-Schlüssel oder Netzwerkzugang benötigt**; die Demo und die Tests v
 | Komponente | Anforderung |
 |---|---|
 | Python | eine der Versionen 3.8 – 3.14 (empfohlen 3.12) |
-| pip-Pakete | `pip install -e ".[dev]"` → pytest, pytest-cov, ruff, mypy (+ `jsonschema`, optional, für Schema-Tests) |
+| pip-Pakete | `pip install -e ".[dev]"` → pytest, pytest-cov, ruff, mypy (+ `jsonschema`, optional, für Schema-Tests; `gepa`, optional, für die echten GEPA-Suchen in `tests/adapters/test_gepa_live.py`; braucht Python 3.10 oder neuer) |
 | Node.js | 18, 20 oder 22 für die Tests des npm-Pakets (`cd npm && npm test`), keine npm-Abhängigkeiten |
 | Platte / RAM | < 200 MB Platte, < 512 MB RAM |
 | Zeit | etwa eine Minute für die Python-Suite, wenige Sekunden für die npm-Suite |

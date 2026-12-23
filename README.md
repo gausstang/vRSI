@@ -14,7 +14,7 @@
 [Verify a package](docs/verify-package.md) · [Engineering](docs/engineering.md) ·
 [Product card](docs/spec-card.md) · [FAQ](docs/faq.md)
 
-> Status: **0.1.0a5 (alpha)**. The data format `vrsi/0.1` is a draft; minor versions only add optional fields.
+> Status: **0.1.0a6 (alpha)**. The data format `vrsi/0.1` is a draft; minor versions only add optional fields.
 >
 > Release key fingerprint: `4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a` ([how to check a package](docs/verify-package.md)).
 
@@ -40,7 +40,7 @@ every loop gets wrong sooner or later:
 
 ## What vRSI can and cannot do
 
-Stated for 0.1.0a5. The same table is on the [product card](docs/spec-card.md), section 8.
+Stated for 0.1.0a6. The same table is on the [product card](docs/spec-card.md), section 8.
 
 **It can, today**
 
@@ -105,7 +105,7 @@ vRSI is not legal advice: you remain the controller of your data.
 | Optional Python packages | `cryptography>=49` (`>=47` on Python 3.8) for encryption at rest, extra `crypto`; `pyarrow>=14.0.1` for Parquet export, extra `parquet`; `pyyaml>=6.0.1` for reading a PenguinHarness scoreboard, extra `yaml`; the separate package `vrsi-center` for the centre node |
 | Node.js (optional) | 18 or later, only for the npm package `@vrsi/vrsi` (a second, independent verifier); it has no dependencies |
 | Operating system | Linux, macOS, Windows; x86-64 and ARM64 |
-| Hardware | no GPU, no network, no model and no API key; one CPU core and about 25 MiB of memory for a recording process; 1.3 MB on disk plus the store (measured numbers: [product card](docs/spec-card.md)) |
+| Hardware | no GPU, no network, no model and no API key; one CPU core and about 25 MiB of memory for a recording process; 1.4 MB on disk plus the store (measured numbers: [product card](docs/spec-card.md)) |
 | Development | `pip install -e ".[dev]"` adds pytest, pytest-cov, ruff, mypy, build, twine, bandit and pip-audit |
 
 ## Install

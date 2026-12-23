@@ -23,14 +23,14 @@
 ## 2. 安装之前
 
 ```bash
-python vrsi_verify.py package vrsi-0.1.0a5.manifest.json vrsi-0.1.0a5-py3-none-any.whl \
+python vrsi_verify.py package vrsi-0.1.0a6.manifest.json vrsi-0.1.0a6-py3-none-any.whl \
     --key vrsi-release.pub --fingerprint <64 位十六进制数字>
 ```
 
 ```
-版本：vrsi 0.1.0a5
+版本：vrsi 0.1.0a6
 通过    清单由指纹为 5f0c... 的密钥签名
-通过    vrsi-0.1.0a5-py3-none-any.whl
+通过    vrsi-0.1.0a6-py3-none-any.whl
 校验通过：完整、未被改动，并由给定密钥签名。
 ```
 
@@ -39,7 +39,7 @@ python vrsi_verify.py package vrsi-0.1.0a5.manifest.json vrsi-0.1.0a5-py3-none-a
 ## 3. 安装之后
 
 ```bash
-python vrsi_verify.py installed vrsi-0.1.0a5.manifest.json --key vrsi-release.pub --fingerprint <64 位十六进制数字>
+python vrsi_verify.py installed vrsi-0.1.0a6.manifest.json --key vrsi-release.pub --fingerprint <64 位十六进制数字>
 ```
 
 会把已安装的 `vrsi` 包里的每个文件与清单中 wheel 的文件列表比对，并指出每个被改动、缺失或多出来的文件。请用安装了 vRSI 的那个 Python 运行，或者用 `--path` 给出包所在的目录。`__pycache__` 里的字节码是在你的机器上生成的，不参与比对。
@@ -74,6 +74,6 @@ python vrsi_verify.py installed vrsi-0.1.0a5.manifest.json --key vrsi-release.pu
 import base64, json
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 key = Ed25519PublicKey.from_public_bytes(base64.b64decode(open("vrsi-release.pub").read().split()[1]))
-sig = base64.b64decode(json.load(open("vrsi-0.1.0a5.manifest.json.sig"))["signature"])
-key.verify(sig, open("vrsi-0.1.0a5.manifest.json", "rb").read())   # 签名不对时抛出 InvalidSignature
+sig = base64.b64decode(json.load(open("vrsi-0.1.0a6.manifest.json.sig"))["signature"])
+key.verify(sig, open("vrsi-0.1.0a6.manifest.json", "rb").read())   # 签名不对时抛出 InvalidSignature
 ```
