@@ -55,6 +55,12 @@
   "id": "20261223-readme-journal-check",
   "kind": "docs",
   "reason": "A journal's technical check of the submission reported the README as incomplete and listed the expected sections (title, description, dataset information, code information, usage, requirements, methodology, citations, licence and contribution). English and Chinese READMEs completed; other five languages before the next release, as the docs rule says. Author stays the generic 'vRSI contributors' by the project owner's choice.",
-  "review": null,
+  "review": {
+    "date": "2026-12-23T10:58:01Z",
+    "notes": "Approved by the project owner on 2026-12-23",
+    "record_sha256": "29addf09f27d8cfa2a2ad13defb1228f985a08c8d9f9ff573f071eb24def6b25",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "README completed with the sections a journal's code check asks for; CITATION.cff lists the Zenodo DOIs"
 }
