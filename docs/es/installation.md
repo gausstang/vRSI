@@ -21,7 +21,8 @@ Extras opcionales:
 |---|---|---|---|
 | `vrsi[crypto]` | `cryptography>=49` (`>=47` en Python 3.8) | cifrado en reposo (AES-256-GCM / ChaCha20-Poly1305, Argon2id o scrypt) | wheels para x86-64 y aarch64 en Linux (glibc y musl), macOS y Windows |
 | `vrsi[parquet]` | `pyarrow>=14.0.1` | exportación Parquet con particiones Hive para Spark/Hive/Trino | las versiones recientes de pyarrow necesitan Python ≥ 3.10 (pyarrow 26 necesita ≥ 3.11); existen wheels para aarch64 |
-| `vrsi[all]` | ambos | | |
+| `vrsi[yaml]` | `pyyaml>=6.0.1` | lectura de un `scoreboard.yaml` de PenguinHarness (`vrsi import-penguin`) | alternativa en Python puro donde no hay wheel |
+| `vrsi[all]` | los tres | | |
 
 El nodo central y el comando con el que un subnodo envía sus métricas son un paquete aparte, `vrsi-center`
 (`python -m pip install vrsi-center`, [Nodo central](center.md)). Sin él, `vrsi` no tiene código que se conecte a otra
@@ -39,12 +40,13 @@ intérprete más antiguo, rechace la instalación limpiamente en lugar de fallar
 ## 2. Desde PyPI (cuando se publique)
 
 > vRSI está publicado en PyPI y npm como versión alfa. pip solo instala una versión preliminar si se le pide: añada `--pre`
-> a los comandos de abajo o indique la versión (`vrsi==0.1.0a5`).
+> a los comandos de abajo o indique la versión (`vrsi==0.1.0a6`).
 
 ```bash
 python -m pip install vrsi              # core
 python -m pip install "vrsi[crypto]"    # + encryption
 python -m pip install "vrsi[parquet]"   # + Parquet
+python -m pip install "vrsi[yaml]"      # + reading YAML files
 vrsi doctor                             # check the environment
 ```
 
@@ -84,7 +86,7 @@ Compile una vez en una máquina conectada, copie los archivos e instale sin índ
 ```bash
 # connected machine
 python -m pip install build
-python -m build                      # -> dist/vrsi-0.1.0a5-py3-none-any.whl and dist/vrsi-0.1.0a5.tar.gz
+python -m build                      # -> dist/vrsi-0.1.0a6-py3-none-any.whl and dist/vrsi-0.1.0a6.tar.gz
 # optional extras for the TARGET platform, e.g. an aarch64 board with Python 3.12:
 python -m pip download "cryptography>=49" -d wheelhouse \
     --only-binary=:all: --platform manylinux_2_28_aarch64 --python-version 3.12

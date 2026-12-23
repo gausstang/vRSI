@@ -22,7 +22,8 @@ Extras facultatifs :
 |---|---|---|---|
 | `vrsi[crypto]` | `cryptography>=49` (`>=47` sous Python 3.8) | chiffrement au repos (AES-256-GCM / ChaCha20-Poly1305, Argon2id ou scrypt) | wheels pour x86-64 et aarch64 sous Linux (glibc et musl), macOS et Windows |
 | `vrsi[parquet]` | `pyarrow>=14.0.1` | export Parquet partitionné façon Hive pour Spark/Hive/Trino | les versions récentes de pyarrow exigent Python ≥ 3.10 (pyarrow 26 exige ≥ 3.11) ; des wheels aarch64 existent |
-| `vrsi[all]` | les deux | | |
+| `vrsi[yaml]` | `pyyaml>=6.0.1` | lecture d'un `scoreboard.yaml` PenguinHarness (`vrsi import-penguin`) | repli en Python pur là où il n'y a pas de wheel |
+| `vrsi[all]` | les trois | | |
 
 Le nœud central et la commande avec laquelle un sous-nœud envoie ses métriques forment un paquet séparé, `vrsi-center`
 (`python -m pip install vrsi-center`, [Nœud central](center.md)). Sans lui, `vrsi` n'a aucun code qui se connecte à une
@@ -40,12 +41,13 @@ pip, sur un interpréteur plus ancien, refuse proprement au lieu d'échouer à l
 ## 2. Depuis PyPI (une fois publié)
 
 > vRSI est publié sur PyPI et npm en version alpha. pip n'installe une préversion que si on le lui demande : ajoutez `--pre`
-> aux commandes ci-dessous ou indiquez la version (`vrsi==0.1.0a5`).
+> aux commandes ci-dessous ou indiquez la version (`vrsi==0.1.0a6`).
 
 ```bash
 python -m pip install vrsi              # core
 python -m pip install "vrsi[crypto]"    # + encryption
 python -m pip install "vrsi[parquet]"   # + Parquet
+python -m pip install "vrsi[yaml]"      # + reading YAML files
 vrsi doctor                             # check the environment
 ```
 
@@ -85,7 +87,7 @@ Construisez une fois sur une machine connectée, copiez les fichiers, installez 
 ```bash
 # connected machine
 python -m pip install build
-python -m build                      # -> dist/vrsi-0.1.0a5-py3-none-any.whl and dist/vrsi-0.1.0a5.tar.gz
+python -m build                      # -> dist/vrsi-0.1.0a6-py3-none-any.whl and dist/vrsi-0.1.0a6.tar.gz
 # optional extras for the TARGET platform, e.g. an aarch64 board with Python 3.12:
 python -m pip download "cryptography>=49" -d wheelhouse \
     --only-binary=:all: --platform manylinux_2_28_aarch64 --python-version 3.12

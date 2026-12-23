@@ -10,7 +10,7 @@ vRSI의 코어는 의존성 없는 순수 Python이므로 테스트 환경이 �
 | 구성 요소 | 요구 사항 |
 |---|---|
 | Python | 3.8 – 3.14 중 아무거나(3.12 권장) |
-| pip 패키지 | `pip install -e ".[dev]"` → pytest, pytest-cov, ruff, mypy(+ 스키마 테스트용으로 선택적인 `jsonschema`) |
+| pip 패키지 | `pip install -e ".[dev]"` → pytest, pytest-cov, ruff, mypy(+ 스키마 테스트용으로 선택적인 `jsonschema`, `tests/adapters/test_gepa_live.py`의 실제 GEPA 탐색용으로 선택적인 `gepa`; Python 3.10 이상 필요) |
 | Node.js | npm 패키지 테스트(`cd npm && npm test`)에 18, 20 또는 22. npm 의존성 없음 |
 | 디스크 / RAM | 디스크 200 MB 미만, RAM 512 MB 미만 |
 | 시간 | Python 스위트는 약 1분, npm 스위트는 몇 초 |

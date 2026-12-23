@@ -6,7 +6,7 @@ Fünf Minuten, auf jedem Laptop. Sie brauchen Python 3.8 oder neuer und sonst ni
 keinen API-Schlüssel. vRSI ruft selbst nie ein Modell auf. Ihre Schleife ruft das Modell auf, über eine API oder auf
 jedem anderen Weg, und übergibt die Ergebnisse an vRSI.
 
-Jeder Befehl auf dieser Seite wurde am 2026-12-17 mit vRSI 0.1.0a5 unter Linux mit Python 3.13 ausgeführt.
+Jeder Befehl auf dieser Seite wurde am 2026-12-23 mit vRSI 0.1.0a6 unter Linux mit Python 3.13 ausgeführt.
 
 ## 1. Installieren
 

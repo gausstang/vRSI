@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · [简体中文](../zh-CN/spec-card.md) · [日本語](../ja/spec-card.md) · **한국어** · [Español](../es/spec-card.md) · [Deutsch](../de/spec-card.md) · [Français](../fr/spec-card.md)
 
-**vRSI 0.1.0a5**(알파, 2026-12-17 출시) · 2026-12-17 기준 카드 · 변경할 때마다 갱신
+**vRSI 0.1.0a6**(알파, 2026-12-23 출시) · 2026-12-23 기준 카드 · 변경할 때마다 갱신
 ([engineering.md](engineering.md), R14) · 바뀐 내용: [CHANGELOG](../../CHANGELOG.md)
 
 아래의 "측정"은 클라우드 컴퓨터 한 대(가상 코어 4개 Intel Xeon 2.30 GHz, 16 GB, Ubuntu 24.04, Python 3.13.18, 로컬 디스크)에서
@@ -25,10 +25,10 @@
 |---|---|
 | Python | CPython 3.8 이상 |
 | 필수 패키지 | 없음(표준 라이브러리만) |
-| 선택 | `cryptography`(저장 시 암호화), `pyarrow`(Parquet 내보내기), `vrsi-center`(중앙 노드), Node.js 18(npm 리더) |
+| 선택 | `cryptography`(저장 시 암호화), `pyarrow`(Parquet 내보내기), `pyyaml`(PenguinHarness 스코어보드 읽기), `vrsi-center`(중앙 노드), Node.js 18(npm 리더) |
 | 프로세서 | 최소 사양을 정하지 않음. 5절의 수치에는 코어 하나면 충분합니다 |
 | 메모리 | 기록하는 프로세스에 약 25 MiB(4절). 대시보드는 스토어가 커질수록 더 필요합니다 |
-| 디스크 | 설치에 1.3 MB, 그리고 스토어(6절) |
+| 디스크 | 설치에 1.4 MB, 그리고 스토어(6절) |
 | 네트워크, GPU | 필요 없음 |
 
 ## 3. 보안
@@ -82,7 +82,7 @@
 
 | | |
 |---|---|
-| 설치된 `vrsi` | 1.32 MB, 파일 110개(wheel: 0.44 MB) |
+| 설치된 `vrsi` | 1.42 MB, 파일 117개(wheel: 0.48 MB) |
 | 설치된 `vrsi-center` | 0.07 MB, 파일 23개 |
 | 스토어 | 4절에서 정의한 후보당 2.2 KB(레코드당 약 0.55 KB): 세 규모에서 각각 2.2 MB, 22 MB, 221 MB |
 | 증가 방식 | 추가 전용 JSON 줄을 64 MB 세그먼트에 저장. 압축하지 않음. 삭제 또는 보존 명령을 실행하지 않는 한 아무것도 지워지지 않습니다 |
@@ -100,6 +100,11 @@
 | API로 호출하는 모델, 항목으로 평가하는 텍스트 모델과 시각 언어 모델 | **지원**. vRSI는 모델을 직접 호출하지 않으며 GPU, 로컬 모델, API 키가 필요 없습니다 |
 | 학습(전체 미세 조정, LoRA, QLoRA)과 도구 호출 | **지원**. 실행 중에 기록하거나 나중에 가져옵니다 |
 | 커널 최적화(커널 버전마다 테스트 형상별 정확성과 지연) | 템플릿 `kernel-opt` 로 **지원**([가이드](kernel-optimisation.md)). vRSI는 커널을 컴파일, 실행, 계시하지 않으며 GPU 라이브러리가 필요 없습니다 |
+| autoresearch 루프의 실험 로그(karpathy/autoresearch의 `results.tsv`, pi-autoresearch의 `.auto/log.jsonl`) | **사후 가져오기**([가이드](adapters.md) 4절): `results.tsv`는 실제 세션의 파일로 실행함(karpathy/autoresearch 커밋 `228791fb`, opencode 2.6.7, 2026-12-22); `.auto/log.jsonl`은 실험적이며 pi-autoresearch가 쓴 로그로는 아직 실행하지 않음; 로그에 코드가 없으므로 아티팩트 id는 커밋 id나 실행 번호의 해시 |
+| 실행 중인 GEPA 탐색 | GEPA의 `callbacks`로 **라이브 기록**([가이드](adapters.md) 5절); GEPA 0.1.4에서 언어 모델 없는 장난감 작업으로 실행함, 언어 모델이나 DSPy 안에서는 아직 |
+| PenguinHarness `scoreboard.yaml`의 평가 | **사후 가져오기, 실험적**([가이드](adapters.md) 6절): 케이스별 각 실행의 점수, 저장된 평균은 가져오지 않음; `@penguinharness/rsi-workbench` 0.2.0에 들어 있는 예제 스코어보드로 테스트함, 실제 평가가 쓴 스코어보드로는 아직; 결정 없음(파일에 없음) |
+| OpenEvolve 체크포인트(와 그 진화 트레이스), ShinkaEvolve `programs.sqlite`의 프로그램 | **사후 가져오기**([가이드](adapters.md) 7절): 코드 해시, 계보, 프로그램과 지표마다 숫자 하나, 프레임워크의 최선 프로그램; OpenEvolve 0.4.1과 ShinkaEvolve 0.0.8에서 장난감 작업과 언어 모델 대역으로 실행함, 실제 언어 모델이나 작업으로는 아직 |
+| verl 학습의 샘플별 검증 파일(`validation_data_dir`) | **사후 가져오기**([가이드](adapters.md) 8절): 학습 단계에 걸친 각 샘플, 곡선 없음; verl 0.11.0.dev 학습(커밋 `531dd74a`, 2026-12-22)의 파일로 실행함, 그 학습에서 verl이 모든 샘플에 0점을 주었으므로 점수와 샘플의 짝은 같은 파일을 verl 자체 채점기로 다시 채점해 확인함 |
 | 개방형 루프(고정된 평가 없이 새로움이나 아카이브로 진행) | 기록할 수 있습니다. 새로움, 아카이브 범위, 행동 다양성을 보여 주는 **보기는 대시보드에 없습니다** |
 | 로봇, 체화된 시각 언어 행동 모델, 에지 기기 | **예약된 인터페이스만** 있고 구현은 없습니다. 어댑터가 없으며 행동 궤적, 센서 데이터, 실제 로봇 에피소드는 기록하지 않습니다 |
 | OpenAI 또는 Anthropic SDK 호출용 기성 어댑터 | 없습니다. 호출할 때마다 `rec.model_call(...)` 한 줄을 씁니다 |

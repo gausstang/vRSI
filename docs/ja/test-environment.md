@@ -10,7 +10,7 @@ vRSI のコアは依存関係のない純粋な Python なので、テスト環�
 | 構成要素 | 要件 |
 |---|---|
 | Python | 3.8 – 3.14 のいずれか（3.12 を推奨） |
-| pip パッケージ | `pip install -e ".[dev]"` → pytest、pytest-cov、ruff、mypy（+ スキーマのテスト用に任意で `jsonschema`） |
+| pip パッケージ | `pip install -e ".[dev]"` → pytest、pytest-cov、ruff、mypy（+ スキーマのテスト用に任意で `jsonschema`、`tests/adapters/test_gepa_live.py` の実際の GEPA 探索用に任意で `gepa`。Python 3.10 以降が必要） |
 | Node.js | npm パッケージのテスト（`cd npm && npm test`）に 18、20、または 22。npm の依存関係なし |
 | ディスク / RAM | ディスク 200 MB 未満、RAM 512 MB 未満 |
 | 時間 | Python のスイートは約 1 分、npm のスイートは数秒 |
