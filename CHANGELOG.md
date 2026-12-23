@@ -6,6 +6,14 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 ## [Unreleased]
 
 ### Changed
+- **README completed for a journal's code check** (request of the project owner, 2026-12-23): the English and
+  Chinese READMEs now have the sections such a check asks for: a contents line, description, requirements (Python,
+  optional packages with their lowest versions, Node.js, operating systems, hardware), usage instructions in
+  numbered steps including how to load a store and its exports, code information (source layout), dataset
+  information (vRSI ships no dataset; what the demo, the conformance suite and the test data are, and what a store
+  holds), methodology (recording, encoding, verification, paired statistics, display), citation with the Zenodo
+  DOIs, and licence and contribution. `CITATION.cff` lists the two Zenodo DOIs. The other five
+  READMEs are not changed yet. No change to code or data format.
 - **CI runs the real GEPA searches** (request of the project owner, 2026-12-20): the test jobs with the `all`
   extras (Python 3.12 on x86-64 and ARM Linux) install GEPA 0.1.4, the version the adapter was run against, so
   the four tests of `tests/adapters/test_gepa_live.py` that run `gepa.optimize` are no longer skipped there.

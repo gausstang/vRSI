@@ -18,6 +18,12 @@
 >
 > 发布密钥指纹：`4449af003f0f7f98c7f6f4bbbef00b3af26e458f3fbaaf4cb46211237764217a`（[如何校验软件包](docs/zh-CN/verify-package.md)）。
 
+**目录：**[简介](#简介) · [vRSI 能做什么，不能做什么](#vrsi-能做什么不能做什么) · [环境要求](#环境要求) · [安装](#安装) ·
+[使用说明](#使用说明) · [代码说明](#代码说明) · [数据说明](#数据说明) · [方法](#方法) · [证据等级](#证据等级) ·
+[命令行](#命令行) · [开发](#开发) · [引用](#引用) · [许可证与贡献](#许可证与贡献)
+
+## 简介
+
 递归自改进（RSI）循环反复做三件事：提出候选（提示词、记忆、技能、配置、适配器等），逐题评测，决定接受还是拒绝。vRSI 把这个循环记成一份只追加、带哈希链的日志，并回答两个循环迟早会搞错的问题：
 
 1. **到底发生了什么？** 每次评测都逐题保存，所以每个决策都能连同背后的事实一起展示：各数据划分的分数并排列出、新做对和新做错的题数、p 值。vRSI 只如实记录和汇报这些事实，不替你判断模型有没有进步。证据等级 E0 到 E4 是可选的、明确标注的解读，默认关闭。
@@ -71,6 +77,18 @@ vRSI 不是法律意见：数据的控制者仍是你。
 * **可移植**：纯 Python 标准库，支持 Python 3.8 到 3.15（CPython；PyPy 理论可用但尚未测试）、x86-64 和 ARM64（树莓派、RK3588、Jetson）、Linux、macOS 和 Windows。可选扩展：`crypto`（加密）、`parquet`（Spark/Hive 导出）。
 * **需要时启用零信任**：严格模式默认关闭，方便调试；开启后每次读取都重新校验、用存储目录之外的密钥锚定历史、强制最小权限，校验失败即拒绝服务。
 
+## 环境要求
+
+| | |
+|---|---|
+| Python | CPython 3.8 到 3.15。PyPy 理论可用但未测试 |
+| 必需的 Python 包 | **无**：核心只用标准库 |
+| 可选的 Python 包 | `cryptography>=49`（Python 3.8 上 `>=47`），用于静态加密，扩展 `crypto`；`pyarrow>=14.0.1`，用于 Parquet 导出，扩展 `parquet`；`pyyaml>=6.0.1`，用于读取 PenguinHarness 记分板，扩展 `yaml`；独立的包 `vrsi-center`，用于中心节点 |
+| Node.js（可选） | 18 或更高，只用于 npm 包 `@vrsi/vrsi`（第二个独立实现的校验器），它没有任何依赖 |
+| 操作系统 | Linux、macOS、Windows；x86-64 和 ARM64 |
+| 硬件 | 不需要 GPU、网络、模型或 API 密钥；记录进程一个 CPU 核、约 25 MiB 内存即可；安装占 1.3 MB 磁盘，另加存储本身（实测数字见[产品规格卡](docs/zh-CN/spec-card.md)） |
+| 开发 | `pip install -e ".[dev]"` 另装 pytest、pytest-cov、ruff、mypy、build、twine、bandit 和 pip-audit |
+
 ## 安装
 
 ```bash
@@ -84,7 +102,11 @@ npm install @vrsi/vrsi                    # Node.js 校验器和命令行前端�
 
 五分钟上手见 [快速上手](docs/zh-CN/quickstart.md)。离线安装和端侧设备见 [安装说明](docs/zh-CN/installation.md)。
 
-## 无需 GPU、模型或 API 密钥即可试用
+## 使用说明
+
+更完整的步骤（包括多个进程写同一个存储）见[快速上手](docs/zh-CN/quickstart.md)。
+
+### 1. 无需 GPU、模型或 API 密钥即可试用
 
 ```bash
 vrsi demo ./demo-store          # 模拟一次 RSI 运行（合成数据，标注 simulated=true）
@@ -95,7 +117,7 @@ vrsi report ./demo-store --aggregate-only --out overview.html   # 只含跨运�
 # 面板、报告和命令行输出支持 en、zh-CN、ja、ko、es、de、fr：可在页面内切换，或用 --lang / VRSI_LANG 指定默认语言
 ```
 
-## 接入你的循环
+### 2. 接入你的循环
 
 ```python
 import vrsi
@@ -115,7 +137,7 @@ with vrsi.Recorder("./vrsi-store", run="exp-1",
     rec.decide(child, "accept" if accept else "reject", base=parent, metric="acc")
 ```
 
-不改变行为地包装已有评测函数：
+### 3. 不改变行为地包装已有评测函数
 
 ```python
 @rec.evaluator(dev, metric="acc", name="exact-match")
@@ -123,7 +145,7 @@ def evaluate(prompt):            # 返回与 dev 对齐的布尔列表，或 {�
     ...
 ```
 
-复用模式（需显式开启，按功能开关）：
+### 4. 复用模式（需显式开启，按功能开关）
 
 ```python
 rec = vrsi.Recorder("./store", mode="reuse", holdout_budget=5,
@@ -133,6 +155,33 @@ if adv.ok:                       # 超时或出错时 outcome 不是 ok，循环
     feedback = adv.value["fixed_ids"], adv.value["broken_ids"]
 gate = rec.reuse.holdout_gate(child, base=parent, metric="acc")   # 只返回 {"pass": 布尔}，并消耗预算
 ```
+
+### 5. 读取记录的数据
+
+存储就是一个目录，里面是普通的 JSON 行文件（`log/NNNNNN.jsonl`，每行一条记录），任何 JSON 读取器都能读。
+要带校验地读取，或交给其他工具：
+
+```bash
+vrsi verify ./vrsi-store --json                        # 先做完整性校验（失败时退出码为 1）
+vrsi cat ./vrsi-store --type eval                      # 某一类型的记录
+vrsi export ./vrsi-store --format csv --out ./export   # 也支持 jsonl、sqlite、parquet、grafana；附带 SQL 建表语句
+vrsi metrics ./vrsi-store --out metrics.csv            # 只有数字的一张表
+```
+
+```python
+import csv, glob                                       # 任何能读 CSV 的工具都一样
+for path in sorted(glob.glob("export/eval-*.csv")):    # 每种记录类型、每段序号范围一个文件
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        evals = list(csv.DictReader(f))
+```
+
+每种记录的字段定义见[数据格式](docs/zh-CN/data-format.md)和 JSON Schema
+[schema/vrsi-0.1.schema.json](schema/vrsi-0.1.schema.json)。
+
+### 6. 导入框架已经写下的文件
+
+训练完成的目录、lm-evaluation-harness 样本文件、autoresearch 日志、PenguinHarness 记分板、OpenEvolve 检查点、
+ShinkaEvolve 数据库和 verl 验证文件，用[命令行](#命令行)表中的 `vrsi import-*` 命令读取（[说明](docs/zh-CN/adapters.md)）。
 
 ## 证据等级
 
@@ -185,6 +234,63 @@ gate = rec.reuse.holdout_gate(child, base=parent, metric="acc")   # 只返回 {"
 
 凡是能用 `vrsi` 的地方都能用 `python -m vrsi`。全局选项：`--zero-trust`、`--require-encryption`、`--crash-dump`。
 
+## 代码说明
+
+vRSI 用 Python 编写（只用标准库），另有一个 JavaScript 写的第二校验器。源码结构：
+
+| 路径 | 内容 |
+|---|---|
+| `src/vrsi/core/` | 记录器（`recorder.py`）、只追加的哈希链存储（`store.py`）、RFC 8785 规范化 JSON（`canonical.py`）、哈希、假名和 UUIDv7 ID（`ids.py`）、题目位图（`bitset.py`）、配对统计（`stats.py`）、按数据划分的记录事实（`facts.py`）、schema 校验（`schema.py`）、GDPR 工具（`gdpr.py`）、可选的载荷库（`payload.py`） |
+| `src/vrsi/cli/` | `vrsi` 命令行 |
+| `src/vrsi/dashboard/` | 本地面板服务、流程图及其状态机、离线报告；网页文件在 `static/` |
+| `src/vrsi/adapters/`、`src/vrsi/hooks/`、`src/vrsi/sdk/` | 训练工具和 RSI 框架的导入器与实时适配器、Claude Code 钩子、适配器 SDK 及其契约测试 |
+| `src/vrsi/exporters/`、`src/vrsi/metrics/` | 导出为 JSON 行、CSV、SQLite、Parquet 和 Grafana；指标表 |
+| `src/vrsi/interpret/`、`src/vrsi/reuse/` | 可选的证据等级和需显式开启的复用模式，都不在核心里 |
+| `src/vrsi/security/` | 登录、零信任模式、可选加密 |
+| `src/vrsi/templates/`、`src/vrsi/icons/`、`src/vrsi/skill/`、`src/vrsi/locale/` | 每类 RSI 循环一个模板（各为一个 CSV 文件）、图标、编程助手技能、7 种语言的提示信息 |
+| `packages/vrsi-center/` | 独立的包：中心节点、指标上行、TLS 1.3 链路的证书 |
+| `npm/` | Node.js 包 `@vrsi/vrsi`：读取器和校验器、命令行前端 |
+| `schema/`、`conformance/` | 格式的 JSON Schema；两个实现都必须通过的一致性测试集 |
+| `examples/` | 可运行的循环：`live_selftrain`（CPU）、`live_llm`（本地模型服务）、`kernel_opt` |
+| `tests/` | pytest 测试；`tests/adapters/data/` 存放用作测试数据的真实工具输出文件 |
+| `tools/` | 变更审计、健壮性与资源占用审计、发布清单与签名、软件包校验、1.0 论文数据回放 |
+| `audit/` | 每次变更一份经过审核的变更记录，以及所有受审计文件的基线 |
+
+## 数据说明
+
+vRSI 是软件，不是数据集。它不附带任何训练或评测数据，也不收集任何数据。它处理的数据，是你自己的循环写进本地存储的记录。
+仓库里有以下数据文件：
+
+| 数据 | 位置 | 内容 |
+|---|---|---|
+| 模拟运行 | 由 `vrsi demo STORE` 生成 | 一次合成的 RSI 运行（264 条记录），每条都标注 `simulated=true`；只用于试用 |
+| 一致性测试集 | `conformance/` | 一个有效存储（2 段共 31 条记录，最终链头和记录类型见 `valid/basic.expected.json`）、六个必须校验失败的存储（改字段、删行、换行序、非规范行、尾部残缺、检查点截断），以及规范化与位图测试向量；由 `scripts/make_conformance.py` 生成 |
+| 真实工具的测试数据 | `tests/adapters/data/` | 由真实工具（transformers、lm-evaluation-harness、autoresearch、verl、OpenEvolve、ShinkaEvolve、PenguinHarness）写出，或按其格式手工构造的文件；每个文件的来源、版本和许可证见其 [README](tests/adapters/data/README.md) |
+
+存储里关于你的运行保存的内容：候选的 SHA-256 哈希（从不存原文）、题目 ID 的 HMAC 假名（默认）、每次评测逐题的结果、决策、模型调用的
+token 数、训练过程的数字和工具调用的元数据。原文从不写入日志。主机名、用户名和目录写在日志之外、可删除的本地上下文文件里。
+格式见[数据格式](docs/zh-CN/data-format.md)；数据保护见 [GDPR](docs/zh-CN/gdpr.md)。
+
+vRSI 论文中报告的测试结果另存于 Zenodo：[doi:10.5281/zenodo.25226217](https://doi.org/10.5281/zenodo.25226217)。
+
+## 方法
+
+vRSI 只记录和汇报，不做决定。数据依次经过：
+
+1. **记录**：循环（或适配器）调用 `Recorder`。候选以其内容的 SHA-256 保存，连同父代和产生它的操作。评测逐题保存，与声明的题目
+   索引对齐：布尔值存为位图，整数存为次数，浮点数存为分数。题目 ID 用 HMAC 假名替换，密钥保存在存储的 `keys/` 目录。
+2. **编码**：每条记录是一行规范化 JSON（RFC 8785，数字遵循 RFC 7493），带 UUIDv7 ID、序号和 `prev`（上一行的 SHA-256）。
+   各行追加到分段文件，每段以检查点记录结束。每个存储同时只允许一个写入者（加锁）。
+3. **校验**：`vrsi verify` 逐行检查：合法 JSON、规范字节、`prev` 等于上一行的哈希、序号、schema、分段结构和检查点。任何被改、
+   被删、被插入或被调换顺序的行，以及残缺的尾部，都会被报告。Python 和 JavaScript 两个校验器分别独立编写，都逐字节通过一致性测试集。
+4. **事实**：对同一批题上的候选与基线，vRSI 逐题配对，按数据划分汇报：题数、双方分数、新做对和新做错的题、平均差及其 95% 区间，
+   以及单侧 p 值：二值指标用不一致对上的精确符号检验（McNemar），连续指标用配对 t 检验。循环声明了一组候选时，另给出
+   Benjamini-Hochberg 校正后的 p 值。统计量以可合并的形式保存（计数与求和），多次运行的结果可以合并。
+5. **展示与导出**：面板、离线报告、`vrsi items` 和各种导出都只由日志计算；每个数字都能回溯到产生它的日志行。证据等级是对这些事实
+   的可选解读，并标注为 vRSI 的解读。
+
+决策规则留在循环里：vRSI 记录循环做出的决定，从不替它做决定。
+
 ## 开发
 
 ```bash
@@ -197,6 +303,28 @@ scripts/test-matrix.sh      # 在本机所有 Python 3.8 到 3.15 上分别跑�
 
 见 [CONTRIBUTING.md](CONTRIBUTING.md)、[SECURITY.md](SECURITY.md) 和 [测试环境要求](docs/zh-CN/test-environment.md)。
 
-## 许可证
+## 引用
 
-Apache License 2.0，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。用于研究时请参见 [CITATION.cff](CITATION.cff)。
+在研究中使用 vRSI 时，请引用软件存档。引用元数据见 [CITATION.cff](CITATION.cff)（GitHub 页面上的 "Cite this repository"）。
+
+```bibtex
+@software{vrsi,
+  author    = {{vRSI contributors}},
+  title     = {{vRSI: Visible and Verifiable Recursive Self-Improvement}},
+  version   = {0.1.0a4},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25225469},
+  url       = {https://github.com/gausstang/vRSI}
+}
+```
+
+随软件报告的测试结果：[doi:10.5281/zenodo.25226217](https://doi.org/10.5281/zenodo.25226217)。
+
+## 许可证与贡献
+
+vRSI 采用 Apache License 2.0 许可，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
+
+欢迎贡献。[CONTRIBUTING.md](CONTRIBUTING.md) 说明了开发环境、每次变更必须通过的检查（测试、ruff、mypy、bandit），以及每次变更都需要的
+变更记录（[工程手册](docs/zh-CN/engineering.md)）。缺陷和功能需求请提交到 [issue 列表](https://github.com/gausstang/vRSI/issues)；
+安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。

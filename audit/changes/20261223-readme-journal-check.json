@@ -1,0 +1,60 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "883 passed, 6 skipped in 67.14s (0:01:07)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 83 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "381bc8656810c012b21dc932883f825c1841d3bbf88c5c7c37385e845fa79a89",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "unchanged: Only the README and citation metadata change; no number, limit or requirement on the card changes."
+  },
+  "created": "2026-12-23T10:51:33Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "96e130ae81205947f9337ac61f05c88e8f857000d33e0bf9bba6a8c7137b5aa3",
+      "before": "3b111b2673f792d01ca589b203fc01b8dbb6860a07361f97ea32a0c91f8d5e65"
+    },
+    "CITATION.cff": {
+      "after": "655c234c857c502fa808669b6c9ee64668e6452bcd371ff3babd94b81d2b05d9",
+      "before": "cf80cfe16f294b90ee77a92ac749ebd340355ec9bdb31fb0f8c257d41822bdda"
+    },
+    "README.md": {
+      "after": "26097c5d2b71806ada2bcc04d3e68375c67d492658a904d4649820480e4e9a10",
+      "before": "257b52df490450e53bb4ed461dffaa09b1ff43dd4a3ab401080f8db72257302d"
+    },
+    "README.zh-CN.md": {
+      "after": "5afcec3f473fd055ffd03b51098e79d5ee446c9b93f030debc31e9e51bcf52f8",
+      "before": "c3c111bf11587cadd5b22151596935256720ef9c50c6f423114cba18715af1cb"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261223-readme-journal-check",
+  "kind": "docs",
+  "reason": "A journal's technical check of the submission reported the README as incomplete and listed the expected sections (title, description, dataset information, code information, usage, requirements, methodology, citations, licence and contribution). English and Chinese READMEs completed; other five languages before the next release, as the docs rule says. Author stays the generic 'vRSI contributors' by the project owner's choice.",
+  "review": null,
+  "title": "README completed with the sections a journal's code check asks for; CITATION.cff lists the Zenodo DOIs"
+}

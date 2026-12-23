@@ -7,6 +7,13 @@ authors:
 repository-code: "https://github.com/gausstang/vRSI"
 license: Apache-2.0
 version: 0.1.0a5
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25225469
+    description: "Software archive of version 0.1.0a4 on Zenodo"
+  - type: doi
+    value: 10.5281/zenodo.25226217
+    description: "Results of the tests reported with the software, on Zenodo"
 keywords:
   - recursive self-improvement
   - self-improving agents
