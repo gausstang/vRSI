@@ -13,6 +13,7 @@ from vrsi.sdk import declared
 from vrsi.templates.resolve import BUILTIN
 
 DATA = os.path.join(os.path.dirname(__file__), "data", "verl", "validation")
+REAL = os.path.join(os.path.dirname(__file__), "data", "verl", "real_531dd74")
 
 
 def _records(path, *types_):
@@ -140,3 +141,48 @@ def test_inputs_that_cannot_be_used_write_nothing(tmp_path):
     store = str(tmp_path / "s")
     assert main(["import-verl", store, str(tmp_path), "--run", "r"]) != 0
     assert not os.path.exists(store) or not list(Store(store).records())
+
+
+def _raw(directory):
+    """The files read again without the importer: {step: [(prompt hash, score), ...]} in file order."""
+    out = {}
+    for name in os.listdir(directory):
+        with open(os.path.join(directory, name), encoding="utf-8") as handle:
+            lines = [json.loads(line) for line in handle]
+        out[int(name[:-len(".jsonl")])] = [(content_hash(line["input"].encode()), line["score"]) for line in lines]
+    return out
+
+
+@pytest.mark.parametrize("directory, ones", [(REAL, 0), (REAL + "_flexible", 11)])
+def test_files_a_verl_training_wrote(tmp_path, directory, ones):
+    # six samples of the four files verl 0.11.0.dev (commit 531dd74a) wrote, and the same scored again
+    raw = _raw(directory)
+    assert sorted(raw) == [0, 2, 4, 6] and sum(score for rows in raw.values() for _, score in rows) == ones
+    store = str(tmp_path / "s")
+    got, out = _import(store, directory)
+    assert (got["skipped"], got["samples"], out) == (0, 6, {"steps": 4, "artifacts": 4, "evals": 4, "scores": 24})
+    assert Store(store).verify().ok
+    index, = _records(store, "item_index")      # one index: verl's uid changes at every step, the prompt does not
+    order = sorted({item for rows in raw.values() for item, _ in rows})
+    view = View.load(Store(store))
+    for step, rows in raw.items():
+        ev, = view.evals_for("r", content_hash(("verl/r/step %d" % step).encode()), "dev", "score")
+        assert dict(zip(order, ev.rec["scores"])) == dict(rows)
+    text = json.dumps(list(Store(store).records()))
+    assert "Qwen" not in text and "####" not in text    # neither prompt nor output in the log
+
+
+def test_the_rescored_real_files_tell_a_wrong_pairing():
+    # the check above means something only where scores differ between samples: here they do
+    raw = _raw(REAL + "_flexible")
+    paths = {}
+    for step in sorted(raw):
+        for item, score in raw[step]:
+            paths.setdefault(item, []).append(score)
+    assert sorted(paths.values()) == [[0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 1.0, 0.0, 1.0],
+                                      [1.0, 0.0, 0.0, 0.0], [1.0, 1.0, 0.0, 1.0], [1.0, 1.0, 1.0, 1.0]]
+    uids = set()
+    for name in os.listdir(REAL):
+        with open(os.path.join(REAL, name), encoding="utf-8") as handle:
+            uids.update(json.loads(line)["uid"] for line in handle)
+    assert len(uids) == 24      # six samples at four steps: verl gave every line its own uid

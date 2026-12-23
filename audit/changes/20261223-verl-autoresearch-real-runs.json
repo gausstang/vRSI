@@ -1,0 +1,116 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "887 passed, 2 skipped in 70.12s (0:01:10)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 83 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:95"
+    }
+  ],
+  "commit": "bc3fa4f771bf38d0d8c0921beef10adac5a0ed5b5044b2317f5ccb27f90506c8",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "updated"
+  },
+  "created": "2026-12-23T07:01:22Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "3b111b2673f792d01ca589b203fc01b8dbb6860a07361f97ea32a0c91f8d5e65",
+      "before": "4d4ea013f675f900ae16e7037021e3d4e553acbed3b6744fe95a156b23521c32"
+    },
+    "docs/adapters.md": {
+      "after": "0e3663b410fe76283c25c9a04309f2542b47da4f4ae5132296ca831ee44c9978",
+      "before": "410fc9e0478111d28c994fa7d3e8ac6df88d5f4d3fd58f58adf1ef17c0ca8e30"
+    },
+    "docs/spec-card.md": {
+      "after": "6e8e9ecaae61887ea959aec12c6a6eb86baad0d8fd9f9f472f856652d7976370",
+      "before": "a1063522f2d6ce114163fa5df1ca3a0869318063a0b09e6b19e13ae8c4dc81f8"
+    },
+    "docs/zh-CN/adapters.md": {
+      "after": "815918106e4e0806ce965c6b9e968cabfbdfa6963e49cf325f2049bed3c5a1b5",
+      "before": "c8ca3fc8878cd0cd111586a8ecaffee3bfa7dc1c1c0166d646787cb5f863a1f9"
+    },
+    "docs/zh-CN/spec-card.md": {
+      "after": "44b8b321d9c4721739e9c2ffdc8263ef185955c740587ce8438310bec596f1ac",
+      "before": "62d1c29ac7bf0c9f67b829595a3ecd735b3d97b6d27c7f48f4b3487d86f63651"
+    },
+    "src/vrsi/adapters/verl.py": {
+      "after": "e6cb014aac9ea406c1897394088684752a7a48d592dd5941d0e56456aa1993e4",
+      "before": "1db6f9f9dfb58c258c601cbd97f20aa3c839b22e100ce0ee0f2f971e2fd796eb"
+    },
+    "tests/adapters/data/README.md": {
+      "after": "2796eb4a78316fb53b029d11f5f5909219f52a7c196f22e92576bc70fa7b0425",
+      "before": "5fae010c55d05c327e79f72c5644abfb07eed84e60b9c1b542929c2fb7a1a5d8"
+    },
+    "tests/adapters/data/autoresearch/results_5070ti.tsv": {
+      "after": "430e724bad6ffb15801314982c498e4cdf859bb058a59bc9ff9a979aafc88991",
+      "before": null
+    },
+    "tests/adapters/data/verl/real_531dd74/0.jsonl": {
+      "after": "a21f789cf0c0b400678c54bdb60f0a514fc0401d4cdb8bdca6a45d173c18fe81",
+      "before": null
+    },
+    "tests/adapters/data/verl/real_531dd74/2.jsonl": {
+      "after": "12d128e0028c9b5c61e4d3b08922fc744941d7ba06e10ed8e074bdd03d4381fc",
+      "before": null
+    },
+    "tests/adapters/data/verl/real_531dd74/4.jsonl": {
+      "after": "a21a760ad36a35b4ad03ab9daf301d4c25b2ee78564ea511ea6d41a534cfcd1e",
+      "before": null
+    },
+    "tests/adapters/data/verl/real_531dd74/6.jsonl": {
+      "after": "c243b0f8b1c9df8d09b2971e9ba978ce3354fc167d94353f231e6907eeedacb1",
+      "before": null
+    },
+    "tests/adapters/data/verl/real_531dd74_flexible/0.jsonl": {
+      "after": "2589481c2fd5bf3fc8107e1944a19ddd1edda9adfdeaa98dea8cee766d4bd163",
+      "before": null
+    },
+    "tests/adapters/data/verl/real_531dd74_flexible/2.jsonl": {
+      "after": "bef57a29c4c757ceb082620b14165d54cfd639d9c36e0194ffc0d5deba2bb75b",
+      "before": null
+    },
+    "tests/adapters/data/verl/real_531dd74_flexible/4.jsonl": {
+      "after": "d1564e68b8dc2c9487fdcff1a402c9220c8f4cbb37250719030d0511156eb87a",
+      "before": null
+    },
+    "tests/adapters/data/verl/real_531dd74_flexible/6.jsonl": {
+      "after": "c1cf6090d7ebcaa4a705fc30a891e8f58d423e6093748f66da6da83017afb036",
+      "before": null
+    },
+    "tests/adapters/test_import_autoresearch.py": {
+      "after": "d0da5baf54233803ee2a0943c57a00e994c21fa1ad8c57a026dba447e697bc34",
+      "before": "ea816af36667392ff56a0f6dd2802d1f26681764abe6e01b30f3783c57cce998"
+    },
+    "tests/adapters/test_import_verl.py": {
+      "after": "6107b29226df7be8e4a00b8807777ccb72fa2fa56d0ed910a03104d5bc707149",
+      "before": "53a8121db4660958e7c7ef22cf7920eacc17a3b4b4eec4cb31cd2ff05d5e915d"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261223-verl-autoresearch-real-runs",
+  "kind": "change",
+  "reason": "Test of the project owner on 2026-12-22/23 (RTX 5070 Ti): verl 0.11.0.dev at 531dd74a wrote four validation files, karpathy/autoresearch at 228791fb driven by opencode 2.6.7 wrote a results.tsv. Stored values equal the files. verl scored every sample 0, so the pairing of score and sample was checked on the same files scored again with verl's own scorer; the documents say so. Real samples added as test data. No change to behaviour or format.",
+  "review": null,
+  "title": "verl and autoresearch imports run on files of real runs; guide and product card say what was run"
+}

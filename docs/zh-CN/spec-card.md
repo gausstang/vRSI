@@ -98,11 +98,11 @@ Ubuntu 24.04，Python 3.13.18，本地磁盘）。换一台机器数字会不同
 | 通过 API 调用的模型；在题目集上评测的文本模型和视觉语言模型 | **支持**；vRSI 自己不调用模型，不需要 GPU、本地模型或 API 密钥 |
 | 训练（全量微调、LoRA、QLoRA）和工具调用 | **支持**，可实时记录或事后导入 |
 | 算子优化（每个算子版本在每个测试形状上的正确性和延迟） | 通过模板 `kernel-opt` **支持**（[指南](kernel-optimisation.md)）；vRSI 不编译、不运行、不计时算子，也不需要任何 GPU 库 |
-| autoresearch 类循环的实验日志（karpathy/autoresearch 的 `results.tsv`，pi-autoresearch 的 `.auto/log.jsonl`） | **事后导入，实验性**（[指南](adapters.md) 第 4 节）：还没有在这两个工具真实运行写出的日志上跑过；日志里没有代码，所以产物 id 是提交号或运行序号的哈希 |
+| autoresearch 类循环的实验日志（karpathy/autoresearch 的 `results.tsv`，pi-autoresearch 的 `.auto/log.jsonl`） | **事后导入**（[指南](adapters.md) 第 4 节）：`results.tsv` 已在一次真实会话写出的文件上跑过（karpathy/autoresearch 提交 `228791fb`，opencode 2.6.7，2026-12-22）；`.auto/log.jsonl` 为实验性，还没有在 pi-autoresearch 写出的日志上跑过；日志里没有代码，所以产物 id 是提交号或运行序号的哈希 |
 | 运行中的 GEPA 搜索 | 通过 GEPA 的 `callbacks` **实时记录**（[指南](adapters.md) 第 5 节）；已在 GEPA 0.1.4 上用不带语言模型的玩具任务跑过，还没有带语言模型或在 DSPy 里跑过 |
 | PenguinHarness `scoreboard.yaml` 里的评测 | **事后导入，实验性**（[指南](adapters.md) 第 6 节）：每个用例每次运行的分数，不存文件里的平均分；用 `@penguinharness/rsi-workbench` 0.2.0 自带的示例记分板测试过，还没有在真实评测写出的记分板上跑过；不写决定（文件里没有） |
 | OpenEvolve 检查点（及其进化轨迹）和 ShinkaEvolve `programs.sqlite` 里的程序 | **事后导入**（[指南](adapters.md) 第 7 节）：代码哈希、谱系、每个程序每个指标一个数、框架选出的最优程序；已在 OpenEvolve 0.4.1 和 ShinkaEvolve 0.0.8 上用玩具任务和语言模型替身跑过，还没有用真实语言模型或真实任务跑过 |
-| verl 训练的逐样本验证文件（`validation_data_dir`） | **事后导入，实验性**（[指南](adapters.md) 第 8 节）：每个样本在各训练步的结果，不导入曲线；依据 verl 0.9.0 的源码编写，还没有在 verl 训练真实写出的文件上跑过 |
+| verl 训练的逐样本验证文件（`validation_data_dir`） | **事后导入**（[指南](adapters.md) 第 8 节）：每个样本在各训练步的结果，不导入曲线；已在一次 verl 0.11.0.dev 训练（提交 `531dd74a`，2026-12-22）写出的文件上跑过，那次 verl 给每个样本的分数都是 0，分数与样本的对应关系是在同一批文件上用 verl 自带的判分函数重新算分后核对的 |
 | 开放式循环（没有固定评测，靠新颖性或存档驱动） | 可以记录；面板**没有**新颖度、存档覆盖和行为多样性的**视图** |
 | 机器人、具身视觉语言动作模型、边缘设备 | **只预留了接口**，没有实现：没有适配器；不记录动作轨迹、传感器数据和真机回合 |
 | 现成的 OpenAI 或 Anthropic SDK 调用适配器 | 没有；每次调用后加一行 `rec.model_call(...)` |
