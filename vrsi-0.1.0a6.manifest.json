@@ -1,0 +1,786 @@
+{
+  "artifacts": [
+    {
+      "file": "sbom.cdx.json",
+      "kind": "sbom",
+      "sha256": "6a4a189266aad2b2b36c2ad39d69fa7f104c6e8fed7b5afd2c7a5e7340256b54",
+      "size": 76662
+    },
+    {
+      "file": "vrsi-0.1.0a6-py3-none-any.whl",
+      "files": [
+        {
+          "path": "vrsi-0.1.0a6.dist-info/METADATA",
+          "sha256": "22493927705c3b9f0579d4a90675aa4ed55ef2c046e66c173fbc047264b6c350",
+          "size": 29438
+        },
+        {
+          "path": "vrsi-0.1.0a6.dist-info/RECORD",
+          "sha256": "c36ebc7fc865d9c285e0d20dac8ae7f1b184c297d81c7da1e39fa71d01a2eaa0",
+          "size": 10007
+        },
+        {
+          "path": "vrsi-0.1.0a6.dist-info/WHEEL",
+          "sha256": "da266b2640c891e0e1d24f528a428ca85b913feb9aea66f822bd40b04478044c",
+          "size": 87
+        },
+        {
+          "path": "vrsi-0.1.0a6.dist-info/entry_points.txt",
+          "sha256": "cd847309c57e27da4cb078d9e55458908fbf189650378fd79458b6a899abf414",
+          "size": 44
+        },
+        {
+          "path": "vrsi-0.1.0a6.dist-info/licenses/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "size": 11357
+        },
+        {
+          "path": "vrsi-0.1.0a6.dist-info/licenses/NOTICE",
+          "sha256": "a4023d7ca40e47cd48d854cacf3e7973054077239fa5d9e71db2a9e1b0d7a0f5",
+          "size": 252
+        },
+        {
+          "path": "vrsi/__init__.py",
+          "sha256": "241964443cc21568890c8380fc5632c1760f7af774d3b72ce36c0109420816c6",
+          "size": 1553
+        },
+        {
+          "path": "vrsi/__main__.py",
+          "sha256": "b38fc0aa42f8d73496e25ad01253a5ca3a51582606143ceb6aa207b5cb32d58b",
+          "size": 57
+        },
+        {
+          "path": "vrsi/_version.py",
+          "sha256": "314055d582e0fc7bbb91309fce5f752a0f1e42ef7cae3388d9b1eee5e2eff6d7",
+          "size": 24
+        },
+        {
+          "path": "vrsi/adapters/__init__.py",
+          "sha256": "ddcec6a27f917501956b0dd4425cb3c23dd4270af24b8781834e51a69ccf05b6",
+          "size": 81
+        },
+        {
+          "path": "vrsi/adapters/autoresearch.py",
+          "sha256": "6246545db4577c11e3d688cb8a5f831f9ff7fee2ce913eaec20eea6f147a884c",
+          "size": 14831
+        },
+        {
+          "path": "vrsi/adapters/gepa.py",
+          "sha256": "01aa87c4e78732a5a1a887dca5c597677b6d8e84cde285d786364fa334511553",
+          "size": 13340
+        },
+        {
+          "path": "vrsi/adapters/hf.py",
+          "sha256": "02d52f58cc6991545a1cd4f619eb436a8086550f5788ef8fa1a4f2910ed150f2",
+          "size": 11510
+        },
+        {
+          "path": "vrsi/adapters/lm_eval.py",
+          "sha256": "85d6436409935748a8ab32ac02ca3926f8513b08cdbc25b706f779e180fc91ec",
+          "size": 6908
+        },
+        {
+          "path": "vrsi/adapters/openevolve.py",
+          "sha256": "cafeb8e41c7ee26809e9b5da8a6f1cbbd6519be09a7d311bd8cb87afa6444c6a",
+          "size": 6629
+        },
+        {
+          "path": "vrsi/adapters/peft.py",
+          "sha256": "e1927a29f8f3eccacc93598f63f6beeeb19c1ce0535084c37e6e1580402f7ff4",
+          "size": 12422
+        },
+        {
+          "path": "vrsi/adapters/penguin.py",
+          "sha256": "7aed9d5ef7731a7101a75673ab79500a2b94b857bf3b069be02143434e72f772",
+          "size": 10318
+        },
+        {
+          "path": "vrsi/adapters/programs.py",
+          "sha256": "63f5cc08d4e9efda26ac1951d817a788da0ecbe594973ca423fee89d43709070",
+          "size": 4306
+        },
+        {
+          "path": "vrsi/adapters/scalars.py",
+          "sha256": "aa0665f3dedc60b231415adb8d41fba0f63d7100cdef0ff4047bbe3d0548fd1b",
+          "size": 7631
+        },
+        {
+          "path": "vrsi/adapters/shinka.py",
+          "sha256": "bc92a2e64be57e3b408c8c28a6a7b71d068223eb0e1e1c8a98acacd34e109a3e",
+          "size": 4371
+        },
+        {
+          "path": "vrsi/adapters/train_dir.py",
+          "sha256": "139e7f4b760e365fa7e45e97a755437b0a3e230500066fc3fead27345e556b25",
+          "size": 6270
+        },
+        {
+          "path": "vrsi/adapters/verl.py",
+          "sha256": "e6cb014aac9ea406c1897394088684752a7a48d592dd5941d0e56456aa1993e4",
+          "size": 6116
+        },
+        {
+          "path": "vrsi/cli/__init__.py",
+          "sha256": "d016c3a544458936f54d365ec4d235786b44dc9482c3b702f7cd108034f012bd",
+          "size": 119
+        },
+        {
+          "path": "vrsi/cli/common.py",
+          "sha256": "2fb2a59eee6bcb7d1f0b287fdebd792880d01aae72bded21f1c2cdd4c5b2f8ff",
+          "size": 2811
+        },
+        {
+          "path": "vrsi/cli/crash.py",
+          "sha256": "d16cd40d6fc95e14e8d2177cce35f4c23b0fdfc55aa67266ab365d8b20bdf385",
+          "size": 13634
+        },
+        {
+          "path": "vrsi/cli/demo.py",
+          "sha256": "9de50d56ac27f2bd385a76d73c094a0059878834f3c1b7ae281e3c11136cca4f",
+          "size": 5221
+        },
+        {
+          "path": "vrsi/cli/imports.py",
+          "sha256": "476471f613845f2dd8cfe933fa9334a08672d6e994e059fbe51160ef3034eec4",
+          "size": 14645
+        },
+        {
+          "path": "vrsi/cli/main.py",
+          "sha256": "256e6e920bc9e48fa9164a244e5238c0108ea6dca0dd404a452fd03cd2144df8",
+          "size": 41567
+        },
+        {
+          "path": "vrsi/cli/skill.py",
+          "sha256": "5dcb877cba2029d7efc0993b8777331040852352a1e2769d677160cbe63d5207",
+          "size": 3876
+        },
+        {
+          "path": "vrsi/cli/template.py",
+          "sha256": "900afd73f255b35ae1637268192fcb5b1db5b9e18ae1f6bcd0b62549f9c4c2f3",
+          "size": 9403
+        },
+        {
+          "path": "vrsi/core/__init__.py",
+          "sha256": "c28792f420c4e39097a8a6eda3efe2736a473e23c53f22a59a8b31a3c6e6f960",
+          "size": 84
+        },
+        {
+          "path": "vrsi/core/bitset.py",
+          "sha256": "7eba69b0861bececbd0dfb76a0c08a8ff866dfe415179880130b9afc493568e3",
+          "size": 5287
+        },
+        {
+          "path": "vrsi/core/canonical.py",
+          "sha256": "566339a5c3b9359cfbb63c24b67b232efe46bb61caba27f951899fa32367fb77",
+          "size": 6572
+        },
+        {
+          "path": "vrsi/core/context.py",
+          "sha256": "7adaaa4a0e6cb0478080a38329db0bf6caf5cfb724771ab384399327021bd2b3",
+          "size": 12949
+        },
+        {
+          "path": "vrsi/core/facts.py",
+          "sha256": "e1d4e0def6b01760a40bab3f282c86159517542194d482b0944011a877c6a765",
+          "size": 6338
+        },
+        {
+          "path": "vrsi/core/gdpr.py",
+          "sha256": "9c029c5a838a0da4eca8eef627b22d9ea71f910c824b86fae49fdcc0d0e0257e",
+          "size": 9880
+        },
+        {
+          "path": "vrsi/core/ids.py",
+          "sha256": "96abfdeffe5ccb78ca618b6971f5c2f2fe8eb4216a6c08e689d40a856a874edf",
+          "size": 5090
+        },
+        {
+          "path": "vrsi/core/items.py",
+          "sha256": "53245bb8293ecf48c54d9e30ab0380b161235cf1d04918c3292ea397bef01ff2",
+          "size": 8700
+        },
+        {
+          "path": "vrsi/core/llm.py",
+          "sha256": "9baa69dbf50591c4b2ef7f9a90ca5445e896e6eeab6a9837bbbe1092b7ebe670",
+          "size": 6261
+        },
+        {
+          "path": "vrsi/core/payload.py",
+          "sha256": "cd2b69b35400558521b67269e45dc28df1d76f8199ac2f0754adee0afc15aeca",
+          "size": 5506
+        },
+        {
+          "path": "vrsi/core/recorder.py",
+          "sha256": "2b326250ed3a80bfdc43566155cb4495ef9f60a93d2cf9fd6a7f45a4bfdb6d4d",
+          "size": 48039
+        },
+        {
+          "path": "vrsi/core/schema.py",
+          "sha256": "5831c458115d3c4b8117081bd692958eed178ba636bdaf1e50617636ab2ce01c",
+          "size": 37531
+        },
+        {
+          "path": "vrsi/core/stats.py",
+          "sha256": "295aeb03714716de65316300b82f00a069ae86b26c2f7fab91b18c38805f66e5",
+          "size": 14151
+        },
+        {
+          "path": "vrsi/core/store.py",
+          "sha256": "66010177f20f95910deb3c7358ba402b24d5309c4c171e7a0b58322e4f76d758",
+          "size": 50535
+        },
+        {
+          "path": "vrsi/core/trace.py",
+          "sha256": "f42f6997796e5d180ee6505c27666327f5c1f87dae3e7cc4a441ed53980d86a8",
+          "size": 19319
+        },
+        {
+          "path": "vrsi/core/view.py",
+          "sha256": "132357cf23f91bb5215a9991985d98b2b15c4e58bcc475fd0b60e1b5031773b1",
+          "size": 11481
+        },
+        {
+          "path": "vrsi/dashboard/__init__.py",
+          "sha256": "993d11d282db31579efcbf542fa0d386610aa4ed8c5626240475430adaf6af01",
+          "size": 56
+        },
+        {
+          "path": "vrsi/dashboard/diagram.py",
+          "sha256": "a26da97b05597f320168e286d2d4e5c8d3d37478901df3ef71c5e959b98eded3",
+          "size": 5257
+        },
+        {
+          "path": "vrsi/dashboard/flow.py",
+          "sha256": "2cad201a4e46ced2b198767087521bb701c29d722f8668a2ee40aecdcb25db25",
+          "size": 15908
+        },
+        {
+          "path": "vrsi/dashboard/machine.py",
+          "sha256": "5c016e34e05fb47425b84ec43d36a1401705a6892a67a2b4069d64dc8b43de42",
+          "size": 9357
+        },
+        {
+          "path": "vrsi/dashboard/server.py",
+          "sha256": "b2c6a132b457b5785aed37c53c57f95891984af795baceda7dfa1f467d835466",
+          "size": 25001
+        },
+        {
+          "path": "vrsi/dashboard/static/app.css",
+          "sha256": "743f77fccbf7fb7b0b513c1522f934d2a527859d9067ab2db18401da93b24e5d",
+          "size": 12270
+        },
+        {
+          "path": "vrsi/dashboard/static/app.js",
+          "sha256": "bb505f76231670edcf81c7ae5155cadd28d21a467a4f98c174a8b3077583dfe1",
+          "size": 85396
+        },
+        {
+          "path": "vrsi/dashboard/static/i18n.js",
+          "sha256": "d6a240c218d08dd2333013b69202fc6bcce5a42b9655ec616882c7fa688fcd04",
+          "size": 191184
+        },
+        {
+          "path": "vrsi/dashboard/static/index.html",
+          "sha256": "86bf45b7efdb7ff953ed7355d85d1e2481331ff4c8b848e0cfe67225e734116c",
+          "size": 13033
+        },
+        {
+          "path": "vrsi/dashboard/static/login.html",
+          "sha256": "fb1f212619dec5736f587a6ef07a13557ae90ffbdbb6fcc1053421dd955cdac5",
+          "size": 1296
+        },
+        {
+          "path": "vrsi/dashboard/static/login.js",
+          "sha256": "506a119d7df72ccc7e7b2f33ec3cde3b89d770f01d8c60ea8e3423cd9d949fc5",
+          "size": 1253
+        },
+        {
+          "path": "vrsi/dashboard/summary.py",
+          "sha256": "3877305b1f6b4cb42c3536b4afd81c033e5c6b303af9a9f55465bee5ed887b3c",
+          "size": 21248
+        },
+        {
+          "path": "vrsi/exporters/__init__.py",
+          "sha256": "e521911d05fdff88376c885f8c96d93d0d1b9ace5d562cd7f1d5616d57423db4",
+          "size": 58
+        },
+        {
+          "path": "vrsi/exporters/tabular.py",
+          "sha256": "36ebb1a36ac89df50638483edb5dcd0eb58b7683ef725bd876776bd963964b8a",
+          "size": 13369
+        },
+        {
+          "path": "vrsi/hooks/__init__.py",
+          "sha256": "a916c6b59052af5a0f7c2d2fb1dad87640d234c5c3830b5f12b22d142320d5ca",
+          "size": 39
+        },
+        {
+          "path": "vrsi/hooks/claude_code.py",
+          "sha256": "6a712a328159cb23b6f956e9c6f1115f1abc7c85aac4f0e1b2e875e320fb906f",
+          "size": 12795
+        },
+        {
+          "path": "vrsi/i18n.py",
+          "sha256": "c25c2b9116865f8d4bbb5237bf59144336a3d6b1d1fcb69394171f002894348f",
+          "size": 3743
+        },
+        {
+          "path": "vrsi/icons/__init__.py",
+          "sha256": "ab4e505dcbfb5985c51ad98d12048e928fd4bbfa842ba237e79ebddb51fdf9a8",
+          "size": 2360
+        },
+        {
+          "path": "vrsi/icons/builtin/accepted.svg",
+          "sha256": "24eadd399d1b71089e746e70518da0860f492ffdec31e30dbe1d28d88799b2f8",
+          "size": 220
+        },
+        {
+          "path": "vrsi/icons/builtin/adapter.svg",
+          "sha256": "c0fbe13e02ebc3363ffa8833fa0590d272504cbb4635ad479e3655e979e71222",
+          "size": 220
+        },
+        {
+          "path": "vrsi/icons/builtin/candidate.svg",
+          "sha256": "24a90ee7c0816ee9e24d3034a3b38bf4d9f27edb93a5c51ff1320362539b40ed",
+          "size": 215
+        },
+        {
+          "path": "vrsi/icons/builtin/compare.svg",
+          "sha256": "a118156f75b18324d8fbafcb616159dc29d38c9c7816a5e0b025b4f9921f61c0",
+          "size": 245
+        },
+        {
+          "path": "vrsi/icons/builtin/data.svg",
+          "sha256": "5628cbe037d9a88c8ff316fb4774f5d025a0f5955eaf17b5113853375d90590d",
+          "size": 279
+        },
+        {
+          "path": "vrsi/icons/builtin/decide.svg",
+          "sha256": "87a66e36b3f70ea7907aad9ee5e27023e44e402d60bc67197b72336d4f9f5433",
+          "size": 208
+        },
+        {
+          "path": "vrsi/icons/builtin/denied.svg",
+          "sha256": "2b71b363638629551b94611751fe3611af3d186b6ae2881f2644a00e562c1f7b",
+          "size": 223
+        },
+        {
+          "path": "vrsi/icons/builtin/error.svg",
+          "sha256": "b20b8b5727fcc400940fa51bcb0fb4bbc3a2954f753940619031603ba0941911",
+          "size": 223
+        },
+        {
+          "path": "vrsi/icons/builtin/evaluate.svg",
+          "sha256": "e482fea37b2568036612f34d00e52d1299c900f11e0956f4bbf0475bc81322b6",
+          "size": 248
+        },
+        {
+          "path": "vrsi/icons/builtin/model.svg",
+          "sha256": "96ed6a6e528c28783bca5792ad391b4baceb9351a08c9a27d1d7ecf0a14f8e8e",
+          "size": 236
+        },
+        {
+          "path": "vrsi/icons/builtin/ok.svg",
+          "sha256": "08ff7881906dbe0820d645f0df83e96c20dc428cbd7c1632fa269bcbf2453a1a",
+          "size": 194
+        },
+        {
+          "path": "vrsi/icons/builtin/progress.svg",
+          "sha256": "48f81f0c18e8413db05eefa0a8f0adc403e9887030a0118716ea70da0ed9ba5d",
+          "size": 201
+        },
+        {
+          "path": "vrsi/icons/builtin/propose.svg",
+          "sha256": "a28e4100712bdfb5ebb8a5d8806424bbb45dc888207267badbbc50ce88a54886",
+          "size": 247
+        },
+        {
+          "path": "vrsi/icons/builtin/stage.svg",
+          "sha256": "44ba77397c45f52972e5af3993432f43d5687c5d19c2135753f6802055585c0f",
+          "size": 211
+        },
+        {
+          "path": "vrsi/icons/builtin/tool.svg",
+          "sha256": "77496773f3b522e4163fd7e78dd33e381a65e13ffe43cb3d45c0f81186cc19ed",
+          "size": 235
+        },
+        {
+          "path": "vrsi/icons/builtin/train-end.svg",
+          "sha256": "9473856903ee0dfe828475ff24c007155d520662e23d524d5cb28a95a427920c",
+          "size": 205
+        },
+        {
+          "path": "vrsi/icons/builtin/train.svg",
+          "sha256": "899106d5c63dc4757e55999e03945631e82f1c73edbea6b64a485fba9fb3b444",
+          "size": 224
+        },
+        {
+          "path": "vrsi/icons/builtin/weights.svg",
+          "sha256": "d6d43af6d4f2129a52b21c734b4fc03d8ac90c21ef8831f37e72558bbe44f0d5",
+          "size": 453
+        },
+        {
+          "path": "vrsi/interpret/__init__.py",
+          "sha256": "f98f3d35fae55b1a5af46d010b8d57ba8d814e5cb1d52192e537aa9e7add66d8",
+          "size": 406
+        },
+        {
+          "path": "vrsi/interpret/evidence.py",
+          "sha256": "5547c21337af0dc8c0cfb48664f807e29ecf496e976b2df329dc4a76c5494671",
+          "size": 9929
+        },
+        {
+          "path": "vrsi/locale/de.json",
+          "sha256": "d6bafd5de64b89f0eda8e568f89fef2af95e9f326b61b9cf5f124b1337bf173a",
+          "size": 41126
+        },
+        {
+          "path": "vrsi/locale/es.json",
+          "sha256": "f7d4567574613bb6347afa320668669faef6a663ad2fc6e1e78e6fe8b53d8092",
+          "size": 41558
+        },
+        {
+          "path": "vrsi/locale/fr.json",
+          "sha256": "6123edf00a8ea25e7fb11154b9a3073ed80f0532464ba5b375be35d25d6471f1",
+          "size": 42544
+        },
+        {
+          "path": "vrsi/locale/ja.json",
+          "sha256": "10211121f9322caaae4719595f664ba29589d1468f09f112cc42f4984ddf9f19",
+          "size": 45949
+        },
+        {
+          "path": "vrsi/locale/ko.json",
+          "sha256": "8b5c3162386bdc7bffce04d5bfeb557c21666df14b5edd74fa7e1346aaa0f91c",
+          "size": 41838
+        },
+        {
+          "path": "vrsi/locale/zh-CN.json",
+          "sha256": "421fdcad26ea4937eb4ae4d49080e738a45b12e9663ba85c466c2d98b1e1d2cf",
+          "size": 38077
+        },
+        {
+          "path": "vrsi/metrics/__init__.py",
+          "sha256": "e41f3e737bdc312c99c14ece4c4d2dd1943c6772803667cd5df1d99a6d51faef",
+          "size": 6164
+        },
+        {
+          "path": "vrsi/metrics/snapshot.py",
+          "sha256": "c346c77cb3873bd7ea2c8559975350109bdbefe4cc2a0fa714a3e2b6ba378147",
+          "size": 2549
+        },
+        {
+          "path": "vrsi/py.typed",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "vrsi/reuse/__init__.py",
+          "sha256": "9218f4f14c7163b7d495254bf0812c326191babaaefaef1c9dd49d462c81b1c0",
+          "size": 332
+        },
+        {
+          "path": "vrsi/reuse/client.py",
+          "sha256": "83bad9305392b986eb02f46f8653fece5a5b4e8a3791d55a63bf4f408b4115c1",
+          "size": 14651
+        },
+        {
+          "path": "vrsi/schema/vrsi-0.1.schema.json",
+          "sha256": "cad69c4374f7cd1c312be0faab89a3b9bb63f4180e4133677ab01f97472bae37",
+          "size": 94930
+        },
+        {
+          "path": "vrsi/sdk/__init__.py",
+          "sha256": "1c1f4cec8da88bc4d24755832bc5114b99d44500a58b6b56da41da4de3747271",
+          "size": 14234
+        },
+        {
+          "path": "vrsi/sdk/scaffold.py",
+          "sha256": "83839cb897f19ba726215388d9f52c8780a5b7a2dbdcfd6736f51e9c48e27483",
+          "size": 5131
+        },
+        {
+          "path": "vrsi/sdk/testing.py",
+          "sha256": "b79ff0332e93f247c485944b53b5ae2f6435f7e34bd7f492f95d23fe72448a51",
+          "size": 17044
+        },
+        {
+          "path": "vrsi/security/__init__.py",
+          "sha256": "1e6247d4a31f9246e7569053d77a420b7e2d3cd0b4bbfbc1d0e8644a34d14a32",
+          "size": 85
+        },
+        {
+          "path": "vrsi/security/accounts.py",
+          "sha256": "b8bf9dbf69114095a0ea5a487c0782a01803f48a2afe1a315b45d89da6b98952",
+          "size": 9188
+        },
+        {
+          "path": "vrsi/security/crypto.py",
+          "sha256": "cabd9e19f2d5bf4c706178a7cbf10cec3128b62a5c3fff3203ab5d9f7a904c67",
+          "size": 10299
+        },
+        {
+          "path": "vrsi/security/http.py",
+          "sha256": "e3bd5c779cd9f128f0a94ea059711c749f2a0bb7112849afddbb95655aebad3a",
+          "size": 7245
+        },
+        {
+          "path": "vrsi/security/login.py",
+          "sha256": "7db11890b24a3a3522874fe9337bfbf0648f27d4fc7e013c769e39f543652425",
+          "size": 3678
+        },
+        {
+          "path": "vrsi/security/zerotrust.py",
+          "sha256": "ec2d9a7f05a917cfbd952aaa314681c42b49a8b616c9457b237aa260d108a7d5",
+          "size": 9032
+        },
+        {
+          "path": "vrsi/skill/__init__.py",
+          "sha256": "1aec47c2f4f3067d7ea75c966c13e0729aa87519125506a26cd4d626481206c7",
+          "size": 9341
+        },
+        {
+          "path": "vrsi/skill/vrsi-adapter/SKILL.md",
+          "sha256": "2710d752969afeba2d0cde76c3180148f5fb51cece9281ad6844693d90bcc433",
+          "size": 9609
+        },
+        {
+          "path": "vrsi/skill/vrsi/SKILL.md",
+          "sha256": "60dd1e3311482cc2dc5cb51a663d2c3aebc6fde4b3e302b1b763b77a54039694",
+          "size": 7084
+        },
+        {
+          "path": "vrsi/skill/vrsi/references/commands.md",
+          "sha256": "3b3c74943ab61e9ba0f4a47dff11d8ad971441a5a3b33c943e1c82970dfb68c5",
+          "size": 1972
+        },
+        {
+          "path": "vrsi/skill/vrsi/references/recording.md",
+          "sha256": "9fb2281e73319d07534a6a7dea3cfd38c42f4393e38908f2eff4eae8e32aae57",
+          "size": 6902
+        },
+        {
+          "path": "vrsi/skill/vrsi/references/training-and-tools.md",
+          "sha256": "29e84b9fe1ab38017c3a2c384f1ea9b6f3a97bf55793dafaebe640de37140458",
+          "size": 6213
+        },
+        {
+          "path": "vrsi/templates/__init__.py",
+          "sha256": "532150cd51506376d132d6f8c88c0128e5474b2c9bdd8ca3564e2d056f4b25aa",
+          "size": 889
+        },
+        {
+          "path": "vrsi/templates/alerts.py",
+          "sha256": "65ddbc508c7e38cf901a512cce6d70ac6db66a55b135e06e59a33aec92ba98c3",
+          "size": 3401
+        },
+        {
+          "path": "vrsi/templates/builtin/claude-code.csv",
+          "sha256": "7fc3291eccb72ba5cb6b3e88c2750449ac9b9e5525d682aecc1916e70a631619",
+          "size": 1561
+        },
+        {
+          "path": "vrsi/templates/builtin/generic.csv",
+          "sha256": "819eafe7eabdbdfee730d212277fd7d44bce172a4e747d4804285ceaac3f7f73",
+          "size": 2228
+        },
+        {
+          "path": "vrsi/templates/builtin/hf-lora.csv",
+          "sha256": "7637e2fc92297ba48b94ff37cbc3f0c4454a14cd47d43ac102d0d35fff9b871b",
+          "size": 2233
+        },
+        {
+          "path": "vrsi/templates/builtin/kernel-opt.csv",
+          "sha256": "fa8a0fa1e7f618cf16a3cf809f725be756d21a093dcb741f087a19045c8d0c1b",
+          "size": 5547
+        },
+        {
+          "path": "vrsi/templates/builtin/selftrain.csv",
+          "sha256": "f9d60d32a6f7555f6906f24a5e356da2429231067ab1a8bd2e14706ad619e77a",
+          "size": 3075
+        },
+        {
+          "path": "vrsi/templates/builtin/sft-data.csv",
+          "sha256": "e811e3309959b6c555e4fb4246431b8a5bc00175a4179aa930fe78eb1d0f9ce3",
+          "size": 3215
+        },
+        {
+          "path": "vrsi/templates/format.py",
+          "sha256": "d4de2afdf39d0fc98219eb2a6051739a709eba5e0d9754cf983165c38bf644ae",
+          "size": 23932
+        },
+        {
+          "path": "vrsi/templates/library.py",
+          "sha256": "9f4b70bc8e9c0b76da9f45c81a0fd0ed93406dc44a548cd566d7a1f24f041710",
+          "size": 5043
+        },
+        {
+          "path": "vrsi/templates/resolve.py",
+          "sha256": "0f93d22b0551b7cc8aafc251b0de39be13c7c42c497b4106976fb226babfa0b1",
+          "size": 8779
+        },
+        {
+          "path": "vrsi/templates/values.py",
+          "sha256": "2dd734dc2296353403ffde4cd0bb5153379069d82fdbe2dbab0beaac1e2e16b5",
+          "size": 4013
+        }
+      ],
+      "kind": "wheel",
+      "sha256": "09bff97bb2a3d1f646f1fd03d8ce32e87f4cb4764ccde9993419c9bd01113457",
+      "size": 480726
+    },
+    {
+      "file": "vrsi-0.1.0a6.tar.gz",
+      "kind": "sdist",
+      "sha256": "b154f179feb67f3c6fa0d670ab7dafd0aafcd9d4aa456ab892534e5668f74afa",
+      "size": 1564097
+    },
+    {
+      "file": "vrsi-vrsi-0.1.0-alpha.6.tgz",
+      "kind": "npm",
+      "sha256": "5a1e7645cd099d6bc09a1872f53ab41c3671465e972967a8b0e7d09b613ff683",
+      "size": 10887
+    },
+    {
+      "file": "vrsi_center-0.1.0a6-py3-none-any.whl",
+      "files": [
+        {
+          "path": "vrsi_center-0.1.0a6.dist-info/METADATA",
+          "sha256": "283089ef7b16b8743138196d526fd374209a78eeada574d12890a64b31458864",
+          "size": 2101
+        },
+        {
+          "path": "vrsi_center-0.1.0a6.dist-info/RECORD",
+          "sha256": "e4b05ab1a007e2c999b90e367209152f719f861f8940cb0093ec29d94e59df26",
+          "size": 1858
+        },
+        {
+          "path": "vrsi_center-0.1.0a6.dist-info/WHEEL",
+          "sha256": "da266b2640c891e0e1d24f528a428ca85b913feb9aea66f822bd40b04478044c",
+          "size": 87
+        },
+        {
+          "path": "vrsi_center-0.1.0a6.dist-info/entry_points.txt",
+          "sha256": "f4ef63eed88e1d1abc8b0ea4c7b220becc160580c04bbbb0da3f752f4d3386a2",
+          "size": 53
+        },
+        {
+          "path": "vrsi_center/__init__.py",
+          "sha256": "c9e9b0d953e3d61dcdc9fcbf9de1fed91c3e57af4f496b805b021124feb3b06e",
+          "size": 800
+        },
+        {
+          "path": "vrsi_center/__main__.py",
+          "sha256": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e",
+          "size": 52
+        },
+        {
+          "path": "vrsi_center/_version.py",
+          "sha256": "314055d582e0fc7bbb91309fce5f752a0f1e42ef7cae3388d9b1eee5e2eff6d7",
+          "size": 24
+        },
+        {
+          "path": "vrsi_center/cli.py",
+          "sha256": "81f0d51eaa7d35dce7f08b61ff04214c1e926307fa05dc6f272b6d6401414e67",
+          "size": 6253
+        },
+        {
+          "path": "vrsi_center/link.py",
+          "sha256": "91a77f5e1fac5d8c555e5f339bcf60d2256e165bca90d6e4931990d848031ac2",
+          "size": 5941
+        },
+        {
+          "path": "vrsi_center/locale/de.json",
+          "sha256": "49115a539ab227e1b0549c6af623b205f03a5556b4e84694522feac3d1d9e01a",
+          "size": 3920
+        },
+        {
+          "path": "vrsi_center/locale/es.json",
+          "sha256": "9a5bef81e038f4ad15e79aac429eb6648da54c0c943e5cf7eee63ba251793110",
+          "size": 3802
+        },
+        {
+          "path": "vrsi_center/locale/fr.json",
+          "sha256": "bc1a0c3cbf9b54b058d88b4341d5a85ed2db9eaefa7616c523a2da355ea70ca0",
+          "size": 3877
+        },
+        {
+          "path": "vrsi_center/locale/ja.json",
+          "sha256": "04224792d98025d8c110c78752f367262a1ceb38b1e4ddb78f399decd86b94fc",
+          "size": 4274
+        },
+        {
+          "path": "vrsi_center/locale/ko.json",
+          "sha256": "df3399a3be7c4465d055111a9375e04312231b301b31c09844344d4c52a60eda",
+          "size": 3976
+        },
+        {
+          "path": "vrsi_center/locale/zh-CN.json",
+          "sha256": "596cce3e3a35d9155f4218fdea69e4304e9ce6f0b854c54ee6aeca3d7a1f523f",
+          "size": 3532
+        },
+        {
+          "path": "vrsi_center/py.typed",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "vrsi_center/server.py",
+          "sha256": "7cf301cdac80e65e4cccb7cb97eeaa5ddece1a2e5550cb59c5b7ad931e86d20d",
+          "size": 10024
+        },
+        {
+          "path": "vrsi_center/static/center-i18n.js",
+          "sha256": "362ebe69d39cf144a7eb12acb8c0a3ba21af0710f689e34373b167e555e721a5",
+          "size": 7338
+        },
+        {
+          "path": "vrsi_center/static/center.js",
+          "sha256": "a3bde002aaec49a40d667465acf1fb698aad6a0f85e76a7c117e7b992a4337c1",
+          "size": 5637
+        },
+        {
+          "path": "vrsi_center/static/index.html",
+          "sha256": "09501ba15c09279469cffdd1ab1416014603641c0365b5e869f3fa29044e4594",
+          "size": 3173
+        },
+        {
+          "path": "vrsi_center/tables.py",
+          "sha256": "bcb35c16be2acce7637b480c9c363f798f4038b3d835359377919bced24bb614",
+          "size": 3879
+        },
+        {
+          "path": "vrsi_center/texts.py",
+          "sha256": "cbf15f5f446096c6a0a868c92e767e65149a3d6342cd2b8b58b78930a8e9c134",
+          "size": 351
+        },
+        {
+          "path": "vrsi_center/uplink.py",
+          "sha256": "9ab85287c750346c14eaf8e0dd331002327619fbbe7189cf91e6ffc019990625",
+          "size": 3512
+        }
+      ],
+      "kind": "wheel",
+      "sha256": "2da11a62fd5311926313c48b5663a1d18a902c5e040988ce8e98047073f93a3e",
+      "size": 33740
+    },
+    {
+      "file": "vrsi_center-0.1.0a6.tar.gz",
+      "kind": "sdist",
+      "sha256": "3679860231a0fdf80a3b68c2874456b71544376b0bcfbbb94fe8611f4e6a14b8",
+      "size": 31030
+    }
+  ],
+  "change_audit": {
+    "baseline_sha256": "fed0a49a514753a307b077507ceed3f0fe81c4762a5058b9b4a63f51c27dc654",
+    "format": "vrsi-change-audit/1",
+    "problems": 0,
+    "records": 50,
+    "state_sha256": "1e70f98b5ad193dacb6d2d57ed7a0c4cf10a29b4a1840db28ab82267e00dfafc",
+    "unreviewed": []
+  },
+  "created": "2026-12-24T09:29:07Z",
+  "format": "vrsi-release/1",
+  "name": "vrsi",
+  "version": "0.1.0a6"
+}
