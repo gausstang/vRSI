@@ -295,7 +295,7 @@ def test_navigator_names_this_version_and_its_source():
     text = _text(skill.NAVIGATOR)
     assert re.findall(r"Written for vRSI (\S+)\.", text) == [vrsi.__version__]
     assert set(re.findall(r"/tree/v(\S+)\.", text)) == {vrsi.__version__}
-    assert len(text.splitlines()) < 250  # read whole at the start of a session
+    assert len(text.splitlines()) <= 200  # project owner's budget (2026-12-27): an assistant reads all of it, not parts
 
 
 def test_navigator_names_only_files_that_exist_in_the_source():
