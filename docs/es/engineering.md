@@ -37,6 +37,7 @@ cambio que no puede nombrar el nivel superior que lo pide no se hace.
 | R12 | Un cliente puede comprobar que un paquete está completo, sin cambios y procede de los mantenedores | `tools/verify/vrsi_verify.py`, `tests/tools/test_verify_package.py` |
 | R13 | No se publica nada sin la decisión del responsable del proyecto | `docs/releasing.md`, `.github/workflows/release.yml` |
 | R14 | Cada cambio actualiza la ficha del producto y las notas de la versión, o su registro dice por qué no las toca | `tools/change_audit/change_audit.py`, `docs/spec-card.md` |
+| R15 | Una sola regla de salida: un comando imprime su resultado en la salida estándar y sus errores en la salida de error; toda otra salida pasa por `logging.getLogger(__name__)` con un único formato (`docs/debugging.md`, «El registro») | reglas de ruff `T20`, `TID251`, `LOG`, `G` (`pyproject.toml`), `tests/test_logging.py` |
 
 Un requisito nuevo recibe el siguiente id y una comprobación. Un requisito cuya comprobación es débil figura en la
 sección 7.

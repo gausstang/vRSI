@@ -36,6 +36,7 @@ vRSI 는 위에서 아래로 내려가는 방식으로 개발합니다. 아래�
 | R12 | 고객은 패키지가 완전하고 변경되지 않았으며 관리자가 만든 것인지 확인할 수 있다 | `tools/verify/vrsi_verify.py`, `tests/tools/test_verify_package.py` |
 | R13 | 프로젝트 책임자의 결정 없이는 아무것도 공개하지 않는다 | `docs/releasing.md`, `.github/workflows/release.yml` |
 | R14 | 모든 변경은 제품 사양 카드와 릴리스 노트를 갱신한다. 갱신하지 않으면 변경 기록에 그 이유를 적는다 | `tools/change_audit/change_audit.py`, `docs/spec-card.md` |
+| R15 | 하나의 출력 규칙: 명령은 결과를 표준 출력에, 오류를 표준 오류에 출력한다. 그 밖의 모든 출력은 `logging.getLogger(__name__)`를 거치며 형식은 하나다(`docs/debugging.md`, "로그") | ruff 규칙 `T20`, `TID251`, `LOG`, `G`(`pyproject.toml`), `tests/test_logging.py` |
 
 새 요구사항에는 다음 번호와 검사 수단을 붙입니다. 검사가 아직 약한 요구사항은 7절에 적습니다.
 

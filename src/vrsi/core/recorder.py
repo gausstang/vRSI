@@ -24,7 +24,7 @@ if TYPE_CHECKING:  # vRSI's interpretation is loaded only when a caller asks for
 
 __all__ = ["Recorder", "ItemIndex", "tool_call_body", "tool_call_pd"]
 
-log = logging.getLogger("vrsi")
+log = logging.getLogger(__name__)
 
 Results = Union[Sequence[Any], Mapping[str, Any]]
 SOURCES = ("obs", "inf", "imp")
@@ -178,7 +178,7 @@ class Recorder:
             try:
                 self.close()
             except Exception:  # the first error is the one raised below; this one is logged
-                log.exception("vrsi: could not close the store after a failed start")
+                log.exception("could not close the store after a failed start")
             raise
 
     def _setup(self, run: Optional[str], mode: str, features: List[str], name: Optional[str],
@@ -248,7 +248,7 @@ class Recorder:
             self._write("env", body, pd=pd, src="obs")
         except Exception:  # bypass rule: the environment record is optional; counted and logged
             self.errors += 1
-            log.exception("vrsi: could not record the run environment (loop continues)")
+            log.exception("could not record the run environment (loop continues)")
 
     def _src(self, src: Optional[str]) -> str:
         if src is None:
@@ -281,7 +281,7 @@ class Recorder:
             self.errors += 1
             if self.strict:
                 raise
-            log.exception("vrsi: failed to record %s (loop continues)", t)
+            log.exception("failed to record %s (loop continues)", t)
             return None
 
     def count_error(self, before: int) -> None:
@@ -301,7 +301,7 @@ class Recorder:
         if self.strict:
             raise errs[0]
         for exc in errs:
-            log.error("vrsi: a queued record could not be written (loop continues): %s", exc)
+            log.error("a queued record could not be written (loop continues): %s", exc)
 
     def _sync_view(self) -> View:
         """The view including everything recorded so far (background mode: waits for the queue)."""
@@ -333,10 +333,10 @@ class Recorder:
             self.errors += 1 + len(self._bg.take_errors())
             if self.strict:
                 raise
-            log.exception("vrsi: a queued record could not be written")
+            log.exception("a queued record could not be written")
         finally:
             if self._bg.dropped:
-                log.warning("vrsi: %d records were dropped because the background queue was full",
+                log.warning("%d records were dropped because the background queue was full",
                             self._bg.dropped)
 
     def __enter__(self) -> "Recorder":
@@ -502,7 +502,7 @@ class Recorder:
                               cost={"secs": secs})
                 except Exception:  # bypass rule: the evaluator's result is returned whatever recording does; counted and logged
                     self.count_error(before)
-                    log.exception("vrsi: evaluator wrapper failed to record (result returned unchanged)")
+                    log.exception("evaluator wrapper failed to record (result returned unchanged)")
                 return out
             return wrapped
         return deco
@@ -810,7 +810,7 @@ class Recorder:
                                        result=result, latency_ms=ms)
                     except Exception:  # bypass rule: the tool's result is returned whatever recording does; counted and logged
                         self.count_error(before)
-                        log.exception("vrsi: tool wrapper failed to record (tool result unchanged)")
+                        log.exception("tool wrapper failed to record (tool result unchanged)")
 
                 t0 = time.perf_counter()
                 try:

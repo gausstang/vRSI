@@ -2,7 +2,7 @@
 
 **English** · [简体中文](zh-CN/spec-card.md) · [日本語](ja/spec-card.md) · [한국어](ko/spec-card.md) · [Español](es/spec-card.md) · [Deutsch](de/spec-card.md) · [Français](fr/spec-card.md)
 
-**vRSI 0.1.0a6** (alpha, released 2026-12-23) · card of 2026-12-23 · updated with every change
+**vRSI 0.1.0a6** (alpha, released 2026-12-23) · card of 2026-12-27 · updated with every change
 ([engineering.md](engineering.md), R14) · what changed: [CHANGELOG](../CHANGELOG.md)
 
 "Measured" below means: `python tools/audit/footprint.py` on one cloud machine (4 virtual cores Intel Xeon 2.30 GHz,
@@ -41,6 +41,7 @@
 | Personal data (GDPR) | no raw content by default (hashes and pseudonyms); erasure and retention commands; machine and user names kept in an erasable local file, not in the log |
 | Encryption at rest | optional, off by default (AES-256-GCM or ChaCha20-Poly1305) |
 | Zero-trust strict mode | optional, off by default |
+| Log | one format for the whole package: the commands write it to standard error (UTC time, level, logger, message; `VRSI_LOG_FORMAT=json` for one JSON object per line); no payloads, prompts, keys, passwords or client addresses ([debugging.md](debugging.md), "The log") |
 | Crash dumps | optional, off by default; one local JSON file per unexpected error, owner-only, without host name, user name, paths, log records or secrets; the newest 20 are kept; never sent ([debugging.md](debugging.md), section 8) |
 | Centre node (`vrsi-center`) | separate package; TLS 1.3 with pinned certificates; receives the metrics table only, never the raw log |
 | Audit | security audit of 2026-12-08: all findings fixed except two, which stay open: the default login (decision of the project owner) and build actions pinned by tag, not by hash |

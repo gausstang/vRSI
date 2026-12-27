@@ -2,7 +2,7 @@
  "%s exists; choose another file name": "%s は既に存在します。別のファイル名を指定してください",
  "--center takes HOST:PORT": "--center には HOST:PORT を指定します",
  "Press Ctrl+C to stop.": "停止するには Ctrl+C を押してください。",
- "WARNING: the login is still the default (user admin, password admin). Change it on the page under Account.": "警告: ログインは既定のままです（ユーザー名 admin、パスワード admin）。ページの「アカウント」で変更してください。",
+ "the login is still the default (user admin, password admin). Change it on the page under Account.": "ログインは既定のままです（ユーザー名 admin、パスワード admin）。ページの「アカウント」で変更してください。",
  "address of the centre node": "中央ノードのアドレス",
  "address to listen on (default: all addresses of this machine)": "待ち受けるアドレス（既定：このマシンのすべてのアドレス）",
  "default interface language of the page: en, zh-CN, ja, ko, es, de or fr (else the VRSI_LANG environment variable, else the browser language; readers can always switch in the page)": "ページの既定の表示言語: en、zh-CN、ja、ko、es、de、fr（未指定なら環境変数 VRSI_LANG、それもなければブラウザーの言語。閲覧者はページ内でいつでも切り替え可能）",

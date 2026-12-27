@@ -36,6 +36,7 @@ vRSI はトップダウンで開発します。下の各階層は上の階層が
 | R12 | 顧客はパッケージが完全で、変更されておらず、保守者からのものであることを確認できる | `tools/verify/vrsi_verify.py`、`tests/tools/test_verify_package.py` |
 | R13 | プロジェクト責任者の決定なしに何も公開しない | `docs/releasing.md`、`.github/workflows/release.yml` |
 | R14 | すべての変更は製品仕様カードとリリースノートを更新する。更新しない場合は変更記録にその理由を書く | `tools/change_audit/change_audit.py`、`docs/spec-card.md` |
+| R15 | 出力の規則を一つに：コマンドは結果を標準出力に、エラーを標準エラーに出す。それ以外の出力はすべて `logging.getLogger(__name__)` を通し、形式は一つ（`docs/debugging.md` の「ログ」） | ruff の規則 `T20`、`TID251`、`LOG`、`G`（`pyproject.toml`）、`tests/test_logging.py` |
 
 新しい要求には次の番号と確認手段を付けます。確認がまだ弱い要求は第 7 節に載せます。
 

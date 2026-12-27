@@ -36,6 +36,7 @@ vRSI 按自上而下的方式做工程。下面每一层都因为上一层而存
 | R12 | 客户可以检查软件包完整、未被改动、确实来自维护者 | `tools/verify/vrsi_verify.py`、`tests/tools/test_verify_package.py` |
 | R13 | 没有项目负责人的决定，什么都不发布 | `docs/releasing.md`、`.github/workflows/release.yml` |
 | R14 | 每个变更都更新产品规格卡和发布说明，否则其变更记录要写明为什么不用改 | `tools/change_audit/change_audit.py`、`docs/spec-card.md` |
+| R15 | 统一的输出规则：命令把结果打印到标准输出、把错误打印到标准错误；其余所有输出都经由 `logging.getLogger(__name__)`，格式统一（`docs/zh-CN/debugging.md`“日志”一节） | ruff 规则 `T20`、`TID251`、`LOG`、`G`（`pyproject.toml`）、`tests/test_logging.py` |
 
 新需求使用下一个编号，并配一项检查。检查还比较弱的需求列在第 7 节。
 
@@ -74,6 +75,7 @@ vRSI 按自上而下的方式做工程。下面每一层都因为上一层而存
 | 类型 | `mypy` | 每次记录；CI |
 | 安全扫描 | `bandit -q -r src/vrsi packages/vrsi-center/src -ll` | 每次记录；CI（CI 还运行 `pip-audit`） |
 | 目录结构 | `tests/test_layout.py` | 随测试运行 |
+| 输出规则 | ruff 规则 `T20`、`TID251`、`LOG`、`G` 和 `tests/test_logging.py` | 随 lint 和测试运行 |
 | 格式一致性 | `python scripts/make_conformance.py`，并且 `conformance/` 没有差异 | CI；改动存储或规范形式时手动运行 |
 | Python 3.8 到 3.15 | `scripts/test-matrix.sh` | 发布前 |
 | 健壮性和性能 | `tools/audit/` 里的脚本 | 发布前 |

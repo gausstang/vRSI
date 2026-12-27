@@ -183,13 +183,13 @@ def _fail_writes(adapter: Adapter, after: int) -> None:
 def _expected_failures() -> Iterator[None]:
     """Silence vRSI's log while the kit makes the adapter fail on purpose: those
     tracebacks are the expected outcome and would bury the report."""
-    logger = logging.getLogger("vrsi")
-    was = logger.disabled
-    logger.disabled = True
+    logger = logging.getLogger("vrsi")  # the parent of every module's logger: its level holds for them all
+    was = logger.level
+    logger.setLevel(logging.CRITICAL + 1)
     try:
         yield
     finally:
-        logger.disabled = was
+        logger.setLevel(was)
 
 
 @contextlib.contextmanager

@@ -4,16 +4,19 @@ metrics) and ``cert`` (key material for the link between the two)."""
 from __future__ import annotations
 
 import argparse
+import logging
 import os
 import ssl
 import sys
 from typing import List, Optional
 
-from vrsi.cli.common import EXIT_ERROR, EXIT_OK, EXIT_USAGE, key_options, open_store, start_language
+from vrsi.cli.common import EXIT_ERROR, EXIT_OK, EXIT_USAGE, key_options, open_store, start_language, start_logging
 from vrsi.core.store import StoreError
 
 from ._version import __version__
 from .texts import tr as _
+
+log = logging.getLogger(__name__)
 
 
 def cmd_serve(a: argparse.Namespace) -> int:
@@ -47,7 +50,10 @@ def cmd_uplink(a: argparse.Namespace) -> int:
         return EXIT_ERROR
 
     def report(ok: bool, detail: str) -> None:
-        print(_("sending metrics to %s") % a.center if ok else _("metrics not sent: %s") % detail, flush=True)
+        if ok:
+            log.info(_("sending metrics to %s"), a.center)
+        else:
+            log.warning(_("metrics not sent: %s"), detail)
 
     try:
         sent = run(open_store(a), host, int(port), context, center, interval=a.interval, once=a.once, report=report)
@@ -122,6 +128,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Optional[List[str]] = None) -> int:
     start_language()
+    start_logging()
     parser = build_parser()
     args = parser.parse_args(argv)
     if not getattr(args, "fn", None):

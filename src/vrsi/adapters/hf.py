@@ -37,7 +37,7 @@ from . import peft as _peft
 
 __all__ = ["trainer_callback", "DEFAULT_HASH_LIMIT", "ADAPTER_NAME", "OBSERVES"]
 
-log = logging.getLogger("vrsi")
+log = logging.getLogger(__name__)
 
 #: Weight files larger than this are not hashed while training runs (1 GiB): hashing
 #: blocks the training loop. Such a checkpoint gets no artifact record.
@@ -57,7 +57,7 @@ def _quiet(fn: Callable[..., None]) -> Callable[..., None]:
             fn(self, *args, **kwargs)
         except Exception:  # bypass rule: training continues whatever recording does; counted and logged
             self.rec.count_error(before)
-            log.exception("vrsi: trainer callback failed to record (training continues)")
+            log.exception("trainer callback failed to record (training continues)")
     return inner
 
 
@@ -219,7 +219,7 @@ class _Hooks:
             return self._record_dir(path, label or self.label)
         except Exception:  # bypass rule: training continues whatever recording does; counted and logged
             self.rec.count_error(before)
-            log.exception("vrsi: could not record the training output (nothing else is affected)")
+            log.exception("could not record the training output (nothing else is affected)")
             return None
 
 
@@ -243,5 +243,5 @@ def trainer_callback(rec: Any, *, base: Optional[str] = None, data: Optional[str
         rec.declare_adapter(ADAPTER_NAME, via="callback", observes=OBSERVES)
     except Exception:  # bypass rule: training continues whatever recording does; counted and logged
         rec.count_error(before)
-        log.exception("vrsi: could not record what the trainer callback observes (training continues)")
+        log.exception("could not record what the trainer callback observes (training continues)")
     return VrsiTrainerCallback(rec, base, data, label, hash_limit)

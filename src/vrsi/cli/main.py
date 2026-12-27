@@ -31,6 +31,7 @@ from .common import (
     read_policy,
     read_secret,
     start_language,
+    start_logging,
 )
 
 # ---------------------------------------------------------------- commands
@@ -848,6 +849,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Optional[List[str]] = None) -> int:
     start_language()
+    start_logging()
     parser = build_parser()
     args = parser.parse_args(argv)
     if not getattr(args, "fn", None):

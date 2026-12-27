@@ -14,9 +14,9 @@ Security model (docs/security.md):
 
 from __future__ import annotations
 
+import logging
 import os
 import secrets
-import sys
 import threading
 import time
 from typing import Any, Dict, List, Optional, Tuple
@@ -36,6 +36,8 @@ from .machine import state_machine
 from .summary import overview, run_flow, summarize
 
 __all__ = ["serve", "make_server", "render_report", "resolve_lang", "LANGUAGES", "LOOPBACK"]
+
+log = logging.getLogger(__name__)
 
 LOOPBACK = ("127.0.0.1", "::1", "localhost")
 STATIC = os.path.join(os.path.dirname(__file__), "static")
@@ -112,8 +114,8 @@ class _Handler(Handler):
             limit = srv.policy.dashboard_max_auth_failures
             if limit is not None and srv.failures >= limit and not srv.locked:
                 srv.locked = True
-                print(_("vrsi: dashboard locked after %d failed authentication attempts; restart it")
-                      % srv.failures)
+                log.warning(_("dashboard locked after %d failed authentication attempts; restart it"),
+                            srv.failures)
 
     def do_HEAD(self) -> None:
         self.do_GET()
@@ -408,22 +410,22 @@ def serve(store: Any, host: str = "127.0.0.1", port: int = 8765,
         import copy
         policy = copy.copy(store.policy)
         policy.dashboard_auth = False
-        sys.stderr.write(INSECURE_WARNING)
+        log.warning(INSECURE_WARNING)
         if i18n.active() != "en":
-            sys.stderr.write(_(INSECURE_NOTE) + "\n")
+            log.warning(_(INSECURE_NOTE))
     srv = make_server(store, host, port, policy=policy, lang=lang, interpret=interpret)
     h, p = srv.server_address[:2]
     shown = "[%s]" % h if ":" in h else h
     if insecure_debug_no_auth:
-        print(_("vRSI dashboard (INSECURE DEBUG, no auth): http://%s:%d/") % (shown, p))
+        log.warning(_("vRSI dashboard (INSECURE DEBUG, no auth): http://%s:%d/"), shown, p)
     else:
-        print(_("vRSI dashboard (read-only, local only, login required): http://%s:%d/") % (shown, p))
+        log.info(_("vRSI dashboard (read-only, local only, login required): http://%s:%d/"), shown, p)
         if srv.accounts.default_in_use():
-            print(_("WARNING: the login is still the default (user admin, password admin). "
-                    "Change it on the page under Account."))
+            log.warning(_("the login is still the default (user admin, password admin). "
+                          "Change it on the page under Account."))
     if policy.enabled:
-        print(_("zero-trust strict mode: %r") % policy)
-    print(_("Press Ctrl+C to stop."))
+        log.info(_("zero-trust strict mode: %r"), policy)
+    log.info(_("Press Ctrl+C to stop."))
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

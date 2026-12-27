@@ -2,7 +2,7 @@
  "%s exists; choose another file name": "%s existiert bereits; wählen Sie einen anderen Dateinamen",
  "--center takes HOST:PORT": "--center erwartet HOST:PORT",
  "Press Ctrl+C to stop.": "Zum Beenden Strg+C drücken.",
- "WARNING: the login is still the default (user admin, password admin). Change it on the page under Account.": "WARNUNG: Die Anmeldung ist noch die Voreinstellung (Benutzer admin, Passwort admin). Ändern Sie sie auf der Seite unter Konto.",
+ "the login is still the default (user admin, password admin). Change it on the page under Account.": "Die Anmeldung ist noch die Voreinstellung (Benutzer admin, Passwort admin). Ändern Sie sie auf der Seite unter Konto.",
  "address of the centre node": "Adresse des Zentralknotens",
  "address to listen on (default: all addresses of this machine)": "Adresse, auf der gelauscht wird (Standard: alle Adressen dieser Maschine)",
  "default interface language of the page: en, zh-CN, ja, ko, es, de or fr (else the VRSI_LANG environment variable, else the browser language; readers can always switch in the page)": "Standardsprache der Seite: en, zh-CN, ja, ko, es, de oder fr (sonst die Umgebungsvariable VRSI_LANG, sonst die Browsersprache; Leser können jederzeit in der Seite umschalten)",

@@ -17,8 +17,10 @@ import csv
 import io
 import ipaddress
 import json
+import logging
 import os
 import re
+import sys
 import time
 from typing import Any, Dict, Optional
 from urllib.parse import urlparse
@@ -35,6 +37,8 @@ from .tables import Tables, TooManyStores
 from .texts import tr as _
 
 __all__ = ["make_center", "serve", "MAX_TABLE_BYTES", "ACCOUNTS_FILE"]
+
+log = logging.getLogger(__name__)
 
 #: Largest table a sub-node may send.
 MAX_TABLE_BYTES = 4 * 1024 * 1024
@@ -122,9 +126,11 @@ class _Handler(Handler):
         srv: Any = self.server
         node = srv.pins.get(pinned(self.connection, list(srv.certs)) or "")
         if node is None:
+            log.warning("table refused: no certificate of a known sub-node")
             self._send(403, b"no certificate of a known sub-node\n")
             return
         if same_container(self.connection):
+            log.warning("table of sub-node %s refused: it runs in the container of the centre node", node)
             self._send(403, b"a sub-node must not run in the container of the centre node\n")
             return
         try:
@@ -132,13 +138,16 @@ class _Handler(Handler):
         except ValueError:
             length = -1
         if not 0 < length <= MAX_TABLE_BYTES:
+            log.warning("table of sub-node %s refused: Content-Length %d, not 1 to %d bytes", node, length, MAX_TABLE_BYTES)
             self._send(413 if length > MAX_TABLE_BYTES else 400, b"a table of at most %d bytes\n" % MAX_TABLE_BYTES)
             return
         try:
             kept = srv.tables.put(node, self.rfile.read(length).decode("utf-8"), MIN_INTERVAL - 1)
         except (UnicodeDecodeError, TableError) as exc:
+            log.warning("table of sub-node %s refused: %s", node, exc)
             self._send(400, ("not a metrics table: %s\n" % exc).encode("utf-8"))
         except TooManyStores as exc:
+            log.warning("table of sub-node %s refused: %s", node, exc)
             self._send(409, ("%s\n" % exc).encode("utf-8"))
         else:
             if kept:
@@ -151,9 +160,9 @@ class _Handler(Handler):
 class _Center(Server):
     def handle_error(self, request: Any, client_address: Any) -> None:
         """A connection that failed (no TLS, an unknown certificate, a broken request) is
-        closed without a word; ``VRSI_DEBUG`` shows the traceback."""
-        if os.environ.get("VRSI_DEBUG"):
-            super().handle_error(request, client_address)
+        closed without a word to it; the log has its traceback at level DEBUG (``VRSI_DEBUG``),
+        because anything on the network that knocks at the port ends here."""
+        log.debug("a connection was closed", exc_info=sys.exc_info())
 
 
 def make_center(directory: str, host: str = "0.0.0.0", port: int = 0,  # noqa: S104  # nosec B104
@@ -197,14 +206,14 @@ def serve(directory: str, host: str = "0.0.0.0", port: int = 8766,  # noqa: S104
           lang: Optional[str] = None) -> None:  # pragma: no cover
     srv = make_center(directory, host, port, lang)
     h, p = srv.server_address[:2]
-    print(_("vRSI centre node (TLS 1.3, login required): https://%s:%d/") % ("[%s]" % h if ":" in h else h, p))
-    print(_("fingerprint (SHA-256) of this centre's certificate; compare it with what the browser shows: %s")
-          % ":".join(srv.fingerprint[i:i + 2] for i in range(0, 64, 2)).upper())
-    print(_("sub-nodes that may send: %s") % (", ".join(sorted(set(srv.pins.values()))) or "-"))
+    log.info(_("vRSI centre node (TLS 1.3, login required): https://%s:%d/"), "[%s]" % h if ":" in h else h, p)
+    log.info(_("fingerprint (SHA-256) of this centre's certificate; compare it with what the browser shows: %s"),
+             ":".join(srv.fingerprint[i:i + 2] for i in range(0, 64, 2)).upper())
+    log.info(_("sub-nodes that may send: %s"), ", ".join(sorted(set(srv.pins.values()))) or "-")
     if srv.accounts.default_in_use():
-        print(_("WARNING: the login is still the default (user admin, password admin). "
-                "Change it on the page under Account."))
-    print(_("Press Ctrl+C to stop."))
+        log.warning(_("the login is still the default (user admin, password admin). "
+                      "Change it on the page under Account."))
+    log.info(_("Press Ctrl+C to stop."))
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

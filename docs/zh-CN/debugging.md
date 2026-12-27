@@ -21,11 +21,34 @@ vrsi verify STORE --json     # 机器可读的报告
 VRSI_DEBUG=1 vrsi verify STORE          # Windows PowerShell: $env:VRSI_DEBUG=1; vrsi verify STORE
 ```
 
-库的日志走标准 `logging`，logger 名为 `vrsi`：
+### 日志
+
+命令把结果打印到标准输出，把错误（`error: ...`）打印到标准错误。其余的一切，也就是运行过程中发生的事，都走标准
+`logging` 模块：服务器已启动、登录仍是默认值、某条记录没能写入、中心节点拒收了一张表、链路断开。命令 `vrsi` 和
+`vrsi-center` 把日志写到标准错误，每条一行：
+
+```
+2026-12-27T12:40:01Z WARNING vrsi.core.recorder: failed to record eval (loop continues)
+```
+
+时间为 UTC；然后是级别（`DEBUG`、`INFO`、`WARNING`、`ERROR`）、logger 和消息。每个模块用自己的名字记日志
+（`vrsi.core.recorder`、`vrsi.dashboard.server`、`vrsi_center.server` ……），所以 logger `vrsi` 和 `vrsi_center`
+涵盖全部。两个变量可以改变它：
+
+| 变量 | 取值 | 默认 |
+|---|---|---|
+| `VRSI_LOG_LEVEL` | `DEBUG`、`INFO`、`WARNING`、`ERROR` | `INFO`；设置了 `VRSI_DEBUG` 时为 `DEBUG` |
+| `VRSI_LOG_FORMAT` | `text`，或 `json`：每行一个对象，含 `ts`、`level`、`logger`、`msg`，有回溯时含 `exc` | `text` |
+
+在 `DEBUG` 级别，面板和中心节点会记录每个请求（方法、路径、状态码；从不记录客户端地址），中心节点还会记录它关闭的每个连接的回溯。日志不含
+payload、提示词、密钥或密码。
+
+导入 vRSI 的程序自己配置 logging，和任何库一样；这时 vRSI 不添加 handler。没有任何配置时，Python 仍会把 `WARNING`
+和 `ERROR` 显示到标准错误。想看更多：
 
 ```python
 import logging
-logging.basicConfig(level=logging.DEBUG)
+logging.basicConfig(level=logging.INFO)
 logging.getLogger("vrsi").setLevel(logging.DEBUG)
 ```
 
@@ -142,7 +165,7 @@ vrsi crash-report delete NAME           # 或 --all
 - **只在本地。** 转储是一个 JSON 文件，位于 `VRSI_CRASH_DIR`，否则在 `~/.local/state/vrsi/crash/`（Windows 上为
   `%LOCALAPPDATA%\vrsi\crash\`，属于该用户自己的文件夹），在 Linux 和 macOS 上只有文件所有者可读。不会发送到任何地方；附什么到 issue 由你决定。保留最新的 20 个，更早的会被删除。
 - **包含什么：** vRSI、数据格式和 Python 的版本，操作系统和处理器，命令及其选项，已设置的 `VRSI_*` 变量的名称（只有
-  `VRSI_LANG`、`VRSI_ZERO_TRUST`、`VRSI_DEBUG`、`VRSI_CRASH_DUMP` 记录取值），以及错误、其起因和 traceback（文件、行号、函数；只有 vRSI
+  `VRSI_LANG`、`VRSI_ZERO_TRUST`、`VRSI_DEBUG`、`VRSI_CRASH_DUMP`、`VRSI_LOG_LEVEL`、`VRSI_LOG_FORMAT` 记录取值），以及错误、其起因和 traceback（文件、行号、函数；只有 vRSI
   和 Python 自己的文件才带代码行）。
 - **不包含什么：** 日志记录、payload、提示词、密钥、口令和密码。主机名、用户名和所有绝对路径（主目录、工作目录、存储、传给命令的文件）都替换为
   `<host>`、`<user>` 和 `<path>`；vRSI 和 Python 自己的目录替换为 `<vrsi>` 和 `<python>`。错误消息截断到 500 个字符。
