@@ -215,6 +215,12 @@
   "id": "20261227-one-log-format",
   "kind": "change",
   "reason": "The project owner asked (2026-12-27) whether vRSI logs through a logging framework rather than raw output, asked for a check of the whole code base and for one standard log format. Count on main c2a0874: logging in 5 modules under one logger name; about 15 print/sys.stderr.write calls outside the command line (dashboard and centre servers, accounts error, uplink status). New requirement R15 with lint rules T20/TID251/LOG/G and tests/test_logging.py; docs in en + zh-CN, other five languages before the next release as the docs rule says.",
-  "review": null,
+  "review": {
+    "date": "2026-12-27T13:06:21Z",
+    "notes": "Approved on the decision card in the project thread, 2026-12-27.",
+    "record_sha256": "d9c5be9a615da322d59cc7478af9223827082e88d8223b8d4beb63613f27e297",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "One log format: commands print results, everything else logs through logging.getLogger(__name__)"
 }
