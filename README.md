@@ -325,6 +325,31 @@ vRSI records and reports; it does not decide. What happens to the data, in order
 
 The loop's own decision rule stays in the loop: vRSI records the decision it made, never makes one.
 
+## How vRSI is engineered
+
+vRSI keeps records that others must be able to check, so its own engineering is checkable too. Each requirement in
+the [engineering handbook](docs/engineering.md) names the test or tool that enforces it, and a test fails if a
+requirement loses its check.
+
+* **Every change is audited.** A change can be recorded only when the tests, lint, strict type checks and a
+  security scan pass, and it is then reviewed by someone other than its author. CI and the pre-push hook refuse any
+  file that no change record accounts for ([`audit/`](audit/), `tools/change_audit/`).
+* **Every change updates the product card and the release notes**, or its record says why it leaves them as they
+  are ([spec-card.md](docs/spec-card.md), [CHANGELOG.md](CHANGELOG.md)).
+* **One output rule.** A command prints its result on standard output and its errors on standard error; everything
+  else goes through Python `logging` in one format, as text or JSON. Lint rules block stray `print` calls.
+* **The format cannot drift.** CI regenerates the JSON Schema and the conformance suite of valid and tampered logs
+  and fails on any difference.
+* **Tested as users install it.** The tests run against the built wheel on Python 3.8 to 3.14 on Linux (x86-64 and
+  ARM64), macOS and Windows, on Alpine (musl), and the JavaScript tests on Node 18 to 22.
+* **The core stays small and local.** No third-party dependency and no code that reaches another machine in the
+  core; a layout test enforces which package may import what.
+* **Verifiable releases.** Each release comes with a signed manifest; one script that needs only the standard
+  library checks that a package is complete, unchanged and from the maintainers
+  ([verify-package.md](docs/verify-package.md)).
+* **Ready for coding assistants.** Skills for the usual coding tools say how to use vRSI and how to write an adapter
+  ([coding-tools.md](docs/coding-tools.md)).
+
 ## Development
 
 ```bash

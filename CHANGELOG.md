@@ -27,6 +27,11 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
   `logging.basicConfig`), `LOG` and `G` outside the command-line modules, tools, scripts and examples; new
   `tests/test_logging.py` checks the format and that every module logs under its own name.
 
+### Documentation
+- README (English and Simplified Chinese): new section "How vRSI is engineered" that lists the checks every change
+  goes through (change audit, product card and release notes, output rule, format conformance, tests on the
+  installed wheel, layout rules, signed releases, skills for coding assistants) and where each one lives.
+
 ## [0.1.0a6] - 2026-12-23
 
 Sixth alpha. Importers and one live adapter for the frameworks RSI loops are commonly built with: autoresearch,
