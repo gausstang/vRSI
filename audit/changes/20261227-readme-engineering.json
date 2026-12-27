@@ -51,6 +51,12 @@
   "id": "20261227-readme-engineering",
   "kind": "docs",
   "reason": "The project owner asked (2026-12-27) to spotlight the engineering harness of vRSI and chose README only (en + zh-CN) on the decision card. Each statement was checked against main c2a0874 + 20261227-one-log-format: gates pass, CI matrix, layout test, change audit, signed manifests.",
-  "review": null,
+  "review": {
+    "date": "2026-12-27T14:17:09Z",
+    "notes": "Approved on the decision card in the project thread, 2026-12-27.",
+    "record_sha256": "1c2106f0b597c6cfedf3babf04a744309e615ed6f407be5b35eca875e2f2a0cb",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "README: section on how vRSI is engineered"
 }
