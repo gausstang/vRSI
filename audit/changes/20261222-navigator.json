@@ -119,6 +119,12 @@
   "id": "20261222-navigator",
   "kind": "change",
   "reason": "Request of the project owner (2026-12-22): vRSI is framework-free; a customer developing an RSI program loads one Markdown file, navigator.md, and the coding agent then knows how to use vRSI: features, where to download, how to report an issue, where the debug output is. The file sits beside the two Agent Skills (which stay for tools that load skills), ships in the package, is written by 'vrsi skill navigator', and is checked by the skill tests. Length budget of the project owner (2026-12-27): at most about 200 lines, enforced by the test. Rebased on main 263c5c9 (0.1.0a6 + one log format, PR 8); the log section describes VRSI_LOG_LEVEL / VRSI_LOG_FORMAT and a test checks them against the code.",
-  "review": null,
+  "review": {
+    "date": "2026-12-29T05:47:14Z",
+    "notes": "Approved by the project owner on 2026-12-29 ('approved all'), together with pushing the change.",
+    "record_sha256": "f3f69d49ed580ebb161488210bb83fa0fd2d18952925f4bea723b7d14bb0a2d0",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "navigator.md: one file that tells any coding assistant how to use vRSI"
 }
