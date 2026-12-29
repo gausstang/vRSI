@@ -123,6 +123,12 @@
   "id": "20261229-watch-running-search",
   "kind": "change",
   "reason": "Request of the project owner on 2026-12-29 (capture all RSI information in bypass mode); on a decision card the owner chose 'Sidecar first, then format 0.2'. A separate process reads the files the framework already writes while the search runs; the loop is not changed; no record-format change. Re-importing the same files no longer duplicates measurements.",
-  "review": null,
+  "review": {
+    "date": "2026-12-29T07:02:07Z",
+    "notes": "Approved by the project owner on 2026-12-29 on a decision card ('Approve and open a PR'), together with opening a pull request.",
+    "record_sha256": "684f4cc9c276ce07e3f7334b701660e0ecac60f4913398680124538af0017b58",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "vrsi watch: follow the files of a running OpenEvolve or ShinkaEvolve search from a separate process"
 }
