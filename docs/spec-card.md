@@ -83,7 +83,7 @@ asked for. `import vrsi` takes about 30 ms.
 
 | | |
 |---|---|
-| Installed `vrsi` | 1.45 MB, 118 files (wheel: 0.49 MB) |
+| Installed `vrsi` | 1.47 MB, 120 files (wheel: 0.50 MB) |
 | Installed `vrsi-center` | 0.07 MB, 23 files |
 | Store | 2.2 KB per candidate as defined in section 4 (about 0.55 KB per record): 2.2 MB, 22 MB and 221 MB for the three sizes |
 | Growth | append-only JSON lines in segments of 64 MB; not compressed; nothing is deleted unless you run the erasure or retention commands |
@@ -104,7 +104,7 @@ Windows, macOS and ARM numbers; real loops with model calls (the measured loop r
 | Experiment logs of autoresearch loops (`results.tsv` of karpathy/autoresearch, `.auto/log.jsonl` of pi-autoresearch) | **imported after the fact** ([guide](adapters.md), section 4): `results.tsv` run on the file of a real session (karpathy/autoresearch at commit `228791fb`, opencode 2.6.7, 2026-12-22); `.auto/log.jsonl` experimental, not yet run on a log pi-autoresearch wrote; the log holds no code, so artifact ids are hashes of commit ids or run numbers |
 | A running GEPA search | **recorded live** through GEPA's `callbacks` ([guide](adapters.md), section 5); run against GEPA 0.1.4 on a toy task without a language model, not yet with a language model or inside DSPy |
 | Evaluations in a PenguinHarness `scoreboard.yaml` | **imported after the fact, experimental** ([guide](adapters.md), section 6): the score of every run per case, no stored average; tested with the example scoreboard shipped in `@penguinharness/rsi-workbench` 0.2.0, not yet run on a scoreboard a real evaluation wrote; no decisions (the file holds none) |
-| Programs of an OpenEvolve checkpoint (and its evolution trace) and of a ShinkaEvolve `programs.sqlite` | **imported after the fact** ([guide](adapters.md), section 7): code hashes, lineage, one number per program and metric, the framework's best program; run against OpenEvolve 0.4.1 and ShinkaEvolve 0.0.8 on a toy task with a stand-in for the language model, not yet with a real language model or task |
+| Programs of an OpenEvolve checkpoint (and its evolution trace) and of a ShinkaEvolve `programs.sqlite` | **imported after the fact** ([guide](adapters.md), section 7): code hashes, lineage, one number per program and metric, the framework's best program; run against OpenEvolve 0.4.1 and ShinkaEvolve 0.0.8 on a toy task with a stand-in for the language model, not yet with a real language model or task. **Also followed while the search runs** (`vrsi watch`, a separate process that reads the same files and changes nothing in the search): run next to a live OpenEvolve 0.4.1 search on the toy task; ShinkaEvolve only in tests |
 | Per-sample validation files of a verl training (`validation_data_dir`) | **imported after the fact** ([guide](adapters.md), section 8): each sample over the training steps, no curves; run on the files of a verl 0.11.0.dev training (commit `531dd74a`, 2026-12-22) in which verl scored every sample 0, and checked for the pairing of score and sample on the same files scored again with verl's own scorer |
 | Open-ended loops (no fixed evaluation; driven by novelty or an archive) | can be recorded; **no dashboard view** for novelty, archive coverage or behavioural diversity |
 | Robots, embodied vision-language-action models, edge devices | **reserved interfaces only**, nothing implemented: no adapter; action trajectories, sensor data and real-robot episodes are not recorded |

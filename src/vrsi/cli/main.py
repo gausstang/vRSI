@@ -19,7 +19,7 @@ from ..core.canonical import canonicalize, parse_strict
 from ..core.schema import ADAPTER_VIA, FORMAT_VERSION, json_schema, validate_enc_line, validate_record
 from ..core.store import Store, StoreError
 from ..i18n import tr as _
-from . import crash, imports, skill, template
+from . import crash, imports, skill, template, watch
 from .common import (
     EXIT_ERROR,
     EXIT_FAIL,
@@ -812,6 +812,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.set_defaults(fn=cmd_hook)
 
     imports.register(sub)
+    watch.register(sub)
 
     ap = sub.add_parser("adapter", help=_("adapter SDK: start a new adapter, list installed ones"))
     asub = ap.add_subparsers(dest="adapter_cmd", metavar="<action>")

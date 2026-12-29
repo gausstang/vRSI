@@ -351,5 +351,16 @@
  "your templates are kept in %s": "你的模板保存在 %s",
  "yours, %s versions": "你的，共 %s 个版本",
  "zero-trust strict mode: %r": "零信任严格模式：%r",
- "zero-trust strict mode: status and hardening": "零信任严格模式：状态与加固"
+ "zero-trust strict mode: status and hardening": "零信任严格模式：状态与加固",
+ "%d programs known by id only (no code in the files)": "%d 个程序只知道 id（文件里没有代码）",
+ "%d reads of the files, %d programs seen: %d artifacts, %d measurements, %d decisions written": "读取文件 %d 次，看到 %d 个程序：写入 %d 个工件、%d 次测量、%d 个决定",
+ "--metric and --lower-is-better apply to openevolve only: ShinkaEvolve's metrics are fixed": "--metric 和 --lower-is-better 只用于 openevolve：ShinkaEvolve 的指标是固定的",
+ "follow the files of a running loop from a separate process and record what is new (the loop is not changed)": "在独立进程中跟读运行中循环的文件，记录新增内容（不改动循环）",
+ "framework that writes the files": "写这些文件的框架",
+ "no usable program in the files yet": "文件里还没有可用的程序",
+ "openevolve: a lower number is the better one (default: a higher one)": "openevolve：数值越小越好（默认：越大越好）",
+ "openevolve: metric to record (default: combined_score)": "openevolve：要记录的指标（默认：combined_score）",
+ "openevolve: output directory of the run (holds checkpoints/); shinka: programs.sqlite of the run": "openevolve：运行的输出目录（含 checkpoints/）；shinka：运行的 programs.sqlite",
+ "read the files once and stop": "读取一次文件后停止",
+ "seconds between two reads of the files (default: 5)": "两次读取文件之间的秒数（默认：5）"
 }

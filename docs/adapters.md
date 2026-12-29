@@ -263,11 +263,28 @@ One metric is imported, `combined_score` unless you name another with `--metric`
 
 `programs.sqlite` keeps every program of the run, correct or not. Two metrics are imported per program as stored: `combined_score` and `correct` (whether the program passed the task's validation). The copy of the first program that ShinkaEvolve makes for another island is the same code and was not evaluated again; it adds no artifact and no measurement. The database is opened read-only.
 
-### 7.3 Limits
+### 7.3 Following a running search: `vrsi watch`
+
+`vrsi watch` reads the same files **while the search runs**, from a process of its own next to it, and records what is new a few seconds after the framework writes it:
+
+```bash
+vrsi watch STORE openevolve out                     --run NAME [--interval 5] [--metric combined_score] [--lower-is-better]
+vrsi watch STORE shinka     results/programs.sqlite --run NAME [--interval 5]
+```
+
+* **The search is not changed.** Nothing is imported into it, nothing is added to its configuration, and nothing is written into its directory. The watcher reads the files every `--interval` seconds (default 5); the database is opened read-only. Stop it with Ctrl+C (or SIGTERM): it stops between two reads and closes the store cleanly. `--once` reads once and stops.
+* **It sees states the framework later removes.** For OpenEvolve it reads every `checkpoints/checkpoint_<N>` as it appears, oldest first, once its `metadata.json` is complete (OpenEvolve writes that file last). A program that a later checkpoint no longer holds is therefore still recorded, with its code and its place in the lineage; reading only the last checkpoint after the run loses it. `evolution_trace.jsonl` is read too when it exists. In a run of OpenEvolve 0.4.1 on the toy task (30 iterations, a checkpoint every 3, population limit 6, trace off) the watcher recorded 27 of the 31 programs and 7 changes of the best program; the last checkpoint alone holds 6 programs.
+* **Each change of the best program is a decision**, with the time it was seen: one `decision` each time the program the framework tracks as best changes, against its oldest recorded ancestor (gate `<framework>-best-program`).
+* **Records are marked `obs`** (taken while the run went on), not `imp`; the `adapter` record says they came through files (`via` = `files`).
+* **It keeps no state file.** The log says what is recorded: a measurement is written only when the run does not yet hold as many measurements of that code and metric as the files give. A watcher that was stopped can be started again with the same command and writes only what is new; the same holds for `vrsi import-openevolve` and `vrsi import-shinka` run again on the same files.
+* While it runs, the watcher holds the store's writer lock, like any `Recorder`; give it a store (or at least a run) of its own. The dashboard and other readers work at the same time.
+
+### 7.4 Limits
 
 * Run against OpenEvolve 0.4.1 and ShinkaEvolve 0.0.8 (PyPI `shinka-evolve`): one real search each on a toy task, 12 iterations with `openevolve-run` and 10 generations with `ShinkaEvolveRunner`, with a local stand-in for the language model that answers every request with a fixed edit. The checkpoint, trace and database those runs wrote are the test data (`tests/adapters/data`). **Not yet run on the output of a search with a real language model or a real task.** For ShinkaEvolve embeddings, meta-recommendations and prompt evolution were off.
-* The import is a record made after the fact. The hash chain protects what was imported from the moment of the import; it cannot show whether the files were edited before.
-* Importing the same files again adds their measurements a second time. Import a checkpoint or database once, into a new run.
+* The import is a record made after the fact. The hash chain protects what was imported from the moment of the import; it cannot show whether the files were edited before. `vrsi watch` narrows that gap to one interval; it does not close it.
+* Importing or watching the same files again writes nothing new. A file the framework changes in place after it was read (a program row updated later) is not read again: what was recorded first stands.
+* `vrsi watch` was run on a live OpenEvolve 0.4.1 search on the toy task above. ShinkaEvolve was watched only in tests that add rows to a copy of the real run's database, not next to a running `ShinkaEvolveRunner`.
 * No decision per program is written: neither framework accepts or rejects a single program, it adds every evaluated program to its population. The one decision recorded is the framework's choice of its best program.
 * Not imported: prompts, model responses, change descriptions and diffs, evaluator artifacts and text feedback, embeddings, islands, archives and feature grids, model names, token use, cost and times. For ShinkaEvolve also the public and private metrics, which are free maps the task defines. For OpenEvolve every metric but the one chosen.
 * OpenEvolve's trace is read as uncompressed JSONL; its JSON, HDF5 and compressed forms and its file of failed iterations are not read.
