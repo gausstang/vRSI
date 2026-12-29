@@ -16,7 +16,8 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
   the skills also check it: its example runs and its store verifies, every command and option it names exists, its
   lists of kinds and verdicts are the format's, the files it names exist, it names the package's version, and it
   stays at 200 lines or fewer, so that an assistant reads all of it.
-  English only, like the skills. The data format, recording and the dashboard are unchanged.
+  English only, like the skills. Installed `vrsi` grows to 1.45 MB in 118 files (measured; wheel 0.49 MB). The data
+  format, recording and the dashboard are unchanged.
 
 ### Changed
 - **One log format for the whole package** (request of the project owner, 2026-12-27): output now follows one rule

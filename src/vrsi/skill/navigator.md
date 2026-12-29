@@ -5,7 +5,7 @@ it, how to record a loop, how to check the result, where errors and debug output
 It needs no plugin and no framework. Put it in the project and tell the assistant to read it, for example with one
 line in `AGENTS.md` or `CLAUDE.md`: "Before writing code that uses vRSI, read navigator.md."
 
-Written for vRSI 0.1.0a5. Check the installed version with `vrsi --version`; get the file that matches it with
+Written for vRSI 0.1.0a6. Check the installed version with `vrsi --version`; get the file that matches it with
 `vrsi skill navigator`.
 
 ## 1. What vRSI is
@@ -24,7 +24,9 @@ Features:
 * A local dashboard (`vrsi serve`, 127.0.0.1 only, with login) and a self-contained HTML report (`vrsi report`).
 * Templates that show one kind of loop (`vrsi template list`), the same item across evaluations (`vrsi items`).
 * Importers for files a loop already left behind (LoRA/PEFT adapters, training output, per-step numbers, lm-eval
-  samples), a Hugging Face `Trainer` callback, a Claude Code hook for tool calls, and an adapter SDK (`vrsi.sdk`).
+  samples, and the logs of autoresearch, PenguinHarness, OpenEvolve, ShinkaEvolve and verl: `vrsi import-autoresearch`,
+  `import-penguin`, `import-openevolve`, `import-shinka`, `import-verl`), a live adapter for GEPA, a Hugging Face `Trainer` callback, a Claude Code hook for tool calls, and an adapter SDK
+  (`vrsi.sdk`).
 * Exports to JSONL, CSV, SQLite, Parquet and Grafana (`vrsi export`, `vrsi metrics`).
 * Privacy tools: content is stored as hashes, item ids as keyed hashes; erasure and the GDPR record (`vrsi gdpr`);
   optional encryption (`pip install "vrsi[crypto]"`).
@@ -46,7 +48,7 @@ vrsi demo ./demo-store      # a simulated run to look at, no model or GPU needed
 
 * Python: PyPI packages `vrsi` and `vrsi-center`. Node.js: the npm package `@vrsi/vrsi` (a verifier and reader).
 * Source, releases and documentation: https://github.com/gausstang/vRSI, this version at
-  https://github.com/gausstang/vRSI/tree/v0.1.0a5. Licence Apache-2.0.
+  https://github.com/gausstang/vRSI/tree/v0.1.0a6. Licence Apache-2.0.
 * Every release has a signed manifest on its GitHub release page. The user can check a downloaded or installed
   package with `tools/verify/vrsi_verify.py` from the source (guide: `docs/verify-package.md`); the release key's
   fingerprint is in `SECURITY.md`.
@@ -127,14 +129,22 @@ stages of the loop are not in the log.
 
 ## 6. Errors, debug output and logs
 
-vRSI writes no log file of its own. Where things go:
+vRSI writes no log file of its own. A command prints its result on standard output and its errors (`error: ...`)
+on standard error. Everything else goes to Python's `logging`, under loggers named after each module
+(`vrsi.core.recorder`, `vrsi.dashboard.server`, `vrsi_center.server`, ...), so the loggers `vrsi` and `vrsi_center`
+hold them all. The log never holds payloads, prompts, keys or passwords.
 
-* **Library messages**: the standard Python logger named `vrsi`. To see them:
-  `logging.getLogger("vrsi").setLevel(logging.DEBUG)` after `logging.basicConfig()`.
+* **The log of the commands** `vrsi` and `vrsi-center`: standard error, one line per record, for example
+  `2026-12-27T12:40:01Z WARNING vrsi.core.recorder: failed to record eval (loop continues)` (time in UTC).
+  `VRSI_LOG_LEVEL` = `DEBUG`, `INFO` (default), `WARNING` or `ERROR`; `VRSI_LOG_FORMAT` = `text` (default) or
+  `json` (one object per line: `ts`, `level`, `logger`, `msg`, `exc`). To keep it, redirect standard error to a file.
+* **Inside the user's program**: vRSI adds no handler; the program configures logging as for any library. Python
+  shows `WARNING` and `ERROR` anyway. To see more: `logging.basicConfig(level=logging.INFO)` and
+  `logging.getLogger("vrsi").setLevel(logging.DEBUG)`. Do not add `print` calls or handlers to vRSI itself.
 * **Recording errors** with `strict=False`: counted in `rec.errors` and logged on the `vrsi` logger; records
   dropped by `Recorder(background=True, on_full="drop")` are counted in `rec.dropped`.
 * **A full traceback** instead of a one-line `error:` message: `VRSI_DEBUG=1 vrsi verify STORE` (PowerShell:
-  `$env:VRSI_DEBUG=1`).
+  `$env:VRSI_DEBUG=1`). `VRSI_DEBUG` also sets the log level to `DEBUG`.
 * **Crash dumps** (off by default, local only, redacted): `VRSI_CRASH_DUMP=1` or `vrsi --crash-dump <command>`.
   Dumps are JSON files in `VRSI_CRASH_DIR`, else `~/.local/state/vrsi/crash/` (Windows: `%LOCALAPPDATA%\vrsi\crash\`).
   Read them with `vrsi crash-report list`, `vrsi crash-report show`, delete with `vrsi crash-report delete`.

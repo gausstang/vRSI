@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · **简体中文** · [日本語](../ja/spec-card.md) · [한국어](../ko/spec-card.md) · [Español](../es/spec-card.md) · [Deutsch](../de/spec-card.md) · [Français](../fr/spec-card.md)
 
-**vRSI 0.1.0a6**（alpha 版，2026-12-23 发布）· 本卡日期 2026-12-27 · 每次变更都要更新本卡
+**vRSI 0.1.0a6**（alpha 版，2026-12-23 发布）· 本卡日期 2026-12-29 · 每次变更都要更新本卡
 （[engineering.md](engineering.md)，R14）· 改了什么：[CHANGELOG](../../CHANGELOG.md)
 
 下文的“实测”指：在一台云主机上运行 `python tools/audit/footprint.py`（4 个虚拟核 Intel Xeon 2.30 GHz，16 GB，
@@ -81,7 +81,7 @@ Ubuntu 24.04，Python 3.13.18，本地磁盘）。换一台机器数字会不同
 
 | | |
 |---|---|
-| 安装后的 `vrsi` | 1.42 MB，117 个文件（wheel：0.48 MB） |
+| 安装后的 `vrsi` | 1.45 MB，118 个文件（wheel：0.49 MB） |
 | 安装后的 `vrsi-center` | 0.07 MB，23 个文件 |
 | 存储 | 第 4 节定义的每个候选 2.2 KB（每条记录约 0.55 KB）：三档规模分别为 2.2 MB、22 MB、221 MB |
 | 增长方式 | 只追加的 JSON 行，每段 64 MB；不压缩；除非你运行删除或保留期限命令，否则什么都不会被删除 |

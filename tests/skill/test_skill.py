@@ -316,7 +316,12 @@ def test_what_the_navigator_says_about_logs_is_what_vrsi_does(tmp_path, monkeypa
     from vrsi.cli import crash
     text = _text(skill.NAVIGATOR)
     for env in re.findall(r"`(VRSI_[A-Z_]+)", text):
-        assert env in ("VRSI_DEBUG", "VRSI_CRASH_DUMP", "VRSI_CRASH_DIR")
+        assert env in ("VRSI_DEBUG", "VRSI_CRASH_DUMP", "VRSI_CRASH_DIR", "VRSI_LOG_LEVEL", "VRSI_LOG_FORMAT")
+    from vrsi.cli import common
+    levels = re.search(r"`VRSI_LOG_LEVEL` = (.*?);", text, re.S).group(1)
+    assert re.findall(r"`(\w+)`", levels) == list(common.LOG_LEVELS)
+    formats = re.search(r"`VRSI_LOG_FORMAT` = (.*?)\(one object", text, re.S).group(1)
+    assert re.findall(r"`(\w+)`", formats) == list(common.LOG_FORMATS)
     monkeypatch.delenv("VRSI_CRASH_DIR", raising=False)
     monkeypatch.delenv("XDG_STATE_HOME", raising=False)
     if os.name != "nt":

@@ -2,7 +2,7 @@
 
 **English** · [简体中文](zh-CN/spec-card.md) · [日本語](ja/spec-card.md) · [한국어](ko/spec-card.md) · [Español](es/spec-card.md) · [Deutsch](de/spec-card.md) · [Français](fr/spec-card.md)
 
-**vRSI 0.1.0a6** (alpha, released 2026-12-23) · card of 2026-12-27 · updated with every change
+**vRSI 0.1.0a6** (alpha, released 2026-12-23) · card of 2026-12-29 · updated with every change
 ([engineering.md](engineering.md), R14) · what changed: [CHANGELOG](../CHANGELOG.md)
 
 "Measured" below means: `python tools/audit/footprint.py` on one cloud machine (4 virtual cores Intel Xeon 2.30 GHz,
@@ -83,7 +83,7 @@ asked for. `import vrsi` takes about 30 ms.
 
 | | |
 |---|---|
-| Installed `vrsi` | 1.42 MB, 117 files (wheel: 0.48 MB) |
+| Installed `vrsi` | 1.45 MB, 118 files (wheel: 0.49 MB) |
 | Installed `vrsi-center` | 0.07 MB, 23 files |
 | Store | 2.2 KB per candidate as defined in section 4 (about 0.55 KB per record): 2.2 MB, 22 MB and 221 MB for the three sizes |
 | Growth | append-only JSON lines in segments of 64 MB; not compressed; nothing is deleted unless you run the erasure or retention commands |
