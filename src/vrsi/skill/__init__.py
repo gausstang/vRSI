@@ -2,7 +2,8 @@
 
 Each skill is a directory beside this file, named in ``SKILLS``: ``SKILL.md`` in the open Agent
 Skills layout, plus reference files it names. ``vrsi`` teaches recording a loop, ``vrsi-adapter``
-writing an adapter with ``vrsi.sdk``. All tools below read that same layout; they differ only in
+writing an adapter with ``vrsi.sdk``. ``navigator.md`` beside them is the one file for an assistant
+that reads no skills: it is copied into a project as it is. All tools below read that same layout; they differ only in
 the directory they look in and in the manifest a plugin needs. Nothing here runs inside a coding
 tool, reaches another machine or is loaded by the recording code: it copies files when asked.
 """
@@ -15,12 +16,13 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 
 from .._version import __version__
 
-__all__ = ["SKILL_NAME", "SKILLS", "SOURCE", "TOOLS", "Tool", "skill_files", "target", "install",
-           "write_plugin", "plugin_commands"]
+__all__ = ["SKILL_NAME", "SKILLS", "SOURCE", "NAVIGATOR", "TOOLS", "Tool", "skill_files", "target", "install",
+           "write_navigator", "write_plugin", "plugin_commands"]
 
 SKILL_NAME = "vrsi"  # the first skill, and the name of the plugin that holds all of them
 SKILLS = (SKILL_NAME, "vrsi-adapter")
 SOURCE = os.path.dirname(__file__)  # holds one directory per skill
+NAVIGATOR = "navigator.md"  # the single file, beside the skill directories
 DESCRIPTION = ("Record a self-improving AI loop with the vRSI Python library so that it can be verified and shown, "
                "and write adapters for it.")
 MARKETPLACE = "vrsi-local"
@@ -91,6 +93,22 @@ def _read(path: str) -> Optional[bytes]:
         return None
 
 
+def _copy(wanted: List[Tuple[str, bytes]], force: bool) -> str:
+    """Write each (path, content) pair. ``"installed"``, ``"unchanged"`` or ``"updated"``; a file that
+    differs raises ``FileExistsError`` before anything is written, unless *force*."""
+    current = [_read(path) for path, _data in wanted]
+    differing = [path for (path, data), now in zip(wanted, current) if now is not None and now != data]
+    if differing and not force:
+        raise FileExistsError("%s differs from this version of vRSI's file; use --force to replace it" % differing[0])
+    if all(now == data for (_path, data), now in zip(wanted, current)):
+        return "unchanged"
+    for path, data in wanted:
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        with open(path, "wb") as fh:
+            fh.write(data)
+    return "updated" if differing else "installed"
+
+
 def install(dest: str, force: bool = False) -> str:
     """Copy every skill into the skills directory *dest* (for example the one :func:`target`
     names), each into the subdirectory of its name.
@@ -104,17 +122,15 @@ def install(dest: str, force: bool = False) -> str:
         data = _read(os.path.join(SOURCE, *rel.split("/")))
         assert data is not None  # listed by skill_files() a moment ago
         wanted.append((os.path.join(dest, *rel.split("/")), data))
-    current = [_read(path) for path, _data in wanted]
-    differing = [path for (path, data), now in zip(wanted, current) if now is not None and now != data]
-    if differing and not force:
-        raise FileExistsError("%s differs from this version of the skills; use --force to replace it" % differing[0])
-    if all(now == data for (_path, data), now in zip(wanted, current)):
-        return "unchanged"
-    for path, data in wanted:
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "wb") as fh:
-            fh.write(data)
-    return "updated" if differing else "installed"
+    return _copy(wanted, force)
+
+
+def write_navigator(path: str = NAVIGATOR, force: bool = False) -> str:
+    """Copy ``navigator.md`` to *path* (default: into the current directory), with the same answers
+    and the same refusal of a differing file as :func:`install`."""
+    data = _read(os.path.join(SOURCE, NAVIGATOR))
+    assert data is not None  # part of the package
+    return _copy([(path, data)], force)
 
 
 def _manifest() -> Dict[str, Any]:

@@ -1,0 +1,130 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "896 passed, 8 skipped in 60.90s (0:01:00)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 83 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:101"
+    }
+  ],
+  "commit": "e158b93fd2f7f4676791aba10c47f44d5f06eae2a5ad595743587638d348cf05",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "updated"
+  },
+  "created": "2026-12-29T05:43:39Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "7884a636be3a0563822071c7e7cc533e8be817d6060da3ff2a7a4c0a9364006a",
+      "before": "952bced4371aec6e2513db96bd59a41c61a9da9626055215e5526e4d5b891c26"
+    },
+    "README.md": {
+      "after": "2d14d695978aa077da7238b26c49fbd8aa48bdc187a62f236e8a38d942c609df",
+      "before": "3a1643db50574d382ecf1c43150243e1741dacc715b4a751c013ed10040bf97b"
+    },
+    "README.zh-CN.md": {
+      "after": "b039adf822cb5f15840e090e31cbebdf38fcd3ebc26e5a45039be4ab1fe9dabe",
+      "before": "56960d6fc9c1a00bd901af4c59af209ce3fef54ae2fde9689dfc20e8c06a15f3"
+    },
+    "docs/coding-tools.md": {
+      "after": "49c0d0655a5a2bfe6378191e86730c14dedf6fd2ebb949a841d8e58e66e9eb2f",
+      "before": "669a785b216203a2a0c71fe74350e64d4b20617561be026acdda8c4810e3f389"
+    },
+    "docs/releasing.md": {
+      "after": "e2925efe6cbc802c3696fbe7e88948ed0d7fc46af59a644f626fc22098360621",
+      "before": "9e6dba0849c6669b81ae665cfeda4812590be7fc6c7e7722f065671c4b849cba"
+    },
+    "docs/spec-card.md": {
+      "after": "be3eeccf0e9ba79e1eb14a40d75ae9d89f87d809ad65114bef1584ca2711d65e",
+      "before": "203e6cd6292472c0f4b84b96c9ef064836d1316bb51f4af42c58d9b3a9be9f29"
+    },
+    "docs/zh-CN/coding-tools.md": {
+      "after": "0c0ce87113aa8a8d2dc4533f007cfe22aa159214fb768be2e45734b3839258f9",
+      "before": "03505a7cd52b93b1e61d781dd5120361efd19dd30fef4df6918b18fc5c02a8e6"
+    },
+    "docs/zh-CN/releasing.md": {
+      "after": "1c623d56b2cf8b23654adbcf74c3a8c0c2f12e8266de8c93fe52f40b15255872",
+      "before": "aa564961f81ef82242da4e6b6802dc85cebf1d134e503ad4487150fa81c460d5"
+    },
+    "docs/zh-CN/spec-card.md": {
+      "after": "7d007f7b64fda33245bee1d61cc4ef0d758403c7b6d636497a48ffa7f29fc819",
+      "before": "10054b4822e379b25d11e3a245228a651ef9c9f9f01d8248a44f539d5c49c95e"
+    },
+    "src/vrsi/cli/skill.py": {
+      "after": "fc99a974322a441590672bb3c262a1db6953e63d3e6737399494fbde83f9ddba",
+      "before": "5dcb877cba2029d7efc0993b8777331040852352a1e2769d677160cbe63d5207"
+    },
+    "src/vrsi/locale/de.json": {
+      "after": "559dea55fdb97857a576cfe3d52d2b71967888d721c29a7d479be6fd4e14354d",
+      "before": "4b61d2fb5d5b1fd12827e055a682e6296384bb1151f7f95966ca053b133bf34c"
+    },
+    "src/vrsi/locale/es.json": {
+      "after": "83e5d0af08613974b7e285ce454dfe43ee78ee7e5e4216df4629ac92a1a5d592",
+      "before": "d04c619850424402d6abd6edc2c923a24079948c4260db4bd625a855929df4fb"
+    },
+    "src/vrsi/locale/fr.json": {
+      "after": "30b68e1b410ebffbdcae4498a5ece60fcf964f1f951491dc83c0fc0a58367737",
+      "before": "9bfc8e7fc9a3b584206dc14b67509b61437ffce974def3926833c3cb9fe6076d"
+    },
+    "src/vrsi/locale/ja.json": {
+      "after": "66098f7828f4626b77ed0800a78b8ab177382bc768f975d81c3f6c16fe113987",
+      "before": "5e8e1991b3cae5bb7312ffcdb33a4356ec75dfdd4dd15514df109e39517114f4"
+    },
+    "src/vrsi/locale/ko.json": {
+      "after": "f64263845e69eca16f5929df605dfe6a30825e4408744037f6126353ebeeb106",
+      "before": "f774c4fad344749937c982eed5035ee83e2fc271c0d5c2f6c151eb1a60d3719a"
+    },
+    "src/vrsi/locale/zh-CN.json": {
+      "after": "ef06ad9758b6a2a94f31f26a2f074cacd4968bd88292fc420d906e199cc42744",
+      "before": "63c939a9b0d80ff327513b134b0f281dca6077b71695980de955d5872c877068"
+    },
+    "src/vrsi/skill/__init__.py": {
+      "after": "091f2ddfc516757ba8a212e4bf6f03b404e549c67e3d9cf21e1234850c9a94c8",
+      "before": "1aec47c2f4f3067d7ea75c966c13e0729aa87519125506a26cd4d626481206c7"
+    },
+    "src/vrsi/skill/navigator.md": {
+      "after": "747450015f79cd549311ca727d29bc17ed5f233a15c28c14cf4a3998f2fbb1ba",
+      "before": null
+    },
+    "src/vrsi/skill/vrsi/references/commands.md": {
+      "after": "3770bb36c079852889aa8ae8fde95b3a755326df60328313e07d7463c373b9f0",
+      "before": "3b3c74943ab61e9ba0f4a47dff11d8ad971441a5a3b33c943e1c82970dfb68c5"
+    },
+    "tests/skill/test_skill.py": {
+      "after": "91d4074b26021507698c12e967a7bacc30d51ca9912bd4f7583e387cd041075b",
+      "before": "4a79bab08d99dda7146c6e882b0280cdad2160262a0b622ea27829f8e312574f"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261222-navigator",
+  "kind": "change",
+  "reason": "Request of the project owner (2026-12-22): vRSI is framework-free; a customer developing an RSI program loads one Markdown file, navigator.md, and the coding agent then knows how to use vRSI: features, where to download, how to report an issue, where the debug output is. The file sits beside the two Agent Skills (which stay for tools that load skills), ships in the package, is written by 'vrsi skill navigator', and is checked by the skill tests. Length budget of the project owner (2026-12-27): at most about 200 lines, enforced by the test. Rebased on main 263c5c9 (0.1.0a6 + one log format, PR 8); the log section describes VRSI_LOG_LEVEL / VRSI_LOG_FORMAT and a test checks them against the code.",
+  "review": {
+    "date": "2026-12-29T05:47:14Z",
+    "notes": "Approved by the project owner on 2026-12-29 ('approved all'), together with pushing the change.",
+    "record_sha256": "f3f69d49ed580ebb161488210bb83fa0fd2d18952925f4bea723b7d14bb0a2d0",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "navigator.md: one file that tells any coding assistant how to use vRSI"
+}

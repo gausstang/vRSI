@@ -15,7 +15,8 @@
    `CHANGELOG.md` to the new version with the date. Bring the documentation in Japanese, Korean, Spanish, German
    and French up to date with the English pages (between releases only English and Simplified Chinese are kept
    current, see [engineering.md](engineering.md)); code blocks stay identical in all languages. Put the new version and date on the product card
-   ([spec-card.md](spec-card.md)) and measure its numbers again (`python tools/audit/footprint.py`).
+   ([spec-card.md](spec-card.md)) and measure its numbers again (`python tools/audit/footprint.py`). Put the new
+   version in the two places of `src/vrsi/skill/navigator.md` that name it (a test checks both).
 4. Build and check:
    ```bash
    python -m build && python -m build --outdir dist packages/vrsi-center && python -m twine check dist/*

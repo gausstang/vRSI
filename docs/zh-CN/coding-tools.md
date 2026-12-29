@@ -8,6 +8,22 @@
 下面所有工具用的是同样的技能；`vrsi skill` 把两个技能都放到各工具读取的位置，由助手按请求选用。
 不下载任何东西，也不发布任何东西：文件来自已安装的 `vrsi` 包本身。
 
+## 不用技能：navigator.md
+
+任何助手也可以只靠**一个 Markdown 文件** `navigator.md` 学会使用 vRSI，不需要插件、技能目录或框架。
+它包含助手必须知道的内容：vRSI 做什么、不做什么；从哪里下载、怎样校验软件包；接入时的规则、最小的记录代码、
+怎样证明结果；错误、调试输出和崩溃转储在哪里；怎样报告 bug 或安全问题；以及两个技能在哪里（用于查细节）。
+它针对已安装的版本编写，随 `vrsi` 包一起发布：
+
+```bash
+vrsi skill navigator                       # writes ./navigator.md
+vrsi skill navigator --to docs/navigator.md
+```
+
+然后让助手去读它，例如在 `AGENTS.md` 或 `CLAUDE.md` 里加一行："Before writing code that uses vRSI, read
+navigator.md."（在编写使用 vRSI 的代码前，先读 navigator.md。）已被修改的副本不会被替换，除非加 `--force`。
+`navigator.md` 和技能由同一组测试检查（其中的示例会运行，提到的每个命令和选项都存在，版本号与包一致）。
+
 ## 1. 安装技能
 
 ```bash
@@ -95,7 +111,7 @@ JavaScript 模块，VS Code 的扩展是打包的程序；读取技能都用不�
 
 ## 4. 局限
 
-* 两个技能都只有英文，因为读它的是助手，不是用户。
+* 两个技能和 `navigator.md` 都只有英文，因为读它们的是助手，不是用户。
 * 没有运行 WorkBuddy 的桌面应用。上面的目录是 CodeBuddy Code 的，即 WorkBuddy 文档所描述的命令行程序。
   如果你的 WorkBuddy 读取别的目录，请用 `--to`。
 * 没有运行 VS Code、Trae 和 Antigravity；它们的目录来自各自的文档。Trae 国际版的用户级目录不在我们能读到的

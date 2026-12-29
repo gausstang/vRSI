@@ -1,4 +1,5 @@
-"""``vrsi skill``: put the vRSI Agent Skills where a coding tool reads them, or write them as that tool's plugin."""
+"""``vrsi skill``: put the vRSI Agent Skills where a coding tool reads them, write them as that tool's plugin,
+or write ``navigator.md``, the one file for any assistant."""
 
 from __future__ import annotations
 
@@ -41,6 +42,18 @@ def cmd_install(a: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def cmd_navigator(a: argparse.Namespace) -> int:
+    try:
+        state = skill.write_navigator(a.to, a.force)
+    except FileExistsError as exc:
+        print(_("error: %s") % exc, file=sys.stderr)
+        return EXIT_ERROR
+    print({"installed": _("wrote %s"), "updated": _("replaced %s"),
+           "unchanged": _("already this version of navigator.md: %s")}[state] % a.to)
+    print(_("tell the coding assistant to read it, for example with one line in AGENTS.md or CLAUDE.md"))
+    return EXIT_OK
+
+
 def cmd_plugin(a: argparse.Namespace) -> int:
     try:
         written = skill.write_plugin(a.tool, a.out, a.force)
@@ -72,6 +85,12 @@ def register(sub: Any) -> None:
     sp.add_argument("--to", help=_("instead of a tool: any skills directory; each skill goes into the subdirectory of its name"))
     sp.add_argument("--force", action="store_true", help=_("replace files of the skills that differ"))
     sp.set_defaults(fn=cmd_install)
+    help_ = _("write navigator.md: the one file that tells any coding assistant how to use vRSI")
+    sp = ksub.add_parser("navigator", help=help_, description=help_)
+    sp.add_argument("--to", default=skill.NAVIGATOR,
+                    help=_("file to write (default: navigator.md in the current directory)"))
+    sp.add_argument("--force", action="store_true", help=_("replace the file if it differs"))
+    sp.set_defaults(fn=cmd_navigator)
     help_ = _("write the skills as a plugin (or extension) that the tool installs with its own command")
     sp = ksub.add_parser("plugin", help=help_, description=help_)
     sp.add_argument("tool", choices=[name for name, entry in skill.TOOLS.items() if entry.plugin])

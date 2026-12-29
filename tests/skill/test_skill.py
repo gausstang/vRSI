@@ -13,6 +13,8 @@ from vrsi.core import schema
 from vrsi.sdk import Adapter
 
 DOCS = skill.skill_files()  # "vrsi/SKILL.md", "vrsi/references/recording.md", "vrsi-adapter/SKILL.md", ...
+CHECKED = DOCS + [skill.NAVIGATOR]  # every text an assistant reads: the skills and navigator.md
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 NOT_RUN = "<!-- not run by the test"
 
 
@@ -64,7 +66,7 @@ def test_each_skill_names_the_other_only_by_its_real_name():
     assert "skill `vrsi`" in _text("vrsi-adapter/SKILL.md")
 
 
-@pytest.mark.parametrize("rel", DOCS)
+@pytest.mark.parametrize("rel", CHECKED)
 def test_python_examples_run_and_their_stores_verify(rel, tmp_path, monkeypatch):
     blocks = _blocks(rel, "python")
     if not blocks:
@@ -82,10 +84,10 @@ def test_python_examples_run_and_their_stores_verify(rel, tmp_path, monkeypatch)
 
 
 def test_only_the_example_that_needs_a_model_is_not_run():
-    assert sum(_text(rel).count(NOT_RUN) for rel in DOCS) == 1
+    assert sum(_text(rel).count(NOT_RUN) for rel in CHECKED) == 1
 
 
-@pytest.mark.parametrize("rel", DOCS)
+@pytest.mark.parametrize("rel", CHECKED)
 def test_every_command_and_option_named_exists(rel):
     commands = _commands()
     text = _text(rel)
@@ -105,8 +107,9 @@ def test_every_command_and_option_named_exists(rel):
             assert opt in known, "%s: `%s` has no option %s" % (rel, line.strip(), opt)
 
 
-def test_enumerations_in_the_skill_are_the_format_s(tmp_path):
-    text = _text("vrsi/SKILL.md")
+@pytest.mark.parametrize("rel", ["vrsi/SKILL.md", skill.NAVIGATOR])
+def test_enumerations_in_the_skill_are_the_format_s(rel, tmp_path):
+    text = _text(rel)
     kinds = re.search(r"`kind` is one of (.*?)\. Any other", text, re.S).group(1)
     assert re.findall(r"`(\w+)`", kinds) == schema.ARTIFACT_KINDS
     assert re.findall(r"`(\w+)`", re.search(r"Verdicts: (.*)\.", text).group(1)) == ["accept", "reject", "hold"]
@@ -120,7 +123,7 @@ def test_what_the_skill_says_about_misfits_is_what_the_library_does(tmp_path, mo
     """The refusal it quotes is the real one, and its whole-loop example yields steps and skips only the repeat."""
     from vrsi.dashboard.summary import overview
     refusal = "/cand: must differ from base"
-    assert refusal in _text("vrsi/SKILL.md") and refusal in _text("vrsi/references/recording.md")
+    assert all(refusal in _text(rel) for rel in ("vrsi/SKILL.md", "vrsi/references/recording.md", skill.NAVIGATOR))
     with vrsi.Recorder(str(tmp_path / "s"), run="r", metrics=[{"name": "acc"}]) as rec:
         dev = rec.item_index("dev", ["a", "b"])
         same = rec.artifact("c", kind="config")
@@ -284,3 +287,72 @@ def test_command_line(tmp_path, capsys):
         fh.write("{}\n")
     assert main(["skill", "plugin", "claude-code", str(tmp_path / "cc")]) == 3
     assert main(["skill", "plugin", "claude-code", str(tmp_path / "cc"), "--force"]) == 0
+
+
+# ---------------------------------------------------------------- navigator.md
+
+def test_navigator_names_this_version_and_its_source():
+    text = _text(skill.NAVIGATOR)
+    assert re.findall(r"Written for vRSI (\S+)\.", text) == [vrsi.__version__]
+    assert set(re.findall(r"/tree/v(\S+)\.", text)) == {vrsi.__version__}
+    assert len(text.splitlines()) <= 200  # project owner's budget (2026-12-27): an assistant reads all of it, not parts
+
+
+def test_navigator_names_only_files_that_exist_in_the_source():
+    text = _text(skill.NAVIGATOR)
+    guides = re.findall(r"`([\w-]+\.md)`", re.search(r"Guides in the source.*?\n\n", text, re.S).group(0))
+    assert len(guides) > 5
+    for page in guides:
+        for lang in ("", "zh-CN"):
+            assert os.path.exists(os.path.join(REPO, "docs", lang, page)), (lang, page)
+    for rel in ("docs/verify-package.md", "tools/verify/vrsi_verify.py", "SECURITY.md"):
+        assert "`%s`" % rel in text and os.path.exists(os.path.join(REPO, *rel.split("/")))
+    for line in open(os.path.join(REPO, "pyproject.toml"), encoding="utf-8"):
+        if line.startswith(("Homepage", "Issues")):
+            assert line.split('"')[1] in text
+
+
+def test_what_the_navigator_says_about_logs_is_what_vrsi_does(tmp_path, monkeypatch):
+    from vrsi.cli import crash
+    text = _text(skill.NAVIGATOR)
+    for env in re.findall(r"`(VRSI_[A-Z_]+)", text):
+        assert env in ("VRSI_DEBUG", "VRSI_CRASH_DUMP", "VRSI_CRASH_DIR", "VRSI_LOG_LEVEL", "VRSI_LOG_FORMAT")
+    from vrsi.cli import common
+    levels = re.search(r"`VRSI_LOG_LEVEL` = (.*?);", text, re.S).group(1)
+    assert re.findall(r"`(\w+)`", levels) == list(common.LOG_LEVELS)
+    formats = re.search(r"`VRSI_LOG_FORMAT` = (.*?)\(one object", text, re.S).group(1)
+    assert re.findall(r"`(\w+)`", formats) == list(common.LOG_FORMATS)
+    monkeypatch.delenv("VRSI_CRASH_DIR", raising=False)
+    monkeypatch.delenv("XDG_STATE_HOME", raising=False)
+    if os.name != "nt":
+        assert crash.crash_dir() == os.path.join(os.path.expanduser("~"), ".local", "state", "vrsi", "crash")
+    assert "`~/.local/state/vrsi/crash/`" in text and "`%LOCALAPPDATA%\\vrsi\\crash\\`" in text
+    with vrsi.Recorder(str(tmp_path / "s"), run="r", strict=False) as rec:
+        assert rec.errors == 0 and rec.dropped == 0
+
+
+def test_write_navigator_copies_the_file_and_never_replaces_an_edit_unasked(tmp_path):
+    dest = str(tmp_path / "project" / "navigator.md")
+    assert skill.write_navigator(dest) == "installed"
+    assert skill.write_navigator(dest) == "unchanged"
+    with open(dest, encoding="utf-8") as fh:
+        assert fh.read() == _text(skill.NAVIGATOR)
+    with open(dest, "a", encoding="utf-8") as fh:
+        fh.write("my note\n")
+    with pytest.raises(FileExistsError, match="--force"):
+        skill.write_navigator(dest)
+    assert skill.write_navigator(dest, force=True) == "updated"
+
+
+def test_navigator_command(tmp_path, capsys, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    assert main(["skill", "navigator"]) == 0
+    assert os.path.exists(str(tmp_path / "navigator.md")) and "AGENTS.md" in capsys.readouterr().out
+    other = str(tmp_path / "docs" / "nav.md")
+    assert main(["skill", "navigator", "--to", other]) == 0
+    with open(other, "w", encoding="utf-8") as fh:
+        fh.write("changed\n")
+    capsys.readouterr()
+    assert main(["skill", "navigator", "--to", other]) == 3
+    assert "--force" in capsys.readouterr().err
+    assert main(["skill", "navigator", "--to", other, "--force"]) == 0
