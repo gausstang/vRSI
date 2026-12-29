@@ -103,16 +103,31 @@ target-version = "py38"
 src = ["src", "tests", "packages/vrsi-center/src"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "B", "UP", "I", "S", "PL"]
+select = ["E", "F", "W", "B", "UP", "I", "S", "PL", "T20", "LOG", "G", "TID251"]
 ignore = [
   "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR2004", "PLW0603", "PLC0415",
   "S101", "S311", "S324", "UP031", "UP006", "UP007", "UP035", "UP037", "UP045", "B904",
   "PLR1714", "PLW2901", "S310", "PLR0917", "PLR0124", "UP036", "UP028", "B007",
 ]
 
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"sys.stdout".msg = "outside the command line, report through logging.getLogger(__name__) (docs/engineering.md)"
+"sys.stderr".msg = "outside the command line, report through logging.getLogger(__name__) (docs/engineering.md)"
+"traceback.print_exc".msg = "log the exception with log.exception(...) (docs/engineering.md)"
+"traceback.print_exception".msg = "log the exception with log.exception(...) (docs/engineering.md)"
+"logging.basicConfig".msg = "only the commands configure logging, with vrsi.cli.common.start_logging (docs/engineering.md)"
+
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S", "PL", "B"]
-"packages/*/tests/*" = ["S", "PL", "B"]
+"tests/*" = ["S", "PL", "B", "T20", "TID251"]
+"packages/*/tests/*" = ["S", "PL", "B", "T20", "TID251"]
+# Output rule (docs/engineering.md): a command shows its result on standard output and its errors on
+# standard error; everything else in the library and the servers goes to `logging`. Only the
+# command-line modules and the stand-alone scripts may print or write to the two streams.
+"src/vrsi/cli/*" = ["T20", "TID251"]
+"packages/vrsi-center/src/vrsi_center/cli.py" = ["T20", "TID251"]
+"tools/*" = ["T20", "TID251"]
+"scripts/*" = ["T20", "TID251"]
+"examples/*" = ["T20", "TID251"]
 # the audit scripts start `node` and a child process whose code they contain themselves
 "tools/audit/*" = ["S603", "S607"]
 # the GPU example asks `nvidia-smi`, found on the PATH, what hardware it runs on

@@ -9,7 +9,7 @@ three forms (``/login``, ``/logout``, ``/account``). Their server object carries
 
 from __future__ import annotations
 
-import os
+import logging
 import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -19,6 +19,8 @@ from .accounts import AccountsError, Busy
 from .login import COOKIE, read_form, same_origin, session_cookie
 
 __all__ = ["Handler", "Server", "CSP", "LOGIN_PATHS"]
+
+log = logging.getLogger(__name__)
 
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
        "connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
@@ -32,9 +34,9 @@ class Handler(BaseHTTPRequestHandler):
     #: True where the page is served over TLS: the browser then sends the session cookie over TLS only.
     secure_cookie = False
 
-    def log_message(self, fmt: str, *args: Any) -> None:  # quiet, no IPs in logs
-        if os.environ.get("VRSI_DEBUG"):
-            super().log_message(fmt, *args)
+    def log_message(self, fmt: str, *args: Any) -> None:
+        """Each request at level DEBUG (``VRSI_DEBUG``), without the client's address."""
+        log.debug(fmt, *args)
 
     def _headers(self, code: int, ctype: str, length: int, extra: Optional[Dict[str, str]] = None) -> None:
         self.send_response(code)
@@ -116,7 +118,7 @@ class Handler(BaseHTTPRequestHandler):
         except Busy:  # too many password checks at once; nothing was counted against the user
             self._send(429, b"too many logins at this moment; try again\n", extra={"Retry-After": "1"})
         except AccountsError as exc:
-            print("vrsi: %s" % exc, file=sys.stderr)
+            log.error("%s", exc)
             self._send(500, b"the accounts file cannot be read; see the server's output\n")
 
     def _account_form(self, user: str, form: Dict[str, str], source: str) -> None:
@@ -152,6 +154,11 @@ class Server(ThreadingHTTPServer):
             super().process_request(request, client_address)
         else:
             self.shutdown_request(request)
+
+    def handle_error(self, request: Any, client_address: Any) -> None:
+        """A request that raised: its traceback goes to the log, without the client's address.
+        (The server calls this inside its ``except`` block, so the exception is at hand.)"""
+        log.error("a request could not be answered", exc_info=sys.exc_info())
 
     def process_request_thread(self, request: Any, client_address: Any) -> None:
         try:

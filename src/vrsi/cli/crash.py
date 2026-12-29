@@ -38,7 +38,7 @@ MESSAGE_CHARS = 500
 CHAIN = 5  # causes of an error followed at most
 PATH = "<path>"
 # Variables whose value says nothing about a person or a secret; of the others only the name is kept.
-ENV_VALUES = ("VRSI_LANG", "VRSI_ZERO_TRUST", "VRSI_DEBUG", "VRSI_CRASH_DUMP")
+ENV_VALUES = ("VRSI_LANG", "VRSI_ZERO_TRUST", "VRSI_DEBUG", "VRSI_CRASH_DUMP", "VRSI_LOG_LEVEL", "VRSI_LOG_FORMAT")
 # An absolute path that is not one of the known directories: POSIX, a Windows drive, or a network share.
 _ABSOLUTE = re.compile(r"""(?:(?<=^)|(?<=[\s'"(=,\[]))(?:~?/|[A-Za-z]:[\\/]|\\\\)[^\s'",)\]]*""")
 _PKG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # .../vrsi

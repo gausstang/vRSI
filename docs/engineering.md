@@ -37,6 +37,7 @@ change that cannot name the level above it that asks for it is not made.
 | R12 | A customer can check that a package is complete, unchanged and from the maintainers | `tools/verify/vrsi_verify.py`, `tests/tools/test_verify_package.py` |
 | R13 | Nothing is published without the project owner's decision | `docs/releasing.md`, `.github/workflows/release.yml` |
 | R14 | Every change updates the product card and the release notes, or its record says why it leaves them as they are | `tools/change_audit/change_audit.py`, `docs/spec-card.md` |
+| R15 | One output rule: a command prints its result on standard output and its errors on standard error; all other output goes through `logging.getLogger(__name__)` in one format (`docs/debugging.md`, "The log") | ruff rules `T20`, `TID251`, `LOG`, `G` (`pyproject.toml`), `tests/test_logging.py` |
 
 A new requirement gets the next id and a check. A requirement whose check is weak is listed in section 7.
 
@@ -79,6 +80,7 @@ The reviewer checks:
 | types | `mypy` | on every record; CI |
 | security scan | `bandit -q -r src/vrsi packages/vrsi-center/src -ll` | on every record; CI, which also runs `pip-audit` |
 | layout | `tests/test_layout.py` | with the tests |
+| output rule | ruff rules `T20`, `TID251`, `LOG`, `G` and `tests/test_logging.py` | with lint and the tests |
 | format conformance | `python scripts/make_conformance.py` and no difference in `conformance/` | CI; by hand when the store or canonical form changes |
 | Python 3.8 to 3.15 | `scripts/test-matrix.sh` | before a release |
 | robustness and performance | scripts in `tools/audit/` | before a release |

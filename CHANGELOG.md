@@ -5,6 +5,33 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 
 ## [Unreleased]
 
+### Changed
+- **One log format for the whole package** (request of the project owner, 2026-12-27): output now follows one rule
+  (requirement R15 in `docs/engineering.md`). A command prints its result on standard output and its errors on
+  standard error; everything else goes through `logging.getLogger(__name__)`. The commands `vrsi` and
+  `vrsi-center` write that log to standard error as `2026-12-27T12:40:01Z WARNING vrsi.core.recorder: message`;
+  `VRSI_LOG_LEVEL` (default `INFO`, `DEBUG` with `VRSI_DEBUG`) and `VRSI_LOG_FORMAT` (`text` or `json`) change it
+  (`docs/debugging.md`, "The log"). Moved to the log: the start messages of the dashboard and the centre node
+  (address, certificate fingerprint, the warning about the default login, the insecure-debug banner), the
+  dashboard's lock after failed logins, an unreadable accounts file, and the uplink's "sending metrics" / "metrics
+  not sent" lines, which were on standard output and are now on standard error. Loggers are named after their
+  module (`vrsi.core.recorder`, `vrsi_center.server`, ...), so a configuration of the logger `vrsi` still covers
+  the library; the `vrsi: ` and `WARNING: ` prefixes in messages are gone because the logger name and level say it.
+- A request that raises in the dashboard or the centre is logged with its traceback at `ERROR`, without the
+  client's address (it was printed by the standard library with the address). The request log under
+  `VRSI_DEBUG` no longer holds the client's address either.
+- The centre node logs a warning for every metrics table it refuses (unknown certificate, sub-node in its own
+  container, wrong size, not a metrics table, too many stores), with the sub-node's name, never its address.
+- Crash dumps keep the values of `VRSI_LOG_LEVEL` and `VRSI_LOG_FORMAT`.
+- Lint: ruff rules `T20` (no `print`), `TID251` (no `sys.stdout`, `sys.stderr`, `traceback.print_exc`,
+  `logging.basicConfig`), `LOG` and `G` outside the command-line modules, tools, scripts and examples; new
+  `tests/test_logging.py` checks the format and that every module logs under its own name.
+
+### Documentation
+- README (English and Simplified Chinese): new section "How vRSI is engineered" that lists the checks every change
+  goes through (change audit, product card and release notes, output rule, format conformance, tests on the
+  installed wheel, layout rules, signed releases, skills for coding assistants) and where each one lives.
+
 ## [0.1.0a6] - 2026-12-23
 
 Sixth alpha. Importers and one live adapter for the frameworks RSI loops are commonly built with: autoresearch,

@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · **简体中文** · [日本語](../ja/spec-card.md) · [한국어](../ko/spec-card.md) · [Español](../es/spec-card.md) · [Deutsch](../de/spec-card.md) · [Français](../fr/spec-card.md)
 
-**vRSI 0.1.0a6**（alpha 版，2026-12-23 发布）· 本卡日期 2026-12-23 · 每次变更都要更新本卡
+**vRSI 0.1.0a6**（alpha 版，2026-12-23 发布）· 本卡日期 2026-12-27 · 每次变更都要更新本卡
 （[engineering.md](engineering.md)，R14）· 改了什么：[CHANGELOG](../../CHANGELOG.md)
 
 下文的“实测”指：在一台云主机上运行 `python tools/audit/footprint.py`（4 个虚拟核 Intel Xeon 2.30 GHz，16 GB，
@@ -41,6 +41,7 @@ Ubuntu 24.04，Python 3.13.18，本地磁盘）。换一台机器数字会不同
 | 个人数据（GDPR） | 默认不保存原始内容（只存哈希和假名）；有删除和保留期限命令；机器名和用户名存在可删除的本地文件里，不进日志 |
 | 落盘加密 | 可选，默认关闭（AES-256-GCM 或 ChaCha20-Poly1305） |
 | 零信任严格模式 | 可选，默认关闭 |
+| 日志 | 整个软件包统一一种格式：命令把日志写到标准错误（UTC 时间、级别、logger、消息；`VRSI_LOG_FORMAT=json` 时每行一个 JSON 对象）；不含 payload、提示词、密钥、密码和客户端地址（[debugging.md](debugging.md)，“日志”一节） |
 | 崩溃转储 | 可选，默认关闭；每次意外错误写一个本地 JSON 文件，仅所有者可读，不含主机名、用户名、路径、日志记录和机密；保留最新的 20 个；从不发送（[debugging.md](debugging.md)，第 8 节） |
 | 中心节点（`vrsi-center`） | 独立的包；TLS 1.3 加证书固定；只接收指标表，从不接收原始日志 |
 | 审计 | 2026-12-08 的安全审计：除两项外全部修复，这两项仍未解决：默认登录（项目负责人的决定），以及构建动作按标签而不是按哈希固定 |

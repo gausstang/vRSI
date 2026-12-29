@@ -37,6 +37,7 @@ par rapport à lui. Un changement qui ne peut pas nommer le niveau supérieur qu
 | R12 | Un client peut vérifier qu'un paquet est complet, inchangé et vient des mainteneurs | `tools/verify/vrsi_verify.py`, `tests/tools/test_verify_package.py` |
 | R13 | Rien n'est publié sans la décision du responsable du projet | `docs/releasing.md`, `.github/workflows/release.yml` |
 | R14 | Chaque changement met à jour la fiche produit et les notes de version, ou son enregistrement dit pourquoi il n'y touche pas | `tools/change_audit/change_audit.py`, `docs/spec-card.md` |
+| R15 | Une seule règle de sortie : une commande écrit son résultat sur la sortie standard et ses erreurs sur la sortie d’erreur ; toute autre sortie passe par `logging.getLogger(__name__)` dans un seul format (`docs/debugging.md`, « Le journal ») | règles ruff `T20`, `TID251`, `LOG`, `G` (`pyproject.toml`), `tests/test_logging.py` |
 
 Une nouvelle exigence reçoit l'id suivant et un contrôle. Une exigence dont le contrôle est faible figure à la
 section 7.

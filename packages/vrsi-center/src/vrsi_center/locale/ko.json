@@ -2,7 +2,7 @@
  "%s exists; choose another file name": "%s 파일이 이미 있습니다. 다른 파일 이름을 고르세요",
  "--center takes HOST:PORT": "--center 는 HOST:PORT 형식입니다",
  "Press Ctrl+C to stop.": "중지하려면 Ctrl+C를 누르세요.",
- "WARNING: the login is still the default (user admin, password admin). Change it on the page under Account.": "경고: 로그인이 아직 기본값입니다(사용자 이름 admin, 비밀번호 admin). 페이지의 '계정'에서 변경하세요.",
+ "the login is still the default (user admin, password admin). Change it on the page under Account.": "로그인이 아직 기본값입니다(사용자 이름 admin, 비밀번호 admin). 페이지의 '계정'에서 변경하세요.",
  "address of the centre node": "중앙 노드의 주소",
  "address to listen on (default: all addresses of this machine)": "수신 대기 주소(기본값: 이 컴퓨터의 모든 주소)",
  "default interface language of the page: en, zh-CN, ja, ko, es, de or fr (else the VRSI_LANG environment variable, else the browser language; readers can always switch in the page)": "페이지의 기본 인터페이스 언어: en, zh-CN, ja, ko, es, de 또는 fr(없으면 환경 변수 VRSI_LANG, 그것도 없으면 브라우저 언어. 읽는 사람은 페이지에서 언제든 바꿀 수 있음)",

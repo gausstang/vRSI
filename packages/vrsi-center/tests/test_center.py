@@ -135,11 +135,12 @@ def test_only_a_pinned_sub_node_may_send(center, files, tmp_path, other_containe
     assert [t["node"] for t in center.tables.all()] == ["node-a"]
 
 
-def test_sub_node_in_the_centres_container_is_refused(center, files, tmp_path):
+def test_sub_node_in_the_centres_container_is_refused(center, files, tmp_path, caplog):
     st = _table(tmp_path)
     text = to_csv(snapshot(st)["rows"])
     status, _h, body = _ask(center, files, "POST", "/api/v1/metrics", text, node="node-a", ctype="text/csv")
     assert status == 403 and b"container" in body and center.tables.all() == []
+    assert "sub-node node-a refused: it runs in the container" in caplog.text  # the owner of the centre sees it
     assert uplink.on_this_machine("127.0.0.1") and uplink.on_this_machine("localhost") and uplink.on_this_machine("::1")
     assert not uplink.on_this_machine("192.0.2.7")
     with pytest.raises(uplink.UplinkError, match="this machine"):
@@ -166,7 +167,7 @@ def test_same_container_is_decided_by_the_addresses():
     assert not same(Connection("fd00::2", "fd00::3"))
 
 
-def test_what_is_not_a_metrics_table_is_refused(center, files, tmp_path, other_container, monkeypatch):
+def test_what_is_not_a_metrics_table_is_refused(center, files, tmp_path, other_container, monkeypatch, caplog):
     rows = snapshot(_table(tmp_path))["rows"]
     good = to_csv(rows)
 
@@ -180,6 +181,7 @@ def test_what_is_not_a_metrics_table_is_refused(center, files, tmp_path, other_c
     assert post(good.replace(",r1,", "," + "x" * 200 + ",")) == 400  # a name that could carry content
     assert post(good + good.splitlines()[1].replace(rows[0]["store"][:8], "00000000") + "\n") == 400  # two stores
     assert post("") == 400
+    assert caplog.text.count("table of sub-node node-a refused") == 7  # one warning per refusal, no address
     monkeypatch.setattr(center_server, "MAX_TABLE_BYTES", 100)
     assert post(good + "\n" * 200) == 413
     assert center.tables.all() == []
@@ -326,10 +328,10 @@ def test_uplink_command_sends_once(center, files, tmp_path, other_container, mon
     args = ["uplink", str(tmp_path / "s"), "--center", "127.0.0.1:%d" % center.server_address[1], "--once",
             "--cert", os.path.join(files["nodes"], "node-a.pem"), "--key", os.path.join(files["nodes"], "node-a.key"),
             "--center-cert", files["center_cert"]]
-    assert main(args) == 0 and "sending metrics to 127.0.0.1" in capsys.readouterr().out
+    assert main(args) == 0 and "sending metrics to 127.0.0.1" in capsys.readouterr().err
     assert len(center.tables.all()) == 1
     stranger = [a.replace("node-a", "stranger") for a in args]
-    assert main(stranger) == 3 and "metrics not sent" in capsys.readouterr().out  # the centre does not know it
+    assert main(stranger) == 3 and "metrics not sent" in capsys.readouterr().err  # the centre does not know it
     assert main(args[:-1] + [os.path.join(files["nodes"], "missing.pem")]) == 3
     assert "error" in capsys.readouterr().err
 
@@ -345,7 +347,7 @@ def test_centre_start_prints_what_the_owner_must_check(files, monkeypatch, capsy
     from vrsi_center import server as module
     monkeypatch.setattr(module._Center, "serve_forever", lambda self: None)
     assert main(["serve", files["center"], "--host", "127.0.0.1", "--port", "0"]) == 0
-    out = capsys.readouterr().out
+    out = capsys.readouterr().err  # the log, on standard error
     shown = link.fingerprint(link.certificates(files["center_cert"])[0]).upper()
     assert ":".join(shown[i:i + 2] for i in range(0, 64, 2)) in out
     assert "node-a" in out and "admin" in out  # who may send; the warning about the default login

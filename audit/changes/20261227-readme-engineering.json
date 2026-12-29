@@ -1,0 +1,62 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "889 passed, 7 skipped in 62.15s (0:01:02)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 83 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:101"
+    }
+  ],
+  "commit": "1a26dfd28f9747ec757ac9475ceb6973b8036cddad22ad0e78ba184b27d88fa3",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "unchanged: README text only; no feature, size or requirement changes"
+  },
+  "created": "2026-12-27T14:12:56Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "952bced4371aec6e2513db96bd59a41c61a9da9626055215e5526e4d5b891c26",
+      "before": "6a91377628633421895a894e703dbe9598fda6267f401637f77d17e4d572363d"
+    },
+    "README.md": {
+      "after": "3a1643db50574d382ecf1c43150243e1741dacc715b4a751c013ed10040bf97b",
+      "before": "22d620cd810b7d04a5d6aee69a6b4580bb7eddbda4c56270fc4218b91b212e28"
+    },
+    "README.zh-CN.md": {
+      "after": "56960d6fc9c1a00bd901af4c59af209ce3fef54ae2fde9689dfc20e8c06a15f3",
+      "before": "7a0c1deec5c9ceb0de312a3b3fe26940fd7ccf5e897d7dbe3361ff8bf075bd01"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [],
+  "id": "20261227-readme-engineering",
+  "kind": "docs",
+  "reason": "The project owner asked (2026-12-27) to spotlight the engineering harness of vRSI and chose README only (en + zh-CN) on the decision card. Each statement was checked against main c2a0874 + 20261227-one-log-format: gates pass, CI matrix, layout test, change audit, signed manifests.",
+  "review": {
+    "date": "2026-12-27T14:17:09Z",
+    "notes": "Approved on the decision card in the project thread, 2026-12-27.",
+    "record_sha256": "1c2106f0b597c6cfedf3babf04a744309e615ed6f407be5b35eca875e2f2a0cb",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "README: section on how vRSI is engineered"
+}

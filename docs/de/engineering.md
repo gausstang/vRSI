@@ -37,6 +37,7 @@ gegen diese geprüft. Eine Änderung, die nicht benennen kann, welche höhere Eb
 | R12 | Ein Kunde kann prüfen, dass ein Paket vollständig, unverändert und von den Maintainern ist | `tools/verify/vrsi_verify.py`, `tests/tools/test_verify_package.py` |
 | R13 | Nichts wird ohne Entscheidung des Projektverantwortlichen veröffentlicht | `docs/releasing.md`, `.github/workflows/release.yml` |
 | R14 | Jede Änderung aktualisiert die Produktkarte und die Versionshinweise, oder ihr Protokoll nennt den Grund, warum sie unverändert bleiben | `tools/change_audit/change_audit.py`, `docs/spec-card.md` |
+| R15 | Eine Ausgaberegel: Ein Befehl gibt sein Ergebnis auf der Standardausgabe und seine Fehler auf der Standardfehlerausgabe aus; jede andere Ausgabe läuft über `logging.getLogger(__name__)` in einem Format (`docs/debugging.md`, „Das Log“) | ruff-Regeln `T20`, `TID251`, `LOG`, `G` (`pyproject.toml`), `tests/test_logging.py` |
 
 Eine neue Anforderung bekommt die nächste Id und eine Prüfung. Eine Anforderung mit schwacher Prüfung steht in
 Abschnitt 7.

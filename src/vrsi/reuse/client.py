@@ -31,7 +31,7 @@ from ..interpret.evidence import evidence_for
 
 __all__ = ["ReuseClient", "Advice"]
 
-log = logging.getLogger("vrsi")
+log = logging.getLogger(__name__)
 
 SEARCH, DEV, HOLDOUT = "search", "dev", "holdout"
 
@@ -100,7 +100,7 @@ class ReuseClient:
                 budget_left = value.pop("_budget_left")
         except _Denied as exc:
             outcome, value = "denied", None
-            log.info("vrsi reuse: %s denied: %s", query, exc)
+            log.info("%s denied: %s", query, exc)
         except _Budget:
             outcome, value = "budget_exhausted", None
             budget_left = 0
@@ -108,7 +108,7 @@ class ReuseClient:
             outcome, value = "timeout", None
         except Exception:  # bypass rule: a failed query gives the loop its own default, and is logged
             outcome, value = "error", None
-            log.exception("vrsi reuse: %s failed (loop continues with its default)", query)
+            log.exception("%s failed (loop continues with its default)", query)
         ms = (time.perf_counter() - t0) * 1000.0
         body: Dict[str, Any] = {"query": query, "snapshot": max(snap, 0), "outcome": outcome,
                                 "latency_ms": round(ms, 3)}
@@ -121,7 +121,7 @@ class ReuseClient:
         try:
             self.rec._write("read", body, src="obs")  # vRSI saw this read itself
         except Exception:  # bypass rule: a read that cannot be recorded still returns its answer, and is logged
-            log.exception("vrsi reuse: could not write read record")
+            log.exception("could not write read record")
         return Advice(query, outcome, value, max(snap, 0), ms, budget_left)
 
     def _guard_split(self, split: str, allow_holdout: bool = False) -> None:

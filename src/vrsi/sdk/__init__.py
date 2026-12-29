@@ -50,7 +50,7 @@ from ..core.schema import ADAPTER_VIA, MODEL_ROLES, NAME, OBSERVABLE_TYPES, Str
 
 __all__ = ["Adapter", "installed", "load", "declared", "ENTRY_POINT_GROUP", "HOOK_PREFIX"]
 
-log = logging.getLogger("vrsi")
+log = logging.getLogger(__name__)
 
 #: Entry point group under which separately installed adapters register.
 ENTRY_POINT_GROUP = "vrsi.adapters"
@@ -73,7 +73,7 @@ def _as_hook(fn: Callable[..., Any]) -> Callable[..., None]:
             self.errors += 1
             if self.strict:
                 raise
-            log.exception("vrsi: adapter %s failed in %s (loop continues)", self.name, fn.__name__)
+            log.exception("adapter %s failed in %s (loop continues)", self.name, fn.__name__)
     setattr(hook, _HOOK_MARK, True)
     return hook
 
@@ -189,7 +189,7 @@ class Adapter:
             self.errors += 1
             if strict:
                 raise
-            log.exception("vrsi: adapter %s could not start; it records nothing (loop continues)",
+            log.exception("adapter %s could not start; it records nothing (loop continues)",
                           self.name or type(self).__name__)
 
     def watch(self, fn: Callable[..., Any], hook: Callable[..., None]) -> Callable[..., Any]:
@@ -221,7 +221,7 @@ class Adapter:
             self.errors += 1
             if self.strict:
                 raise
-            log.exception("vrsi: adapter %s could not close its store", self.name)
+            log.exception("adapter %s could not close its store", self.name)
 
     def __enter__(self) -> "Adapter":
         return self
@@ -234,7 +234,7 @@ def _close_quietly(rec: Recorder) -> None:
     try:
         rec.close()
     except Exception:  # the first error is the one reported; this one is logged
-        log.exception("vrsi: could not close the store after a failed adapter start")
+        log.exception("could not close the store after a failed adapter start")
 
 
 def declared(view: Any, run: str) -> Optional[Dict[str, Any]]:

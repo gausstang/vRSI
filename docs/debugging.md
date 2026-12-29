@@ -22,11 +22,35 @@ Get a full Python traceback instead of a one-line `error:` message:
 VRSI_DEBUG=1 vrsi verify STORE          # Windows PowerShell: $env:VRSI_DEBUG=1; vrsi verify STORE
 ```
 
-Library logging goes to the standard `logging` logger named `vrsi`:
+### The log
+
+A command prints its result on standard output and its errors (`error: ...`) on standard error. Everything else,
+what happens while it runs, goes to the standard `logging` module: a server that started, a login left at the
+default, a record that could not be written, a table the centre refused, a link that broke. The commands `vrsi`
+and `vrsi-center` write that log to standard error, one line per record:
+
+```
+2026-12-27T12:40:01Z WARNING vrsi.core.recorder: failed to record eval (loop continues)
+```
+
+The time is UTC; then the level (`DEBUG`, `INFO`, `WARNING`, `ERROR`), the logger and the message. Every module logs
+under its own name (`vrsi.core.recorder`, `vrsi.dashboard.server`, `vrsi_center.server`, ...), so the loggers `vrsi`
+and `vrsi_center` hold them all. Two variables change it:
+
+| variable | values | default |
+|---|---|---|
+| `VRSI_LOG_LEVEL` | `DEBUG`, `INFO`, `WARNING`, `ERROR` | `INFO`; `DEBUG` when `VRSI_DEBUG` is set |
+| `VRSI_LOG_FORMAT` | `text`, or `json`: one object per line with `ts`, `level`, `logger`, `msg`, and `exc` with a traceback | `text` |
+
+At `DEBUG` the dashboard and the centre log every request (method, path, status; never the client's address) and
+the centre the traceback of every connection it closed. The log holds no payloads, prompts, keys or passwords.
+
+A program that imports vRSI configures logging itself, as for any library; vRSI adds no handler then. Without any
+configuration Python still shows `WARNING` and `ERROR` on standard error. To see more:
 
 ```python
 import logging
-logging.basicConfig(level=logging.DEBUG)
+logging.basicConfig(level=logging.INFO)
 logging.getLogger("vrsi").setLevel(logging.DEBUG)
 ```
 
@@ -163,7 +187,7 @@ vrsi crash-report delete NAME           # or --all
   to attach to an issue. The newest 20 dumps are kept, older ones are deleted.
 - **What it holds:** vRSI, data format and Python versions, the operating system and processor, the command words
   and options, the names of the `VRSI_*` variables that are set (values only for `VRSI_LANG`, `VRSI_ZERO_TRUST`,
-  `VRSI_DEBUG`, `VRSI_CRASH_DUMP`), and the error with its causes and traceback (file, line, function; the code line
+  `VRSI_DEBUG`, `VRSI_CRASH_DUMP`, `VRSI_LOG_LEVEL`, `VRSI_LOG_FORMAT`), and the error with its causes and traceback (file, line, function; the code line
   only for vRSI's and Python's own files).
 - **What it does not hold:** log records, payloads, prompts, keys, passphrases or passwords. Host name, user name and
   every absolute path (home, working directory, stores, files given to the command) are replaced by `<host>`,
