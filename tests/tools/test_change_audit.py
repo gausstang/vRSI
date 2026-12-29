@@ -213,3 +213,31 @@ def test_run_checks_reports_exit_status_and_last_line(project):
     assert [r["name"] for r in results] == ["tests", "lint", "types", "security"]
     assert [r["exit"] for r in results] == [0, 1, 2, 3] and [r["summary"] for r in results] == ["last", "last", "", "last"]
     assert all(cwd == str(project) for _argv, cwd in seen) and "{py}" not in " ".join(seen[0][0])
+
+
+def test_gates_runs_every_check_then_the_audit_and_names_what_failed(project):
+    calls = []
+
+    def runner(argv, **kw):
+        calls.append(argv)
+        return types.SimpleNamespace(returncode=1 if "mypy" in argv else 0)
+
+    out = io.StringIO()
+    assert ca.run_gates(str(project), out, runner) == 1
+    text = out.getvalue()
+    assert len(calls) == len(ca.CHECKS) and "--cov" in calls[0]
+    assert "== tests: python -m pytest" in text and text.endswith("gates: FAILED: types\n")
+    out = io.StringIO()
+    assert ca.run_gates(str(project), out, lambda argv, **kw: types.SimpleNamespace(returncode=0)) == 0
+    assert out.getvalue().endswith("gates: ok\n")
+    (project / "README.md").write_text("changed outside a record\n")
+    out = io.StringIO()
+    assert ca.run_gates(str(project), out, lambda argv, **kw: types.SimpleNamespace(returncode=0)) == 1
+    assert "README.md: changed without a change record" in out.getvalue()
+    assert out.getvalue().endswith("gates: FAILED: change audit\n")
+
+
+def test_command_line_gates_returns_the_result_of_run_gates(project, monkeypatch):
+    monkeypatch.setattr(ca, "run_gates", lambda root, out: out.write("gates: ok\n") and 0)
+    out = io.StringIO()
+    assert ca.main(["--root", str(project), "gates"], out) == 0 and out.getvalue() == "gates: ok\n"

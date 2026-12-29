@@ -75,7 +75,8 @@ The reviewer checks:
 
 | gate | command | runs |
 |---|---|---|
-| tests | `python -m pytest -q` | on every record; CI on every supported Python and system |
+| all of the four below, then the change audit | `python tools/change_audit/change_audit.py gates` | before a pull request (the same checks as a record and CI) |
+| tests, with a branch-coverage floor (`fail_under` in `pyproject.toml`) | `python -m pytest -q --cov` | on every record; CI on every supported Python and system (coverage in one job) |
 | lint, including security rules | `ruff check src tests scripts tools examples packages` | on every record; CI |
 | types | `mypy` | on every record; CI |
 | security scan | `bandit -q -r src/vrsi packages/vrsi-center/src -ll` | on every record; CI, which also runs `pip-audit` |
@@ -119,10 +120,11 @@ changes; a contributor may use a handle.
 Steps and the release key: [releasing.md](releasing.md). What customers do with the result:
 [verify-package.md](verify-package.md).
 
-## 7. Known gaps (2026-12-08)
+## 7. Known gaps (2026-12-29)
 
-* The release key exists since 2026-12-10 (fingerprint in [verify-package.md](verify-package.md)), but no package has been
-  signed with it yet. It is one key on the project owner's machine; there is no second signer and no procedure for replacing it.
+* There is one release key (since 2026-12-10, fingerprint in [verify-package.md](verify-package.md)); every release
+  since 0.1.0a1 is signed with it. It is on the project owner's machine; there is no second signer and no procedure
+  for replacing it.
 * Names in change records are typed, not signed.
 * `pip-audit` (known advisories in dependencies) needs the network and runs in CI only.
 * Two functions are far more complex than the rest (`_semantic`, `verify_store`); R10 is hard to review there.
@@ -131,3 +133,5 @@ Steps and the release key: [releasing.md](releasing.md). What customers do with 
   bringing them up to date is a step of the release checklist.
 * Hosted CI runs on every push to the public repository only since 2026-12-10. Before that date the gates ran
   only when a change was recorded.
+* GitHub Actions are pinned to a commit (the version is in a comment beside it); Dependabot proposes updates. The
+  robustness and performance scripts in `tools/audit/` run by hand before a release, not in CI.

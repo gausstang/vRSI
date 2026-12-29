@@ -1,0 +1,85 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider --cov",
+      "exit": 0,
+      "name": "tests",
+      "summary": "891 passed, 7 skipped in 70.39s (0:01:10)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 83 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:101"
+    }
+  ],
+  "commit": "263c5c9d2c6dae6a1c69d1e395e5a82853accaf32d69c39a79b8111ffd2f241d",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "unchanged: Engineering checks only; no change to what the package does, needs or costs"
+  },
+  "created": "2026-12-29T05:51:38Z",
+  "files": {
+    ".github/workflows/ci.yml": {
+      "after": "8a14f49f081c540a0cfc20314d871475926c8b0111bf546e9b27f49314c9a68e",
+      "before": "5d615ae17d7ccf8f8816f1fbec8ba934c668a143928d8041d99ade7116487b5d"
+    },
+    ".github/workflows/release.yml": {
+      "after": "d2be89dd9c10a1c7719602bab1a657d94f2ba27359da636477c233063239fbc4",
+      "before": "5bdbbb203c81403635946a446048b6ebda5ef3cc293c2cdbe54fef2fd99738e5"
+    },
+    "CHANGELOG.md": {
+      "after": "fcc3f7fe9da41a909b3f8922e6ac22f5478e107412161fe94348bb1460330f58",
+      "before": "952bced4371aec6e2513db96bd59a41c61a9da9626055215e5526e4d5b891c26"
+    },
+    "CONTRIBUTING.md": {
+      "after": "c1f534c78a9adc8d5b4327b183e148853da91be4004862403e776ddc77610e84",
+      "before": "0569f9fd297b4ad98c548cb7ecac64f3cf996879fb583bd4e318552026dc1087"
+    },
+    "docs/engineering.md": {
+      "after": "6ffcd61bdf424c2eb5f1327d7c587ce4ca7bb195507477f8b7705642504be57a",
+      "before": "a821048addd13ffe6f1b75ce5b2564cdf73a1f702c5410ec6451a9318054dcd5"
+    },
+    "docs/zh-CN/engineering.md": {
+      "after": "36a8589f5aab04d6894fc17175da556387b4ec6ff9cc28dc4d901a70fc9c388c",
+      "before": "823e4f11d6cca301228d60df388685dfa3e5552e6487111d00cabb883eab7963"
+    },
+    "pyproject.toml": {
+      "after": "28d156d2522919156500f2db56989634be0ae813c1fb76cb1a9d8474c68adf59",
+      "before": "76eab6723d46bded631d65383bccd7000a36e828bf468ac65e101e065d478bf0"
+    },
+    "tests/tools/test_change_audit.py": {
+      "after": "388917b3fc2268185930d10b1a8ac957b625ea1ebf4c450612a6639c675087ee",
+      "before": "dc80888f249e5c867f98ae8f5e6c7b3459a3966635f694b4288bf323012a21e6"
+    },
+    "tools/change_audit/change_audit.py": {
+      "after": "b5e41a0a84efd3ad0532b7ac023dcbd95cf927f741ca1556c356c3d8233e6926",
+      "before": "25bdb46f2912a42ada61f3eb8bde6ab556d7ba9d993ccd1bc038eabe2a7544dd"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/release.yml",
+    "pyproject.toml",
+    "tools/change_audit/change_audit.py"
+  ],
+  "id": "20261229-engineering-gaps",
+  "kind": "change",
+  "reason": "Harness check of 2026-12-27 found: no coverage floor, Actions pinned by movable tag, no single local command for all gates, stale known-gaps text in docs/engineering.md. The project owner approved fixing these on 2026-12-29 (\"approved all\").",
+  "review": null,
+  "title": "One gates command, branch-coverage floor, GitHub Actions pinned to commits"
+}

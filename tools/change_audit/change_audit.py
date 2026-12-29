@@ -12,6 +12,7 @@ Standard library only; works without git and without any hosting service.
                                  [--spec-card-unchanged WHY] [--release-notes-unchanged WHY]
     python tools/change_audit/change_audit.py review  ID --reviewer NAME [--notes TEXT]
     python tools/change_audit/change_audit.py check   [--release]
+    python tools/change_audit/change_audit.py gates           every quality check, then `check`: run before a PR
     python tools/change_audit/change_audit.py baseline --description TEXT   (once per project)
 
 `check` fails when a file differs from the baseline plus all records, when a record does not
@@ -50,7 +51,7 @@ HIGH_RISK = (
 )
 # The quality checks a change must pass before it can be recorded. {py} is the running interpreter.
 CHECKS = (
-    ("tests", ("{py}", "-m", "pytest", "-q", "-p", "no:cacheprovider")),
+    ("tests", ("{py}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "--cov")),
     ("lint", ("{py}", "-m", "ruff", "check", "src", "tests", "scripts", "tools", "examples", "packages")),
     ("types", ("{py}", "-m", "mypy")),
     ("security", ("{py}", "-m", "bandit", "-q", "-r", "src/vrsi", "packages/vrsi-center/src", "-ll")),
@@ -214,6 +215,24 @@ def run_checks(root, runner=subprocess.run):
     return results
 
 
+def run_gates(root, out, runner=subprocess.run):
+    """Run every quality check with its full output, then `check`; the one command to run before a change is handed over."""
+    failed = []
+    for name, command in CHECKS:
+        argv = [part.format(py=sys.executable) for part in command]
+        out.write("== %s: %s\n" % (name, " ".join(command).replace("{py}", "python")))
+        out.flush()
+        if runner(argv, cwd=root, check=False).returncode != 0:
+            failed.append(name)
+    problems = check(root)
+    for line in problems:
+        out.write(line + "\n")
+    if problems:
+        failed.append("change audit")
+    out.write("gates: %s\n" % ("FAILED: " + ", ".join(failed) if failed else "ok"))
+    return 1 if failed else 0
+
+
 def _git_commit(root):
     """The commit the change was made on, when the tree is a git checkout; else None."""
     try:
@@ -317,6 +336,7 @@ def _parser():
     s.add_argument("--notes", default="")
     s = sub.add_parser("check", help="fail unless every file is in a recorded state")
     s.add_argument("--release", action="store_true", help="also require every record to be reviewed")
+    sub.add_parser("gates", help="run every quality check and then `check`, as CI does; run it before a pull request")
     s = sub.add_parser("baseline", help="start the audit from the current state (once)")
     s.add_argument("--description", required=True, help="what audit this state went through")
     return p
@@ -346,6 +366,8 @@ def main(argv=None, out=None):
                       % (len(records), len(unreviewed(records)), len(diff)))
             for line in problems + ["unrecorded: " + p for p in diff] + ["waits for review: " + i for i in unreviewed(records)]:
                 out.write("  " + line + "\n")
+        elif args.command == "gates":
+            return run_gates(root, out)
         else:
             problems = check(root, release=args.release)
             for line in problems:
