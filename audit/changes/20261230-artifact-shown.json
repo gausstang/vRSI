@@ -1,0 +1,109 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "920 passed, 7 skipped in 56.38s"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 85 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:101"
+    }
+  ],
+  "commit": "9975a42b601597dbd18818e6144dc36db47e893f04732028cf3f07432152ef4f",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "unchanged: installed size measured unchanged: 1.48 MB, 120 files, wheel 0.50 MB"
+  },
+  "created": "2026-12-30T14:25:32Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "e1a0cd3846a721465c30bce59b9881c2270615dec2b635ef313e569caac62f6b",
+      "before": "03005b749ff19fc116cb920ea22d7b93fe07e9db215ee1d37aa4df76e49d4370"
+    },
+    "docs/adapters.md": {
+      "after": "18022e9f06305c21f504e010c28c4f14d4c542eb40009ba08503985612e131f2",
+      "before": "28942d35d900f2dbb180865fbdeb478a94326c9393817fb3895d163d7ad1af47"
+    },
+    "docs/data-format.md": {
+      "after": "a830e6c3a16e6dcf97bd8f3bb3870be74f6ae8e17c0560898ca45cd4d288011e",
+      "before": "51a0cfda8e7a7a59cf575795a9a4162852c51ffa2f167453db4e893f04020ad8"
+    },
+    "docs/zh-CN/adapters.md": {
+      "after": "116f2649ef24f5335b7b11ba61e1b72589a596fa52b0d99a26f07ee1ea61139a",
+      "before": "53ee078ccae38962c68f95a54e3ce477c43152861f338e7204c7bd01d8e70dfd"
+    },
+    "docs/zh-CN/data-format.md": {
+      "after": "3c5644fad50ddef4ba350ae06cff25c4f4b993d783a0d74d5dfbc2ddfdbc9df3",
+      "before": "58f3e40e3420afe6a3c4156944ad757d53501130353b60d258433da0dd7c7979"
+    },
+    "schema/vrsi-0.1.schema.json": {
+      "after": "4d185054c054b3ad9e0d52fe03035423c5cf24eda95ba475cd528994b4776d24",
+      "before": "3426dee8ce678afaf5fba124d87aab77442008c99be89018743543b2cdbe3ed7"
+    },
+    "src/vrsi/adapters/programs.py": {
+      "after": "f2df9fc1b421961a092779e21c0b0fbdcc0194d3df2ea71fb8d09f2c3e83233c",
+      "before": "5e5f66bb18993e62386db3930e51cf0269a6327f01ccdc287bbd6a8f48fd9409"
+    },
+    "src/vrsi/adapters/shinka.py": {
+      "after": "ede065a7363101c1ee52156586ad6f12f619bbf8e4877c6b0c6767cc58b1f5b8",
+      "before": "bc92a2e64be57e3b408c8c28a6a7b71d068223eb0e1e1c8a98acacd34e109a3e"
+    },
+    "src/vrsi/core/recorder.py": {
+      "after": "1e18bae8fc22471973f35c14ef8821e9e4d0c28c1ab8a1c4879251b638514fb7",
+      "before": "1970d435fa70d4b72b609620aa1dbf8673f0c5961ce7bc037ec17a94894732d7"
+    },
+    "src/vrsi/core/schema.py": {
+      "after": "46fdd6acf2bafab3febcd45530745b0147e07f7b85399869ab2640c6794a9dab",
+      "before": "923084f1dda9d02a1114f47f39633866fa12785347ac4a0682840fe1312ba315"
+    },
+    "src/vrsi/schema/vrsi-0.1.schema.json": {
+      "after": "4d185054c054b3ad9e0d52fe03035423c5cf24eda95ba475cd528994b4776d24",
+      "before": "3426dee8ce678afaf5fba124d87aab77442008c99be89018743543b2cdbe3ed7"
+    },
+    "tests/adapters/test_import_evolve.py": {
+      "after": "a58775e559ac3ced3565de15d9455710a9cc08f50da00949e45eca310e07e5bd",
+      "before": "ebb77e631b55cfee7c05dd8991579fcb82035201ca050b0437043f4e1c56e7f5"
+    },
+    "tests/adapters/test_watch.py": {
+      "after": "24274904834c93f1eaada2ed8243b6263e2ca942e39020c10767c40e8a9ef2bb",
+      "before": "f3192efe3f5b48affb63aad73cf9ad4fa1f5050a19e3f23f4f35185b342c00a1"
+    },
+    "tests/core/test_recorder.py": {
+      "after": "e80ecb253b028803b5dd84eeff5abd45517daf2ef497ccf81f586a9ebeb491c2",
+      "before": "a3970c5d7ab5eb173d8c694ae19337c034384ba4c6b6cfdd3ef03732a8076a0f"
+    },
+    "tests/core/test_schema.py": {
+      "after": "0c24ae646b26a4a0a75e71d18210f477eb07409ec787764f120754a8868bf894",
+      "before": "e858dd951c94905f45b0b9923f449e439f68fb6af78ec17b37d4bbb0064dda2e"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    "schema/vrsi-0.1.schema.json",
+    "src/vrsi/core/recorder.py",
+    "src/vrsi/core/schema.py",
+    "src/vrsi/schema/vrsi-0.1.schema.json"
+  ],
+  "id": "20261230-artifact-shown",
+  "kind": "format",
+  "reason": "Decision of the project owner, 2026-12-30: capture the information of an RSI loop in bypass mode, format fields one at a time; first field artifact.shown, filled from ShinkaEvolve inspiration ids",
+  "review": null,
+  "title": "Optional artifact.shown: what the proposer was shown besides the parents"
+}
