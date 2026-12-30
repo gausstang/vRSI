@@ -1166,10 +1166,11 @@
     var t = d.tools || { calls: 0, by_tool: [] };
     $("tools-card").hidden = !t.calls;
     if (!t.calls) return;
-    $("tools-hint").textContent = T("tools_hint", t.calls.toLocaleString(lang), t.sessions.toLocaleString(lang));
-    table($("tools"), [T("tl_harness"), T("tl_server"), T("tl_tool"), T("tl_calls"), T("tl_ok"), T("tl_error"), T("tl_denied"), T("tl_time"), T("tl_in"), T("tl_out")],
+    $("tools-hint").textContent = T("tools_hint", t.calls.toLocaleString(lang), t.sessions.toLocaleString(lang)) +
+      (t.from_code ? " " + T("tools_code_hint", t.from_code.toLocaleString(lang)) : "");
+    table($("tools"), [T("tl_harness"), T("tl_server"), T("tl_tool"), T("tl_calls"), T("tl_ok"), T("tl_error"), T("tl_denied"), T("tl_code"), T("tl_time"), T("tl_in"), T("tl_out")],
       t.by_tool.map(function (r) {
-        return [r.harness, r.server || "–", { node: tr(r.tool, [r.first], T("tl_tool")).node }, r.calls, r.ok, r.error, r.denied,
+        return [r.harness, r.server || "–", { node: tr(r.tool, [r.first], T("tl_tool")).node }, r.calls, r.ok, r.error, r.denied, r.code,
           r.timed ? (r.latency_ms / 1000).toFixed(2) + " s" + (r.timed < r.calls ? " (" + T("tl_timed", r.timed, r.calls) + ")" : "") : "–",
           kfmt(r.args_bytes), kfmt(r.result_bytes)];
       }));

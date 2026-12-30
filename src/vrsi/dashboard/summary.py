@@ -81,17 +81,20 @@ def _training(view: View, t: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def _tools(calls: List[Dict[str, Any]]) -> Dict[str, Any]:
-    """Recorded tool calls counted per harness, server and tool."""
+    """Recorded tool calls counted per harness, server and tool. ``code`` counts the calls a
+    program the model wrote made (``via`` ``code``); calls without ``via`` are not counted there."""
     rows: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
     for c in calls:
         key = (c["harness"], c.get("server", ""), c["tool"])
         row = rows.get(key)
         if row is None:
             row = rows[key] = {"harness": key[0], "server": key[1] or None, "tool": key[2],
-                               "calls": 0, "ok": 0, "error": 0, "denied": 0, "timed": 0,
+                               "calls": 0, "ok": 0, "error": 0, "denied": 0, "code": 0, "timed": 0,
                                "latency_ms": 0.0, "args_bytes": 0, "result_bytes": 0, "first": c["id"]}
         row["calls"] += 1
         row[c["outcome"]] += 1
+        if c.get("via") == "code":
+            row["code"] += 1
         if "latency_ms" in c:
             row["timed"] += 1
             row["latency_ms"] += c["latency_ms"]
@@ -99,7 +102,7 @@ def _tools(calls: List[Dict[str, Any]]) -> Dict[str, Any]:
         row["result_bytes"] += c.get("result_size", 0)
     by_tool = sorted(rows.values(), key=lambda r: (-r["calls"], r["harness"], r["server"] or "", r["tool"]))
     return {"calls": len(calls), "sessions": len({c["session"] for c in calls if "session" in c}),
-            "by_tool": by_tool}
+            "from_code": sum(r["code"] for r in by_tool), "by_tool": by_tool}
 
 
 def _verify_block(store: Any) -> Dict[str, Any]:

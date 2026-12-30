@@ -6,6 +6,17 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 ## [Unreleased]
 
 ### Added
+- **Tool calls made from code (programmatic tool calling)** (decision of the project owner, 2026-12-30). A model
+  can write a program that calls tools, and only the program's output goes into the model's context (for example
+  the Claude API's programmatic tool calling). Two optional fields on `tool_call` now record this: `via` is
+  `direct` (the model asked for the call) or `code` (a program the model wrote made it), and `parent` is the keyed
+  hash of the code run's id, so the calls of one code run share it and it equals the `call` of that run's own
+  record. `parent` is only valid with `via` `code`. `Recorder.tool_call(..., via=, parent=)` writes them; the
+  decorator `@rec.tool` cannot tell how a call was made and leaves `via` out; the Claude Code hook is unchanged.
+  The dashboard and the offline report show a column "From code" in the tool-call table, in all seven languages.
+  Data format: added to `vrsi/0.1`, both fields optional; a log without them is unchanged and valid; a reader
+  built before 2026-12-30 rejects a log that uses them (`docs/data-format.md`, section 11). Guide:
+  `docs/adapters.md`, section 2.2 (en + zh-CN). Installed `vrsi` stays at 1.45 MB in 118 files.
 - **`navigator.md`: one file that tells any coding assistant how to use vRSI** (request of the project owner,
   2026-12-22). No plugin, skills directory or framework is needed: the developer puts the file in the project and
   points the assistant to it (for example one line in `AGENTS.md` or `CLAUDE.md`). It says what vRSI does and does

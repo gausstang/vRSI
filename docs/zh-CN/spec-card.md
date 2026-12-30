@@ -97,7 +97,7 @@ Ubuntu 24.04，Python 3.13.18，本地磁盘）。换一台机器数字会不同
 |---|---|
 | 有界评测的循环（固定题目集，有分数） | **支持**；面板、单题视图和对比都是为此设计的 |
 | 通过 API 调用的模型；在题目集上评测的文本模型和视觉语言模型 | **支持**；vRSI 自己不调用模型，不需要 GPU、本地模型或 API 密钥 |
-| 训练（全量微调、LoRA、QLoRA）和工具调用 | **支持**，可实时记录或事后导入 |
+| 训练（全量微调、LoRA、QLoRA）和工具调用 | **支持**，可实时记录或事后导入；一次工具调用可以注明是模型直接要求的，还是模型编写的程序发起的（程序化工具调用），以及发起它的是哪一次代码运行 |
 | 算子优化（每个算子版本在每个测试形状上的正确性和延迟） | 通过模板 `kernel-opt` **支持**（[指南](kernel-optimisation.md)）；vRSI 不编译、不运行、不计时算子，也不需要任何 GPU 库 |
 | autoresearch 类循环的实验日志（karpathy/autoresearch 的 `results.tsv`，pi-autoresearch 的 `.auto/log.jsonl`） | **事后导入**（[指南](adapters.md) 第 4 节）：`results.tsv` 已在一次真实会话写出的文件上跑过（karpathy/autoresearch 提交 `228791fb`，opencode 2.6.7，2026-12-22）；`.auto/log.jsonl` 为实验性，还没有在 pi-autoresearch 写出的日志上跑过；日志里没有代码，所以产物 id 是提交号或运行序号的哈希 |
 | 运行中的 GEPA 搜索 | 通过 GEPA 的 `callbacks` **实时记录**（[指南](adapters.md) 第 5 节）；已在 GEPA 0.1.4 上用不带语言模型的玩具任务跑过，还没有带语言模型或在 DSPy 里跑过 |

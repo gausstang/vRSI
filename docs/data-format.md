@@ -323,7 +323,9 @@ A `train` record without a `train_end` record did not report its end: it crashed
 | `error` | string ≤128 | exception class name when `outcome` is `error`; never the message |
 
 #### `tool_call` — one tool call of an agent harness
-Arguments and results are never stored. `args`, `result`, `session` and `call` are HMAC pseudonyms (§3.3), so `pd` is `pseudo` when any of them is present. Equal `args` values mean equal inputs.
+Arguments and results are never stored. `args`, `result`, `session`, `call` and `parent` are HMAC pseudonyms (§3.3), so `pd` is `pseudo` when any of them is present. Equal `args` values mean equal inputs.
+
+**Calls made from code (programmatic tool calling).** A model can write a program that calls tools, for example the Claude API's programmatic tool calling, where each `tool_use` block of such a call names the code run in `caller.tool_id`. The program gets the results; only its own output goes into the model's context. `via` `code` marks such a call and `parent` holds the keyed hash of the code run's id, so `parent` equals the `call` of the code run's own record when the harness records that run with its id. Without `via` the log does not say how the call was made.
 
 | field | type | meaning |
 |---|---|---|
@@ -339,6 +341,8 @@ Arguments and results are never stored. `args`, `result`, `session` and `call` a
 | `result`, `result_size` | pseudonym, int | pseudonym and byte size of the serialised result |
 | `latency_ms` | number | duration as the harness measured it |
 | `artifact` | id | candidate the agent was running, if known |
+| `via` | enum | `direct` (the model asked for the call) or `code` (a program the model wrote made the call; its result went to that program, not into the model's context) |
+| `parent` | pseudonym | pseudonym of the harness's id of the code run that made the call; only with `via` `code` |
 | `at` | string (ns) | Unix time in ns at which the harness reported the call, when the record was written later (hook spool) |
 
 #### `latent` — reference to a vector or tensor
@@ -407,7 +411,7 @@ Written when a run is set up from a template ([Templates](templates.md)). It sta
 2. `eval` has exactly one of `bits`, `counts`, `scores`; `bits` requires `k == 1`; every count ≤ `k`.
 3. `stats.n10 + stats.n01 ≤ stats.n`; `base ≠ cand`; `decision.base ≠ decision.artifact`; an artifact is not its own parent.
 4. `pd` consistency (§6.1); `run.reuse` empty in observe mode; `ts` and `tns` agree.
-5. `train_log` has `metrics` or `nonfinite`, and no name in both; `train_end.error` only with `outcome` `error`; `train.params.trainable ≤ total`; a `tool_call` with `session`, `call`, `args` or `result` has `pd` `pseudo`.
+5. `train_log` has `metrics` or `nonfinite`, and no name in both; `train_end.error` only with `outcome` `error`; `train.params.trainable ≤ total`; a `tool_call` with `session`, `call`, `args`, `result` or `parent` has `pd` `pseudo`, and `parent` only appears with `via` `code`.
 6. `adapter.observes` and `adapter.roles` hold no value twice; `roles` only when `observes` lists `model_call`.
 7. `eval.after` and `eval.feedback` only with `attempt` ≥ 2; `after` is not the record's own `id`; `feedback.items` has
    length `n`; `feedback.hints` needs `feedback.items` and has one entry per item set in it.
@@ -487,6 +491,9 @@ exported. Exporting an encrypted store requires an explicit `--allow-plaintext`.
   `seg` header record, global `seq`, the `x` extension map, `latent`, and zero-trust `mac`/`anchored` fields.
 * Added to `vrsi/0.1` on 2026-12-10, all optional: `eval.attempt`, `eval.after`, `eval.feedback`. A log without them
   is unchanged and valid. A reader built before that date rejects a log that uses them.
+* Added to `vrsi/0.1` on 2026-12-30, both optional: `tool_call.via` and `tool_call.parent` (calls made from code,
+  programmatic tool calling). A log without them is unchanged and valid. A reader built before that date rejects a
+  log that uses them.
 
 ## 12. Worked example
 

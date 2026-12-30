@@ -763,6 +763,7 @@ class Recorder:
                   interrupt: Optional[bool] = None, session: Optional[str] = None,
                   call: Optional[str] = None, args: Any = None, result: Any = None,
                   latency_ms: Optional[float] = None, artifact: Optional[str] = None,
+                  via: Optional[str] = None, parent: Optional[str] = None,
                   src: Optional[str] = None, inferred: Sequence[str] = ()) -> None:
         """Record one tool call of an agent harness. Arguments and results are never stored.
 
@@ -772,10 +773,19 @@ class Recorder:
         that cannot be serialised leaves both out. ``session`` and ``call`` are the
         harness's own ids, stored as keyed hashes. ``outcome`` is ``ok``, ``error``
         or ``denied`` (refused before it ran).
+
+        ``via`` says how the call was made: ``direct`` (the model asked for it) or
+        ``code`` (a program the model wrote made it, as in programmatic tool calling;
+        its result went to that program, not into the model's context). ``parent``
+        is the harness's id of the code run that made the call, e.g. the ``tool_id``
+        in the ``caller`` of a Claude API ``tool_use`` block; it is stored as a keyed
+        hash, so it equals the ``call`` of that code run's own record. ``parent``
+        needs ``via="code"``.
         """
         body = tool_call_body(self._pseudo, tool, harness=harness, outcome=outcome, server=server,
                               agent=agent, interrupt=interrupt, session=session, call=call,
-                              args=args, result=result, latency_ms=latency_ms, artifact=artifact)
+                              args=args, result=result, latency_ms=latency_ms, artifact=artifact,
+                              via=via, parent=parent)
         self._write("tool_call", body, pd=tool_call_pd(body), src=src, inferred=inferred)
 
     def tool_call_prepared(self, body: Dict[str, Any], *, src: Optional[str] = None,
@@ -867,6 +877,7 @@ def tool_call_body(pseudo: Callable[[Union[str, bytes]], str], tool: str, *, har
                    interrupt: Optional[bool] = None, session: Optional[str] = None,
                    call: Optional[str] = None, args: Any = None, result: Any = None,
                    latency_ms: Optional[float] = None, artifact: Optional[str] = None,
+                   via: Optional[str] = None, parent: Optional[str] = None,
                    at: Optional[int] = None) -> Dict[str, Any]:
     """The body of a ``tool_call`` record; *pseudo* is the store's pseudonymizer.
 
@@ -876,10 +887,10 @@ def tool_call_body(pseudo: Callable[[Union[str, bytes]], str], tool: str, *, har
     """
     body: Dict[str, Any] = {"harness": harness, "tool": tool, "outcome": outcome}
     for k, v in (("server", server), ("agent", agent), ("interrupt", interrupt),
-                 ("latency_ms", latency_ms), ("artifact", artifact)):
+                 ("latency_ms", latency_ms), ("artifact", artifact), ("via", via)):
         if v is not None:
             body[k] = v
-    for k, v in (("session", session), ("call", call)):
+    for k, v in (("session", session), ("call", call), ("parent", parent)):
         if v is not None:
             body[k] = pseudo(str(v))
     for k, v in (("args", args), ("result", result)):
@@ -894,7 +905,7 @@ def tool_call_body(pseudo: Callable[[Union[str, bytes]], str], tool: str, *, har
 
 def tool_call_pd(body: Mapping[str, Any]) -> str:
     """Personal-data class of a ``tool_call`` body: ``pseudo`` when it holds a keyed hash."""
-    keyed = any(k in body for k in ("session", "call", "args", "result"))
+    keyed = any(k in body for k in ("session", "call", "args", "result", "parent"))
     return "pseudo" if keyed or str(body.get("artifact", "")).startswith("hmac:") else "none"
 
 

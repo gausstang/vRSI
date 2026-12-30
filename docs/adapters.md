@@ -109,9 +109,30 @@ rec.tool_call("search", harness="my-agent", outcome="ok", session=sid, call=cid,
 
 `args` and `result` are hashed with the store's key and measured, then dropped. Data without a canonical JSON form leaves hash and size out.
 
+**Programmatic tool calling.** When the model writes a program that calls your tools (for example the Claude API's
+programmatic tool calling), each call still comes back to your code to run. Record it where you run it, with the
+caller the API names:
+
+```python
+for block in response.content:
+    if block.type == "server_tool_use":          # e.g. code_execution: the code run, its code as a keyed hash
+        rec.tool_call(block.name, harness="my-agent", call=block.id, args=block.input, via="direct")
+    elif block.type == "tool_use":
+        output = run_tool(block.name, block.input)
+        from_code = block.caller.type != "direct"
+        rec.tool_call(block.name, harness="my-agent", call=block.id, args=block.input, result=output,
+                      via="code" if from_code else "direct",
+                      parent=block.caller.tool_id if from_code else None)
+```
+
+The calls of one code run then share `parent`, which equals the `call` of the code run's record. The dashboard counts
+them per tool in the column "From code": their results went to the program, not into the model's context. The
+decorator `@rec.tool` cannot tell how a call was made and leaves `via` out.
+
 ### 2.3 Limits
 
 * Only Claude Code has a ready-made hook adapter. Other harnesses use `rec.tool_call` from their own hook or plugin.
+* The Claude Code hook sees each tool call Claude Code runs. When a script that Claude runs with Bash calls programs or services itself, the hook records one `Bash` call; what the script did inside is not in the log.
 * A store has one writer at a time. Point the hook at its own store, not at a store that a running loop is writing to; a flush that finds the store busy leaves the spool for the next flush.
 * Tool names are stored as given. Do not put personal data into tool names you define yourself.
 

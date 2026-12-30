@@ -2666,6 +2666,12 @@
             "denied"
           ]
         },
+        "parent": {
+          "description": "hmac:<hex> keyed pseudonym; the value itself is not stored",
+          "maxLength": 71,
+          "pattern": "^(?:hmac:[0-9a-f]{64})$",
+          "type": "string"
+        },
         "pd": {
           "description": "Personal-data class of this record",
           "enum": [
@@ -2746,6 +2752,13 @@
         "v": {
           "const": "vrsi/0.1",
           "description": "Format version"
+        },
+        "via": {
+          "description": "How the call was made: direct = the model asked for it; code = a program the model wrote made it (programmatic tool calling) and the result went to that program, not into the model's context",
+          "enum": [
+            "direct",
+            "code"
+          ]
         },
         "x": {
           "additionalProperties": {},

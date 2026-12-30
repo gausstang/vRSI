@@ -99,7 +99,7 @@ Windows, macOS and ARM numbers; real loops with model calls (the measured loop r
 |---|---|
 | Loops with a bounded evaluation (a fixed set of items, a score) | **supported**; the dashboard, the item view and the comparisons are built for this |
 | Models called through an API; text and vision-language models evaluated on items | **supported**; vRSI calls no model itself and needs no GPU, no local model and no API key |
-| Training (full fine-tuning, LoRA, QLoRA) and tool calls | **supported**, recorded live or imported |
+| Training (full fine-tuning, LoRA, QLoRA) and tool calls | **supported**, recorded live or imported; a tool call can say whether the model asked for it or a program the model wrote made it (programmatic tool calling), and which code run that was |
 | Kernel optimisation (correctness and latency of each kernel version per test shape) | **supported** through the template `kernel-opt` ([guide](kernel-optimisation.md)); vRSI does not compile, run or time a kernel and needs no GPU library |
 | Experiment logs of autoresearch loops (`results.tsv` of karpathy/autoresearch, `.auto/log.jsonl` of pi-autoresearch) | **imported after the fact** ([guide](adapters.md), section 4): `results.tsv` run on the file of a real session (karpathy/autoresearch at commit `228791fb`, opencode 2.6.7, 2026-12-22); `.auto/log.jsonl` experimental, not yet run on a log pi-autoresearch wrote; the log holds no code, so artifact ids are hashes of commit ids or run numbers |
 | A running GEPA search | **recorded live** through GEPA's `callbacks` ([guide](adapters.md), section 5); run against GEPA 0.1.4 on a toy task without a language model, not yet with a language model or inside DSPy |

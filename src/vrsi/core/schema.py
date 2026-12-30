@@ -566,6 +566,10 @@ RECORD_TYPES: Dict[str, Dict[str, Tuple[T, bool]]] = {
         "result_size": (Int(0, description="Bytes of the serialised result"), False),
         "latency_ms": (Num(0), False),
         "artifact": (pid_t, False),
+        "via": (Enum(["direct", "code"], "How the call was made: direct = the model asked for it; "
+                     "code = a program the model wrote made it (programmatic tool calling) and the "
+                     "result went to that program, not into the model's context"), False),
+        "parent": (pseudo_t, False),
         "at": (Str(r"[0-9]{1,20}", 20, description="Unix time in ns, as a decimal string, at which "
                    "the harness reported the call, when the record was written later than that"), False),
     },
@@ -762,8 +766,10 @@ def _rules_train(rec: Dict[str, Any], errs: List[str]) -> None:
 
 
 def _rules_tool_call(rec: Dict[str, Any], errs: List[str]) -> None:
-    if rec.get("pd") == "none" and any(f in rec for f in ("session", "call", "args", "result")):
-        errs.append("/pd: session, call, args and result are pseudonyms, pd must be 'pseudo'")
+    if rec.get("pd") == "none" and any(f in rec for f in ("session", "call", "args", "result", "parent")):
+        errs.append("/pd: session, call, args, result and parent are pseudonyms, pd must be 'pseudo'")
+    if "parent" in rec and rec.get("via") != "code":
+        errs.append("/parent: only allowed when via is 'code'")
 
 
 def _rules_adapter(rec: Dict[str, Any], errs: List[str]) -> None:

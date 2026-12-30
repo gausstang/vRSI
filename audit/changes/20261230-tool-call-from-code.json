@@ -1,0 +1,113 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit": 0,
+      "name": "tests",
+      "summary": "902 passed, 6 skipped in 60.39s (0:01:00)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 83 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:101"
+    }
+  ],
+  "commit": "db80af613f7c78e433aea4546615469b116cc80e96aa0cf981becedd13d85dd4",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "updated"
+  },
+  "created": "2026-12-30T08:45:35Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "d05b8e126167b1f573a7c0764f4ade748c296adec2b97bd71d057a4cc2f7cad7",
+      "before": "7884a636be3a0563822071c7e7cc533e8be817d6060da3ff2a7a4c0a9364006a"
+    },
+    "docs/adapters.md": {
+      "after": "e48e3f9db274e978e47a7d5ce301790521e54b338a0fd6c6efa0336f328cf0d7",
+      "before": "0e3663b410fe76283c25c9a04309f2542b47da4f4ae5132296ca831ee44c9978"
+    },
+    "docs/data-format.md": {
+      "after": "51a0cfda8e7a7a59cf575795a9a4162852c51ffa2f167453db4e893f04020ad8",
+      "before": "588a3fd584ef5305512d245985e28c3569c3e61ad27e18937b299bbc7c972f41"
+    },
+    "docs/spec-card.md": {
+      "after": "e11d063e33661882962713ad1693f72ab1ca2a287d6f8cf3525fb1007d5972c2",
+      "before": "be3eeccf0e9ba79e1eb14a40d75ae9d89f87d809ad65114bef1584ca2711d65e"
+    },
+    "docs/zh-CN/adapters.md": {
+      "after": "79c1124d98a2f8634e9d748452cbc423417d26519aa58ce078bd879baa0a2fb0",
+      "before": "815918106e4e0806ce965c6b9e968cabfbdfa6963e49cf325f2049bed3c5a1b5"
+    },
+    "docs/zh-CN/data-format.md": {
+      "after": "58f3e40e3420afe6a3c4156944ad757d53501130353b60d258433da0dd7c7979",
+      "before": "7dd73257c88ced647d41c2466d8859fcff3166a7ce364f17eb02a99f3448e0cc"
+    },
+    "docs/zh-CN/spec-card.md": {
+      "after": "e6dead2f57598fa3a278503c2eaa5259ac015c0160c0b43dd1953133984908da",
+      "before": "7d007f7b64fda33245bee1d61cc4ef0d758403c7b6d636497a48ffa7f29fc819"
+    },
+    "schema/vrsi-0.1.schema.json": {
+      "after": "3426dee8ce678afaf5fba124d87aab77442008c99be89018743543b2cdbe3ed7",
+      "before": "cad69c4374f7cd1c312be0faab89a3b9bb63f4180e4133677ab01f97472bae37"
+    },
+    "src/vrsi/core/recorder.py": {
+      "after": "1970d435fa70d4b72b609620aa1dbf8673f0c5961ce7bc037ec17a94894732d7",
+      "before": "7cb8cc20195e77eafeed5ea4240ec8f93ca52182f5bf4c5d4c81ffc9e04a9fd1"
+    },
+    "src/vrsi/core/schema.py": {
+      "after": "923084f1dda9d02a1114f47f39633866fa12785347ac4a0682840fe1312ba315",
+      "before": "5831c458115d3c4b8117081bd692958eed178ba636bdaf1e50617636ab2ce01c"
+    },
+    "src/vrsi/dashboard/static/app.js": {
+      "after": "90419c79cdc51a94f25729c346accdf46d1d65e8d2d1ae7490d964dd6c4e0e48",
+      "before": "bb505f76231670edcf81c7ae5155cadd28d21a467a4f98c174a8b3077583dfe1"
+    },
+    "src/vrsi/dashboard/static/i18n.js": {
+      "after": "9d3e38949f7eecb0db483e664912706ddd281ce563c880c6ec2d0ee1d5674237",
+      "before": "d6a240c218d08dd2333013b69202fc6bcce5a42b9655ec616882c7fa688fcd04"
+    },
+    "src/vrsi/dashboard/summary.py": {
+      "after": "ed0f9baceefd37c2d4af9cf686c07b240f318e6190a07b83c68e45f8535576eb",
+      "before": "3877305b1f6b4cb42c3536b4afd81c033e5c6b303af9a9f55465bee5ed887b3c"
+    },
+    "src/vrsi/schema/vrsi-0.1.schema.json": {
+      "after": "3426dee8ce678afaf5fba124d87aab77442008c99be89018743543b2cdbe3ed7",
+      "before": "cad69c4374f7cd1c312be0faab89a3b9bb63f4180e4133677ab01f97472bae37"
+    },
+    "src/vrsi/skill/vrsi/references/training-and-tools.md": {
+      "after": "2b462e50b553d3f836d0cf9016409f2b670f58bde8a76dd546f188a3ea60d9ab",
+      "before": "29e84b9fe1ab38017c3a2c384f1ea9b6f3a97bf55793dafaebe640de37140458"
+    },
+    "tests/adapters/test_train_tools.py": {
+      "after": "60ef7e1f2a87c7a4d78080f8845224558d1fc50b1dcdf7bd13dee5219206eba8",
+      "before": "292100007c2569070f8f0768f8f1cc7706289550f1c7d8e6fc8f12cce2a4fdc4"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    "schema/vrsi-0.1.schema.json",
+    "src/vrsi/core/recorder.py",
+    "src/vrsi/core/schema.py",
+    "src/vrsi/schema/vrsi-0.1.schema.json"
+  ],
+  "id": "20261230-tool-call-from-code",
+  "kind": "format",
+  "reason": "The project owner asked (2026-12-30) whether programmatic tool calling (the model writes a program that calls tools; only the program's output enters the model's context) relates to vRSI. Check: wrapped tools record each such call, but the log could not say that a call came from code or which code run made it. Of two options (docs note only, or two optional fields) the project owner chose B, the format change, on 2026-12-30. Added to vrsi/0.1 as optional fields like eval.attempt on 2026-12-10; record only, no judgment.",
+  "review": null,
+  "title": "tool_call: optional via (direct|code) and parent for calls made from code (programmatic tool calling)"
+}
