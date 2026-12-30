@@ -104,6 +104,12 @@
   "id": "20261230-artifact-shown",
   "kind": "format",
   "reason": "Decision of the project owner, 2026-12-30: capture the information of an RSI loop in bypass mode, format fields one at a time; first field artifact.shown, filled from ShinkaEvolve inspiration ids",
-  "review": null,
+  "review": {
+    "date": "2026-12-30T14:31:18Z",
+    "notes": "Approved by the project owner on 2026-12-30; open a pull request",
+    "record_sha256": "66752cd2b46aa7d18237e860ee7a5a020d6658450d67f1b8172746e1c149e268",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Optional artifact.shown: what the proposer was shown besides the parents"
 }
