@@ -108,6 +108,12 @@
   "id": "20261230-tool-call-from-code",
   "kind": "format",
   "reason": "The project owner asked (2026-12-30) whether programmatic tool calling (the model writes a program that calls tools; only the program's output enters the model's context) relates to vRSI. Check: wrapped tools record each such call, but the log could not say that a call came from code or which code run made it. Of two options (docs note only, or two optional fields) the project owner chose B, the format change, on 2026-12-30. Added to vrsi/0.1 as optional fields like eval.attempt on 2026-12-10; record only, no judgment.",
-  "review": null,
+  "review": {
+    "date": "2026-12-30T08:47:05Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-30.",
+    "record_sha256": "fb9450b8320f02dc2c4a745222e155b474d913a67edcc9e317ac6f62830c2fbe",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "tool_call: optional via (direct|code) and parent for calls made from code (programmatic tool calling)"
 }
