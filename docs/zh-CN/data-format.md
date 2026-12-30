@@ -234,7 +234,9 @@ hook-errors.log          钩子每失败一次记一行：时间、事件、异�
 | `error` | string ≤128 | `outcome` 为 `error` 时的异常类名；不保存异常信息 |
 
 #### `tool_call` 智能体 harness 的一次工具调用
-参数和结果从不保存。`args`、`result`、`session`、`call` 都是 HMAC 假名（§3.3），只要出现其中之一，`pd` 就是 `pseudo`。`args` 相同表示输入相同。
+参数和结果从不保存。`args`、`result`、`session`、`call`、`parent` 都是 HMAC 假名（§3.3），只要出现其中之一，`pd` 就是 `pseudo`。`args` 相同表示输入相同。
+
+**由代码发起的调用（程序化工具调用）。** 模型可以写一段调用工具的程序，例如 Claude API 的程序化工具调用：这类调用的每个 `tool_use` 块都在 `caller.tool_id` 里写明发起它的代码运行。结果交给该程序，只有程序自己的输出进入模型的上下文。`via` 为 `code` 表示这样的调用，`parent` 保存该代码运行 id 的带密钥哈希；harness 用该 id 记录这次代码运行时，`parent` 就等于那条记录的 `call`。没有 `via` 时，日志不说明调用是怎样发起的。
 
 | 字段 | 类型 | 含义 |
 |---|---|---|
@@ -250,6 +252,8 @@ hook-errors.log          钩子每失败一次记一行：时间、事件、异�
 | `result`, `result_size` | pseudonym, int | 序列化结果的假名和字节数 |
 | `latency_ms` | number | harness 测得的耗时 |
 | `artifact` | id | 智能体当时运行的候选（如已知） |
+| `via` | enum | `direct`（模型自己要求的调用）或 `code`（模型编写的程序发起的调用；结果交给该程序，不进入模型的上下文） |
+| `parent` | pseudonym | 发起该调用的代码运行在 harness 中的 id 的假名；只能与 `via` 为 `code` 同时出现 |
 | `at` | string (ns) | harness 上报该调用的 Unix 时间（纳秒）；记录晚于上报时间写入时才有（钩子暂存区） |
 
 #### `latent` 向量或张量的引用
@@ -306,7 +310,7 @@ hook-errors.log          钩子每失败一次记一行：时间、事件、异�
 2. `eval` 的 `bits`、`counts`、`scores` 恰好一个；`bits` 要求 `k == 1`；每个计数不超过 `k`。
 3. `stats.n10 + stats.n01 ≤ n`；`base ≠ cand`；`decision.base ≠ artifact`；产物不能是自己的父代。
 4. `pd` 一致性（§6.1）；observe 模式下 `run.reuse` 为空；`ts` 与 `tns` 一致。
-5. `train_log` 必须有 `metrics` 或 `nonfinite`，同一名称不能两边都出现；`train_end.error` 只能与 `outcome` 为 `error` 同时出现；`train.params.trainable ≤ total`；含 `session`、`call`、`args` 或 `result` 的 `tool_call`，其 `pd` 为 `pseudo`。
+5. `train_log` 必须有 `metrics` 或 `nonfinite`，同一名称不能两边都出现；`train_end.error` 只能与 `outcome` 为 `error` 同时出现；`train.params.trainable ≤ total`；含 `session`、`call`、`args`、`result` 或 `parent` 的 `tool_call`，其 `pd` 为 `pseudo`，且 `parent` 只能与 `via` 为 `code` 同时出现。
 6. `adapter.observes` 和 `adapter.roles` 中的值不得重复；只有 `observes` 含 `model_call` 时才能有 `roles`。
 7. `eval.after` 和 `eval.feedback` 只能与 `attempt` ≥ 2 一起出现；`after` 不能是本记录自己的 `id`；`feedback.items` 的长度为 `n`；`feedback.hints` 需要有 `feedback.items`，且其中每个置位的题对应一项。
 
@@ -363,6 +367,7 @@ hook-errors.log          钩子每失败一次记一行：时间、事件、异�
 * 读取方遇到不认识的 `v` 必须拒绝，而不是猜。
 * 每个版本都发布 JSON Schema 和一致性测试集。相对设计讨论中的 v0 草案，0.1 新增了：`seg` 段头记录、全局 `seq`、`x` 扩展字段、`latent` 记录，以及零信任的 `mac`、`anchored` 字段。
 * 2026-12-10 向 `vrsi/0.1` 新增，均为可选：`eval.attempt`、`eval.after`、`eval.feedback`。不使用它们的日志没有变化，仍然有效。在此日期之前构建的读取方会拒绝使用了这些字段的日志。
+* 2026-12-30 向 `vrsi/0.1` 新增，均为可选：`tool_call.via`、`tool_call.parent`（由代码发起的调用，即程序化工具调用）。不使用它们的日志没有变化，仍然有效。在此日期之前构建的读取方会拒绝使用了这些字段的日志。
 
 ## 12. 示例
 

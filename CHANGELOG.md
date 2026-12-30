@@ -6,6 +6,17 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 ## [Unreleased]
 
 ### Added
+- **Tool calls made from code (programmatic tool calling)** (decision of the project owner, 2026-12-30). A model
+  can write a program that calls tools, and only the program's output goes into the model's context (for example
+  the Claude API's programmatic tool calling). Two optional fields on `tool_call` now record this: `via` is
+  `direct` (the model asked for the call) or `code` (a program the model wrote made it), and `parent` is the keyed
+  hash of the code run's id, so the calls of one code run share it and it equals the `call` of that run's own
+  record. `parent` is only valid with `via` `code`. `Recorder.tool_call(..., via=, parent=)` writes them; the
+  decorator `@rec.tool` cannot tell how a call was made and leaves `via` out; the Claude Code hook is unchanged.
+  The dashboard and the offline report show a column "From code" in the tool-call table, in all seven languages.
+  Data format: added to `vrsi/0.1`, both fields optional; a log without them is unchanged and valid; a reader
+  built before 2026-12-30 rejects a log that uses them (`docs/data-format.md`, section 11). Guide:
+  `docs/adapters.md`, section 2.2 (en + zh-CN). Installed `vrsi` grows to 1.48 MB in 120 files together with `vrsi watch` (measured; wheel 0.50 MB).
 - **`vrsi watch`: follow the files of a running OpenEvolve or ShinkaEvolve search from a separate process**
   (request of the project owner, 2026-12-29: capture the information of an RSI loop in bypass mode;
   no format change). `vrsi watch STORE openevolve|shinka PATH --run NAME [--interval 5] [--once]` runs

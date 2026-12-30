@@ -423,6 +423,31 @@ def test_tool_decorator_is_lossless(rec, store_path):
     assert still_works() == 5 and rec.errors == 1  # recording failed, the tool did not
 
 
+def test_programmatic_tool_calls_link_to_their_code_run(rec, store_path):
+    # Programmatic tool calling: the model's script (one code run) calls tools; each call comes
+    # back to the harness with the code run's id, which the record keeps as a keyed hash.
+    rec.tool_call("code_execution", harness="claude-api", call="srvtoolu_1", args="print(1)", via="direct")
+    for n in (1, 2):
+        rec.tool_call("query_database", harness="claude-api", call="toolu_%d" % n, via="code",
+                      parent="srvtoolu_1", result="rows")
+    rec.tool_call("query_database", harness="claude-api", call="toolu_3", via="direct")
+    rec.tool_call("query_database", harness="claude-api", call="toolu_4")
+    rec.close()
+    assert Store(store_path).verify().ok
+    run, a, b, direct, unknown = _records(store_path, "tool_call")
+    assert a["parent"] == b["parent"] == run["call"] and a["parent"].startswith("hmac:")
+    assert (a["via"], direct["via"], run["via"]) == ("code", "direct", "direct") and "via" not in unknown
+    assert a["pd"] == "pseudo" and "parent" not in direct and "srvtoolu" not in json.dumps(a)
+    assert validate_record(dict(a, pd="none"))  # parent is a pseudonym
+    assert validate_record(dict(direct, parent=a["parent"]))  # parent needs via "code"
+    assert validate_record(dict(unknown, pd="pseudo", parent=a["parent"]))
+    assert validate_record(dict(a, via="script")) and validate_record(dict(a, parent="srvtoolu_1"))
+    tools = summarize(Store(store_path), "t1")["tools"]
+    query, code_run = tools["by_tool"]
+    assert tools["from_code"] == 2 and (query["tool"], query["calls"], query["code"]) == ("query_database", 4, 2)
+    assert (code_run["tool"], code_run["code"]) == ("code_execution", 0)
+
+
 # ------------------------------------------------------------------ Claude Code hook
 
 def _event(name="PostToolUse", call="toolu_1", **extra):

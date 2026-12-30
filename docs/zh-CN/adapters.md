@@ -109,9 +109,26 @@ rec.tool_call("search", harness="my-agent", outcome="ok", session=sid, call=cid,
 
 `args` 和 `result` 用存储的密钥算哈希、量大小，然后丢弃。无法规范化成 JSON 的数据不记哈希和大小。
 
+**程序化工具调用。** 模型编写调用你的工具的程序时（例如 Claude API 的程序化工具调用），每次调用仍会回到你的代码里执行。请在执行处记录，并带上 API 给出的发起方：
+
+```python
+for block in response.content:
+    if block.type == "server_tool_use":          # e.g. code_execution: the code run, its code as a keyed hash
+        rec.tool_call(block.name, harness="my-agent", call=block.id, args=block.input, via="direct")
+    elif block.type == "tool_use":
+        output = run_tool(block.name, block.input)
+        from_code = block.caller.type != "direct"
+        rec.tool_call(block.name, harness="my-agent", call=block.id, args=block.input, result=output,
+                      via="code" if from_code else "direct",
+                      parent=block.caller.tool_id if from_code else None)
+```
+
+这样同一次代码运行发起的调用共享同一个 `parent`，它等于该代码运行那条记录的 `call`。仪表盘在"由代码发起"一列按工具统计这些调用：它们的结果交给了程序，没有进入模型的上下文。装饰器 `@rec.tool` 无法得知调用是怎样发起的，因此不写 `via`。
+
 ### 2.3 限制
 
 * 现成的钩子适配器只有 Claude Code。其他 harness 在自己的钩子或插件里调用 `rec.tool_call`。
+* Claude Code 钩子能看到 Claude Code 执行的每次工具调用。Claude 用 Bash 运行的脚本若自己再调用程序或服务，钩子只记录一次 `Bash` 调用；脚本内部做了什么不在日志里。
 * 一个存储同一时间只能有一个写入者。请让钩子写自己的存储，不要指向正在被运行中的循环写入的存储；写入时发现存储被占用，暂存内容会留到下一次。
 * 工具名按原样保存。自己定义的工具名里不要放个人数据。
 

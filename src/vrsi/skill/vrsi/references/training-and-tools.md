@@ -106,6 +106,11 @@ with vrsi.Recorder("./vrsi-tools-store", run="agent-1") as rec:
 
 `outcome` is `ok`, `error` or `denied`. Tool names are stored as given: no personal data in tool names.
 
+Programmatic tool calling (the model writes a program that calls tools): record each call where the harness runs it
+with `via="code"` and `parent=<id of the code run>` (Claude API: `block.caller.tool_id`), and the code run itself
+with `call=<its id>`; calls the model asked for directly get `via="direct"`. `@rec.tool` leaves `via` out.
+Details: `docs/adapters.md`, section 2.2.
+
 Claude Code has a ready hook: `vrsi hook claude-code STORE --settings` prints the settings block to merge into
 `.claude/settings.json`. Show the block to the user and let them decide; do not edit their settings unasked. Other
 harnesses call `rec.tool_call` from their own hook or plugin.
