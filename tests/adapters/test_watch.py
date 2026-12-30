@@ -178,6 +178,9 @@ def test_shinka_rows_added_while_the_run_goes_on(tmp_path):
         once = programs.record_programs(other, shinka.read_shinka(path))
     assert first["evals"] + second["evals"] == once["evals"] == 20
     assert first["artifacts"] + second["artifacts"] == once["artifacts"]
+    shown = [sorted(a.get("shown", [])) for a in Store(store).records() if a["t"] == "artifact"]
+    assert shown == [sorted(a.get("shown", [])) for a in Store(str(tmp_path / "once")).records() if a["t"] == "artifact"]
+    assert sum(map(len, shown)) == 7  # the inspirations are written while the run goes on, as by an import
 
 
 def test_shinka_database_not_usable_yet_waits(tmp_path):

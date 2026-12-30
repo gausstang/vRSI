@@ -284,6 +284,8 @@ One metric is imported, `combined_score` unless you name another with `--metric`
 
 `programs.sqlite` keeps every program of the run, correct or not. Two metrics are imported per program as stored: `combined_score` and `correct` (whether the program passed the task's validation). The copy of the first program that ShinkaEvolve makes for another island is the same code and was not evaluated again; it adds no artifact and no measurement. The database is opened read-only.
 
+ShinkaEvolve also writes which programs it put into the prompt next to the parent (`archive_inspiration_ids`, `top_k_inspiration_ids`). They become the artifact's `shown` list: what the model was shown when it wrote the program, besides the parent. Only programs already recorded are listed, never the program itself or its parent; where two programs have the same code, they are one artifact and are listed once.
+
 ### 7.3 Following a running search: `vrsi watch`
 
 `vrsi watch` reads the same files **while the search runs**, from a process of its own next to it, and records what is new a few seconds after the framework writes it:

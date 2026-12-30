@@ -388,14 +388,16 @@ class Recorder:
     def artifact(self, content: Optional[Union[str, bytes]] = None, *, hash: Optional[str] = None,
                  kind: str = "other", parents: Sequence[str] = (), op: Optional[str] = None,
                  gen: Optional[int] = None, label: Optional[str] = None, private: bool = False,
-                 ctx: Optional[str] = None, train: Optional[str] = None,
+                 ctx: Optional[str] = None, train: Optional[str] = None, shown: Sequence[str] = (),
                  src: Optional[str] = None, inferred: Sequence[str] = ()) -> str:
         """Record a candidate and return its id. The content itself is never stored.
 
         ``private=True`` uses an HMAC pseudonym instead of a plain SHA-256,
         for content that may contain personal data. ``train`` is the id that
         :meth:`train` returned, for weights or an adapter that a recorded
-        training produced.
+        training produced. ``shown`` lists the ids of other recorded artifacts
+        the proposer was shown when it made this one, besides its parents (for
+        example inspirations or examples taken from an archive).
         """
         if kind not in ARTIFACT_KINDS:
             raise ValueError("kind must be one of %s" % ARTIFACT_KINDS)
@@ -422,9 +424,12 @@ class Recorder:
             body["ctx"] = ctx
         if train:
             body["train"] = train
+        if shown:
+            body["shown"] = list(shown)
         if content is not None:
             body["size"] = len(content.encode("utf-8") if isinstance(content, str) else content)
-        pd = "pseudo" if (h.startswith("hmac:") or any(p.startswith("hmac:") for p in parents)) else "none"
+        pd = "pseudo" if (h.startswith("hmac:") or any(p.startswith("hmac:") for p in list(parents) + list(shown))) \
+            else "none"
         before = self.errors
         self._write("artifact", body, pd=pd, src=src, inferred=inferred)
         if self.errors == before:  # a failed write is not remembered, so it can be recorded again

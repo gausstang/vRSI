@@ -241,6 +241,16 @@
           "minimum": 0,
           "type": "integer"
         },
+        "shown": {
+          "description": "Other artifacts the proposer was shown when it made this one, besides its parents (inspirations, examples from an archive)",
+          "items": {
+            "maxLength": 71,
+            "pattern": "^(?:sha256:[0-9a-f]{64}|hmac:[0-9a-f]{64})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
         "size": {
           "maximum": 9007199254740991,
           "minimum": 0,

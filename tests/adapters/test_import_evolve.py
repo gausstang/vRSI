@@ -253,6 +253,41 @@ def test_database_in_the_store(tmp_path):
     assert all(p in code for a in code.values() for p in a["parents"])
 
 
+def test_shinka_programs_shown_next_to_the_parent(tmp_path):
+    got = shinka.read_shinka(DATABASE)
+    by_gen = {p["gen"]: p for p in got["programs"] if p["values"]}
+    assert by_gen[1]["shown"] == []
+    assert len(by_gen[3]["shown"]) == 2  # one from the archive, one of the best programs (top-k)
+    store = str(tmp_path / "s")
+    _write(store, got)
+    arts = {a["hash"]: a for a in _records(store, "artifact")}
+    shown = {a["gen"]: a.get("shown", []) for a in arts.values()}
+    assert [len(shown[g]) for g in sorted(shown)] == [0, 0, 1, 2, 1, 2, 1]
+    for a in arts.values():  # only recorded artifacts, never itself or its parent
+        assert all(h in arts and h != a["hash"] and h not in a["parents"] for h in a.get("shown", []))
+    # program e3e2254f (generation 8) was shown a6a142bf, whose code equals its own parent's: one artifact,
+    # so it is not listed again; the island copy of the first program is the first program
+    first = [a["hash"] for a in arts.values() if a["gen"] == 0][0]
+    assert first in shown[2] and first in shown[3]
+    assert Store(store).verify().ok
+
+
+def test_shinka_inspirations_out_of_shape_or_missing(tmp_path):
+    path = _database(tmp_path, [
+        "UPDATE programs SET archive_inspiration_ids = 'not json' WHERE generation = 2",
+        "UPDATE programs SET top_k_inspiration_ids = '{\"a\": 1}' WHERE generation = 3",
+        "UPDATE programs SET archive_inspiration_ids = '[1, \"\", \"unknown\"]' WHERE generation = 6"])
+    got = {p["gen"]: p["shown"] for p in shinka.read_shinka(path)["programs"] if p["values"]}
+    assert got[2] == [] and len(got[3]) == 1 and got[6][0] == "unknown"
+    out = _write(str(tmp_path / "s"), shinka.read_shinka(path))
+    assert out["artifacts"] == 7  # a program id that is not recorded is left out of shown
+    (tmp_path / "old").mkdir()
+    old = _database(tmp_path / "old", [  # without the two columns; DROP COLUMN needs SQLite 3.35
+        "CREATE TABLE p AS SELECT id, code, parent_id, generation, timestamp, combined_score, correct, metadata "
+        "FROM programs", "DROP TABLE programs", "ALTER TABLE p RENAME TO programs"])
+    assert all(p["shown"] == [] for p in shinka.read_shinka(old)["programs"])
+
+
 def test_cli_shinka(tmp_path, capsys):
     store = str(tmp_path / "s")
     assert main(["import-shinka", store, DATABASE, "--run", "demo"]) == 0

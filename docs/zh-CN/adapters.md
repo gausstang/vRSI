@@ -280,6 +280,8 @@ vrsi import-shinka     STORE results/programs.sqlite        --run NAME
 
 `programs.sqlite` 保存运行中的每一个程序，无论是否正确。每个程序按保存的样子导入两个指标：`combined_score` 和 `correct`（程序是否通过了任务的校验）。ShinkaEvolve 为另一个岛复制的第一个程序是同一份代码，没有再评测；它不增加产物，也不增加测量。数据库以只读方式打开。
 
+ShinkaEvolve 还记下了它在提示词里、父程序之外放进了哪些程序（`archive_inspiration_ids`、`top_k_inspiration_ids`）。它们成为产物的 `shown` 列表：模型写这个程序时，除父程序之外还看到了什么。只列出已经记录的程序，不列程序自己或它的父程序；代码相同的两个程序是同一个产物，只列一次。
+
 ### 7.3 跟读运行中的搜索：`vrsi watch`
 
 `vrsi watch` 在**搜索运行的同时**读取同样的文件。它在旁边的独立进程里运行，框架写出新内容后几秒内就把它记录下来：

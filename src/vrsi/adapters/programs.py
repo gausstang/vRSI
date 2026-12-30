@@ -9,7 +9,9 @@ that shape, all marked as imported:
 * One ``artifact`` of kind ``code`` per program. The id is the SHA-256 of the
   code. Where the files name a program but do not hold its code, the id is the
   hash of a name and the label says so. Two programs with the same code are one
-  artifact. The parent is the one the framework wrote down.
+  artifact. The parent is the one the framework wrote down. Programs the framework
+  showed the model next to the parent (``shown``, where a reader returns it) become
+  the artifact's ``shown`` list, as far as they are recorded already.
 * One item index with a single item, and per program one ``eval`` per metric: the
   number the framework stored. These frameworks keep one number per program and
   metric, not a result per test case, so every comparison between two programs
@@ -99,8 +101,13 @@ class ProgramWriter:
                     self._parent_of[own] = parent if parent != own else None
                 if own not in self._known:
                     held = self._parent_of[own]
+                    shown = []
+                    for other in p.get("shown", ()):
+                        h = self._arts.get(other)
+                        if h is not None and h not in (own, held) and h not in shown:
+                            shown.append(h)
                     self.rec.artifact(content, kind="code", parents=[held] if held else [], gen=p["gen"],
-                                      label=label[:_LABEL_MAX])
+                                      label=label[:_LABEL_MAX], shown=shown[:64])
                     self._known.add(own)
                     out["artifacts"] += 1
                 self._arts[p["id"]] = own
@@ -130,8 +137,9 @@ def record_programs(rec: Any, got: Dict[str, Any]) -> Dict[str, int]:
 
     *got* holds ``framework`` (its name), ``adapter`` (the name to declare),
     ``programs`` (parents before children; each with ``id``, ``code`` or ``None``,
-    ``parent`` or ``None``, ``gen`` or ``None`` and ``values``, a map from metric
-    to number or boolean), ``main`` (the metric the framework ranks by) and
+    ``parent`` or ``None``, ``gen`` or ``None``, ``values``, a map from metric
+    to number or boolean, and optionally ``shown``, ids of programs shown next
+    to the parent), ``main`` (the metric the framework ranks by) and
     ``best`` (the id of the program it tracks as best, or ``None``). The run of
     *rec* must declare the metrics of ``got["metrics"]``. Records carry the
     recorder's own provenance (``imp`` for a recorder created with ``source="imp"``).

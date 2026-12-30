@@ -402,6 +402,8 @@ RECORD_TYPES: Dict[str, Dict[str, Tuple[T, bool]]] = {
         "hash": (pid_t, True),
         "kind": (Enum(ARTIFACT_KINDS), True),
         "parents": (Arr(pid_t, 64), True),
+        "shown": (Arr(pid_t, 64, description="Other artifacts the proposer was shown when it made this one, "
+                      "besides its parents (inspirations, examples from an archive)"), False),
         "op": (name_t, False),
         "gen": (Int(0), False),
         "ctx": (hash_t, False),
@@ -739,6 +741,16 @@ def _rules_artifact(rec: Dict[str, Any], errs: List[str]) -> None:
     h = rec.get("hash")
     if isinstance(rec.get("parents"), list) and h in rec["parents"]:
         errs.append("/parents: an artifact cannot be its own parent")
+    shown = rec.get("shown")
+    if isinstance(shown, list):
+        if len(set(shown)) != len(shown):
+            errs.append("/shown: ids must be unique")
+        if h in shown:
+            errs.append("/shown: an artifact cannot be shown to the proposer that made it")
+        if isinstance(rec.get("parents"), list) and set(shown) & set(rec["parents"]):
+            errs.append("/shown: lists artifacts shown besides the parents; a parent is not repeated here")
+        if rec.get("pd") == "none" and any(isinstance(v, str) and v.startswith("hmac:") for v in shown):
+            errs.append("/pd: shown holds a pseudonym, pd must be 'pseudo'")
 
 
 def _rules_decision(rec: Dict[str, Any], errs: List[str]) -> None:

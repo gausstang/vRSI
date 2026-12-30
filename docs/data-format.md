@@ -206,6 +206,7 @@ Bit *i* of every result referencing this index is item `items[i]`.
 | `label` | string ≤200 | no | human label |
 | `size` | int | no | content size in bytes |
 | `train` | UUIDv7 | no | id of the `train` record of the training that produced this artifact |
+| `shown` | list of ids (≤64) | no | other recorded artifacts the proposer was shown when it made this one, **besides its parents**: inspirations, examples taken from an archive or a list of best candidates. MUST NOT contain `hash` or an id of `parents`; ids are unique. Absent = the writer does not say |
 
 #### `eval` — one evaluation of one artifact on one item index
 | field | type | req | meaning |
@@ -409,7 +410,7 @@ Written when a run is set up from a template ([Templates](templates.md)). It sta
 
 1. `item_index.n == len(items)`; `eval.n` equals the referenced index's `n`; bitset lengths match `n`.
 2. `eval` has exactly one of `bits`, `counts`, `scores`; `bits` requires `k == 1`; every count ≤ `k`.
-3. `stats.n10 + stats.n01 ≤ stats.n`; `base ≠ cand`; `decision.base ≠ decision.artifact`; an artifact is not its own parent.
+3. `stats.n10 + stats.n01 ≤ stats.n`; `base ≠ cand`; `decision.base ≠ decision.artifact`; an artifact is not its own parent; `artifact.shown` holds unique ids, neither `hash` nor a parent, and `pd` is `pseudo` when one of them is a pseudonym.
 4. `pd` consistency (§6.1); `run.reuse` empty in observe mode; `ts` and `tns` agree.
 5. `train_log` has `metrics` or `nonfinite`, and no name in both; `train_end.error` only with `outcome` `error`; `train.params.trainable ≤ total`; a `tool_call` with `session`, `call`, `args`, `result` or `parent` has `pd` `pseudo`, and `parent` only appears with `via` `code`.
 6. `adapter.observes` and `adapter.roles` hold no value twice; `roles` only when `observes` lists `model_call`.
@@ -494,6 +495,8 @@ exported. Exporting an encrypted store requires an explicit `--allow-plaintext`.
 * Added to `vrsi/0.1` on 2026-12-30, both optional: `tool_call.via` and `tool_call.parent` (calls made from code,
   programmatic tool calling). A log without them is unchanged and valid. A reader built before that date rejects a
   log that uses them.
+* Added to `vrsi/0.1` on 2026-12-30, optional: `artifact.shown` (what the proposer was shown besides the parents).
+  A log without it is unchanged and valid. A reader built before that date rejects a log that uses it.
 
 ## 12. Worked example
 
