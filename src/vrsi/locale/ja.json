@@ -351,5 +351,16 @@
  "your templates are kept in %s": "自分のテンプレートの保存先: %s",
  "yours, %s versions": "自作、%s 版",
  "zero-trust strict mode: %r": "ゼロトラスト厳格モード: %r",
- "zero-trust strict mode: status and hardening": "ゼロトラスト厳格モード: 状態とハードニング"
+ "zero-trust strict mode: status and hardening": "ゼロトラスト厳格モード: 状態とハードニング",
+ "%d programs known by id only (no code in the files)": "ID のみ分かるプログラム %d 件（ファイルにコードなし）",
+ "%d reads of the files, %d programs seen: %d artifacts, %d measurements, %d decisions written": "ファイル読み取り %d 回、プログラム %d 件を確認: アーティファクト %d 件、測定 %d 件、決定 %d 件を書き込み",
+ "--metric and --lower-is-better apply to openevolve only: ShinkaEvolve's metrics are fixed": "--metric と --lower-is-better は openevolve 専用です: ShinkaEvolve の指標は固定です",
+ "follow the files of a running loop from a separate process and record what is new (the loop is not changed)": "実行中のループのファイルを別プロセスで追跡し、新しい内容を記録する（ループは変更しない）",
+ "framework that writes the files": "ファイルを書くフレームワーク",
+ "no usable program in the files yet": "ファイルにはまだ使えるプログラムがありません",
+ "openevolve: a lower number is the better one (default: a higher one)": "openevolve: 小さい値ほど良い（既定: 大きい値ほど良い）",
+ "openevolve: metric to record (default: combined_score)": "openevolve: 記録する指標（既定: combined_score）",
+ "openevolve: output directory of the run (holds checkpoints/); shinka: programs.sqlite of the run": "openevolve: 実行の出力ディレクトリ（checkpoints/ を含む）; shinka: 実行の programs.sqlite",
+ "read the files once and stop": "ファイルを一度だけ読んで終了する",
+ "seconds between two reads of the files (default: 5)": "ファイルを読む間隔（秒、既定: 5）"
 }

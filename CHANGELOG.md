@@ -16,7 +16,22 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
   The dashboard and the offline report show a column "From code" in the tool-call table, in all seven languages.
   Data format: added to `vrsi/0.1`, both fields optional; a log without them is unchanged and valid; a reader
   built before 2026-12-30 rejects a log that uses them (`docs/data-format.md`, section 11). Guide:
-  `docs/adapters.md`, section 2.2 (en + zh-CN). Installed `vrsi` stays at 1.45 MB in 118 files.
+  `docs/adapters.md`, section 2.2 (en + zh-CN). Installed `vrsi` grows to 1.48 MB in 120 files together with `vrsi watch` (measured; wheel 0.50 MB).
+- **`vrsi watch`: follow the files of a running OpenEvolve or ShinkaEvolve search from a separate process**
+  (request of the project owner, 2026-12-29: capture the information of an RSI loop in bypass mode;
+  no format change). `vrsi watch STORE openevolve|shinka PATH --run NAME [--interval 5] [--once]` runs
+  next to the search, reads the files the framework writes anyway every few seconds and records what is new. The
+  search is not changed: nothing is imported into it, added to its configuration or written into its directory;
+  the database is opened read-only. For OpenEvolve every `checkpoints/checkpoint_<N>` is read as it appears (once
+  its `metadata.json`, written last, is complete), so a program a later checkpoint drops is still recorded with its
+  code and lineage; each change of the program the framework tracks as best is one `decision`. Records are marked
+  `obs`, the `adapter` record says `via` = `files`. No state file: the log says what is recorded, so a watcher
+  started again writes only what is new; it stops between two reads on Ctrl+C or SIGTERM. Run next to a live
+  OpenEvolve 0.4.1 search on the toy task of the test data (30 iterations, a checkpoint every 3, population limit
+  6, trace off): 27 of the 31 programs and 7 changes of the best program recorded, where the last checkpoint holds 6
+  programs. ShinkaEvolve was watched only in tests that add rows to a copy of the real run's database. Guide:
+  `docs/adapters.md` section 7.3 (English and Simplified Chinese). Installed `vrsi` grows to 1.47 MB in 120 files
+  (measured; wheel 0.50 MB).
 - **`navigator.md`: one file that tells any coding assistant how to use vRSI** (request of the project owner,
   2026-12-22). No plugin, skills directory or framework is needed: the developer puts the file in the project and
   points the assistant to it (for example one line in `AGENTS.md` or `CLAUDE.md`). It says what vRSI does and does
@@ -31,6 +46,10 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
   format, recording and the dashboard are unchanged.
 
 ### Changed
+- `vrsi import-openevolve` and `vrsi import-shinka` run again on the same files into the same run write nothing
+  new (they added every measurement a second time). A measurement of a program is written only when the run does
+  not yet hold as many measurements of that code and metric as the files give, and a best-program decision only
+  when the best program differs from the last one recorded.
 - **One log format for the whole package** (request of the project owner, 2026-12-27): output now follows one rule
   (requirement R15 in `docs/engineering.md`). A command prints its result on standard output and its errors on
   standard error; everything else goes through `logging.getLogger(__name__)`. The commands `vrsi` and

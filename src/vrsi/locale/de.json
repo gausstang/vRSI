@@ -351,5 +351,16 @@
  "your templates are kept in %s": "Ihre Vorlagen liegen in %s",
  "yours, %s versions": "eigene, %s Versionen",
  "zero-trust strict mode: %r": "strikter Zero-Trust-Modus: %r",
- "zero-trust strict mode: status and hardening": "strikter Zero-Trust-Modus: Status und Härtung"
+ "zero-trust strict mode: status and hardening": "strikter Zero-Trust-Modus: Status und Härtung",
+ "%d programs known by id only (no code in the files)": "%d Programme nur über ihre ID bekannt (kein Code in den Dateien)",
+ "%d reads of the files, %d programs seen: %d artifacts, %d measurements, %d decisions written": "%d Lesevorgänge der Dateien, %d Programme gesehen: %d Artefakte, %d Messungen, %d Entscheidungen geschrieben",
+ "--metric and --lower-is-better apply to openevolve only: ShinkaEvolve's metrics are fixed": "--metric und --lower-is-better gelten nur für openevolve: die Metriken von ShinkaEvolve stehen fest",
+ "follow the files of a running loop from a separate process and record what is new (the loop is not changed)": "die Dateien einer laufenden Schleife aus einem eigenen Prozess verfolgen und Neues aufzeichnen (die Schleife bleibt unverändert)",
+ "framework that writes the files": "Framework, das die Dateien schreibt",
+ "no usable program in the files yet": "noch kein brauchbares Programm in den Dateien",
+ "openevolve: a lower number is the better one (default: a higher one)": "openevolve: die niedrigere Zahl ist die bessere (Standard: die höhere)",
+ "openevolve: metric to record (default: combined_score)": "openevolve: aufzuzeichnende Metrik (Standard: combined_score)",
+ "openevolve: output directory of the run (holds checkpoints/); shinka: programs.sqlite of the run": "openevolve: Ausgabeverzeichnis des Laufs (enthält checkpoints/); shinka: programs.sqlite des Laufs",
+ "read the files once and stop": "die Dateien einmal lesen und aufhören",
+ "seconds between two reads of the files (default: 5)": "Sekunden zwischen zwei Lesevorgängen der Dateien (Standard: 5)"
 }

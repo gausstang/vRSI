@@ -5,7 +5,7 @@
       "command": "python -m pytest -q -p no:cacheprovider",
       "exit": 0,
       "name": "tests",
-      "summary": "902 passed, 6 skipped in 60.39s (0:01:00)"
+      "summary": "913 passed, 6 skipped in 64.02s (0:01:04)"
     },
     {
       "command": "python -m ruff check src tests scripts tools examples packages",
@@ -17,7 +17,7 @@
       "command": "python -m mypy",
       "exit": 0,
       "name": "types",
-      "summary": "Success: no issues found in 83 source files"
+      "summary": "Success: no issues found in 85 source files"
     },
     {
       "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
@@ -26,40 +26,40 @@
       "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:101"
     }
   ],
-  "commit": "db80af613f7c78e433aea4546615469b116cc80e96aa0cf981becedd13d85dd4",
+  "commit": "f0eb7bcd03f04c9cdebfa0af90fb06aea16ad30ba9b633d316b0a5eeb409c9a2",
   "companions": {
     "release_notes": "updated",
     "spec_card": "updated"
   },
-  "created": "2026-12-30T08:45:35Z",
+  "created": "2026-12-30T10:27:53Z",
   "files": {
     "CHANGELOG.md": {
-      "after": "d05b8e126167b1f573a7c0764f4ade748c296adec2b97bd71d057a4cc2f7cad7",
-      "before": "7884a636be3a0563822071c7e7cc533e8be817d6060da3ff2a7a4c0a9364006a"
+      "after": "03005b749ff19fc116cb920ea22d7b93fe07e9db215ee1d37aa4df76e49d4370",
+      "before": "17225585de1de5d984f17dffc8264797b65760e81098c73a0e6ed3ccd00f0fe2"
     },
     "docs/adapters.md": {
-      "after": "e48e3f9db274e978e47a7d5ce301790521e54b338a0fd6c6efa0336f328cf0d7",
-      "before": "0e3663b410fe76283c25c9a04309f2542b47da4f4ae5132296ca831ee44c9978"
+      "after": "28942d35d900f2dbb180865fbdeb478a94326c9393817fb3895d163d7ad1af47",
+      "before": "691cbeb01d191df3218f73cb99b4c2091b5404bab5917dff7245b1670ee9801a"
     },
     "docs/data-format.md": {
       "after": "51a0cfda8e7a7a59cf575795a9a4162852c51ffa2f167453db4e893f04020ad8",
       "before": "588a3fd584ef5305512d245985e28c3569c3e61ad27e18937b299bbc7c972f41"
     },
     "docs/spec-card.md": {
-      "after": "e11d063e33661882962713ad1693f72ab1ca2a287d6f8cf3525fb1007d5972c2",
-      "before": "be3eeccf0e9ba79e1eb14a40d75ae9d89f87d809ad65114bef1584ca2711d65e"
+      "after": "943d7a8426f606d4e448eadd6eefe9b595c0eb0b995e859408be5a88bc48bc15",
+      "before": "f8060d688be17224a66aa8444235fcbfb7528e98cb2b31855c44ea58480808b9"
     },
     "docs/zh-CN/adapters.md": {
-      "after": "79c1124d98a2f8634e9d748452cbc423417d26519aa58ce078bd879baa0a2fb0",
-      "before": "815918106e4e0806ce965c6b9e968cabfbdfa6963e49cf325f2049bed3c5a1b5"
+      "after": "53ee078ccae38962c68f95a54e3ce477c43152861f338e7204c7bd01d8e70dfd",
+      "before": "fba78463450b0802df08391d0a2c3e62501cac261dcb6a7f9c5181b7f758eff9"
     },
     "docs/zh-CN/data-format.md": {
       "after": "58f3e40e3420afe6a3c4156944ad757d53501130353b60d258433da0dd7c7979",
       "before": "7dd73257c88ced647d41c2466d8859fcff3166a7ce364f17eb02a99f3448e0cc"
     },
     "docs/zh-CN/spec-card.md": {
-      "after": "e6dead2f57598fa3a278503c2eaa5259ac015c0160c0b43dd1953133984908da",
-      "before": "7d007f7b64fda33245bee1d61cc4ef0d758403c7b6d636497a48ffa7f29fc819"
+      "after": "0aaf0caebe39aa53f4a249ccae0d5931841a8554bf7c3fab1a39a0f8a6e2beac",
+      "before": "86fc036fe01fbacecefec7e690c120987d27a90023039df547d76e9ab540371a"
     },
     "schema/vrsi-0.1.schema.json": {
       "after": "3426dee8ce678afaf5fba124d87aab77442008c99be89018743543b2cdbe3ed7",
@@ -90,8 +90,8 @@
       "before": "cad69c4374f7cd1c312be0faab89a3b9bb63f4180e4133677ab01f97472bae37"
     },
     "src/vrsi/skill/vrsi/references/training-and-tools.md": {
-      "after": "2b462e50b553d3f836d0cf9016409f2b670f58bde8a76dd546f188a3ea60d9ab",
-      "before": "29e84b9fe1ab38017c3a2c384f1ea9b6f3a97bf55793dafaebe640de37140458"
+      "after": "85440b2a1f4ad84565c3a60ee400ced3b28d81aa946edff1230e372d50441e9a",
+      "before": "af80559014339caa25a59cfc9d6b8f697ab6148cd81a732c22ca8daa44356d28"
     },
     "tests/adapters/test_train_tools.py": {
       "after": "60ef7e1f2a87c7a4d78080f8845224558d1fc50b1dcdf7bd13dee5219206eba8",
@@ -107,11 +107,11 @@
   ],
   "id": "20261230-tool-call-from-code",
   "kind": "format",
-  "reason": "The project owner asked (2026-12-30) whether programmatic tool calling (the model writes a program that calls tools; only the program's output enters the model's context) relates to vRSI. Check: wrapped tools record each such call, but the log could not say that a call came from code or which code run made it. Of two options (docs note only, or two optional fields) the project owner chose B, the format change, on 2026-12-30. Added to vrsi/0.1 as optional fields like eval.attempt on 2026-12-10; record only, no judgment.",
+  "reason": "The project owner asked (2026-12-30) whether programmatic tool calling (the model writes a program that calls tools; only the program's output enters the model's context) relates to vRSI. Check: wrapped tools record each such call, but the log could not say that a call came from code or which code run made it. Of two options (docs note only, or two optional fields) the project owner chose B, the format change, on 2026-12-30. Added to vrsi/0.1 as optional fields like eval.attempt on 2026-12-10; record only, no judgment. Re-recorded on 2026-12-30 on top of main 7fa1a3a (PR 11, vrsi watch, merged first): same change; the CHANGELOG keeps both entries and the size row of the product card is re-measured for both changes together (1.48 MB, 120 files).",
   "review": {
-    "date": "2026-12-30T08:47:05Z",
-    "notes": "Approved by the project owner in the project chat, 2026-12-30.",
-    "record_sha256": "fb9450b8320f02dc2c4a745222e155b474d913a67edcc9e317ac6f62830c2fbe",
+    "date": "2026-12-30T10:28:02Z",
+    "notes": "Approved by the project owner in the project chat, 2026-12-30; re-recorded on top of main after PR 11 merged, on the project owner's order to merge both PRs (2026-12-30).",
+    "record_sha256": "a09cf0e8148ab0ef06ea9b62ac0b517b5d3c11fb2fda7fa54eb5cb5e54359ded",
     "reviewer": "project owner",
     "verdict": "approved"
   },
