@@ -25,7 +25,8 @@ Features:
 * Templates that show one kind of loop (`vrsi template list`), the same item across evaluations (`vrsi items`).
 * Importers for files a loop already left behind (LoRA/PEFT adapters, training output, per-step numbers, lm-eval
   samples, and the logs of autoresearch, PenguinHarness, OpenEvolve, ShinkaEvolve and verl: `vrsi import-autoresearch`,
-  `import-penguin`, `import-openevolve`, `import-shinka`, `import-verl`), a live adapter for GEPA, a Hugging Face `Trainer` callback, a Claude Code hook for tool calls, and an adapter SDK
+  `import-penguin`, `import-openevolve`, `import-shinka`, `import-verl`), `vrsi watch`, which follows the files of a running
+  OpenEvolve or ShinkaEvolve search from a separate process, a live adapter for GEPA, a Hugging Face `Trainer` callback, a Claude Code hook for tool calls, and an adapter SDK
   (`vrsi.sdk`).
 * Exports to JSONL, CSV, SQLite, Parquet and Grafana (`vrsi export`, `vrsi metrics`).
 * Privacy tools: content is stored as hashes, item ids as keyed hashes; erasure and the GDPR record (`vrsi gdpr`);

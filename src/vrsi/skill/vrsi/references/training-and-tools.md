@@ -46,6 +46,7 @@ vrsi import-autoresearch STORE results.tsv --run NAME                        # o
 vrsi import-penguin STORE scoreboard.yaml --run NAME                         # PenguinHarness; needs vrsi[yaml]
 vrsi import-openevolve STORE out/checkpoints/checkpoint_N --run NAME         # add --trace out/evolution_trace.jsonl
 vrsi import-shinka STORE results/programs.sqlite --run NAME                  # ShinkaEvolve
+vrsi watch STORE openevolve out --run NAME                                   # while the search runs (or: shinka DB)
 vrsi import-verl STORE path/to/validation_data_dir --run NAME                # verl: each sample over the steps
 ```
 
@@ -64,6 +65,11 @@ vrsi import-verl STORE path/to/validation_data_dir --run NAME                # v
   code, its parent and the one number the framework stored for it, so every comparison rests on one measurement
   per side. An OpenEvolve checkpoint holds only the programs still in the population; if the run wrote
   `evolution_trace.jsonl`, pass it with `--trace` to get the others back.
+* `vrsi watch STORE openevolve|shinka PATH --run NAME` reads the same files while the search runs, from a process
+  of its own, and records what is new (every OpenEvolve checkpoint as it appears, so programs a later checkpoint
+  drops are kept; one decision per change of the best program). It changes nothing in the search and keeps no
+  state file: started again, it writes only what is new. It holds the store's writer lock: give it its own store
+  or run. Stop it with Ctrl+C.
 * `import-verl` reads the `<step>.jsonl` files verl writes with `trainer.validation_data_dir`: the score of every
   validation sample at every step, a sample being known by the hash of its prompt. It imports no curve and no
   text. Show the result with `vrsi items STORE --metric score`.

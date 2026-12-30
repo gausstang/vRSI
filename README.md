@@ -242,6 +242,7 @@ Each evidence result lists **why the next level is not reached**, so the dashboa
 | `vrsi import-penguin STORE scoreboard.yaml --run R` | import the evaluations of a PenguinHarness scoreboard: the score of every run per case, no stored average; needs `vrsi[yaml]` ([guide](docs/adapters.md)) |
 | `vrsi import-openevolve STORE CHECKPOINT --run R [--trace FILE]` | import the programs of an OpenEvolve checkpoint: code hashes, lineage, one score per program; the trace adds programs the checkpoint lost ([guide](docs/adapters.md)) |
 | `vrsi import-shinka STORE programs.sqlite --run R` | import the programs of a ShinkaEvolve database: code hashes, lineage, score and correctness per program ([guide](docs/adapters.md)) |
+| `vrsi watch STORE openevolve\|shinka PATH --run R` | follow the files of a running OpenEvolve or ShinkaEvolve search from a separate process and record what is new; the search is not changed ([guide](docs/adapters.md)) |
 | `vrsi import-verl STORE DIR --run R` | import the per-sample validation files of a verl training (`<step>.jsonl`): each sample over the training steps ([guide](docs/adapters.md)) |
 | `vrsi adapter new NAME [--dir DIR] [--via callback]` | start a new adapter: an adapter class and its contract test ([guide](docs/adapter-sdk.md)) |
 | `vrsi adapter list` | list adapters registered by installed packages |
