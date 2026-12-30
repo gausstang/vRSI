@@ -163,3 +163,19 @@ def test_recorder_used_in_forked_child_writes_nothing(tmp_path, strict):
     rec.close()
     assert Store(path).verify().ok
     assert len([r for r in Store(path).records() if r["t"] == "artifact"]) == 2
+
+
+def test_artifact_lists_what_the_proposer_was_shown(tmp_path):
+    store = str(tmp_path / "s")
+    with Recorder(store, run="r") as rec:
+        a = rec.artifact("first", kind="code")
+        b = rec.artifact("second", kind="code", parents=[a])
+        secret = rec.artifact("from a person", kind="memory", private=True)
+        c = rec.artifact("third", kind="code", parents=[b], shown=[a])
+        d = rec.artifact("fourth", kind="code", parents=[c], shown=[secret, a])
+        rec.artifact("fifth", kind="code", parents=[d])
+    arts = {x["hash"]: x for x in Store(store).records() if x["t"] == "artifact"}
+    assert (arts[c]["shown"], arts[c]["pd"]) == ([a], "none")
+    assert (arts[d]["shown"], arts[d]["pd"]) == ([secret, a], "pseudo")  # a keyed hash among them
+    assert all("shown" not in arts[h] for h in (a, b, secret)) and len(arts) == 6
+    assert Store(store).verify().ok

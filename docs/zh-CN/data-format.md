@@ -149,7 +149,7 @@ hook-errors.log          钩子每失败一次记一行：时间、事件、异�
 `split`（划分名；`search`、`dev`、`holdout` 有明确的泄漏规则，见 §7.2）、`ver`（同一运行同一划分内的版本号）、`n`（题数，必须等于 `items` 长度）、`items`（题目 ID：默认是假名，`pd` 为 `none` 时可以是公开 ID）、`hash`（`items` 规范化 JSON 的 SHA-256）。所有引用这个索引的结果，第 *i* 位就是 `items[i]`。
 
 #### `artifact` 候选产物
-`hash`（内容哈希或假名；内容本身从不存储）、`kind`（prompt、memory、skill、config、code、weights、adapter、workflow、data、other）、`parents`（父代列表，最多 64 个，不能包含自己）；可选 `op`（产生它的算子）、`gen`（代数）、`ctx`（提议上下文哈希）、`label`、`size`、`train`（产出该产物的那次训练的 `train` 记录 id）。
+`hash`（内容哈希或假名；内容本身从不存储）、`kind`（prompt、memory、skill、config、code、weights、adapter、workflow、data、other）、`parents`（父代列表，最多 64 个，不能包含自己）；可选 `op`（产生它的算子）、`gen`（代数）、`ctx`（提议上下文哈希）、`label`、`size`、`train`（产出该产物的那次训练的 `train` 记录 id）、`shown`（提议者产生它时，**除父代之外**还看到的其他已记录产物的 id 列表，最多 64 个：灵感程序、从档案或最优候选列表中取出的示例；不能包含自己或父代，id 不重复；缺省表示写入方没有说明）。
 
 #### `eval` 一次评测
 | 字段 | 必填 | 含义 |
@@ -308,7 +308,7 @@ hook-errors.log          钩子每失败一次记一行：时间、事件、异�
 
 1. `item_index.n == len(items)`；`eval.n` 等于所引用索引的 `n`；位图长度与 `n` 匹配。
 2. `eval` 的 `bits`、`counts`、`scores` 恰好一个；`bits` 要求 `k == 1`；每个计数不超过 `k`。
-3. `stats.n10 + stats.n01 ≤ n`；`base ≠ cand`；`decision.base ≠ artifact`；产物不能是自己的父代。
+3. `stats.n10 + stats.n01 ≤ n`；`base ≠ cand`；`decision.base ≠ artifact`；产物不能是自己的父代；`artifact.shown` 中的 id 不重复，既不是自己也不是父代，其中有假名时 `pd` 为 `pseudo`。
 4. `pd` 一致性（§6.1）；observe 模式下 `run.reuse` 为空；`ts` 与 `tns` 一致。
 5. `train_log` 必须有 `metrics` 或 `nonfinite`，同一名称不能两边都出现；`train_end.error` 只能与 `outcome` 为 `error` 同时出现；`train.params.trainable ≤ total`；含 `session`、`call`、`args`、`result` 或 `parent` 的 `tool_call`，其 `pd` 为 `pseudo`，且 `parent` 只能与 `via` 为 `code` 同时出现。
 6. `adapter.observes` 和 `adapter.roles` 中的值不得重复；只有 `observes` 含 `model_call` 时才能有 `roles`。
@@ -367,6 +367,7 @@ hook-errors.log          钩子每失败一次记一行：时间、事件、异�
 * 读取方遇到不认识的 `v` 必须拒绝，而不是猜。
 * 每个版本都发布 JSON Schema 和一致性测试集。相对设计讨论中的 v0 草案，0.1 新增了：`seg` 段头记录、全局 `seq`、`x` 扩展字段、`latent` 记录，以及零信任的 `mac`、`anchored` 字段。
 * 2026-12-10 向 `vrsi/0.1` 新增，均为可选：`eval.attempt`、`eval.after`、`eval.feedback`。不使用它们的日志没有变化，仍然有效。在此日期之前构建的读取方会拒绝使用了这些字段的日志。
+* 2026-12-30 向 `vrsi/0.1` 新增，可选：`artifact.shown`（提议者除父代之外还看到了什么）。不使用它的日志没有变化，仍然有效。在此日期之前构建的读取方会拒绝使用了这个字段的日志。
 * 2026-12-30 向 `vrsi/0.1` 新增，均为可选：`tool_call.via`、`tool_call.parent`（由代码发起的调用，即程序化工具调用）。不使用它们的日志没有变化，仍然有效。在此日期之前构建的读取方会拒绝使用了这些字段的日志。
 
 ## 12. 示例

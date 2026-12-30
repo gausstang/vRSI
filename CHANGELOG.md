@@ -6,6 +6,16 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 ## [Unreleased]
 
 ### Added
+- **What the proposer was shown besides the parents: `artifact.shown`** (decision of the project owner,
+  2026-12-30). Many RSI loops put other candidates into the prompt next to the parent (inspirations, examples from
+  an archive or from the best candidates). The optional field `shown` on `artifact` lists up to 64 ids of such
+  recorded artifacts; it never holds the artifact itself or one of its parents, and ids are unique.
+  `Recorder.artifact(..., shown=)` writes it; `pd` is `pseudo` when one of the ids is a keyed hash. The ShinkaEvolve
+  reader fills it from `archive_inspiration_ids` and `top_k_inspiration_ids`, both in `vrsi import-shinka` and in
+  `vrsi watch ... shinka`; a database without these columns still imports, without `shown`. Data format: added to
+  `vrsi/0.1`, optional; a log without it is unchanged and valid; a reader built before 2026-12-30 rejects a log
+  that uses it (`docs/data-format.md`, section 11). Guide: `docs/adapters.md`, section 7.2 (en + zh-CN).
+  Installed size unchanged (measured: 1.48 MB, 120 files, wheel 0.50 MB).
 - **Tool calls made from code (programmatic tool calling)** (decision of the project owner, 2026-12-30). A model
   can write a program that calls tools, and only the program's output goes into the model's context (for example
   the Claude API's programmatic tool calling). Two optional fields on `tool_call` now record this: `via` is
