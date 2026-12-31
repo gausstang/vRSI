@@ -104,6 +104,9 @@ def test_real_gepa_run_one_proposal_per_iteration(store_path):
                for d in decisions if d["gate"] == GATE)
     assert _records(store_path, "run")[0]["metrics"] == [
         {"name": "score", "lower_is_better": False, "score_type": "continuous"}]
+    (end,) = _records(store_path, "run_end")  # GEPA's end event: the best candidate and what the search used
+    assert end["outcome"] == "done" and end["best"] == _art(got["candidates"][got["best"]])
+    assert end["used"]["evals"] > 0 and end["used"]["iterations"] > 0
     text = "\n".join(str(r) for r in Store(store_path).records())
     assert "step1" not in text and "answer" not in text  # candidate texts never enter the log
 
@@ -281,3 +284,19 @@ def test_listed_as_a_builtin_adapter(store_path):
     with Recorder(store_path, run="t") as rec:
         made = BUILTIN["gepa"]["make"](rec)  # what a template's attach() does with a built-in callback adapter
         assert isinstance(made, GepaAdapter) and made.rec is rec
+
+
+def test_the_end_of_the_search_is_recorded(store_path):
+    adapter = _started(store_path)
+    adapter.on_valset_evaluated(_valset(1, {"p": "late"}, {"a": 1.0}, [0], 2))
+    adapter.on_optimization_end({"best_candidate_idx": 1, "total_iterations": 7, "total_metric_calls": 120})
+    adapter.close()
+    (end,) = _records(store_path, "run_end")
+    assert end == dict(end, outcome="done", best=_art({"p": "late"}), used={"evals": 120, "iterations": 7})
+    other = store_path + "-error"
+    adapter = GepaAdapter(other, run="g", strict=True, budget={"evals": 500})
+    adapter.on_error({"iteration": 3, "exception": ValueError("a message"), "will_continue": True})
+    adapter.on_error({"iteration": 4, "exception": KeyError("x"), "will_continue": False})
+    adapter.close()
+    assert [(e["outcome"], e.get("error")) for e in _records(other, "run_end")] == [("error", "KeyError")]
+    assert _records(other, "run")[0]["budget"] == {"evals": 500}

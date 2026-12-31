@@ -374,7 +374,7 @@ hook-errors.log          훅 실패 한 번에 한 줄: 시각, 이벤트, 예�
 | `name` | 이름 | 어댑터의 식별자 |
 | `version` | 문자열, 선택 | 어댑터의 버전 |
 | `via` | `callback` / `files` / `protocol` / `api` | 어댑터가 루프에 붙는 지점 |
-| `observes` | 목록 | 어댑터가 보고하는 레코드 유형. `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call` 중에서 |
+| `observes` | 목록 | 어댑터가 보고하는 레코드 유형. `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call`, `run_end` 중에서 |
 | `roles` | 목록, 선택 | `model_call`에 대해: 어댑터가 보고하는 호출의 역할. 없으면 모든 역할 |
 
 #### `template` — 실행이 어느 템플릿으로 설정되었는지

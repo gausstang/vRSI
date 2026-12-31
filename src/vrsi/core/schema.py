@@ -201,14 +201,17 @@ class Arr(T):
 
 
 class Obj(T):
-    def __init__(self, fields: Dict[str, Tuple[T, bool]], description: str = "") -> None:
+    def __init__(self, fields: Dict[str, Tuple[T, bool]], description: str = "", min_props: int = 0) -> None:
         self.fields = fields
         self.description = description
+        self.min_props = min_props
 
     def check(self, v: Any, path: str, errs: List[str]) -> None:
         if not isinstance(v, dict):
             errs.append("%s: expected object" % path)
             return
+        if len(v) < self.min_props:
+            errs.append("%s: name at least %d field(s)" % (path, self.min_props))
         for k in v:
             if k not in self.fields:
                 errs.append("%s/%s: unknown field" % (path, k))
@@ -229,6 +232,8 @@ class Obj(T):
         s2: Dict[str, Any] = {"type": "object", "properties": props, "additionalProperties": False}
         if req:
             s2["required"] = req
+        if self.min_props:
+            s2["minProperties"] = self.min_props
         return s2
 
 
@@ -337,7 +342,7 @@ budget_t = Obj({
     "secs": (Num(0), False),
     "iterations": (nonneg, False),
 }, "Amounts of money (USD), model tokens, evaluations, wall-clock seconds and loop iterations; "
-   "omit what is not known")
+   "omit what is not known", min_props=1)
 
 cost_t = Obj({
     "usd": (Num(0), False),
@@ -811,16 +816,9 @@ def _rules_train_end(rec: Dict[str, Any], errs: List[str]) -> None:
         errs.append("/error: only with outcome 'error'")
 
 
-def _rules_budget(b: Any, path: str, errs: List[str]) -> None:
-    if isinstance(b, dict) and not b:
-        errs.append("%s: name at least one amount" % path)
-
-
 def _rules_run_end(rec: Dict[str, Any], errs: List[str]) -> None:
     if "error" in rec and rec.get("outcome") != "error":
         errs.append("/error: only with outcome 'error'")
-    for f in ("used", "budget"):
-        _rules_budget(rec.get(f), "/" + f, errs)
 
 
 def _rules_train(rec: Dict[str, Any], errs: List[str]) -> None:
@@ -881,8 +879,6 @@ def _rules_any(rec: Dict[str, Any], errs: List[str]) -> None:
                 break
     if t == "run_end" and rec.get("pd") == "none" and str(rec.get("best", "")).startswith("hmac:"):
         errs.append("/pd: field best holds a pseudonym, pd must be 'pseudo'")
-    if t == "run":
-        _rules_budget(rec.get("budget"), "/budget", errs)
     if t == "run" and rec.get("mode") == "observe" and rec.get("reuse"):
         errs.append("/reuse: observe mode cannot enable reuse features")
 

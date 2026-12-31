@@ -401,7 +401,7 @@ One record per adapter and run, written when the adapter starts. It is the adapt
 | `name` | name | identifier of the adapter |
 | `version` | string, optional | version of the adapter |
 | `via` | `callback` / `files` / `protocol` / `api` | where the adapter attaches to the loop |
-| `observes` | list | record types the adapter reports, out of `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call` |
+| `observes` | list | record types the adapter reports, out of `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call`, `run_end` |
 | `roles` | list, optional | for `model_call`: the roles whose calls the adapter reports. Absent: any role |
 
 #### `template` — which template a run was set up with

@@ -52,7 +52,7 @@ Dentro de un hook, `self.rec` es un `vrsi.Recorder`: están disponibles todas la
 |---|---|
 | `name` | identificador corto; se escribe en el registro |
 | `via` | dónde se conecta el adaptador: `callback` (un callback del framework), `files` (archivos que escribe el bucle), `protocol` (tráfico entre el bucle y un servicio), `api` (llamadas que hace el propio bucle) |
-| `observes` | tipos de registro que comunica: `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call` |
+| `observes` | tipos de registro que comunica: `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call`, `run_end` |
 | `roles` | opcional, con `model_call`: `proposer`, `evaluator`, `judge`, `other` |
 | `version` | texto de versión opcional |
 | `source` | `"obs"` (por defecto) para un adaptador que observa un bucle en ejecución; `"imp"` para uno que lee lo que dejó un bucle terminado |

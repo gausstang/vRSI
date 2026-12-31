@@ -175,7 +175,7 @@ def test_translations_complete():
     js = html = "\n".join(open(page, encoding="utf-8").read() for page in pages)
     used = set(re.findall(r'\bT\("([a-z_0-9]+)"', js)) | set(re.findall(r'data-i18n(?:-aria)?="([a-z_0-9]+)"', html))
     # prefixes of computed keys (c_group, gap_eval_no_seed, flow_s_propose, ...)
-    used -= {"c_", "flag_", "gap_", "role_", "src_", "flow_s_", "flow_u_", "flow_d_", "flow_e_", "tpl_k_", "acct_", "sm_lv_"}
+    used -= {"c_", "flag_", "gap_", "role_", "src_", "flow_s_", "flow_u_", "flow_d_", "flow_e_", "tpl_k_", "acct_", "sm_lv_", "end_", "bu_"}
     assert used and used <= set(en), used - set(en)
 
 
@@ -225,3 +225,19 @@ def test_overview_counts_evaluations_that_failed_before_a_score(tmp_path):
     o = overview(Store(p))
     assert (o["runs"][0]["failed"], o["totals"]["failed"]) == (2, 2)
     assert o["runs"][0]["splits"] == {"holdout · ok": {"evals": 1, "first": 1.0, "last": 1.0, "share": True}}
+
+
+def test_overview_says_how_each_run_ended_and_how_much_budget_it_used(tmp_path):
+    p = str(tmp_path / "s")
+    with Recorder(p, run="a", budget={"usd": 10.0, "evals": 200}) as rec:
+        rec.end("budget", used={"evals": 150, "secs": 90.0})
+    with Recorder(p, run="b") as rec:
+        rec.end("done", used={"iterations": 30}, budget={"iterations": 40})
+        rec.end("error", error="MemoryError")  # resumed and ended again: the last end counts
+    with Recorder(p, run="c") as rec:
+        rec.end("stopped")
+    with Recorder(p, run="d"):
+        pass  # never reported its end
+    runs = {r["run"]: r["ended"] for r in overview(Store(p))["runs"]}
+    assert runs == {"a": {"outcome": "budget", "unit": "evals", "used": 150, "of": 200},
+                    "b": {"outcome": "error"}, "c": {"outcome": "stopped"}, "d": None}

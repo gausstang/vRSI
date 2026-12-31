@@ -291,7 +291,7 @@ hook-errors.log          钩子每失败一次记一行：时间、事件、异�
 | `name` | 名称 | 适配器的标识 |
 | `version` | 字符串，可选 | 适配器的版本 |
 | `via` | `callback` / `files` / `protocol` / `api` | 适配器接在循环的哪里 |
-| `observes` | 列表 | 适配器汇报的记录类型，取自 `artifact`、`eval`、`decision`、`model_call`、`latent`、`train`、`train_log`、`train_end`、`tool_call` |
+| `observes` | 列表 | 适配器汇报的记录类型，取自 `artifact`、`eval`、`decision`、`model_call`、`latent`、`train`、`train_log`、`train_end`、`tool_call`、`run_end` |
 | `roles` | 列表，可选 | 针对 `model_call`：适配器汇报哪些角色的调用。缺省表示任意角色 |
 
 #### `template` 运行是按哪个模板设置的

@@ -1957,6 +1957,7 @@
         "budget": {
           "additionalProperties": false,
           "description": "Amounts of money (USD), model tokens, evaluations, wall-clock seconds and loop iterations; omit what is not known",
+          "minProperties": 1,
           "properties": {
             "evals": {
               "maximum": 9007199254740991,
@@ -2264,6 +2265,7 @@
         "budget": {
           "additionalProperties": false,
           "description": "Amounts of money (USD), model tokens, evaluations, wall-clock seconds and loop iterations; omit what is not known",
+          "minProperties": 1,
           "properties": {
             "evals": {
               "maximum": 9007199254740991,
@@ -2372,6 +2374,7 @@
         "used": {
           "additionalProperties": false,
           "description": "Amounts of money (USD), model tokens, evaluations, wall-clock seconds and loop iterations; omit what is not known",
+          "minProperties": 1,
           "properties": {
             "evals": {
               "maximum": 9007199254740991,
