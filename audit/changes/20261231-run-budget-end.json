@@ -191,6 +191,12 @@
   "id": "20261231-run-budget-end",
   "kind": "format",
   "reason": "Decision of the project owner 2026-12-31 (survey gap 2): RSI papers compare gains under a fixed budget, and a finished run could not be told from a crashed one. Optional run.budget and a run_end record (outcome, error class only, best artifact, used) added to vrsi/0.1; filled by the Recorder and the GEPA adapter; overview shows how each run ended and the share of the budget used.",
-  "review": null,
+  "review": {
+    "date": "2026-12-31T08:57:47Z",
+    "notes": "Approved by the project owner on 2026-12-31 (card: Approve and open a PR).",
+    "record_sha256": "17549d6e642c271374bd9c18b03f13d3dbd7bbd13be5f80809a0214e1eb34099",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Record the run's budget and how it ended: run.budget and run_end"
 }
