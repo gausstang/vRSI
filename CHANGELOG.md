@@ -6,6 +6,18 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 ## [Unreleased]
 
 ### Added
+- **The run's budget and how it ended: `run.budget` and the record `run_end`** (decision of the project owner,
+  2026-12-31). RSI papers compare gains under a fixed budget, and a run that finished could not be told apart
+  from one that crashed. `run.budget` holds what the loop was given at the start (any of `usd`, `tokens`,
+  `evals`, `secs`, `iterations`); `run_end` holds how the run ended (`done`, `budget`, `stopped` or `error` with
+  the exception's class name only), the artifact the loop picked and what it used, in the same units.
+  `Recorder(budget=...)` and `Recorder.end(...)` write them; the recorder never writes an end by itself, and the
+  last `run_end` of a resumed run counts. The GEPA adapter writes `run_end` from GEPA's end event (best candidate,
+  metric calls, iterations) and from an error that ends the search; GEPA's events do not hold its budget, so it is
+  passed with the adapter. OpenEvolve and ShinkaEvolve do not write either into their files. The dashboard's
+  overview shows per run how it ended ("not reported" without a `run_end`) and the share of the budget used, in
+  all seven languages; `trace` links `run_end` to its best artifact. Optional fields added to `vrsi/0.1`; a log
+  without them is unchanged.
 - **Evaluations that failed before a score: `eval.outcome` and `eval.error`** (decision of the project owner,
   2026-12-31). Every RSI search system loses candidates before they get a score (a crash, a timeout, code that
   does not compile, a guard that refuses it, a machine that fails), and papers report this as the bug rate. An

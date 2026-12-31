@@ -376,7 +376,7 @@ hook-errors.log          フックの失敗 1 回につき 1 行: 時刻、イ�
 | `name` | 名前 | アダプターの識別子 |
 | `version` | 文字列、任意 | アダプターのバージョン |
 | `via` | `callback` / `files` / `protocol` / `api` | アダプターがループに接続する場所 |
-| `observes` | リスト | アダプターが報告するレコード型。`artifact`、`eval`、`decision`、`model_call`、`latent`、`train`、`train_log`、`train_end`、`tool_call` から選ぶ |
+| `observes` | リスト | アダプターが報告するレコード型。`artifact`、`eval`、`decision`、`model_call`、`latent`、`train`、`train_log`、`train_end`、`tool_call`、`run_end` から選ぶ |
 | `roles` | リスト、任意 | `model_call` について：アダプターが報告する呼び出しの役割。省略時は任意の役割 |
 
 #### `template` — 実行がどのテンプレートで設定されたか

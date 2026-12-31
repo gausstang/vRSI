@@ -52,7 +52,7 @@ In einem Hook ist `self.rec` ein `vrsi.Recorder`: alle Aufzeichnungsaufrufe der 
 |---|---|
 | `name` | kurzer Bezeichner, wird ins Log geschrieben |
 | `via` | wo der Adapter andockt: `callback` (ein Callback des Frameworks), `files` (Dateien, die die Schleife schreibt), `protocol` (Verkehr zwischen Schleife und einem Dienst), `api` (Aufrufe, die die Schleife selbst macht) |
-| `observes` | Recordtypen, die er meldet: `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call` |
+| `observes` | Recordtypen, die er meldet: `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call`, `run_end` |
 | `roles` | optional, mit `model_call`: `proposer`, `evaluator`, `judge`, `other` |
 | `version` | optionaler Versionstext |
 | `source` | `"obs"` (Standard) für einen Adapter, der eine laufende Schleife beobachtet; `"imp"` für einen, der liest, was eine beendete Schleife hinterlassen hat |

@@ -207,7 +207,9 @@ with GepaAdapter("./vrsi-store", run="gepa-1") as adapter:      # 默认 kind="p
 * 每个提案：父候选和提案在同一个小批量上的逐题分数（划分 `search`），以及 GEPA 的决定和 GEPA 给出的理由，例如“New subsample score 1.0 not better than old score 3.0”或“Passed acceptance ... but was not selected by the selection strategy”。
 * 每个进入 GEPA 候选池的候选：它在被评测的每一道验证题上的分数（划分 `dev`）。
 * 每次合并：合并出的候选及其两个父候选，以及它是否被加入。
-* 结束时：GEPA 返回的最优候选相对种子的选择，其他所有在验证集上打过分的候选作为这次选择的族。
+* 结束时：GEPA 返回的最优候选相对种子的选择，其他所有在验证集上打过分的候选作为这次选择的族；以及一条 `run_end` 记录：结束方式 `done`、这个候选，以及 GEPA 用掉的指标调用次数和迭代次数。如果错误结束了搜索（GEPA 的错误事件表明不会继续），`run_end` 记为 `error`，带异常类名。
+
+GEPA 的事件不携带它的预算（`max_metric_calls` 等停止条件）。要记录预算，请随适配器传入：`GepaAdapter(store, run=..., budget={"evals": 500})`。概览会显示这次运行用掉的比例。
 
 GEPA 的 W&B 和 MLflow 跟踪能显示这些数；在这里，每个数都是哈希链日志里的一行，任何人都能据此重算：`vrsi verify`、`vrsi compare`、`vrsi items STORE --metric score`。
 
@@ -268,6 +270,8 @@ vrsi import-shinka     STORE results/programs.sqlite        --run NAME
 * 每个程序每个指标一条 `eval`：框架保存的那个数，题目索引只有一个题目。**这两个框架为每个程序只保存一个数，不保存逐条测试用例的结果**，所以两个程序之间的比较，每一边都只有一次测量（`n` = 1）。vRSI 不添加任何噪声估计。
 * **得分之前就评测失败**的程序，记一条主指标的 `eval`，带 `outcome`（`error` 或 `timeout`；文件写明时还有错误种类），没有数值，因此它算作失败，绝不算作 0 分。
 * 为框架记为最优的那个程序（`best_program_id`）写一条 `decision`，比较对象是文件里它最早的祖先。
+
+这两个框架都不把预算（迭代数、代数、API 费用上限）或运行如何结束写进这些文件，所以不为它们记录 `run.budget` 或 `run_end`。
 
 ### 7.1 OpenEvolve
 

@@ -111,6 +111,28 @@ def _verify_block(store: Any) -> Dict[str, Any]:
             "warnings": rep.warnings[:20], "head": rep.head}
 
 
+BUDGET_UNITS = ("usd", "tokens", "evals", "secs", "iterations")
+
+
+def _ended(run: Dict[str, Any], end: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """How a run ended, as its last ``run_end`` says, and the share of its budget it used.
+
+    The share is given for the first unit (in ``BUDGET_UNITS`` order) that has both a
+    budget (from the run record, or else from ``run_end``) and an amount used; ``None``
+    when the run did not report its end.
+    """
+    if end is None:
+        return None
+    out: Dict[str, Any] = {"outcome": end["outcome"]}
+    budget = run.get("budget") or end.get("budget") or {}
+    used = end.get("used") or {}
+    for unit in BUDGET_UNITS:
+        if unit in used and budget.get(unit):
+            out.update({"unit": unit, "used": used[unit], "of": budget[unit]})
+            break
+    return out
+
+
 def _empty_agg(interpret: bool = False) -> Dict[str, Any]:
     out: Dict[str, Any] = {"runs": 0, "candidates": 0, "decisions": 0, "steps": 0,
                            "steps_accepted": 0, "accepts": 0, "rejects": 0, "holds": 0, "failed": 0}
@@ -200,7 +222,8 @@ def overview(store: Any, group_by: str = "condition", verify: bool = True,
         group = str((r.get("labels") or {}).get(group_by, ""))
         row.update({"run": rid, "name": r.get("name"), "group": group, "mode": r.get("mode"),
                     "candidates": len(view.order.get(rid, [])),
-                    "failed": len(view.failed.get(rid, []))})  # evaluations that ended without a score
+                    "failed": len(view.failed.get(rid, [])),  # evaluations that ended without a score
+                    "ended": _ended(r, view.run_ends.get(rid))})
         steps: Dict[str, bool] = {}
         for d in view.decisions.get(rid, []):
             row["decisions"] += 1

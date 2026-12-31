@@ -413,7 +413,7 @@ Ein Record je Adapter und Lauf, geschrieben beim Start des Adapters. Er ist die 
 | `name` | Name | Bezeichner des Adapters |
 | `version` | Zeichenkette, optional | Version des Adapters |
 | `via` | `callback` / `files` / `protocol` / `api` | wo der Adapter an die Schleife andockt |
-| `observes` | Liste | Recordtypen, die der Adapter meldet, aus `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call` |
+| `observes` | Liste | Recordtypen, die der Adapter meldet, aus `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call`, `run_end` |
 | `roles` | Liste, optional | für `model_call`: die Rollen, deren Aufrufe der Adapter meldet. Fehlt es: jede Rolle |
 
 #### `template` — mit welcher Vorlage ein Lauf eingerichtet wurde

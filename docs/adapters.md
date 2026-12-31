@@ -211,7 +211,9 @@ It only listens: nothing it does reaches the search, and GEPA itself catches wha
 * Per proposal: the scores of the parent and of the proposal on the same minibatch, item by item (split `search`), and GEPA's decision with the reason GEPA gave, for example "New subsample score 1.0 not better than old score 3.0" or "Passed acceptance ... but was not selected by the selection strategy".
 * Per candidate added to GEPA's pool: its score on every validation item it was evaluated on (split `dev`).
 * Per merge: the merged candidate with both parents, and whether it was added.
-* At the end: the candidate GEPA returns as best against the seed, with every other validation-scored candidate as the family of that selection.
+* At the end: the candidate GEPA returns as best against the seed, with every other validation-scored candidate as the family of that selection, and a `run_end` record: outcome `done`, that candidate, and the metric calls and iterations GEPA used. When an error ends the search (GEPA's error event says it will not continue), `run_end` says `error` with the exception's class name.
+
+GEPA's events do not carry its budget (`max_metric_calls` and the other stop conditions). To record it, pass it with the adapter: `GepaAdapter(store, run=..., budget={"evals": 500})`. The overview then shows the share of it the run used.
 
 GEPA's W&B and MLflow tracking shows these numbers; here each of them is a line of a hash-chained log that anyone can recompute from: `vrsi verify`, `vrsi compare`, `vrsi items STORE --metric score`.
 
@@ -272,6 +274,8 @@ What is written, all marked as imported:
 * One `eval` per program and metric: the number the framework stored, on an item index with one item. **These frameworks keep one number per program, not a result per test case**, so a comparison of two programs rests on one measurement per side (`n` = 1). vRSI adds no estimate of the noise.
 * A program whose evaluation **failed before a score** gets one `eval` of the main metric with its `outcome` (`error` or `timeout`; the kind of error where the files name it) and no number, so it is counted as failed and never as a score of 0.
 * One `decision` for the program the framework tracks as its best (`best_program_id`), against the oldest ancestor of it that the files hold.
+
+Neither framework writes its budget (iterations, generations, API cost limit) or how the run ended into these files, so no `run.budget` or `run_end` is recorded for them.
 
 ### 7.1 OpenEvolve
 

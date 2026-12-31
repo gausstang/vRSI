@@ -230,3 +230,36 @@ def test_evaluator_decorator_records_an_exception_and_raises_it(store_path):
     evs = list(Store(store_path).records(types=("eval",)))
     assert [(e["outcome"], e["error"], e["evaluator"], "secs" in e["cost"]) for e in evs] == [
         ("error", "ZeroDivisionError", "runner", True), ("timeout", "TimeoutError", "runner", True)]
+
+
+def test_budget_and_end_of_a_run(tmp_path):
+    from vrsi.core.trace import LogIndex, trace
+    from vrsi.core.view import View
+    p = str(tmp_path / "s")
+    with Recorder(p, run="r", budget={"usd": 5.0, "evals": 100}) as rec:
+        best = rec.artifact("best one", kind="prompt")
+        with pytest.raises(ValueError):
+            rec.end("crashed")
+        with pytest.raises(ValueError):
+            rec.end("done", error=ValueError("x"))  # an error class goes only with outcome 'error'
+        rec.end("budget", best=best, used={"usd": 5.0, "evals": 61})
+        rec.end("error", error=RuntimeError("the message is never stored"))  # resumed, then ended again
+    store = Store(p)
+    assert store.verify().ok
+    (run,) = [r for r in store.records() if r["t"] == "run"]
+    assert run["budget"] == {"usd": 5.0, "evals": 100}
+    ends = [r for r in store.records() if r["t"] == "run_end"]
+    assert [(e["outcome"], e.get("error"), e.get("best")) for e in ends] == [
+        ("budget", None, best), ("error", "RuntimeError", None)]
+    assert "the message" not in json.dumps(list(store.records()))
+    view = View.load(store)
+    assert view.run_ends["r"]["outcome"] == "error"  # the last end counts
+    node = trace(view, LogIndex(store), [ends[0]["id"]])["nodes"][ends[0]["id"]]
+    assert [i["role"] for i in node["inputs"]] == ["best"] and not node["not_recorded"]
+
+
+def test_closing_the_recorder_does_not_end_the_run(tmp_path):
+    p = str(tmp_path / "s")
+    with Recorder(p, run="r"):
+        pass
+    assert not [r for r in Store(p).records() if r["t"] == "run_end"]

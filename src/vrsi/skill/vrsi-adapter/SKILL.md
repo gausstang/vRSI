@@ -48,7 +48,7 @@ vrsi adapter list                 # adapters that installed packages register
    functions), `files` (it reads files the loop wrote), `protocol` (traffic between the loop and a service), `api`
    (calls the loop makes itself).
 2. List the events the loop really shows there and set `observes` to the record types they give: `artifact`,
-   `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call`. With `model_call`,
+   `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call`, `run_end`. With `model_call`,
    `roles` may name the roles it reports (`proposer`, `evaluator`, `judge`, `other`).
 3. Write one `on_...` method per event.
 4. Connect it (next section).

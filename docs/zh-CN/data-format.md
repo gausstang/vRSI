@@ -141,6 +141,7 @@ hook-errors.log          钩子每失败一次记一行：时间、事件、异�
 | `reuse` | 否 | 开启的复用功能（§7）；observe 模式下必须为空 |
 | `metrics` | 否 | 指标声明 `{name, lower_is_better, score_type, min?, max?, exact?}`，`score_type` 取 binary、continuous、levels。`exact: true` 声明分数是确定性的，且 dev 题目就是完整目标而不是抽样（例如单个优化实例）；这时 dev 上有正增益即为 E2，不做显著性检验，E2 也是最高等级 |
 | `holdout_budget` | 否 | 留出集可被计量使用的次数（§7.3） |
+| `budget` | 否 | 循环开始时给定的预算：`usd`、`tokens`、`evals`、`secs`、`iterations` 中的任意几项（至少一项）；见 `run_end` |
 | `retention_days`、`seed`、`config`、`pkey` | 否 | 载荷保留期、随机种子、配置哈希、假名密钥指纹 |
 | `labels` | 否 | 自由标签（不要放个人数据） |
 | `latents` | 否 | 隐空间声明 `{space, dtype, shape, encoder, layer?, pooling?}` |
@@ -260,6 +261,19 @@ hook-errors.log          钩子每失败一次记一行：时间、事件、异�
 | `parent` | pseudonym | 发起该调用的代码运行在 harness 中的 id 的假名；只能与 `via` 为 `code` 同时出现 |
 | `at` | string (ns) | harness 上报该调用的 Unix 时间（纳秒）；记录晚于上报时间写入时才有（钩子暂存区） |
 
+#### `run_end` 循环上报了运行如何结束
+只有 `run` 记录而没有 `run_end` 记录，表示运行没有上报结束：崩溃、被终止、仍在运行，或者其框架不提供这一信息。只有循环说明运行已结束时才写这条记录（`Recorder.end(...)`，或看到框架结束事件的适配器），关闭记录器本身不会写。运行恢复后再次结束会再写一条 `run_end`，以最后一条为准。
+
+| 字段 | 类型 | 含义 |
+|---|---|---|
+| `outcome` | enum | `done`（循环自己的停止规则）、`budget`（循环说明预算用尽）、`stopped`（被外部停止）或 `error` |
+| `error` | string ≤128 | `outcome` 为 `error` 时的异常类名；不保存异常信息 |
+| `best` | 产物 id | 循环最终选出的产物（如果它给出） |
+| `used` | object | 运行实际用掉的量，单位与 `run.budget` 相同：`usd`、`tokens`、`evals`、`secs`、`iterations`（至少一项） |
+| `budget` | object | 循环到结束时才给出的预算，单位相同；开始时已知的预算写在 `run.budget` |
+
+vRSI 不判断预算是否守住：概览只在循环上报的结束方式旁边显示已用的比例。
+
 #### `latent` 向量或张量的引用
 `hash`（字节的 SHA-256）、`space`（标识编码器权重、层、池化、归一化、维度和分词器的哈希）、`dtype`、`shape`；可选 `store`（载荷引用）、`artifact`、`item`。由个人数据算出的向量本身就是个人数据（嵌入可被反推回原文），所以字节只放在载荷库。不同 `space` 的向量不能相互比较。
 
@@ -291,7 +305,7 @@ hook-errors.log          钩子每失败一次记一行：时间、事件、异�
 | `name` | 名称 | 适配器的标识 |
 | `version` | 字符串，可选 | 适配器的版本 |
 | `via` | `callback` / `files` / `protocol` / `api` | 适配器接在循环的哪里 |
-| `observes` | 列表 | 适配器汇报的记录类型，取自 `artifact`、`eval`、`decision`、`model_call`、`latent`、`train`、`train_log`、`train_end`、`tool_call` |
+| `observes` | 列表 | 适配器汇报的记录类型，取自 `artifact`、`eval`、`decision`、`model_call`、`latent`、`train`、`train_log`、`train_end`、`tool_call`、`run_end` |
 | `roles` | 列表，可选 | 针对 `model_call`：适配器汇报哪些角色的调用。缺省表示任意角色 |
 
 #### `template` 运行是按哪个模板设置的
@@ -314,7 +328,7 @@ hook-errors.log          钩子每失败一次记一行：时间、事件、异�
 2. `eval` 的 `bits`、`counts`、`scores` 恰好一个；`bits` 要求 `k == 1`；每个计数不超过 `k`。
 3. `stats.n10 + stats.n01 ≤ n`；`base ≠ cand`；`decision.base ≠ artifact`；一条 `eval` 恰好含 `bits`、`counts`、`scores` 之一和 `mean`，除非其 `outcome` 不是 `ok`，那时这些字段和 `mask` 都没有；`error` 只能与这样的 `outcome` 一起出现。产物不能是自己的父代；`artifact.shown` 中的 id 不重复，既不是自己也不是父代，其中有假名时 `pd` 为 `pseudo`。
 4. `pd` 一致性（§6.1）；observe 模式下 `run.reuse` 为空；`ts` 与 `tns` 一致。
-5. `train_log` 必须有 `metrics` 或 `nonfinite`，同一名称不能两边都出现；`train_end.error` 只能与 `outcome` 为 `error` 同时出现；`train.params.trainable ≤ total`；含 `session`、`call`、`args`、`result` 或 `parent` 的 `tool_call`，其 `pd` 为 `pseudo`，且 `parent` 只能与 `via` 为 `code` 同时出现。
+5. `train_log` 必须有 `metrics` 或 `nonfinite`，同一名称不能两边都出现；`train_end.error` 只能与 `outcome` 为 `error` 同时出现；`train.params.trainable ≤ total`；`run_end.error` 只能与 `outcome` 为 `error` 同时出现，`run_end.best` 是假名时 `pd` 为 `pseudo`；含 `session`、`call`、`args`、`result` 或 `parent` 的 `tool_call`，其 `pd` 为 `pseudo`，且 `parent` 只能与 `via` 为 `code` 同时出现。
 6. `adapter.observes` 和 `adapter.roles` 中的值不得重复；只有 `observes` 含 `model_call` 时才能有 `roles`。
 7. `eval.after` 和 `eval.feedback` 只能与 `attempt` ≥ 2 一起出现；`after` 不能是本记录自己的 `id`；`feedback.items` 的长度为 `n`；`feedback.hints` 需要有 `feedback.items`，且其中每个置位的题对应一项。
 
@@ -373,6 +387,7 @@ hook-errors.log          钩子每失败一次记一行：时间、事件、异�
 * 2026-12-10 向 `vrsi/0.1` 新增，均为可选：`eval.attempt`、`eval.after`、`eval.feedback`。不使用它们的日志没有变化，仍然有效。在此日期之前构建的读取方会拒绝使用了这些字段的日志。
 * 2026-12-30 向 `vrsi/0.1` 新增，可选：`artifact.shown`（提议者除父代之外还看到了什么）。不使用它的日志没有变化，仍然有效。在此日期之前构建的读取方会拒绝使用了这个字段的日志。
 * 2026-12-31 向 `vrsi/0.1` 新增，均为可选：`eval.outcome`、`eval.error`（得分之前就失败的评测）；`outcome` 不是 `ok` 时，没有结果和 `mean`。不使用它们的日志没有变化，仍然有效。在此日期之前构建的读取方会拒绝使用了这些字段的日志。
+* 2026-12-31 向 `vrsi/0.1` 新增，均为可选：`run.budget` 与记录类型 `run_end`（运行如何结束、最终产物和用量）。不使用它们的日志没有变化，仍然有效。在此日期之前构建的读取方会拒绝使用了它们的日志。
 * 2026-12-30 向 `vrsi/0.1` 新增，均为可选：`tool_call.via`、`tool_call.parent`（由代码发起的调用，即程序化工具调用）。不使用它们的日志没有变化，仍然有效。在此日期之前构建的读取方会拒绝使用了这些字段的日志。
 
 ## 12. 示例

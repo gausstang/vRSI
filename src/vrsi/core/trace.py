@@ -247,6 +247,8 @@ def _inputs(view: View, idx: LogIndex, rec: Dict[str, Any]) -> Tuple[List[Dict[s
         art("data", rec.get("data", {}).get("artifact"))
     elif t in ("train_log", "train_end"):
         ref("train", rec.get("train"))
+    elif t == "run_end" and "best" in rec:
+        art("best", rec["best"])
     return ins, missing
 
 

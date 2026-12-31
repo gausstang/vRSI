@@ -26,7 +26,10 @@ search. What is written while the search runs:
 * Per merge GEPA attempts: the merged candidate with both parents and the decision.
 * At the end: GEPA's choice of the best candidate against the seed, with every
   other candidate that was scored on the validation set as the family of that
-  selection.
+  selection, and a ``run_end`` record: outcome ``done``, the best candidate, and
+  the metric calls and iterations GEPA used. When an error ends the search
+  (GEPA's ``on_error`` with ``will_continue`` false), ``run_end`` says ``error``
+  with the exception's class name.
 
 The scores and ids of an iteration are read from GEPA's own record of it
 (``state.full_program_trace``) when the iteration ends, so one iteration with
@@ -34,7 +37,8 @@ several proposals is recorded proposal by proposal without guessing which event
 belongs to which.
 
 Not recorded: prompts, model outputs, trajectories, the reflective dataset, the
-budget, a minibatch evaluation that led to no proposal, and the minibatch scores
+budget (GEPA's events do not hold it; pass ``budget=`` with the recorder options
+to record the one you gave GEPA), a minibatch evaluation that led to no proposal, and the minibatch scores
 of a merge. Nothing here imports ``gepa``. Run against GEPA 0.1.4.
 """
 
@@ -83,7 +87,7 @@ class GepaAdapter(Adapter):
 
     name = "gepa"
     via = "callback"
-    observes = ("artifact", "eval", "decision")
+    observes = ("artifact", "eval", "decision", "run_end")
 
     def __init__(self, target: Union[str, Recorder], *, kind: str = "prompt", public_ids: Optional[bool] = None,
                  strict: bool = False, **options: Any) -> None:
@@ -143,9 +147,17 @@ class GepaAdapter(Adapter):
             for done in pending:
                 self._valset(done)
 
+    def on_error(self, event: Mapping[str, Any]) -> None:
+        if not event["will_continue"]:  # GEPA raises it next: the search ends here
+            self._recorder().end("error", error=event["exception"])
+
     def on_optimization_end(self, event: Mapping[str, Any]) -> None:
         rec = self._recorder()
         best, seed = self._arts.get(int(event["best_candidate_idx"])), self._arts.get(0)
+        used = {k: v for k, v in (("evals", event.get("total_metric_calls")),
+                                  ("iterations", event.get("total_iterations")))
+                if isinstance(v, int) and not isinstance(v, bool) and v >= 0}
+        rec.end("done", best=best, used=used)
         if best is None or seed is None or best == seed:
             return
         others = [a for a in self._scored if a != seed]

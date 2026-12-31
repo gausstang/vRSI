@@ -30,6 +30,9 @@ FIELDS = [
     ("training metadata", "train.*, train_log.*, train_end.*",
      "adapter settings, hyperparameters, example count, logged numbers; no training examples; "
      "of a local model path only the last component", "show how weights were produced"),
+    ("run end", "run_end.*, run.budget",
+     "how the run ended, the error's class name, the best artifact's id, amounts of budget given and used; "
+     "no messages", "tell a finished run from one that crashed, and compare runs under the same budget"),
     ("tool call metadata", "tool_call.*",
      "tool, server and agent names, outcome, duration, sizes; input, result, session id and call id "
      "as HMAC-SHA256 pseudonyms only (pd=pseudo); no arguments, no results, no directories",
