@@ -190,6 +190,12 @@
   "id": "20261231-eval-outcome",
   "kind": "format",
   "reason": "Decision of the project owner, 2026-12-31, after the survey of mainstream RSI systems and papers: record candidates that failed before a score (all surveyed search systems write them; papers report the bug rate)",
-  "review": null,
+  "review": {
+    "date": "2026-12-31T07:39:44Z",
+    "notes": "Approved by the project owner on 2026-12-31; open a pull request",
+    "record_sha256": "c1a62f0631980bccb22e8bfaaf042569e01b01754af13b4e93f591923171042f",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Optional eval.outcome and eval.error: evaluations that failed before a score"
 }
