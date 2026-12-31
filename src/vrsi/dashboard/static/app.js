@@ -354,13 +354,13 @@
     var splits = Object.keys(t.splits || {}).sort();
     function cols(first) {
       var h = [T("c_" + first)].concat(named && first === "run" ? [T("c_group")] : []).concat(first === "run" ? [] : [T("c_runs")])
-        .concat([T("c_candidates"), T("c_steps"), T("c_steps_acc"), T("c_rate"), T("c_accepted"), T("c_rejected")])
+        .concat([T("c_candidates"), T("c_steps"), T("c_steps_acc"), T("c_rate"), T("c_accepted"), T("c_rejected"), T("c_failed")])
         .concat(showLv ? [T("c_below_i", o.weak_below), T("c_share_below_i", o.weak_below)] : []);
       splits.forEach(function (sp) { h.push(T(first === "run" ? "c_firstlast" : "c_firstlast_mean", sp)); h.push(T("c_change", sp)); });
       return h;
     }
     function cells(d, first) {
-      var c = first.concat([d.candidates, d.steps || "–", d.steps ? d.steps_accepted : "–", pct(d.steps_accepted, d.steps), d.accepts, d.rejects])
+      var c = first.concat([d.candidates, d.steps || "–", d.steps ? d.steps_accepted : "–", pct(d.steps_accepted, d.steps), d.accepts, d.rejects, d.failed || 0])
         .concat(showLv ? [d.accepts_weak, pct(d.accepts_weak, d.accepts)] : []);
       splits.forEach(function (sp) { c = c.concat(splitCells((d.splits || {})[sp])); });
       return c;

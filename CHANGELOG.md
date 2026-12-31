@@ -6,6 +6,22 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 ## [Unreleased]
 
 ### Added
+- **Evaluations that failed before a score: `eval.outcome` and `eval.error`** (decision of the project owner,
+  2026-12-31). Every RSI search system loses candidates before they get a score (a crash, a timeout, code that
+  does not compile, a guard that refuses it, a machine that fails), and papers report this as the bug rate. An
+  `eval` may now carry `outcome`: `error`, `timeout`, `invalid` or `infra` (absent = `ok`); with such an outcome it
+  holds no results and no `mean`, so a framework's stand-in score of 0 is never recorded as a score. `error` names
+  the class or kind of the error; the message is never stored. `Recorder.eval(..., None, outcome=, error=)` writes
+  it, and `@rec.evaluator` records an exception of the wrapped function this way before raising it unchanged.
+  Failed evaluations are kept apart from scored ones: every mean, comparison, statistic and item view leaves them
+  out, and the dashboard and the offline report count them per run (column "failed before a score", all seven
+  languages). The OpenEvolve reader records a program stored as `{"error": 0.0}` as failed (`timeout` where it
+  says so, the kind of error from `artifacts_json`); the ShinkaEvolve reader records a program its metadata marks
+  `evaluation_failed` as failed instead of with 0.0 and false; both in the importers and in `vrsi watch`, and a
+  failure is not written twice. Data format: added to `vrsi/0.1`, both optional; a log without them is unchanged
+  and valid; a reader built before 2026-12-31 rejects a log that uses them (`docs/data-format.md`, section 11).
+  Guide: `docs/adapters.md`, sections 7 to 7.2 (en + zh-CN). Installed `vrsi` grows to 1.49 MB in 120 files
+  (measured; wheel 0.51 MB).
 - **What the proposer was shown besides the parents: `artifact.shown`** (decision of the project owner,
   2026-12-30). Many RSI loops put other candidates into the prompt next to the parent (inspirations, examples from
   an archive or from the best candidates). The optional field `shown` on `artifact` lists up to 64 ids of such

@@ -62,11 +62,11 @@ def test_openevolve_programs_a_later_checkpoint_drops_are_kept(tmp_path):
     rec, w = _watcher(store, OpenEvolveSource(str(out)))
     assert w.poll() == {}  # nothing written yet by the framework
     _save(out, 3, [A, B], best="b")
-    assert w.poll() == {"programs": 2, "artifacts": 2, "evals": 2, "decisions": 1, "by_id_only": 0,
+    assert w.poll() == {"programs": 2, "artifacts": 2, "evals": 2, "failed": 0, "decisions": 1, "by_id_only": 0,
                         "parent_missing": 0}
     assert w.poll()["evals"] == 0  # the same files again: nothing new
     _save(out, 6, [A, C], best="c")  # the population limit dropped b
-    assert w.poll() == {"programs": 1, "artifacts": 1, "evals": 1, "decisions": 1, "by_id_only": 0,
+    assert w.poll() == {"programs": 1, "artifacts": 1, "evals": 1, "failed": 0, "decisions": 1, "by_id_only": 0,
                         "parent_missing": 0}
     rec.close()
     assert Store(store).verify().ok
@@ -97,7 +97,7 @@ def test_openevolve_checkpoint_still_being_written_waits(tmp_path, caplog):
     assert "checkpoint_6 left out: no complete metadata.json, and a later checkpoint exists" in caplog.text
     _save(out, 12, [_program("bad", metrics=None)])  # no program with a number: left out, with a warning
     with caplog.at_level(logging.WARNING, logger="vrsi.adapters.watch"):
-        assert w.poll() == {"programs": 0, "artifacts": 0, "evals": 0, "decisions": 0, "by_id_only": 0,
+        assert w.poll() == {"programs": 0, "artifacts": 0, "evals": 0, "failed": 0, "decisions": 0, "by_id_only": 0,
                             "parent_missing": 0}
     assert "checkpoint_12 left out: no program has a number" in caplog.text
     rec.close()
@@ -130,7 +130,7 @@ def test_a_watcher_started_again_writes_only_what_is_new(tmp_path):
     rec.close()
     _save(out, 6, [A, same, B, C], best="c")
     rec, w = _watcher(store, OpenEvolveSource(str(out)))
-    assert w.poll() == {"programs": 4, "artifacts": 1, "evals": 1, "decisions": 1, "by_id_only": 0,
+    assert w.poll() == {"programs": 4, "artifacts": 1, "evals": 1, "failed": 0, "decisions": 1, "by_id_only": 0,
                         "parent_missing": 0}
     rec.close()
     rec, w = _watcher(store, OpenEvolveSource(str(out)))
@@ -246,7 +246,8 @@ def test_cli_watch_stops_on_a_signal_and_gives_the_handlers_back(tmp_path, capsy
     timer.join()
     assert signal.getsignal(signal.SIGTERM) is before
     assert "watching %s every 0.05 s; stop with Ctrl+C" % out in caplog.text
-    assert "written: 2 artifacts, 2 measurements, 1 decisions (2 programs seen for the first time)" in caplog.text
+    assert ("written: 2 artifacts, 2 measurements, 0 failed evaluations, 1 decisions "
+            "(2 programs seen for the first time)") in caplog.text
     assert capsys.readouterr().out.splitlines()[0].endswith(
         "reads of the files, 2 programs seen: 2 artifacts, 2 measurements, 1 decisions written")
     assert Store(store).verify().ok
@@ -257,3 +258,19 @@ def test_the_reader_of_one_checkpoint_is_unchanged(tmp_path):
     _save(out, 3, [A, B], best="b")
     got = openevolve.read_openevolve(str(out / "checkpoints" / "checkpoint_3"))
     assert [p["id"] for p in got["programs"]] == ["a", "b"]
+
+
+def test_openevolve_failed_evaluation_written_once_while_the_run_goes_on(tmp_path):
+    out, store = tmp_path / "out", str(tmp_path / "s")
+    rec, w = _watcher(store, OpenEvolveSource(str(out)))
+    broken = _program("x", "a", metrics={"error": 0.0, "timeout": True}, iteration_found=1)
+    _save(out, 3, [A, broken])
+    assert (w.poll()["evals"], w.totals["failed"]) == (1, 1)
+    _save(out, 6, [A, broken, B])  # the failed program is in the next checkpoint again
+    assert (w.poll()["failed"], w.totals["failed"]) == (0, 1)
+    rec.close()
+    rec, w = _watcher(store, OpenEvolveSource(str(out)))  # started again: the log says the failure is there
+    assert w.poll()["failed"] == 0
+    rec.close()
+    failed = [e for e in _records(store, "eval") if "outcome" in e]
+    assert [(e["artifact"], e["outcome"], e["src"]) for e in failed] == [(_code("x"), "timeout", "obs")]

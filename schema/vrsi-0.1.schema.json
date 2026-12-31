@@ -947,18 +947,79 @@
       "additionalProperties": false,
       "oneOf": [
         {
+          "not": {
+            "required": [
+              "error"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "bits"
+              ]
+            },
+            {
+              "required": [
+                "counts"
+              ]
+            },
+            {
+              "required": [
+                "scores"
+              ]
+            }
+          ],
+          "properties": {
+            "outcome": {
+              "const": "ok"
+            }
+          },
           "required": [
-            "bits"
+            "mean"
           ]
         },
         {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "bits"
+                ]
+              },
+              {
+                "required": [
+                  "counts"
+                ]
+              },
+              {
+                "required": [
+                  "scores"
+                ]
+              },
+              {
+                "required": [
+                  "mean"
+                ]
+              },
+              {
+                "required": [
+                  "mask"
+                ]
+              }
+            ]
+          },
+          "properties": {
+            "outcome": {
+              "enum": [
+                "error",
+                "timeout",
+                "invalid",
+                "infra"
+              ]
+            }
+          },
           "required": [
-            "counts"
-          ]
-        },
-        {
-          "required": [
-            "scores"
+            "outcome"
           ]
         }
       ],
@@ -1020,6 +1081,12 @@
           },
           "maxItems": 10000000,
           "type": "array"
+        },
+        "error": {
+          "description": "Class or kind of the error that ended a failed evaluation; never the message",
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z_][A-Za-z0-9_.]{0,127})$",
+          "type": "string"
         },
         "evaluator": {
           "maxLength": 256,
@@ -1106,6 +1173,16 @@
           "maximum": 50000000,
           "minimum": 0,
           "type": "integer"
+        },
+        "outcome": {
+          "description": "How the evaluation ended; absent = ok. Every other value means no score: the results and mean are then absent",
+          "enum": [
+            "ok",
+            "error",
+            "timeout",
+            "invalid",
+            "infra"
+          ]
         },
         "pd": {
           "description": "Personal-data class of this record",
@@ -1204,8 +1281,7 @@
         "index",
         "metric",
         "n",
-        "k",
-        "mean"
+        "k"
       ],
       "title": "eval",
       "type": "object"

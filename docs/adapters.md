@@ -270,6 +270,7 @@ What is written, all marked as imported:
 
 * One `artifact` of kind `code` per program. **The id is the SHA-256 of the program's code**, which both frameworks store. Two programs with the same code are one artifact. The parent is the one the framework wrote down.
 * One `eval` per program and metric: the number the framework stored, on an item index with one item. **These frameworks keep one number per program, not a result per test case**, so a comparison of two programs rests on one measurement per side (`n` = 1). vRSI adds no estimate of the noise.
+* A program whose evaluation **failed before a score** gets one `eval` of the main metric with its `outcome` (`error` or `timeout`; the kind of error where the files name it) and no number, so it is counted as failed and never as a score of 0.
 * One `decision` for the program the framework tracks as its best (`best_program_id`), against the oldest ancestor of it that the files hold.
 
 ### 7.1 OpenEvolve
@@ -280,11 +281,15 @@ If the run had `evolution_trace.enabled: true`, pass its `evolution_trace.jsonl`
 
 One metric is imported, `combined_score` unless you name another with `--metric`. OpenEvolve ranks by `combined_score` and a higher value is better; for another metric the files do not say which direction is better, so say it with `--lower-is-better` where it applies.
 
+OpenEvolve stores `{"error": 0.0}` for a program whose evaluation raised, with `"timeout": true` when it ran out of time. Such a program is recorded as failed (`outcome` `error` or `timeout`). Where evaluator artifacts are on, `error_type` in the program's `artifacts_json` gives the kind of error (an exception's class name, or `crash`, `memory_limit` ...); the error message is not read.
+
 ### 7.2 ShinkaEvolve
 
 `programs.sqlite` keeps every program of the run, correct or not. Two metrics are imported per program as stored: `combined_score` and `correct` (whether the program passed the task's validation). The copy of the first program that ShinkaEvolve makes for another island is the same code and was not evaluated again; it adds no artifact and no measurement. The database is opened read-only.
 
 ShinkaEvolve also writes which programs it put into the prompt next to the parent (`archive_inspiration_ids`, `top_k_inspiration_ids`). They become the artifact's `shown` list: what the model was shown when it wrote the program, besides the parent. Only programs already recorded are listed, never the program itself or its parent; where two programs have the same code, they are one artifact and are listed once.
+
+A program whose evaluation failed is stored with `combined_score` 0.0 and `correct` false. Recent versions mark it in the program's metadata (`evaluation_failed`); such a program is recorded as failed (`outcome` `error`) instead of with these two numbers. A proposal that produced no program at all (ShinkaEvolve's `attempt_log`) has no candidate to record and is not read.
 
 ### 7.3 Following a running search: `vrsi watch`
 

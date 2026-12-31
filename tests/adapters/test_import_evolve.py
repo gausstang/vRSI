@@ -67,7 +67,7 @@ def test_checkpoint_in_the_store(tmp_path):
     store = str(tmp_path / "s")
     out = _write(store, openevolve.read_openevolve(CHECKPOINT))
     # two of the six programs return 4: one artifact; two name a parent the checkpoint no longer holds
-    assert out == {"programs": 6, "artifacts": 5, "evals": 6, "decisions": 1, "by_id_only": 0, "parent_missing": 2}
+    assert out == {"programs": 6, "artifacts": 5, "evals": 6, "failed": 0, "decisions": 1, "by_id_only": 0, "parent_missing": 2}
     assert Store(store).verify().ok
     arts = {a["hash"]: a for a in _records(store, "artifact")}
     assert set(arts) == {_code(n) for n in (1, 4, 2, 0, 6)}
@@ -100,7 +100,8 @@ def test_the_trace_adds_the_programs_the_checkpoint_lost(tmp_path):
     assert len(lost) == 7 and all(p["values"] for p in lost)  # this run's trace holds their scores, not their code
     store = str(tmp_path / "s")
     out = _write(store, got)
-    assert out == {"programs": 13, "artifacts": 12, "evals": 13, "decisions": 1, "by_id_only": 7, "parent_missing": 0}
+    assert out == {"programs": 13, "artifacts": 12, "evals": 13, "failed": 0, "decisions": 1, "by_id_only": 7,
+                   "parent_missing": 0}
     arts = {a["hash"]: a for a in _records(store, "artifact")}
     parent = content_hash(b"openevolve/program 9cb12262-" + got["programs"][-1]["parent"][9:].encode())
     assert arts[_code(6)]["parents"] == [parent]
@@ -232,7 +233,7 @@ def test_read_the_database_of_a_real_run():
 def test_database_in_the_store(tmp_path):
     store = str(tmp_path / "s")
     out = _write(store, shinka.read_shinka(DATABASE))
-    assert out == {"programs": 11, "artifacts": 7, "evals": 20, "decisions": 1, "by_id_only": 0, "parent_missing": 0}
+    assert out == {"programs": 11, "artifacts": 7, "evals": 20, "failed": 0, "decisions": 1, "by_id_only": 0, "parent_missing": 0}
     assert Store(store).verify().ok
     code = {a["hash"]: a for a in _records(store, "artifact")}
     assert len(code) == 7 and {a["kind"] for a in code.values()} == {"code"}
@@ -351,3 +352,68 @@ def test_shinka_files_that_cannot_be_used(tmp_path, capsys):
     store = str(tmp_path / "s")
     assert main(["import-shinka", store, empty, "--run", "r"]) != 0
     assert not os.path.exists(store) or not list(Store(store).records())
+
+
+# ------------------------------------------------------------------ evaluations that failed before a score
+
+def test_openevolve_failed_evaluations(tmp_path):
+    # what OpenEvolve 0.4.1 stores: {"error": 0.0} when evaluate() raised, plus "timeout": true when it ran out of
+    # time; artifacts_json names the kind of error where artifacts are on
+    path = _checkpoint(tmp_path, {
+        "a.json": _program("a", iteration_found=0, generation=0),
+        "b.json": _program("b", "a", metrics={"error": 0.0, "timeout": True},
+                           artifacts_json=json.dumps({"timeout": True, "error_type": "timeout"})),
+        "c.json": _program("c", "a", metrics={"error": 0.0},
+                           artifacts_json=json.dumps({"error_type": "ZeroDivisionError", "stderr": "division by zero"})),
+        "d.json": _program("d", "a", metrics={"error": 0.0}, artifacts_json=json.dumps({"error_type": "a message!"})),
+        "e.json": _program("e", "a", metrics={"error": 0.0}, artifacts_json="not json"),
+        "f.json": _program("f", "a", metrics={"combined_score": 0.7, "error": 0.0})})  # it has its number: not failed
+    got = openevolve.read_openevolve(path)
+    assert [p["failed"] for p in got["programs"]] == [
+        None, {"outcome": "timeout"}, {"outcome": "error", "error": "ZeroDivisionError"}, {"outcome": "error"},
+        {"outcome": "error"}, None]
+    store = str(tmp_path / "s")
+    out = _write(store, got)
+    assert (out["evals"], out["failed"]) == (2, 4)
+    failed = [e for e in _records(store, "eval") if "outcome" in e]
+    assert [(e["outcome"], e.get("error"), e["metric"]) for e in failed] == [
+        ("timeout", None, "combined_score"), ("error", "ZeroDivisionError", "combined_score"),
+        ("error", None, "combined_score"), ("error", None, "combined_score")]
+    assert all("mean" not in e and "scores" not in e for e in failed)
+    for root, _dirs, names in os.walk(store):  # the error message never reaches the store
+        for name in names:
+            with open(os.path.join(root, name), "rb") as f:
+                assert b"division by zero" not in f.read()
+    again = _write(store, got)  # read again: nothing new, failures included
+    assert (again["artifacts"], again["evals"], again["failed"], again["decisions"]) == (0, 0, 0, 0)
+    view = View.load(Store(store))
+    assert len(view.failed["r"]) == 4 and sum(len(v) for v in view.evals.values()) == 2
+    assert Store(store).verify().ok
+
+
+def test_openevolve_failed_evaluation_in_the_trace(tmp_path):
+    path = _checkpoint(tmp_path, {"a.json": _program("a", iteration_found=0)})
+    trace = tmp_path / "trace.jsonl"
+    trace.write_text(json.dumps({"iteration": 2, "parent_id": "a", "child_id": "x", "child_code": "code of x",
+                                 "child_metrics": {"error": 0.0, "timeout": True}}) + "\n", encoding="utf-8")
+    got = openevolve.read_openevolve(path, trace=str(trace))
+    assert [(p["id"], p["values"], p["failed"]) for p in got["programs"]] == [
+        ("a", {"combined_score": 0.5}, None), ("x", {}, {"outcome": "timeout"})]
+
+
+def test_shinka_failed_evaluations(tmp_path):
+    # recent ShinkaEvolve marks a program whose evaluation failed with metadata evaluation_failed; its 0.0 and
+    # false are then no result
+    path = _database(tmp_path, [
+        "UPDATE programs SET metadata = json_set(metadata, '$.evaluation_failed', json('true')), "
+        "combined_score = 0.0, correct = 0 WHERE generation = 3"])
+    got = shinka.read_shinka(path)
+    by_gen = {p["gen"]: p for p in got["programs"] if p["values"] or p["failed"]}
+    assert (by_gen[3]["values"], by_gen[3]["failed"]) == ({}, {"outcome": "error"})
+    assert all(p["failed"] is None for g, p in by_gen.items() if g != 3)
+    store = str(tmp_path / "s")
+    out = _write(store, got)
+    assert (out["evals"], out["failed"]) == (18, 1)
+    failed = [e for e in _records(store, "eval") if "outcome" in e]
+    assert [(e["outcome"], e["metric"], "error" in e) for e in failed] == [("error", "combined_score", False)]
+    assert _write(store, got)["failed"] == 0

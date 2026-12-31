@@ -28,7 +28,17 @@ def ev(**more):
              bits="CQE=", mean=0.3, **more)
 
 
+def fe(**more):
+    """An evaluation of ten items that failed before a score, plus the fields under test."""
+    return r("eval", artifact=H1, evaluator="e", split="dev", index=IDX, metric="acc", n=10, k=1, **more)
+
+
 VALID = [
+    fe(outcome="error"),
+    fe(outcome="timeout", error="TimeoutError", cost={"secs": 3.0}),
+    fe(outcome="invalid", error="SyntaxError", attempt=2, after=IDX),
+    fe(outcome="infra", error="subprocess.CalledProcessError"),
+    ev(outcome="ok"),
     r("run", mode="observe"),
     r("run", mode="reuse", reuse=["eval_cache"], holdout_budget=3, metrics=[
         {"name": "acc", "lower_is_better": False, "score_type": "binary"}], labels={"team": "a"},
@@ -59,6 +69,16 @@ VALID = [
 ]
 
 INVALID = [
+    (ev(outcome="error"), "/bits: a failed evaluation"),
+    (fe(outcome="error", mean=0.0), "/mean: a failed evaluation"),
+    (fe(outcome="error", mask="AAA="), "/mask: a failed evaluation"),
+    (fe(outcome="ok"), "exactly one"),
+    (fe(), "exactly one"),
+    (ev(error="ValueError"), "/error: only with an outcome"),
+    (fe(outcome="error", error="division by zero"), "/error"),
+    (fe(outcome="crash"), "/outcome"),
+    (r("eval", artifact=H1, evaluator="e", split="dev", index=IDX, metric="acc", n=10, k=1, bits="CQE="),
+     "mean is required"),
     (r("run", mode="observe", extra=1), "unknown field"),
     (r("run", mode="observe", reuse=["eval_cache"]), "observe mode"),
     (r("bogus"), "unknown record type"),

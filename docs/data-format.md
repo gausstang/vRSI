@@ -217,11 +217,13 @@ Bit *i* of every result referencing this index is item `items[i]`.
 | `metric` | name | yes | |
 | `n` | int | yes | equals the index's `n` |
 | `k` | int ≥ 1 | yes | samples per item |
-| `bits` / `counts` / `scores` | | exactly one | per-item results: bitset (requires `k` = 1); success counts 0..k; numbers |
+| `bits` / `counts` / `scores` | | exactly one, unless failed | per-item results: bitset (requires `k` = 1); success counts 0..k; numbers. Absent when the evaluation failed |
 | `mask` | bitset | no | items actually evaluated; absent = all |
 | `seed` | int | no | replicate seed (evidence level E3 needs ≥2 distinct seeds) |
-| `mean` | number | yes | mean over evaluated items (counts: successes / (k · items)) |
+| `mean` | number | yes, unless failed | mean over evaluated items (counts: successes / (k · items)). Absent when the evaluation failed |
 | `cost` | `{usd, secs, tok_in, tok_out}` | no | |
+| `outcome` | `ok` / `error` / `timeout` / `invalid` / `infra` | no | how the evaluation ended; absent = `ok`. Every other value means the candidate got **no score** |
+| `error` | class name ≤128 | no | class or kind of the error that ended a failed evaluation (`ZeroDivisionError`, `TimeoutError`); never the message. Only with an `outcome` other than `ok` |
 | `attempt` | int ≥ 1 | no | which attempt at these items this evaluation records; 1 = the first. Absent = the writer does not say |
 | `after` | UUIDv7 | no | `id` of the `eval` record of the attempt this one follows; only with `attempt` ≥ 2 |
 | `feedback` | `{kind, items?, hints?}` | no | what the evaluated system was shown about the previous attempt before it tried again; only with `attempt` ≥ 2 |
@@ -234,6 +236,17 @@ right), `error` (an error message or the checker's output), `hint`, `reference` 
 absent = the writer does not say which. `feedback.hints` lists, for exactly those items in index order, the content
 hash (or pseudonym, then `pd` = `pseudo`) of what each was shown. The text of a hint is never stored. These fields are
 facts the loop reports; vRSI derives nothing from them and compares attempts only by the recorded results.
+
+**Failed before a score.** A candidate whose evaluation ended without a result is recorded as an `eval` with an
+`outcome` other than `ok`: `error` (it raised or exited with an error), `timeout` (it ran out of time), `invalid` (a
+check refused it before it was scored, for example it did not compile or a guard rejected it) or `infra` (the machine
+or a service failed, not the candidate). Such a record has no `bits`, `counts`, `scores`, `mask` or `mean`: a score
+the framework wrote only to stand for "no result" (for example 0.0) is not recorded as a score. `error` names the class
+or kind of the error; the message is never stored, because it can hold personal data or the candidate's content.
+Readers keep failed evaluations apart from scored ones: they count them (how many candidates failed, and how) and
+leave them out of every mean, comparison and statistic. A failure of single items inside an evaluation that did
+produce results stays in the results as the evaluator scored it. A proposal that produced no candidate at all has no
+`artifact` to evaluate and is not an `eval`; it counts in `family_size` (§ `decision`).
 
 #### `stats` — mergeable paired statistics, `d_i = cand_i − base_i`
 `base`, `cand`, `split`, `metric`, `index`, `n`, `sum_d` (Σd), `sum_d2` (Σd²), `n10` (base right, candidate wrong),
@@ -410,7 +423,7 @@ Written when a run is set up from a template ([Templates](templates.md)). It sta
 
 1. `item_index.n == len(items)`; `eval.n` equals the referenced index's `n`; bitset lengths match `n`.
 2. `eval` has exactly one of `bits`, `counts`, `scores`; `bits` requires `k == 1`; every count ≤ `k`.
-3. `stats.n10 + stats.n01 ≤ stats.n`; `base ≠ cand`; `decision.base ≠ decision.artifact`; an artifact is not its own parent; `artifact.shown` holds unique ids, neither `hash` nor a parent, and `pd` is `pseudo` when one of them is a pseudonym.
+3. An `eval` holds exactly one of `bits`, `counts`, `scores` and a `mean` unless its `outcome` is other than `ok`, in which case it holds none of them and no `mask`; `error` only with such an outcome. `stats.n10 + stats.n01 ≤ stats.n`; `base ≠ cand`; `decision.base ≠ decision.artifact`; an artifact is not its own parent; `artifact.shown` holds unique ids, neither `hash` nor a parent, and `pd` is `pseudo` when one of them is a pseudonym.
 4. `pd` consistency (§6.1); `run.reuse` empty in observe mode; `ts` and `tns` agree.
 5. `train_log` has `metrics` or `nonfinite`, and no name in both; `train_end.error` only with `outcome` `error`; `train.params.trainable ≤ total`; a `tool_call` with `session`, `call`, `args`, `result` or `parent` has `pd` `pseudo`, and `parent` only appears with `via` `code`.
 6. `adapter.observes` and `adapter.roles` hold no value twice; `roles` only when `observes` lists `model_call`.
@@ -497,6 +510,9 @@ exported. Exporting an encrypted store requires an explicit `--allow-plaintext`.
   log that uses them.
 * Added to `vrsi/0.1` on 2026-12-30, optional: `artifact.shown` (what the proposer was shown besides the parents).
   A log without it is unchanged and valid. A reader built before that date rejects a log that uses it.
+* Added to `vrsi/0.1` on 2026-12-31, optional: `eval.outcome` and `eval.error` (an evaluation that failed before a
+  score); with an `outcome` other than `ok`, the results and `mean` are absent. A log without them is unchanged and
+  valid. A reader built before that date rejects a log that uses them.
 
 ## 12. Worked example
 

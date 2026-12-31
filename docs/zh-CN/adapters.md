@@ -266,6 +266,7 @@ vrsi import-shinka     STORE results/programs.sqlite        --run NAME
 
 * 每个程序一个 `artifact`，类型为 `code`。**id 是程序代码的 SHA-256**，两个框架都保存了代码。代码相同的两个程序是同一个产物。父程序取框架自己记下的那一个。
 * 每个程序每个指标一条 `eval`：框架保存的那个数，题目索引只有一个题目。**这两个框架为每个程序只保存一个数，不保存逐条测试用例的结果**，所以两个程序之间的比较，每一边都只有一次测量（`n` = 1）。vRSI 不添加任何噪声估计。
+* **得分之前就评测失败**的程序，记一条主指标的 `eval`，带 `outcome`（`error` 或 `timeout`；文件写明时还有错误种类），没有数值，因此它算作失败，绝不算作 0 分。
 * 为框架记为最优的那个程序（`best_program_id`）写一条 `decision`，比较对象是文件里它最早的祖先。
 
 ### 7.1 OpenEvolve
@@ -276,11 +277,15 @@ vrsi import-shinka     STORE results/programs.sqlite        --run NAME
 
 只导入一个指标，默认是 `combined_score`，可以用 `--metric` 换成别的。OpenEvolve 按 `combined_score` 排序，越高越好；换成别的指标时文件里没有写明哪个方向更好，需要时用 `--lower-is-better` 说明。
 
+评测抛出异常的程序，OpenEvolve 保存为 `{"error": 0.0}`，超时还加上 `"timeout": true`。这样的程序记为失败（`outcome` 为 `error` 或 `timeout`）。开启了评测产物时，程序 `artifacts_json` 里的 `error_type` 给出错误种类（异常类名，或 `crash`、`memory_limit` 等）；错误信息不读取。
+
 ### 7.2 ShinkaEvolve
 
 `programs.sqlite` 保存运行中的每一个程序，无论是否正确。每个程序按保存的样子导入两个指标：`combined_score` 和 `correct`（程序是否通过了任务的校验）。ShinkaEvolve 为另一个岛复制的第一个程序是同一份代码，没有再评测；它不增加产物，也不增加测量。数据库以只读方式打开。
 
 ShinkaEvolve 还记下了它在提示词里、父程序之外放进了哪些程序（`archive_inspiration_ids`、`top_k_inspiration_ids`）。它们成为产物的 `shown` 列表：模型写这个程序时，除父程序之外还看到了什么。只列出已经记录的程序，不列程序自己或它的父程序；代码相同的两个程序是同一个产物，只列一次。
+
+评测失败的程序保存为 `combined_score` 0.0、`correct` 为假。较新的版本在程序的元数据里标记它（`evaluation_failed`）；这样的程序记为失败（`outcome` 为 `error`），不记这两个数。完全没有产生程序的提议（ShinkaEvolve 的 `attempt_log`）没有可记录的候选，不读取。
 
 ### 7.3 跟读运行中的搜索：`vrsi watch`
 

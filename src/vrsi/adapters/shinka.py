@@ -13,6 +13,12 @@ Where the table has both, ``archive_inspiration_ids`` and ``top_k_inspiration_id
 name the programs that were put into the prompt next to the parent when the
 program was made; they are returned as ``shown``.
 
+A program whose evaluation failed is stored with ``combined_score`` 0.0 and
+``correct`` false. Where its metadata marks it (``evaluation_failed``, written by
+recent versions), these stand for "no result", and the program is returned with
+``failed`` instead of numbers. Proposals that produced no program at all
+(ShinkaEvolve's ``attempt_log``) have no candidate to record and are not read.
+
 A copy that ShinkaEvolve makes of the first program for another island is marked
 in its metadata; it is the same code and was not evaluated again, so it adds no
 measurement.
@@ -44,12 +50,16 @@ _COLUMNS = ("id", "code", "parent_id", "generation", "timestamp", "combined_scor
 _SHOWN = ("archive_inspiration_ids", "top_k_inspiration_ids")
 
 
-def _is_copy(metadata: Any) -> bool:
+def _meta(metadata: Any) -> Dict[str, Any]:
     try:
         parsed = json.loads(metadata) if isinstance(metadata, str) else None
     except ValueError:
-        return False
-    return isinstance(parsed, dict) and parsed.get("_is_island_copy") is True
+        return {}
+    return parsed if isinstance(parsed, dict) else {}
+
+
+def _is_copy(metadata: Any) -> bool:
+    return _meta(metadata).get("_is_island_copy") is True
 
 
 def _ids(*cells: Any) -> List[str]:
@@ -102,14 +112,18 @@ def read_shinka(path: str) -> Dict[str, Any]:
             skipped += 1
             continue
         values: Dict[str, Any] = {}
+        failed = None
         if _is_copy(metadata):
             copies += 1
+        elif _meta(metadata).get("evaluation_failed") is True:
+            failed = {"outcome": "error"}  # the row's 0.0 and false stand for "no result", not for a result
         else:
             if isinstance(score, (int, float)) and math.isfinite(score):
                 values["combined_score"] = float(score)
             values["correct"] = bool(correct)
         programs.append({"id": id_, "code": code, "parent": parent if isinstance(parent, str) and parent else None,
-                         "gen": generation if generation >= 0 else None, "values": values, "shown": _ids(*row[8:])})
+                         "gen": generation if generation >= 0 else None, "values": values, "failed": failed,
+                         "shown": _ids(*row[8:])})
     if not programs:
         raise ValueError("%s holds no usable program" % path)
     return {"framework": FRAMEWORK, "adapter": ADAPTER_NAME, "programs": programs, "metrics": METRICS,

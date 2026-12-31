@@ -113,7 +113,7 @@ def _verify_block(store: Any) -> Dict[str, Any]:
 
 def _empty_agg(interpret: bool = False) -> Dict[str, Any]:
     out: Dict[str, Any] = {"runs": 0, "candidates": 0, "decisions": 0, "steps": 0,
-                           "steps_accepted": 0, "accepts": 0, "rejects": 0, "holds": 0}
+                           "steps_accepted": 0, "accepts": 0, "rejects": 0, "holds": 0, "failed": 0}
     if interpret:
         lv = dict((k, 0) for k in LEVELS + ["none"])
         out.update({"accepts_weak": 0, "levels": dict(lv), "accept_levels": dict(lv)})
@@ -122,7 +122,7 @@ def _empty_agg(interpret: bool = False) -> Dict[str, Any]:
 
 def _add_agg(dst: Dict[str, Any], src: Dict[str, Any]) -> None:
     for k in ("candidates", "decisions", "steps", "steps_accepted", "accepts", "rejects", "holds",
-              "accepts_weak"):
+              "failed", "accepts_weak"):
         if k in dst:
             dst[k] += src[k]
     for k in ("levels", "accept_levels"):
@@ -199,7 +199,8 @@ def overview(store: Any, group_by: str = "condition", verify: bool = True,
         del row["runs"]
         group = str((r.get("labels") or {}).get(group_by, ""))
         row.update({"run": rid, "name": r.get("name"), "group": group, "mode": r.get("mode"),
-                    "candidates": len(view.order.get(rid, []))})
+                    "candidates": len(view.order.get(rid, [])),
+                    "failed": len(view.failed.get(rid, []))})  # evaluations that ended without a score
         steps: Dict[str, bool] = {}
         for d in view.decisions.get(rid, []):
             row["decisions"] += 1

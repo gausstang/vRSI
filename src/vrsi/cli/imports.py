@@ -114,6 +114,8 @@ def _import_programs(a: argparse.Namespace, got: Any) -> int:
         out = record_programs(rec, got)
     print(_("%d programs: %d artifacts, %d measurements, %d decisions; %d known by id only (no code in the files)")
           % (out["programs"], out["artifacts"], out["evals"], out["decisions"], out["by_id_only"]))
+    if out["failed"]:
+        print(_("%d evaluations failed before a score: recorded with their outcome, without a number") % out["failed"])
     if out["parent_missing"]:
         print(_("%d programs name a parent that is not in the files") % out["parent_missing"])
     if got["skipped"]:

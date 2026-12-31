@@ -16,8 +16,12 @@ writes. One metric is read, ``combined_score`` unless another is named: OpenEvol
 ranks by it and a higher value is better. For another metric the files do not say
 which direction is better.
 
-Not read: prompts, model responses, change descriptions, evaluator artifacts,
-embeddings, islands and the feature grid, token use and times.
+A program whose evaluation failed (OpenEvolve stores ``{"error": 0.0}`` for it, with
+``"timeout": true`` when it ran out of time) gets no number: it is returned with
+``failed``, the outcome and, where ``artifacts_json`` names it, the kind of error.
+
+Not read: prompts, model responses, change descriptions, evaluator artifacts (but
+the kind of error), embeddings, islands and the feature grid, token use and times.
 
 Nothing here imports or runs OpenEvolve. Run against OpenEvolve 0.4.1.
 """
@@ -45,6 +49,25 @@ def _value(metrics: Any, metric: str) -> Dict[str, float]:
     if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
         return {}
     return {metric: float(v)}
+
+
+def _failed(metrics: Any, metric: str, artifacts: Any = None) -> Optional[Dict[str, str]]:
+    """How the evaluation of a program failed, when its numbers say it did; else ``None``.
+
+    OpenEvolve stores ``{"error": 0.0}`` for a program whose evaluation raised, and adds
+    ``"timeout": true`` when it ran out of time. ``artifacts_json`` may name the kind of
+    error (``error_type``: the exception's class name, or ``crash``, ``memory_limit`` ...).
+    """
+    if not isinstance(metrics, dict) or "error" not in metrics or _value(metrics, metric):
+        return None
+    out = {"outcome": "timeout" if metrics.get("timeout") is True else "error"}
+    try:
+        kind = json.loads(artifacts).get("error_type") if isinstance(artifacts, str) else None
+    except (ValueError, AttributeError):
+        kind = None
+    if isinstance(kind, str) and kind != "timeout" and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]{0,127}", kind):
+        out["error"] = kind
+    return out
 
 
 def _names(metrics: Any) -> List[str]:
@@ -100,7 +123,8 @@ def read_openevolve(checkpoint: str, *, trace: Optional[str] = None, metric: str
         iteration = _whole(p.get("iteration_found"))
         found[p["id"]] = {"id": p["id"], "code": p["code"], "parent": _id(p.get("parent_id")),
                           "gen": _whole(p.get("generation")), "order": float(iteration or 0),
-                          "values": _value(p.get("metrics"), metric)}
+                          "values": _value(p.get("metrics"), metric),
+                          "failed": _failed(p.get("metrics"), metric, p.get("artifacts_json"))}
     in_checkpoint = len(found)
     for line in _objects(trace) if trace is not None else ():
         child = _id(line.get("child_id")) if isinstance(line, dict) else None
@@ -115,12 +139,14 @@ def read_openevolve(checkpoint: str, *, trace: Optional[str] = None, metric: str
             code = line.get("parent_code")
             found[parent] = {"id": parent, "code": code if isinstance(code, str) else None, "parent": None,
                              "gen": None, "order": iteration - 0.5,
-                             "values": _value(line.get("parent_metrics"), metric)}
+                             "values": _value(line.get("parent_metrics"), metric),
+                             "failed": _failed(line.get("parent_metrics"), metric)}
         if child not in found:
             code = line.get("child_code")
             found[child] = {"id": child, "code": code if isinstance(code, str) else None, "parent": parent,
                             "gen": _whole(line.get("generation")), "order": float(iteration),
-                            "values": _value(line.get("child_metrics"), metric)}
+                            "values": _value(line.get("child_metrics"), metric),
+                            "failed": _failed(line.get("child_metrics"), metric)}
     if not found:
         raise ValueError("%s holds no usable program" % programs_dir)
     if not any(p["values"] for p in found.values()):
