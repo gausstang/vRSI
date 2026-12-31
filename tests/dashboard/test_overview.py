@@ -212,3 +212,16 @@ def test_default_language_in_page_and_report(multi, tmp_path, monkeypatch):
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def test_overview_counts_evaluations_that_failed_before_a_score(tmp_path):
+    p = str(tmp_path / "s")
+    with Recorder(p, run="k", metrics=[{"name": "ok"}]) as rec:
+        hold = rec.item_index("holdout", ITEMS[:4])
+        a, b = rec.artifact("a", kind="code"), rec.artifact("b", kind="code")
+        rec.eval(a, hold, [True] * 4, metric="ok")
+        rec.eval(b, hold, None, metric="ok", outcome="timeout")
+        rec.eval(b, hold, None, metric="ok", outcome="error", error="ValueError")
+    o = overview(Store(p))
+    assert (o["runs"][0]["failed"], o["totals"]["failed"]) == (2, 2)
+    assert o["runs"][0]["splits"] == {"holdout · ok": {"evals": 1, "first": 1.0, "last": 1.0, "share": True}}

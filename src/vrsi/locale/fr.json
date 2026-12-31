@@ -362,5 +362,6 @@
  "openevolve: metric to record (default: combined_score)": "openevolve : métrique à enregistrer (par défaut : combined_score)",
  "openevolve: output directory of the run (holds checkpoints/); shinka: programs.sqlite of the run": "openevolve : répertoire de sortie de l'exécution (contient checkpoints/) ; shinka : programs.sqlite de l'exécution",
  "read the files once and stop": "lire les fichiers une fois et s'arrêter",
- "seconds between two reads of the files (default: 5)": "secondes entre deux lectures des fichiers (par défaut : 5)"
+ "seconds between two reads of the files (default: 5)": "secondes entre deux lectures des fichiers (par défaut : 5)",
+ "%d evaluations failed before a score: recorded with their outcome, without a number": "%d évaluations ont échoué avant un score : enregistrées avec leur issue, sans nombre"
 }

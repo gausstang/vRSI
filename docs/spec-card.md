@@ -83,7 +83,7 @@ asked for. `import vrsi` takes about 30 ms.
 
 | | |
 |---|---|
-| Installed `vrsi` | 1.48 MB, 120 files (wheel: 0.50 MB) |
+| Installed `vrsi` | 1.49 MB, 120 files (wheel: 0.51 MB) |
 | Installed `vrsi-center` | 0.07 MB, 23 files |
 | Store | 2.2 KB per candidate as defined in section 4 (about 0.55 KB per record): 2.2 MB, 22 MB and 221 MB for the three sizes |
 | Growth | append-only JSON lines in segments of 64 MB; not compressed; nothing is deleted unless you run the erasure or retention commands |

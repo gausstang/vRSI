@@ -91,7 +91,8 @@ class View:
         self.indexes: Dict[str, Dict[str, Any]] = {}
         self.artifacts: Dict[Tuple[str, str], Dict[str, Any]] = {}  # (run, hash)
         self.children: Dict[Tuple[str, str], List[str]] = {}
-        self.evals: Dict[Tuple[str, str], List[EvalResult]] = {}  # (run, artifact)
+        self.evals: Dict[Tuple[str, str], List[EvalResult]] = {}  # (run, artifact); scored evaluations only
+        self.failed: Dict[str, List[Dict[str, Any]]] = {}  # run -> evaluations that failed before a score
         self.decisions: Dict[str, List[Dict[str, Any]]] = {}  # run -> decisions
         self.stats: Dict[str, Dict[str, Any]] = {}
         self.reads: Dict[str, List[Dict[str, Any]]] = {}
@@ -157,7 +158,10 @@ class View:
                 if "train" in rec:
                     self.train_outputs.setdefault(rec["train"], []).append(rec["hash"])
         elif t == "eval":
-            self.evals.setdefault((run, rec["artifact"]), []).append(EvalResult(rec))
+            if rec.get("outcome", "ok") == "ok":
+                self.evals.setdefault((run, rec["artifact"]), []).append(EvalResult(rec))
+            else:  # failed before a score: kept apart, so every view of scores sees only scored evaluations
+                self.failed.setdefault(run, []).append(rec)
         elif t == "decision":
             self.decisions.setdefault(run, []).append(rec)
         elif t == "stats":

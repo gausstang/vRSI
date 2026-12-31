@@ -16,6 +16,8 @@ that shape, all marked as imported:
   number the framework stored. These frameworks keep one number per program and
   metric, not a result per test case, so every comparison between two programs
   rests on one measurement per side.
+  A program whose evaluation failed gets one ``eval`` of the main metric with
+  its ``outcome`` (and the kind of error, where the files name it) and no number.
 * One ``decision`` for the program the framework tracks as its best, against the
   oldest ancestor of it that the files hold; one more each time that program
   changes, when the files are read again while the run goes on.
@@ -41,7 +43,8 @@ OBSERVES = ("artifact", "eval", "decision")
 #: The one item of the index: the frameworks store one number for a whole evaluation.
 ITEM = "evaluation"
 _LABEL_MAX = 200
-_EMPTY = {"programs": 0, "artifacts": 0, "evals": 0, "decisions": 0, "by_id_only": 0, "parent_missing": 0}
+_EMPTY = {"programs": 0, "artifacts": 0, "evals": 0, "failed": 0, "decisions": 0, "by_id_only": 0,
+          "parent_missing": 0}
 
 
 class ProgramWriter:
@@ -63,6 +66,8 @@ class ProgramWriter:
         view = rec.view
         #: measurements already in the log that the next programs read are matched against
         self._held: "Counter[Tuple[str, str]]" = Counter()
+        self._held_failed: "Counter[Tuple[str, str]]" = Counter((f["artifact"], f["metric"])
+                                                               for f in view.failed.get(rec.run, []))
         self._known: Set[str] = set()
         for (run, h), evals in view.evals.items():
             if run == rec.run:
@@ -74,7 +79,7 @@ class ProgramWriter:
         self._best: Optional[str] = mine[-1]["artifact"] if mine else None
         self._arts: Dict[str, str] = {}  # program id -> artifact id
         self._parent_of: Dict[str, Optional[str]] = {}  # artifact id -> parent artifact id
-        self._done: Set[Tuple[str, str]] = set()  # (program id, metric) handled in this session
+        self._done: Set[Tuple[str, Optional[str]]] = set()  # (program id, metric; None = its failure) handled
 
     def add(self, got: Dict[str, Any]) -> Dict[str, int]:
         """Write what is new in *got*, the shape a reader returns (see :func:`record_programs`).
@@ -120,6 +125,15 @@ class ProgramWriter:
                     continue
                 self.rec.eval(own, self.index, [value], metric=metric, evaluator=self.framework)
                 out["evals"] += 1
+            failed = p.get("failed")
+            if failed and (p["id"], None) not in self._done:
+                self._done.add((p["id"], None))
+                if self._held_failed[(own, got["main"])] > 0:
+                    self._held_failed[(own, got["main"])] -= 1  # this failure is already in the log
+                else:
+                    self.rec.eval(own, self.index, None, metric=got["main"], evaluator=self.framework,
+                                  outcome=failed["outcome"], error=failed.get("error"))
+                    out["failed"] += 1
         best = self._arts.get(got["best"]) if got["best"] is not None else None
         if best is not None and best != self._best:
             oldest = best
@@ -139,7 +153,8 @@ def record_programs(rec: Any, got: Dict[str, Any]) -> Dict[str, int]:
     ``programs`` (parents before children; each with ``id``, ``code`` or ``None``,
     ``parent`` or ``None``, ``gen`` or ``None``, ``values``, a map from metric
     to number or boolean, and optionally ``shown``, ids of programs shown next
-    to the parent), ``main`` (the metric the framework ranks by) and
+    to the parent, and ``failed``, ``{"outcome": ..., "error": ...}`` when its
+    evaluation failed before a number), ``main`` (the metric the framework ranks by) and
     ``best`` (the id of the program it tracks as best, or ``None``). The run of
     *rec* must declare the metrics of ``got["metrics"]``. Records carry the
     recorder's own provenance (``imp`` for a recorder created with ``source="imp"``).

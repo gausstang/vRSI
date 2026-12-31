@@ -314,6 +314,11 @@ MODEL_ROLES = ["proposer", "evaluator", "judge", "other"]
 #: (``eval.feedback.kind``): nothing; only whether it was right; an error message or the
 #: checker's output; a hint; the reference answer; a critique by a model or a person.
 FEEDBACK_KINDS = ["none", "verdict", "error", "hint", "reference", "critique", "other"]
+EVAL_OUTCOMES = ["ok", "error", "timeout", "invalid", "infra"]
+"""How an evaluation ended. Every value but ``ok`` means the candidate got no score: ``error`` (it raised or
+exited with an error), ``timeout`` (it ran out of time), ``invalid`` (a check refused it before it was scored,
+for example it did not compile or a guard rejected it), ``infra`` (the machine or a service failed, not the
+candidate)."""
 #: Record types that describe work of the loop and that an adapter reports itself.
 #: (``stats`` is computed by vRSI and ``read`` is written by reuse queries.)
 OBSERVABLE_TYPES = ["artifact", "eval", "decision", "model_call", "latent",
@@ -446,8 +451,13 @@ RECORD_TYPES: Dict[str, Dict[str, Tuple[T, bool]]] = {
         "counts": (Arr(nonneg), False),
         "scores": (Arr(Num()), False),
         "mask": (B64(), False),
-        "mean": (Num(), True),
+        "mean": (Num(), False),
         "cost": (cost_t, False),
+        "outcome": (Enum(EVAL_OUTCOMES, description="How the evaluation ended; absent = ok. Every other value "
+                                                    "means no score: the results and mean are then absent"), False),
+        "error": (Str(r"[A-Za-z_][A-Za-z0-9_.]{0,127}", 128,
+                      description="Class or kind of the error that ended a failed evaluation; never the message"),
+                  False),
         "attempt": (Int(1, 1_000_000, description="Which attempt at these items this evaluation records; 1 = the first"), False),
         "after": (uuid_t, False),
         "feedback": (Obj({
@@ -675,6 +685,16 @@ def _rules_item_index(rec: Dict[str, Any], errs: List[str]) -> None:
 def _rules_eval(rec: Dict[str, Any], errs: List[str]) -> bool:
     """False when the results or their count are missing or ambiguous: no later rule is then applied."""
     present = [f for f in ("bits", "counts", "scores") if f in rec]
+    if rec.get("outcome", "ok") != "ok":  # failed before a score: nothing was scored, so nothing to check against n
+        extra = present + [f for f in ("mean", "mask") if f in rec]
+        if extra:
+            errs.append("/%s: a failed evaluation (outcome %r) has no results" % (extra[0], rec["outcome"]))
+        _rules_attempt(rec, rec["n"], errs)
+        return True
+    if "error" in rec:
+        errs.append("/error: only with an outcome other than 'ok'")
+    if "mean" not in rec:
+        errs.append("/: mean is required unless the evaluation failed (outcome other than 'ok')")
     if len(present) != 1:
         errs.append("/: exactly one of bits, counts, scores is required")
         return False
@@ -893,8 +913,13 @@ def json_schema() -> Dict[str, Any]:
         s = _OBJ_CACHE[t].schema()
         s["title"] = t
         if t == "eval":
-            s["oneOf"] = [{"required": ["bits"]}, {"required": ["counts"]},
-                          {"required": ["scores"]}]
+            results = [{"required": ["bits"]}, {"required": ["counts"]}, {"required": ["scores"]}]
+            s["oneOf"] = [
+                {"properties": {"outcome": {"const": "ok"}}, "not": {"required": ["error"]},
+                 "required": ["mean"], "oneOf": results},
+                {"required": ["outcome"], "properties": {"outcome": {"enum": [o for o in EVAL_OUTCOMES if o != "ok"]}},
+                 "not": {"anyOf": results + [{"required": ["mean"]}, {"required": ["mask"]}]}},
+            ]
         defs[t] = s
     enc = _ENC_OBJ.schema()
     enc["title"] = "enc"

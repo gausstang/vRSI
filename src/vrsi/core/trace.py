@@ -270,7 +270,7 @@ def node(view: View, idx: LogIndex, rid: str) -> Dict[str, Any]:
     if sess and sess != rid:
         out["session"] = sess
     try:
-        if t == "eval":
+        if t == "eval" and rec.get("outcome", "ok") == "ok":  # a failed evaluation has no mean to recompute
             out["check"] = _check_eval(rec)
         elif t == "stats":
             chk = _check_stats(view, idx, rec)

@@ -6,6 +6,7 @@ import functools
 import logging
 import math
 import os
+import re
 import threading
 import time
 from typing import TYPE_CHECKING, Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
@@ -14,7 +15,7 @@ from .bitset import Bitset
 from .canonical import canonical_bytes
 from .facts import decision_comparison, log_e_value
 from .ids import Pseudonymizer, content_hash, is_content_hash, is_pseudonym, uuid7
-from .schema import ARTIFACT_KINDS, REUSE_FEATURES
+from .schema import ARTIFACT_KINDS, EVAL_OUTCOMES, REUSE_FEATURES
 from .stats import PairedStats, bh_adjust, mean_and_n
 from .store import BackgroundWriter, LogWriter, Store
 from .view import View, paired
@@ -22,7 +23,7 @@ from .view import View, paired
 if TYPE_CHECKING:  # vRSI's interpretation is loaded only when a caller asks for it
     from ..interpret.evidence import Evidence
 
-__all__ = ["Recorder", "ItemIndex", "tool_call_body", "tool_call_pd"]
+__all__ = ["Recorder", "ItemIndex", "tool_call_body", "tool_call_pd", "error_class"]
 
 log = logging.getLogger(__name__)
 
@@ -79,6 +80,24 @@ def _aligned(index: ItemIndex, results: Results) -> Tuple[List[Any], Optional[Bi
             raise ValueError("got %d results for an index of %d items" % (len(vals), n))
     present = [i for i, v in enumerate(vals) if v is not None]
     return vals, (Bitset.from_indices(n, present) if len(present) != n else None)
+
+
+_CLASS_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.]{0,127}\Z")
+
+
+def error_class(error: Union[str, BaseException, type]) -> str:
+    """The class name of an error, as an ``eval`` record stores it; never the message.
+
+    A text that is not a class name (for example a message) is refused, so that a
+    message cannot reach the log by mistake.
+    """
+    if isinstance(error, BaseException):
+        return type(error).__name__
+    if isinstance(error, type):
+        return error.__name__
+    if isinstance(error, str) and _CLASS_NAME.match(error):
+        return error
+    raise ValueError("error must be an exception, its class or a class name, not a message")
 
 
 def _encoded(vals: List[Any], k: int) -> Dict[str, Any]:
@@ -437,13 +456,14 @@ class Recorder:
         return h
 
     # -- evaluations ---------------------------------------------------------------
-    def eval(self, artifact: str, index: ItemIndex, results: Results, *, metric: str,
+    def eval(self, artifact: str, index: ItemIndex, results: Optional[Results], *, metric: str,
              evaluator: str = "unspecified", k: int = 1, seed: Optional[int] = None,
              cost: Optional[Dict[str, Any]] = None, src: Optional[str] = None,
              inferred: Sequence[str] = (), attempt: Optional[int] = None,
              after: Optional[str] = None, feedback: Optional[str] = None,
              hints: Optional[Mapping[str, Union[str, bytes]]] = None,
-             private_hints: bool = False) -> Optional[str]:
+             private_hints: bool = False, outcome: Optional[str] = None,
+             error: Union[str, BaseException, type, None] = None) -> Optional[str]:
         """Record per-item results of *artifact* on *index*.
 
         ``results`` may be a sequence aligned with the index, or a mapping from
@@ -457,16 +477,35 @@ class Recorder:
         was shown in between (one of ``FEEDBACK_KINDS``). ``hints`` maps a raw item
         id to what that item was shown; only its hash is stored (an HMAC pseudonym
         with ``private_hints``, for text that may hold personal data).
+
+        A candidate that failed before it got a score is recorded with ``results``
+        ``None`` and ``outcome``, one of ``EVAL_OUTCOMES`` other than ``ok``:
+        ``error``, ``timeout``, ``invalid`` (a check refused it) or ``infra`` (the
+        machine failed, not the candidate). ``error`` may name the error: a class
+        name, an exception or its class. Only the class name is stored, never the
+        message.
         """
         if hints is not None and feedback is None:
             raise ValueError("hints need feedback, the kind of thing that was shown")
+        if outcome is not None and outcome not in EVAL_OUTCOMES:
+            raise ValueError("outcome must be one of %s" % ", ".join(EVAL_OUTCOMES))
+        failed = outcome is not None and outcome != "ok"
+        if failed != (results is None):
+            raise ValueError("results must be None exactly when the evaluation failed (outcome other than 'ok')")
+        if error is not None and not failed:
+            raise ValueError("error needs an outcome other than 'ok'")
         n = index.n
-        vals, mask = _aligned(index, results)
         body: Dict[str, Any] = {"artifact": artifact, "evaluator": evaluator, "split": index.split,
                                 "index": index.id, "metric": metric, "n": n, "k": k}
-        body.update(_encoded(vals, k))
-        if mask is not None:
-            body["mask"] = mask.encode()
+        if failed:
+            body["outcome"] = outcome
+            if error is not None:
+                body["error"] = error_class(error)
+        else:
+            vals, mask = _aligned(index, results)  # type: ignore[arg-type]  # not None: checked above
+            body.update(_encoded(vals, k))
+            if mask is not None:
+                body["mask"] = mask.encode()
         if seed is not None:
             body["seed"] = seed
         if cost:
@@ -491,23 +530,35 @@ class Recorder:
                   to_content: Callable[[Any], Union[str, bytes]] = str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
         """Decorator for an evaluation function ``fn(candidate, ...) -> results``.
 
-        The wrapped function returns exactly what ``fn`` returns (lossless).
-        Recording problems are logged, never raised, regardless of ``strict``.
+        The wrapped function returns exactly what ``fn`` returns (lossless). When
+        ``fn`` raises, a failed evaluation is recorded (outcome ``timeout`` for a
+        ``TimeoutError``, else ``error``, with the exception's class name) and the
+        exception is raised unchanged. Recording problems are logged, never raised,
+        regardless of ``strict``.
         """
+        def record(candidate: Any, out: Any, exc: Optional[BaseException], secs: float) -> None:
+            before = self.errors
+            try:
+                h = self.artifact(to_content(candidate), kind=kind)
+                if exc is None:
+                    self.eval(h, index, out, metric=metric, evaluator=name, seed=seed, cost={"secs": secs})
+                else:
+                    self.eval(h, index, None, metric=metric, evaluator=name, seed=seed, cost={"secs": secs},
+                              outcome="timeout" if isinstance(exc, TimeoutError) else "error", error=exc)
+            except Exception:  # bypass rule: the evaluator's result is returned whatever recording does; counted and logged
+                self.count_error(before)
+                log.exception("evaluator wrapper failed to record (result returned unchanged)")
+
         def deco(fn: Callable[..., Any]) -> Callable[..., Any]:
             @functools.wraps(fn)
             def wrapped(candidate: Any, *args: Any, **kwargs: Any) -> Any:
                 t0 = time.perf_counter()
-                out = fn(candidate, *args, **kwargs)
-                secs = time.perf_counter() - t0
-                before = self.errors
                 try:
-                    h = self.artifact(to_content(candidate), kind=kind)
-                    self.eval(h, index, out, metric=metric, evaluator=name, seed=seed,
-                              cost={"secs": secs})
-                except Exception:  # bypass rule: the evaluator's result is returned whatever recording does; counted and logged
-                    self.count_error(before)
-                    log.exception("evaluator wrapper failed to record (result returned unchanged)")
+                    out = fn(candidate, *args, **kwargs)
+                except Exception as exc:  # recorded as a failed evaluation, then raised unchanged
+                    record(candidate, None, exc, time.perf_counter() - t0)
+                    raise
+                record(candidate, out, None, time.perf_counter() - t0)
                 return out
             return wrapped
         return deco

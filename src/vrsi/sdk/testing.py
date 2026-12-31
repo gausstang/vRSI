@@ -370,7 +370,7 @@ def _numbers_match(expect: Callable[[Any], Dict[str, Any]], plain: Any,
             if got != n:
                 msgs.append("%s decisions: loop says %d, log has %d" % (verdict, n, got))
         if "means" in want:
-            means = [r["mean"] for r in records if r["t"] == "eval"]
+            means = [r["mean"] for r in records if r["t"] == "eval" and "mean" in r]
             loop_means = [float(m) for m in want["means"]]
             if len(means) != len(loop_means):
                 msgs.append("evaluations: loop says %d, log has %d" % (len(loop_means), len(means)))

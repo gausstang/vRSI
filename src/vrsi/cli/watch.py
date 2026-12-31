@@ -36,8 +36,9 @@ def cmd_watch(a: argparse.Namespace) -> int:
                 before[sig] = signal.signal(sig, lambda *_args: watcher.stop())
 
         def report(out: Dict[str, int]) -> None:
-            log.info("written: %d artifacts, %d measurements, %d decisions (%d programs seen for the first time)",
-                     out["artifacts"], out["evals"], out["decisions"], out["programs"])
+            log.info("written: %d artifacts, %d measurements, %d failed evaluations, %d decisions "
+                     "(%d programs seen for the first time)",
+                     out["artifacts"], out["evals"], out["failed"], out["decisions"], out["programs"])
 
         if not a.once:
             log.info("watching %s every %g s; stop with Ctrl+C", a.path, a.interval)
@@ -49,6 +50,8 @@ def cmd_watch(a: argparse.Namespace) -> int:
     t = watcher.totals
     print(_("%d reads of the files, %d programs seen: %d artifacts, %d measurements, %d decisions written")
           % (t["polls"], t["programs"], t["artifacts"], t["evals"], t["decisions"]))
+    if t["failed"]:
+        print(_("%d evaluations failed before a score: recorded with their outcome, without a number") % t["failed"])
     if t["by_id_only"]:
         print(_("%d programs known by id only (no code in the files)") % t["by_id_only"])
     if t["parent_missing"]:

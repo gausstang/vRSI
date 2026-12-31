@@ -241,3 +241,15 @@ def test_report_embeds_the_records_behind_its_numbers(store_path):
             assert set(f["evals"]) <= set(nodes)
     assert "trace" not in json.loads(render_report(st, aggregate_only=True).split('id="vrsi-data">', 1)[1]
                                      .split("</script>", 1)[0].replace("<\\/", "</"))
+
+
+def test_a_failed_evaluation_is_traced_without_a_check(tmp_path):
+    p = str(tmp_path / "s")
+    with Recorder(p, run="r", metrics=[{"name": "acc"}]) as rec:
+        idx = rec.item_index("dev", ["a", "b"])
+        h = rec.artifact("x", kind="code")
+        rec.eval(h, idx, None, metric="acc", outcome="invalid", error="SyntaxError")
+    st = Store(p)
+    rid = [r["id"] for r in st.records(types=("eval",))][0]
+    node = trace(View.load(st), LogIndex(st), [rid])["nodes"][rid]
+    assert "check" not in node and {i["role"] for i in node["inputs"]} == {"artifact", "item_index"}

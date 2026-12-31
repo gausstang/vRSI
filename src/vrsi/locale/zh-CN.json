@@ -362,5 +362,6 @@
  "openevolve: metric to record (default: combined_score)": "openevolve：要记录的指标（默认：combined_score）",
  "openevolve: output directory of the run (holds checkpoints/); shinka: programs.sqlite of the run": "openevolve：运行的输出目录（含 checkpoints/）；shinka：运行的 programs.sqlite",
  "read the files once and stop": "读取一次文件后停止",
- "seconds between two reads of the files (default: 5)": "两次读取文件之间的秒数（默认：5）"
+ "seconds between two reads of the files (default: 5)": "两次读取文件之间的秒数（默认：5）",
+ "%d evaluations failed before a score: recorded with their outcome, without a number": "%d 次评测在得分前失败：已按其结果记录，没有数值"
 }

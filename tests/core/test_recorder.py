@@ -1,3 +1,4 @@
+import json
 import logging
 import os
 
@@ -179,3 +180,53 @@ def test_artifact_lists_what_the_proposer_was_shown(tmp_path):
     assert (arts[d]["shown"], arts[d]["pd"]) == ([secret, a], "pseudo")  # a keyed hash among them
     assert all("shown" not in arts[h] for h in (a, b, secret)) and len(arts) == 6
     assert Store(store).verify().ok
+
+
+def test_an_evaluation_that_failed_before_a_score(store_path):
+    from vrsi.core.view import View
+    r = Recorder(store_path, run="r", metrics=[{"name": "acc"}])
+    idx = r.item_index("dev", ["a", "b"])
+    base = r.artifact("base", kind="code")
+    cand = r.artifact("cand", kind="code", parents=[base])
+    r.eval(base, idx, [True, False], metric="acc")
+    r.eval(cand, idx, None, metric="acc", outcome="timeout", error=TimeoutError("took 30 s"), cost={"secs": 30.0})
+    r.eval(cand, idx, None, metric="acc", outcome="infra")
+    r.eval(cand, idx, [True, True], metric="acc", outcome="ok", attempt=2)
+    for bad, msg in ((dict(results=[True, True], outcome="error"), "exactly when"),
+                     (dict(results=None), "exactly when"), (dict(results=None, outcome="crash"), "one of"),
+                     (dict(results=[True, True], error="ValueError"), "needs an outcome"),
+                     (dict(results=None, outcome="error", error="took 30 s"), "not a message")):
+        res = bad.pop("results")
+        with pytest.raises(ValueError, match=msg):
+            r.eval(cand, idx, res, metric="acc", **bad)
+    r.decide(cand, "accept", base=base, metric="acc")  # the comparison rests on the scored evaluations only
+    r.close()
+    evs = list(Store(store_path).records(types=("eval",)))
+    assert [(e.get("outcome"), e.get("error"), "mean" in e) for e in evs] == [
+        (None, None, True), ("timeout", "TimeoutError", False), ("infra", None, False), (None, None, True)]
+    assert b"took 30 s" not in b"".join(json.dumps(e).encode() for e in Store(store_path).records())
+    view = View.load(Store(store_path))
+    assert [f["outcome"] for f in view.failed["r"]] == ["timeout", "infra"]
+    assert [e.rec["mean"] for e in view.evals_for("r", cand)] == [1.0]
+    assert Store(store_path).verify().ok
+
+
+def test_evaluator_decorator_records_an_exception_and_raises_it(store_path):
+    r = Recorder(store_path)
+    idx = r.item_index("dev", ["a"])
+
+    @r.evaluator(idx, metric="acc", name="runner")
+    def evaluate(code):
+        if code == "slow":
+            raise TimeoutError("over the limit")
+        raise ZeroDivisionError("division by zero")
+
+    with pytest.raises(ZeroDivisionError, match="division by zero"):
+        evaluate("bad")
+    with pytest.raises(TimeoutError):
+        evaluate("slow")
+    assert r.errors == 0
+    r.close()
+    evs = list(Store(store_path).records(types=("eval",)))
+    assert [(e["outcome"], e["error"], e["evaluator"], "secs" in e["cost"]) for e in evs] == [
+        ("error", "ZeroDivisionError", "runner", True), ("timeout", "TimeoutError", "runner", True)]

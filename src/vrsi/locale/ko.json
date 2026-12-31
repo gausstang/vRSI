@@ -362,5 +362,6 @@
  "openevolve: metric to record (default: combined_score)": "openevolve: 기록할 지표 (기본: combined_score)",
  "openevolve: output directory of the run (holds checkpoints/); shinka: programs.sqlite of the run": "openevolve: 실행의 출력 디렉터리 (checkpoints/ 포함); shinka: 실행의 programs.sqlite",
  "read the files once and stop": "파일을 한 번 읽고 멈춤",
- "seconds between two reads of the files (default: 5)": "파일을 두 번 읽는 사이의 초 (기본: 5)"
+ "seconds between two reads of the files (default: 5)": "파일을 두 번 읽는 사이의 초 (기본: 5)",
+ "%d evaluations failed before a score: recorded with their outcome, without a number": "%d개 평가가 점수 전에 실패했습니다: 결과와 함께 기록, 숫자 없음"
 }

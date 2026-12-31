@@ -123,7 +123,8 @@ class OpenEvolveSource:
                 continue
             for p in got["programs"]:
                 had = self._programs.setdefault(p["id"], p)
-                if (had["code"] is None and p["code"] is not None) or (not had["values"] and p["values"]):
+                if (had["code"] is None and p["code"] is not None) or (not had["values"] and p["values"]) or \
+                        (not had["values"] and not had.get("failed") and p.get("failed")):
                     self._programs[p["id"]] = p  # a later checkpoint holds its code or its numbers
             self._best = got["best"] or self._best
             self._seen.append(n)
@@ -155,7 +156,7 @@ class Watcher:
         self.rec, self.source, self.interval = rec, source, interval
         self._writer: Optional[ProgramWriter] = None
         self._stop = threading.Event()
-        self.totals = {"polls": 0, "programs": 0, "artifacts": 0, "evals": 0, "decisions": 0,
+        self.totals = {"polls": 0, "programs": 0, "artifacts": 0, "evals": 0, "failed": 0, "decisions": 0,
                        "by_id_only": 0, "parent_missing": 0}
 
     def poll(self) -> Dict[str, int]:

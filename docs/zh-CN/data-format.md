@@ -157,16 +157,20 @@ hook-errors.log          钩子每失败一次记一行：时间、事件、异�
 | `artifact`、`evaluator` | 是 | 被评对象；评测器标识（推荐用内容哈希）；成对比较的两次评测评测器不同时，读取端显示警告（[debugging.md](debugging.md) 第 12 节） |
 | `split`、`index` | 是 | 划分名，以及对应 `item_index` 记录的 `id` |
 | `metric`、`n`、`k` | 是 | 指标；题数（等于索引的 `n`）；每题采样次数 |
-| `bits` / `counts` / `scores` | 三选一 | 逐题结果：位图（要求 `k = 1`）；0 到 k 的成功次数；数值分数 |
+| `bits` / `counts` / `scores` | 三选一（失败时没有） | 逐题结果：位图（要求 `k = 1`）；0 到 k 的成功次数；数值分数。评测失败时没有 |
 | `mask` | 否 | 实际评了哪些题的位图；缺省表示全部 |
 | `seed` | 否 | 重复实验的种子（E3 需要至少两个不同种子） |
-| `mean` | 是 | 已评题目上的均值 |
+| `mean` | 是（失败时没有） | 已评题目上的均值。评测失败时没有 |
 | `cost` | 否 | `{usd, secs, tok_in, tok_out}` |
+| `outcome` | 否 | 评测如何结束：`ok`、`error`、`timeout`、`invalid`、`infra`；缺省表示 `ok`。其他取值都表示候选**没有得分** |
+| `error` | 否 | 使评测失败的错误的类名或种类（如 `ZeroDivisionError`、`TimeoutError`），≤128 字符；从不存储错误信息。只能与 `ok` 以外的 `outcome` 一起出现 |
 | `attempt` | 否 | 整数 ≥ 1：这次评测记录的是对这些题的第几次作答，1 表示第一次。缺省表示写入方没有说明 |
 | `after` | 否 | 它所接续的那次作答的 `eval` 记录的 `id`；只能与 `attempt` ≥ 2 一起出现 |
 | `feedback` | 否 | `{kind, items?, hints?}`：被评测的系统在再次作答之前，就上一次作答看到了什么；只能与 `attempt` ≥ 2 一起出现 |
 
 **作答次数与反馈。** 如果循环让系统答一道题、给它看一些内容、再让它答一次，那么每次作答写一条 `eval`：`artifact` 和题目索引相同，`attempt` 为 1、2……，后一次用 `after` 指向前一次。`feedback.kind` 取值为：`none`（只是再问一次，什么都没给看）、`verdict`（只告诉对错）、`error`（报错信息或检查器输出）、`hint`（提示）、`reference`（参考答案）、`critique`（模型或人的评审意见）、`other`。`feedback.items` 是位图，标出哪些题看到了内容；缺省表示写入方没有说明是哪些题。`feedback.hints` 按索引顺序、恰好为这些题逐一列出所看到内容的内容哈希（或假名，此时 `pd` = `pseudo`）。提示的原文从不存储。这些字段是循环上报的事实；vRSI 不从中推导任何结论，比较两次作答时只用记录下来的结果。
+
+**得分之前就失败。** 如果候选的评测没有产生结果就结束了，记为一条 `outcome` 不是 `ok` 的 `eval`：`error`（抛出异常或以错误退出）、`timeout`（超时）、`invalid`（打分前被检查拒绝，例如无法编译或被守卫拒绝）或 `infra`（是机器或服务出了故障，不是候选本身）。这样的记录没有 `bits`、`counts`、`scores`、`mask` 和 `mean`：框架只为表示“没有结果”而写下的分数（例如 0.0）不作为分数记录。`error` 记录错误的类名或种类；错误信息从不存储，因为其中可能有个人数据或候选的内容。读取方把失败的评测与有分数的评测分开：统计它们（多少候选失败、如何失败），但不计入任何均值、比较或统计量。在产生了结果的评测中个别题目的失败，仍按评测器给的分数留在结果里。没有产生任何候选的提议没有可评测的 `artifact`，不是 `eval`；它计入 `family_size`（见 `decision`）。
 
 #### `stats` 可合并的配对统计量（`d_i = 候选_i − 基线_i`）
 `base`、`cand`、`split`、`metric`、`index`、`n`、`sum_d`（Σd）、`sum_d2`（Σd²）、`n10`（基线对、候选错）、`n01`（候选对、基线错）；可选 `log_e`（e 值的对数）、`e_n`、`evals`（所用基线评测和候选评测的 id，按此顺序；旧日志只列候选评测）。越小越好的指标会把差值取反，保证正数总是“候选更好”。除 `log_e` 外，合并时逐项相加即可。`decision` 引用的 `stats` 记录只描述它所写 `index` 上的一次配对比较；E3 合并的多次重复不写进这条记录。
@@ -308,7 +312,7 @@ hook-errors.log          钩子每失败一次记一行：时间、事件、异�
 
 1. `item_index.n == len(items)`；`eval.n` 等于所引用索引的 `n`；位图长度与 `n` 匹配。
 2. `eval` 的 `bits`、`counts`、`scores` 恰好一个；`bits` 要求 `k == 1`；每个计数不超过 `k`。
-3. `stats.n10 + stats.n01 ≤ n`；`base ≠ cand`；`decision.base ≠ artifact`；产物不能是自己的父代；`artifact.shown` 中的 id 不重复，既不是自己也不是父代，其中有假名时 `pd` 为 `pseudo`。
+3. `stats.n10 + stats.n01 ≤ n`；`base ≠ cand`；`decision.base ≠ artifact`；一条 `eval` 恰好含 `bits`、`counts`、`scores` 之一和 `mean`，除非其 `outcome` 不是 `ok`，那时这些字段和 `mask` 都没有；`error` 只能与这样的 `outcome` 一起出现。产物不能是自己的父代；`artifact.shown` 中的 id 不重复，既不是自己也不是父代，其中有假名时 `pd` 为 `pseudo`。
 4. `pd` 一致性（§6.1）；observe 模式下 `run.reuse` 为空；`ts` 与 `tns` 一致。
 5. `train_log` 必须有 `metrics` 或 `nonfinite`，同一名称不能两边都出现；`train_end.error` 只能与 `outcome` 为 `error` 同时出现；`train.params.trainable ≤ total`；含 `session`、`call`、`args`、`result` 或 `parent` 的 `tool_call`，其 `pd` 为 `pseudo`，且 `parent` 只能与 `via` 为 `code` 同时出现。
 6. `adapter.observes` 和 `adapter.roles` 中的值不得重复；只有 `observes` 含 `model_call` 时才能有 `roles`。
@@ -368,6 +372,7 @@ hook-errors.log          钩子每失败一次记一行：时间、事件、异�
 * 每个版本都发布 JSON Schema 和一致性测试集。相对设计讨论中的 v0 草案，0.1 新增了：`seg` 段头记录、全局 `seq`、`x` 扩展字段、`latent` 记录，以及零信任的 `mac`、`anchored` 字段。
 * 2026-12-10 向 `vrsi/0.1` 新增，均为可选：`eval.attempt`、`eval.after`、`eval.feedback`。不使用它们的日志没有变化，仍然有效。在此日期之前构建的读取方会拒绝使用了这些字段的日志。
 * 2026-12-30 向 `vrsi/0.1` 新增，可选：`artifact.shown`（提议者除父代之外还看到了什么）。不使用它的日志没有变化，仍然有效。在此日期之前构建的读取方会拒绝使用了这个字段的日志。
+* 2026-12-31 向 `vrsi/0.1` 新增，均为可选：`eval.outcome`、`eval.error`（得分之前就失败的评测）；`outcome` 不是 `ok` 时，没有结果和 `mean`。不使用它们的日志没有变化，仍然有效。在此日期之前构建的读取方会拒绝使用了这些字段的日志。
 * 2026-12-30 向 `vrsi/0.1` 新增，均为可选：`tool_call.via`、`tool_call.parent`（由代码发起的调用，即程序化工具调用）。不使用它们的日志没有变化，仍然有效。在此日期之前构建的读取方会拒绝使用了这些字段的日志。
 
 ## 12. 示例

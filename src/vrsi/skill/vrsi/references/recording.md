@@ -54,6 +54,17 @@ def evaluate(prompt):
 results = evaluate("You are a careful assistant. Be brief.")   # recorded; `results` is what the function returned
 ```
 
+A candidate that failed before it got a score (it raised, timed out, did not compile, or the machine failed) is
+recorded without results, never as a score of 0:
+
+```python
+rec.eval(cand, dev, None, metric="acc", outcome="timeout", error=TimeoutError)   # or "error", "invalid", "infra"
+```
+
+* `error` is an exception, its class or a class name; only the class name is stored, never the message.
+* Failed evaluations are counted apart and left out of every mean and comparison.
+* `@rec.evaluator` records an exception of the wrapped function this way, then raises it unchanged.
+
 ## Decisions and the facts behind them
 
 ```python
