@@ -100,6 +100,7 @@ class View:
         self.trains: Dict[str, List[Dict[str, Any]]] = {}  # run -> train records
         self.train_logs: Dict[str, List[Dict[str, Any]]] = {}  # train id -> its train_log records
         self.train_ends: Dict[str, Dict[str, Any]] = {}  # train id -> its first train_end record
+        self.run_ends: Dict[str, Dict[str, Any]] = {}  # run -> its last run_end record (a resumed run ends again)
         self.train_outputs: Dict[str, List[str]] = {}  # train id -> artifacts it produced
         self.tool_calls: Dict[str, List[Dict[str, Any]]] = {}
         self.adapters: Dict[str, List[Dict[str, Any]]] = {}  # run -> adapter declarations
@@ -176,6 +177,8 @@ class View:
             self.train_logs.setdefault(rec["train"], []).append(rec)
         elif t == "train_end":
             self.train_ends.setdefault(rec["train"], rec)
+        elif t == "run_end":
+            self.run_ends[run] = rec
         elif t == "tool_call":
             self.tool_calls.setdefault(run, []).append(rec)
         elif t == "adapter":

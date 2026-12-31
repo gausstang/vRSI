@@ -322,10 +322,22 @@ candidate)."""
 #: Record types that describe work of the loop and that an adapter reports itself.
 #: (``stats`` is computed by vRSI and ``read`` is written by reuse queries.)
 OBSERVABLE_TYPES = ["artifact", "eval", "decision", "model_call", "latent",
-                    "train", "train_log", "train_end", "tool_call"]
+                    "train", "train_log", "train_end", "tool_call", "run_end"]
+RUN_END_OUTCOMES = ["done", "budget", "stopped", "error"]
+"""How a run ended: ``done`` (by the loop's own stop rule), ``budget`` (the loop says a budget ran out),
+``stopped`` (from outside: a person or a signal), ``error`` (an error ended it)."""
 #: Where an adapter attaches to the loop: a callback of the framework, files the loop
 #: writes, a protocol between the loop and a service, or calls the loop makes itself.
 ADAPTER_VIA = ["callback", "files", "protocol", "api"]
+
+budget_t = Obj({
+    "usd": (Num(0), False),
+    "tokens": (nonneg, False),
+    "evals": (nonneg, False),
+    "secs": (Num(0), False),
+    "iterations": (nonneg, False),
+}, "Amounts of money (USD), model tokens, evaluations, wall-clock seconds and loop iterations; "
+   "omit what is not known")
 
 cost_t = Obj({
     "usd": (Num(0), False),
@@ -375,6 +387,7 @@ RECORD_TYPES: Dict[str, Dict[str, Tuple[T, bool]]] = {
         "reuse": (Arr(Enum(REUSE_FEATURES), 16), False),
         "retention_days": (Int(1, 36500), False),
         "holdout_budget": (Int(0, 1_000_000), False),
+        "budget": (budget_t, False),
         "metrics": (Arr(Obj({
             "name": (name_t, True),
             "lower_is_better": (Bool(), True),
@@ -562,6 +575,14 @@ RECORD_TYPES: Dict[str, Dict[str, Tuple[T, bool]]] = {
         "epoch": (Num(0), False),
         "secs": (Num(0), False),
         "error": (Str(max_len=128, description="Exception class name; never the message"), False),
+    },
+    "run_end": {
+        "outcome": (Enum(RUN_END_OUTCOMES), True),
+        "error": (Str(r"[A-Za-z_][A-Za-z0-9_.]{0,127}", 128,
+                      description="Class or kind of the error that ended the run; never the message"), False),
+        "best": (pid_t, False),
+        "used": (budget_t, False),
+        "budget": (budget_t, False),
     },
     "tool_call": {
         "harness": (name_t, True),
@@ -790,6 +811,18 @@ def _rules_train_end(rec: Dict[str, Any], errs: List[str]) -> None:
         errs.append("/error: only with outcome 'error'")
 
 
+def _rules_budget(b: Any, path: str, errs: List[str]) -> None:
+    if isinstance(b, dict) and not b:
+        errs.append("%s: name at least one amount" % path)
+
+
+def _rules_run_end(rec: Dict[str, Any], errs: List[str]) -> None:
+    if "error" in rec and rec.get("outcome") != "error":
+        errs.append("/error: only with outcome 'error'")
+    for f in ("used", "budget"):
+        _rules_budget(rec.get(f), "/" + f, errs)
+
+
 def _rules_train(rec: Dict[str, Any], errs: List[str]) -> None:
     p = rec.get("params")
     if isinstance(p, dict) and isinstance(p.get("total"), int) and \
@@ -819,6 +852,7 @@ _TYPE_RULES: Dict[str, Callable[[Dict[str, Any], List[str]], None]] = {
     "decision": _rules_decision,
     "train_log": _rules_train_log,
     "train_end": _rules_train_end,
+    "run_end": _rules_run_end,
     "train": _rules_train,
     "tool_call": _rules_tool_call,
     "adapter": _rules_adapter,
@@ -845,6 +879,10 @@ def _rules_any(rec: Dict[str, Any], errs: List[str]) -> None:
             if isinstance(v, str) and v.startswith("hmac:"):
                 errs.append("/pd: field %s holds a pseudonym, pd must be 'pseudo'" % f)
                 break
+    if t == "run_end" and rec.get("pd") == "none" and str(rec.get("best", "")).startswith("hmac:"):
+        errs.append("/pd: field best holds a pseudonym, pd must be 'pseudo'")
+    if t == "run":
+        _rules_budget(rec.get("budget"), "/budget", errs)
     if t == "run" and rec.get("mode") == "observe" and rec.get("reuse"):
         errs.append("/reuse: observe mode cannot enable reuse features")
 
