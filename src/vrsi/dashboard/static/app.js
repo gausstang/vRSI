@@ -315,6 +315,13 @@
     return LEVELS.concat(["none"]).filter(function (k) { return c[k]; }).map(function (k) { return (k === "none" ? T("none_short") : k) + " " + c[k]; }).join(" · ");
   }
   function pct(a, b) { return b ? (100 * a / b).toFixed(1) + "%" : "–"; }
+  /* How a run ended, as its last run_end record says, and the share of its budget used; a run without that
+     record did not report its end. */
+  function endedCells(d) {
+    var e = d.ended;
+    if (!e) return [T("re_none"), "–"];
+    return [T("re_" + e.outcome), e.unit ? T("budget_of", pct(e.used, e.of), T("bu_" + e.unit)) : "–"];
+  }
   function splitCells(sp) {
     if (!sp) return ["–", "–"];
     var sign = sp.last - sp.first >= 0 ? "+" : "−", diff = Math.abs(sp.last - sp.first);
@@ -354,13 +361,14 @@
     var splits = Object.keys(t.splits || {}).sort();
     function cols(first) {
       var h = [T("c_" + first)].concat(named && first === "run" ? [T("c_group")] : []).concat(first === "run" ? [] : [T("c_runs")])
-        .concat([T("c_candidates"), T("c_steps"), T("c_steps_acc"), T("c_rate"), T("c_accepted"), T("c_rejected"), T("c_failed")])
+        .concat([T("c_candidates"), T("c_steps"), T("c_steps_acc"), T("c_rate"), T("c_accepted"), T("c_rejected"), T("c_failed")]).concat(first === "run" ? [T("c_ended"), T("c_budget_used")] : [])
         .concat(showLv ? [T("c_below_i", o.weak_below), T("c_share_below_i", o.weak_below)] : []);
       splits.forEach(function (sp) { h.push(T(first === "run" ? "c_firstlast" : "c_firstlast_mean", sp)); h.push(T("c_change", sp)); });
       return h;
     }
     function cells(d, first) {
       var c = first.concat([d.candidates, d.steps || "–", d.steps ? d.steps_accepted : "–", pct(d.steps_accepted, d.steps), d.accepts, d.rejects, d.failed || 0])
+        .concat(d.run ? endedCells(d) : [])
         .concat(showLv ? [d.accepts_weak, pct(d.accepts_weak, d.accepts)] : []);
       splits.forEach(function (sp) { c = c.concat(splitCells((d.splits || {})[sp])); });
       return c;

@@ -66,6 +66,12 @@ VALID = [
     r("latent", hash=H1, space=H2, dtype="f16", shape=[4096], pd="none"),
     r("read", query="contrast", snapshot=10, outcome="ok", latency_ms=1.5, result=H1),
     r("erase", target="payload", ref="payload:x", reason="request", key_destroyed=True),
+    r("run", mode="observe", budget={"usd": 12.5, "evals": 500, "iterations": 40}),
+    r("run_end", outcome="done"),
+    r("run_end", outcome="budget", best=H1, used={"usd": 12.4, "tokens": 9000, "secs": 3600.5}),
+    r("run_end", outcome="stopped", used={"iterations": 7}, budget={"iterations": 40}),
+    r("run_end", outcome="error", error="torch.cuda.OutOfMemoryError"),
+    r("run_end", outcome="done", best=P1, pd="pseudo"),
 ]
 
 INVALID = [
@@ -126,6 +132,17 @@ INVALID = [
     (r("artifact", hash=P1, kind="prompt", parents=[]), "pd must be 'pseudo'"),
     (r("run", mode="observe", x={"Bad Key": 1}), "/x"),
     (r("run", mode="observe", labels={"k": "v" * 300}), "/labels"),
+    (r("run", mode="observe", budget={}), "/budget: name at least 1"),
+    (r("run", mode="observe", budget={"usd": -1}), "/budget/usd"),
+    (r("run", mode="observe", budget={"gpu_hours": 3}), "unknown field"),
+    (r("run_end"), "/outcome: required field missing"),
+    (r("run_end", outcome="crashed"), "/outcome"),
+    (r("run_end", outcome="done", error="ValueError"), "only with outcome 'error'"),
+    (r("run_end", outcome="error", error="out of memory on GPU 0"), "/error"),
+    (r("run_end", outcome="done", used={}), "/used: name at least 1"),
+    (r("run_end", outcome="done", used={"evals": 1.5}), "/used/evals"),
+    (r("run_end", outcome="done", best="md5:x"), "/best"),
+    (r("run_end", outcome="done", best=P1), "field best holds a pseudonym"),
 ]
 
 

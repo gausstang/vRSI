@@ -36,10 +36,11 @@
               "train",
               "train_log",
               "train_end",
-              "tool_call"
+              "tool_call",
+              "run_end"
             ]
           },
-          "maxItems": 9,
+          "maxItems": 10,
           "type": "array"
         },
         "pd": {
@@ -1953,6 +1954,37 @@
     "run": {
       "additionalProperties": false,
       "properties": {
+        "budget": {
+          "additionalProperties": false,
+          "description": "Amounts of money (USD), model tokens, evaluations, wall-clock seconds and loop iterations; omit what is not known",
+          "minProperties": 1,
+          "properties": {
+            "evals": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "iterations": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "secs": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "tokens": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "usd": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
         "config": {
           "description": "Unkeyed SHA-256 content address, for non-personal content",
           "maxLength": 71,
@@ -2219,6 +2251,185 @@
         "mode"
       ],
       "title": "run",
+      "type": "object"
+    },
+    "run_end": {
+      "additionalProperties": false,
+      "properties": {
+        "best": {
+          "description": "Artifact id: sha256:<hex> (content hash) or hmac:<hex> (pseudonym)",
+          "maxLength": 71,
+          "pattern": "^(?:sha256:[0-9a-f]{64}|hmac:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "budget": {
+          "additionalProperties": false,
+          "description": "Amounts of money (USD), model tokens, evaluations, wall-clock seconds and loop iterations; omit what is not known",
+          "minProperties": 1,
+          "properties": {
+            "evals": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "iterations": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "secs": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "tokens": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "usd": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "error": {
+          "description": "Class or kind of the error that ended the run; never the message",
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z_][A-Za-z0-9_.]{0,127})$",
+          "type": "string"
+        },
+        "id": {
+          "description": "UUIDv7 (RFC 9562)",
+          "maxLength": 36,
+          "pattern": "^(?:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+          "type": "string"
+        },
+        "inferred": {
+          "description": "Names of this record's fields that the adapter inferred instead of observing them",
+          "items": {
+            "maxLength": 32,
+            "pattern": "^(?:[a-z][a-z0-9_]{0,31})$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "outcome": {
+          "enum": [
+            "done",
+            "budget",
+            "stopped",
+            "error"
+          ]
+        },
+        "pd": {
+          "description": "Personal-data class of this record",
+          "enum": [
+            "none",
+            "pseudo",
+            "ref"
+          ]
+        },
+        "prev": {
+          "description": "SHA-256 (hex) of the previous line's bytes",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "run": {
+          "maxLength": 128,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127})$",
+          "type": "string"
+        },
+        "seq": {
+          "description": "Global, gap-free record sequence number of the store",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "src": {
+          "description": "Provenance: observed, inferred, imported",
+          "enum": [
+            "obs",
+            "inf",
+            "imp"
+          ]
+        },
+        "t": {
+          "const": "run_end"
+        },
+        "tns": {
+          "description": "Unix time in ns as a decimal string",
+          "maxLength": 20,
+          "pattern": "^(?:[0-9]{1,20})$",
+          "type": "string"
+        },
+        "ts": {
+          "description": "UTC RFC 3339 time with nanoseconds",
+          "maxLength": 30,
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z)$",
+          "type": "string"
+        },
+        "used": {
+          "additionalProperties": false,
+          "description": "Amounts of money (USD), model tokens, evaluations, wall-clock seconds and loop iterations; omit what is not known",
+          "minProperties": 1,
+          "properties": {
+            "evals": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "iterations": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "secs": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "tokens": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "usd": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "v": {
+          "const": "vrsi/0.1",
+          "description": "Format version"
+        },
+        "x": {
+          "additionalProperties": {},
+          "description": "Namespaced extension fields (facets)",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,62}/[A-Za-z0-9_.-]{1,64})$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "v",
+        "t",
+        "id",
+        "run",
+        "seq",
+        "ts",
+        "tns",
+        "prev",
+        "pd",
+        "src",
+        "outcome"
+      ],
+      "title": "run_end",
       "type": "object"
     },
     "seg": {
@@ -3514,6 +3725,9 @@
     },
     {
       "$ref": "#/$defs/train_end"
+    },
+    {
+      "$ref": "#/$defs/run_end"
     },
     {
       "$ref": "#/$defs/tool_call"

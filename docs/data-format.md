@@ -176,6 +176,7 @@ MUST have `pd` = `ref`.
 | `reuse` | list of features | no | enabled reuse features (§7); MUST be empty in observe mode |
 | `metrics` | list of `{name, lower_is_better, score_type, min?, max?, exact?}` | no | metric declarations; `score_type` ∈ binary, continuous, levels. `exact: true` declares that the score is deterministic and that the dev items are the complete target, not a sample (for example one optimisation instance); a positive dev gain then gives E2 without a significance test, and E2 is the highest level |
 | `holdout_budget` | int | no | number of metered holdout uses allowed (§7.3) |
+| `budget` | object | no | what the loop was given at the start: any of `usd`, `tokens`, `evals`, `secs`, `iterations` (at least one); see `run_end` |
 | `retention_days` | int | no | payload retention period |
 | `seed` | int | no | run seed |
 | `config` | content hash | no | hash of the run configuration |
@@ -359,6 +360,19 @@ Arguments and results are never stored. `args`, `result`, `session`, `call` and 
 | `parent` | pseudonym | pseudonym of the harness's id of the code run that made the call; only with `via` `code` |
 | `at` | string (ns) | Unix time in ns at which the harness reported the call, when the record was written later (hook spool) |
 
+#### `run_end` — the loop reported how the run ended
+A run without a `run_end` record did not report its end: it crashed, was killed, is still running, or its framework does not say. The record is written only when the loop says the run ended (`Recorder.end(...)` or an adapter that sees the framework's end event), never because a recorder closed. A run that is resumed and ends again writes another `run_end`; the last one counts.
+
+| field | type | meaning |
+|---|---|---|
+| `outcome` | enum | `done` (the loop's own stop rule), `budget` (the loop says a budget ran out), `stopped` (stopped from outside) or `error` |
+| `error` | string ≤128 | exception class name when `outcome` is `error`; never the message |
+| `best` | artifact id | the artifact the loop picked in the end, when it names one |
+| `used` | object | what the run used, in the units of `run.budget`: `usd`, `tokens`, `evals`, `secs`, `iterations` (at least one) |
+| `budget` | object | a budget the loop only names at its end, same units; one known at the start goes to `run.budget` |
+
+vRSI does not judge whether a budget was kept: the overview shows the share used next to the outcome the loop reported.
+
 #### `latent` — reference to a vector or tensor
 `hash` (SHA-256 of the bytes), `space` (hash identifying encoder weights, layer, pooling, normalisation, dimension and
 tokenizer), `dtype` (f16, bf16, f32, f64, i8, u8), `shape`, optional `store` (payload reference), `artifact`, `item`.
@@ -401,7 +415,7 @@ One record per adapter and run, written when the adapter starts. It is the adapt
 | `name` | name | identifier of the adapter |
 | `version` | string, optional | version of the adapter |
 | `via` | `callback` / `files` / `protocol` / `api` | where the adapter attaches to the loop |
-| `observes` | list | record types the adapter reports, out of `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call` |
+| `observes` | list | record types the adapter reports, out of `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call`, `run_end` |
 | `roles` | list, optional | for `model_call`: the roles whose calls the adapter reports. Absent: any role |
 
 #### `template` — which template a run was set up with
@@ -425,7 +439,7 @@ Written when a run is set up from a template ([Templates](templates.md)). It sta
 2. `eval` has exactly one of `bits`, `counts`, `scores`; `bits` requires `k == 1`; every count ≤ `k`.
 3. An `eval` holds exactly one of `bits`, `counts`, `scores` and a `mean` unless its `outcome` is other than `ok`, in which case it holds none of them and no `mask`; `error` only with such an outcome. `stats.n10 + stats.n01 ≤ stats.n`; `base ≠ cand`; `decision.base ≠ decision.artifact`; an artifact is not its own parent; `artifact.shown` holds unique ids, neither `hash` nor a parent, and `pd` is `pseudo` when one of them is a pseudonym.
 4. `pd` consistency (§6.1); `run.reuse` empty in observe mode; `ts` and `tns` agree.
-5. `train_log` has `metrics` or `nonfinite`, and no name in both; `train_end.error` only with `outcome` `error`; `train.params.trainable ≤ total`; a `tool_call` with `session`, `call`, `args`, `result` or `parent` has `pd` `pseudo`, and `parent` only appears with `via` `code`.
+5. `train_log` has `metrics` or `nonfinite`, and no name in both; `train_end.error` only with `outcome` `error`; `train.params.trainable ≤ total`; `run_end.error` only with `outcome` `error`, and `pd` is `pseudo` when `run_end.best` is a pseudonym; a `tool_call` with `session`, `call`, `args`, `result` or `parent` has `pd` `pseudo`, and `parent` only appears with `via` `code`.
 6. `adapter.observes` and `adapter.roles` hold no value twice; `roles` only when `observes` lists `model_call`.
 7. `eval.after` and `eval.feedback` only with `attempt` ≥ 2; `after` is not the record's own `id`; `feedback.items` has
    length `n`; `feedback.hints` needs `feedback.items` and has one entry per item set in it.
@@ -513,6 +527,9 @@ exported. Exporting an encrypted store requires an explicit `--allow-plaintext`.
 * Added to `vrsi/0.1` on 2026-12-31, optional: `eval.outcome` and `eval.error` (an evaluation that failed before a
   score); with an `outcome` other than `ok`, the results and `mean` are absent. A log without them is unchanged and
   valid. A reader built before that date rejects a log that uses them.
+* Added to `vrsi/0.1` on 2026-12-31, optional: `run.budget` and the record type `run_end` (how a run ended, its best
+  artifact and what it used). A log without them is unchanged and valid. A reader built before that date rejects a
+  log that uses them.
 
 ## 12. Worked example
 

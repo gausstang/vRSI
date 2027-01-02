@@ -52,7 +52,7 @@ class MyLoopAdapter(Adapter):
 |---|---|
 | `name` | 简短标识，会写入日志 |
 | `via` | 适配器接在哪里：`callback`（框架的回调）、`files`（循环写出的文件）、`protocol`（循环与某个服务之间的通信）、`api`（循环自己发起的调用） |
-| `observes` | 它汇报的记录类型：`artifact`、`eval`、`decision`、`model_call`、`latent`、`train`、`train_log`、`train_end`、`tool_call` |
+| `observes` | 它汇报的记录类型：`artifact`、`eval`、`decision`、`model_call`、`latent`、`train`、`train_log`、`train_end`、`tool_call`、`run_end` |
 | `roles` | 可选，配合 `model_call`：`proposer`、`evaluator`、`judge`、`other` |
 | `version` | 可选的版本文字 |
 | `source` | `"obs"`（默认）表示旁观正在运行的循环；`"imp"` 表示事后读取循环留下的东西 |

@@ -52,7 +52,7 @@ Inside a hook, `self.rec` is a `vrsi.Recorder`: every recording call of the libr
 |---|---|
 | `name` | short identifier, written to the log |
 | `via` | where the adapter attaches: `callback` (a callback of the framework), `files` (files the loop writes), `protocol` (traffic between the loop and a service), `api` (calls the loop makes itself) |
-| `observes` | record types it reports: `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call` |
+| `observes` | record types it reports: `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call`, `run_end` |
 | `roles` | optional, with `model_call`: `proposer`, `evaluator`, `judge`, `other` |
 | `version` | optional version text |
 | `source` | `"obs"` (default) for an adapter that watches a running loop; `"imp"` for one that reads what a finished loop left behind |

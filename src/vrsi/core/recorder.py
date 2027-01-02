@@ -146,7 +146,7 @@ class Recorder:
                  id_gen: Optional[Callable[[], str]] = None,
                  writer_tag: Optional[str] = None, zero_trust: Any = None,
                  interpret: bool = False, source: str = "obs",
-                 context: Optional[str] = None) -> None:
+                 context: Optional[str] = None, budget: Optional[Mapping[str, float]] = None) -> None:
         from ..security.zerotrust import Policy
         from .context import resolve_level
         if source not in SOURCES:
@@ -191,7 +191,7 @@ class Recorder:
             if background:
                 self._bg = BackgroundWriter(self._writer, on_full=on_full, keep_written=True)
             self._setup(run, mode, features, name, framework, metrics, retention_days,
-                        holdout_budget, seed, labels)
+                        holdout_budget, seed, labels, budget)
         except BaseException:
             # a recorder that could not be set up must not keep the store locked
             try:
@@ -203,7 +203,7 @@ class Recorder:
     def _setup(self, run: Optional[str], mode: str, features: List[str], name: Optional[str],
                framework: Optional[Dict[str, str]], metrics: Optional[Sequence[Dict[str, Any]]],
                retention_days: Optional[int], holdout_budget: Optional[int], seed: Optional[int],
-               labels: Optional[Dict[str, str]]) -> None:
+               labels: Optional[Dict[str, str]], budget: Optional[Mapping[str, float]] = None) -> None:
         self._pseudo: Pseudonymizer = self.store.pseudonymizer()
         self._view = View.load(self.store)
         self.run = run or uuid7()
@@ -229,6 +229,8 @@ class Recorder:
                 body["seed"] = seed
             if labels:
                 body["labels"] = dict(labels)
+            if budget:
+                body["budget"] = dict(budget)
             self._write("run", body)
         else:
             prev = self._view.runs[self.run]
@@ -812,6 +814,40 @@ class Recorder:
             if v is not None:
                 body[k] = v
         self._write("train_end", body, src=src, inferred=inferred)
+
+    # -- end of the run ---------------------------------------------------------------
+    def end(self, outcome: str = "done", *, best: Optional[str] = None,
+            used: Optional[Mapping[str, float]] = None, budget: Optional[Mapping[str, float]] = None,
+            error: Union[str, BaseException, type, None] = None, src: Optional[str] = None,
+            inferred: Sequence[str] = ()) -> None:
+        """Record that the loop's run ended, as the loop reports it.
+
+        ``outcome`` is ``done`` (the loop's own stop rule ended it), ``budget`` (the
+        loop says a budget ran out), ``stopped`` (stopped from outside) or ``error``
+        (with ``error``: an exception, its class or a class name; never the message).
+        ``best`` is the artifact the loop picked in the end. ``used`` and ``budget``
+        hold amounts by unit: ``usd``, ``tokens``, ``evals``, ``secs``, ``iterations``;
+        ``budget`` is for a budget the loop only names at its end (one known at the
+        start goes to ``Recorder(budget=...)``). Closing the recorder writes nothing of
+        this kind: a run without this record did not report its end. A run that goes
+        on after it (resumed) may end again; the last one counts.
+        """
+        from .schema import RUN_END_OUTCOMES
+        if outcome not in RUN_END_OUTCOMES:
+            raise ValueError("outcome must be one of %s" % ", ".join(RUN_END_OUTCOMES))
+        if error is not None and outcome != "error":
+            raise ValueError("error needs outcome 'error'")
+        body: Dict[str, Any] = {"outcome": outcome}
+        if error is not None:
+            body["error"] = error_class(error)
+        if best is not None:
+            body["best"] = best
+        if used:
+            body["used"] = dict(used)
+        if budget:
+            body["budget"] = dict(budget)
+        pd = "pseudo" if best is not None and best.startswith("hmac:") else "none"
+        self._write("run_end", body, pd=pd, src=src, inferred=inferred)
 
     # -- tool calls -------------------------------------------------------------------
     def tool_call(self, tool: str, *, harness: str, outcome: str = "ok",

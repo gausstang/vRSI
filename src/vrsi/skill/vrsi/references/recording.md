@@ -65,6 +65,17 @@ rec.eval(cand, dev, None, metric="acc", outcome="timeout", error=TimeoutError)  
 * Failed evaluations are counted apart and left out of every mean and comparison.
 * `@rec.evaluator` records an exception of the wrapped function this way, then raises it unchanged.
 
+## Budget and the end of the run
+
+```python
+# the budget the loop was given goes to the recorder: vrsi.Recorder(..., budget={"usd": 20.0, "evals": 500})
+rec.end("budget", best=cand, used={"usd": 19.6, "evals": 412})   # "done", "budget", "stopped" or "error"
+```
+
+* Call `rec.end` where the loop decides it is finished; closing the recorder writes no end. A run without one shows
+  as "not reported".
+* `error=` (with `"error"`) keeps only the exception's class name. If the run resumes and ends again, the last end counts.
+
 ## Decisions and the facts behind them
 
 ```python

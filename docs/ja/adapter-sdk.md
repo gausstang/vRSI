@@ -52,7 +52,7 @@ class MyLoopAdapter(Adapter):
 |---|---|
 | `name` | 短い識別子。ログに書かれます |
 | `via` | アダプターの接続先：`callback`（フレームワークのコールバック）、`files`（ループが書き出すファイル）、`protocol`（ループとサービスの間の通信）、`api`（ループ自身が行う呼び出し） |
-| `observes` | 報告するレコード型：`artifact`、`eval`、`decision`、`model_call`、`latent`、`train`、`train_log`、`train_end`、`tool_call` |
+| `observes` | 報告するレコード型：`artifact`、`eval`、`decision`、`model_call`、`latent`、`train`、`train_log`、`train_end`、`tool_call`、`run_end` |
 | `roles` | 任意。`model_call` と併用：`proposer`、`evaluator`、`judge`、`other` |
 | `version` | 任意のバージョン文字列 |
 | `source` | `"obs"`（既定）は実行中のループを観測するアダプター、`"imp"` は終了したループが残したものを読むアダプター |

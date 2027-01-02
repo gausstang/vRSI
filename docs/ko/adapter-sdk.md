@@ -52,7 +52,7 @@ class MyLoopAdapter(Adapter):
 |---|---|
 | `name` | 짧은 식별자. 로그에 기록됩니다 |
 | `via` | 어댑터가 붙는 지점: `callback`(프레임워크의 콜백), `files`(루프가 쓰는 파일), `protocol`(루프와 서비스 사이의 통신), `api`(루프가 직접 하는 호출) |
-| `observes` | 보고하는 레코드 유형: `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call` |
+| `observes` | 보고하는 레코드 유형: `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call`, `run_end` |
 | `roles` | 선택 사항. `model_call`과 함께: `proposer`, `evaluator`, `judge`, `other` |
 | `version` | 선택 사항인 버전 문자열 |
 | `source` | `"obs"`(기본값)는 실행 중인 루프를 지켜보는 어댑터, `"imp"`는 끝난 루프가 남긴 것을 읽는 어댑터 |

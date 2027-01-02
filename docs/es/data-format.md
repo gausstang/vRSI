@@ -409,7 +409,7 @@ Un registro por adaptador y ejecución, escrito cuando el adaptador arranca. Es 
 | `name` | nombre | identificador del adaptador |
 | `version` | cadena, opcional | versión del adaptador |
 | `via` | `callback` / `files` / `protocol` / `api` | dónde se conecta el adaptador al bucle |
-| `observes` | lista | tipos de registro que comunica el adaptador, entre `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call` |
+| `observes` | lista | tipos de registro que comunica el adaptador, entre `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call`, `run_end` |
 | `roles` | lista, opcional | para `model_call`: los roles cuyas llamadas comunica el adaptador. Ausente: cualquier rol |
 
 #### `template` — con qué plantilla se configuró una ejecución

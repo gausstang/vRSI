@@ -415,7 +415,7 @@ Un enregistrement par adaptateur et par exécution, écrit au démarrage de l'ad
 | `name` | nom | identifiant de l'adaptateur |
 | `version` | chaîne, facultatif | version de l'adaptateur |
 | `via` | `callback` / `files` / `protocol` / `api` | où l'adaptateur se branche sur la boucle |
-| `observes` | liste | types d'enregistrement que l'adaptateur rapporte, parmi `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call` |
+| `observes` | liste | types d'enregistrement que l'adaptateur rapporte, parmi `artifact`, `eval`, `decision`, `model_call`, `latent`, `train`, `train_log`, `train_end`, `tool_call`, `run_end` |
 | `roles` | liste, facultatif | pour `model_call` : les rôles dont l'adaptateur rapporte les appels. Absent : n'importe quel rôle |
 
 #### `template` — avec quel modèle une exécution a été configurée
