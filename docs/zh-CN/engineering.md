@@ -70,7 +70,8 @@ vRSI 按自上而下的方式做工程。下面每一层都因为上一层而存
 
 | 关卡 | 命令 | 何时运行 |
 |---|---|---|
-| 测试 | `python -m pytest -q` | 每次记录；CI 在所有支持的 Python 和系统上 |
+| 下面四项全部，然后变更审计 | `python tools/change_audit/change_audit.py gates` | 提交 PR 之前（与记录和 CI 相同的检查） |
+| 测试，含分支覆盖率下限（`pyproject.toml` 中的 `fail_under`） | `python -m pytest -q --cov` | 每次记录；CI 在所有支持的 Python 和系统上（覆盖率在其中一个任务里） |
 | lint（含安全规则） | `ruff check src tests scripts tools examples packages` | 每次记录；CI |
 | 类型 | `mypy` | 每次记录；CI |
 | 安全扫描 | `bandit -q -r src/vrsi packages/vrsi-center/src -ll` | 每次记录；CI（CI 还运行 `pip-audit`） |
@@ -105,12 +106,13 @@ audit/changes/ID.json   每个变更一条记录
 
 步骤和发布密钥见 [releasing.md](releasing.md)。客户拿到结果后怎么做见 [verify-package.md](verify-package.md)。
 
-## 7. 已知缺口（2026-12-08）
+## 7. 已知缺口（2026-12-29）
 
-* 发布密钥已于 2026-12-10 创建（指纹见 [verify-package.md](verify-package.md)），但还没有用它签过任何软件包。密钥只有一把，在项目负责人的电脑上；没有第二签名人，也没有更换密钥的流程。
+* 发布密钥只有一把（2026-12-10 创建，指纹见 [verify-package.md](verify-package.md)）；0.1.0a1 以来的每个版本都用它签名。密钥在项目负责人的电脑上；没有第二签名人，也没有更换密钥的流程。
 * 变更记录里的名字是输入的，没有签名。
 * `pip-audit`（依赖的已知安全公告）需要网络，只在 CI 里运行。
 * 有两个函数比其他函数复杂得多（`_semantic`、`verify_store`）；在那里 R10 很难评审。
 * 两次发布之间，日文、韩文、西班牙文、德文、法文的文档可以落后于英文和中文（项目负责人 2026-12-08 的决定）。
   没有检查会比较各语言文档的内容；把它们更新到一致是发布检查清单里的一步。
 * 托管的 CI 从 2026-12-10 起才在每次推送到公开仓库时运行。在此之前，质量关卡只在记录变更时运行。
+* GitHub Actions 固定到某个提交（版本号写在旁边的注释里），由 Dependabot 提出更新。`tools/audit/` 里的健壮性和性能脚本在发布前手动运行，不在 CI 里。

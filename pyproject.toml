@@ -97,6 +97,10 @@ markers = [
 source = ["vrsi", "vrsi_center"]
 branch = true
 
+[tool.coverage.report]
+# Floor for branch coverage of the two packages (93 % on 2026-12-29); the tests gate fails below it.
+fail_under = 90
+
 [tool.ruff]
 line-length = 130
 target-version = "py38"

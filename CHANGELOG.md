@@ -102,6 +102,16 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
   goes through (change audit, product card and release notes, output rule, format conformance, tests on the
   installed wheel, layout rules, signed releases, skills for coding assistants) and where each one lives.
 
+### Engineering
+- One command runs every quality check before a pull request: `python tools/change_audit/change_audit.py gates`
+  (tests, ruff, mypy, bandit, then the change audit), the same checks a change record and CI run.
+- Branch coverage has a floor: `fail_under = 90` in `pyproject.toml` (93 % on 2026-12-29). The tests gate of a
+  change record and a CI job run the tests with `--cov` and fail below it.
+- GitHub Actions in `ci.yml` and `release.yml` are pinned to a commit instead of a movable tag, with the version in
+  a comment; no action changes version.
+- `docs/engineering.md` (English and Simplified Chinese): the gate table names `gates` and the coverage floor; the
+  known-gaps section no longer says that no package has been signed.
+
 ## [0.1.0a6] - 2026-12-23
 
 Sixth alpha. Importers and one live adapter for the frameworks RSI loops are commonly built with: autoresearch,

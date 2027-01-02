@@ -53,15 +53,13 @@ machine. A new package needs a rule there.
 ```bash
 git clone git@github.com:gausstang/vRSI.git && cd vRSI
 python -m venv .venv && . .venv/bin/activate
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev]" -e packages/vrsi-center
 ```
 
 ## Before you open a pull request
 
 ```bash
-python -m pytest -q
-ruff check src tests scripts tools examples packages
-mypy
+python tools/change_audit/change_audit.py gates   # tests with coverage floor, ruff, mypy, bandit, change audit
 (cd npm && npm test)
 # if you touched schema.py:
 python -m vrsi schema --out schema/vrsi-0.1.schema.json && cp schema/vrsi-0.1.schema.json src/vrsi/schema/
@@ -81,7 +79,7 @@ change and the review checklist. When your change is ready:
 python tools/change_audit/change_audit.py record --id 20261208-short-name --title "..." --reason "..." --author "you"
 ```
 
-runs the tests, lint and type check and writes `audit/changes/<id>.json` with the hash of every file you changed.
+runs the same checks as `gates` and writes `audit/changes/<id>.json` with the hash of every file you changed.
 Commit that file with the change. Someone else reviews and approves it with `change_audit.py review`. A tree with a
 change that has no record fails `change_audit.py check` (CI, and `tools/hooks/pre-push` once you run
 `git config core.hooksPath tools/hooks`).
