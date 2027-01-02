@@ -177,6 +177,7 @@ hook-errors.log          훅 실패 한 번에 한 줄: 시각, 이벤트, 예�
 | `reuse` | 기능 목록 | 아니요 | 활성화된 재사용 기능(§7). 관찰 모드에서는 비어 있어야 함(MUST) |
 | `metrics` | `{name, lower_is_better, score_type, min?, max?, exact?}`의 목록 | 아니요 | 지표 선언. `score_type` ∈ binary, continuous, levels. `exact: true`는 점수가 결정적이며 dev 항목이 표본이 아니라 전체 대상임(예: 하나의 최적화 인스턴스)을 선언합니다. 이 경우 dev에서 향상이 양수이면 유의성 검정 없이 E2가 되며, E2가 최고 수준입니다 |
 | `holdout_budget` | int | 아니요 | 허용되는 계량된 홀드아웃 사용 횟수(§7.3) |
+| `budget` | 객체 | 아니요 | 시작할 때 루프에 주어진 것: `usd`, `tokens`, `evals`, `secs`, `iterations` 중 아무것이나(하나 이상); `run_end` 참조 |
 | `retention_days` | int | 아니요 | 페이로드 보존 기간 |
 | `seed` | int | 아니요 | 실행 시드 |
 | `config` | 콘텐츠 해시 | 아니요 | 실행 설정의 해시 |
@@ -207,6 +208,7 @@ hook-errors.log          훅 실패 한 번에 한 줄: 시각, 이벤트, 예�
 | `label` | 문자열 ≤200 | 아니요 | 사람이 읽는 레이블 |
 | `size` | int | 아니요 | 내용 크기(바이트) |
 | `train` | UUIDv7 | no | 이 아티팩트를 만든 학습의 `train` 레코드 id |
+| `shown` | id 목록(≤64) | 아니요 | 제안자가 이것을 만들 때 보여 준, **부모를 제외한** 기록된 다른 아티팩트: 영감, 아카이브나 최선 후보 목록에서 가져온 예. `hash`나 `parents`의 id를 담아서는 안 됨(MUST NOT); id는 고유함. 없음 = 작성자가 밝히지 않음 |
 
 #### `eval` — 한 항목 인덱스에 대한 한 산출물의 한 번의 평가
 | 필드 | 타입 | 필수 | 의미 |
@@ -217,11 +219,13 @@ hook-errors.log          훅 실패 한 번에 한 줄: 시각, 이벤트, 예�
 | `metric` | 이름 | 예 | |
 | `n` | int | 예 | 인덱스의 `n`과 같음 |
 | `k` | int ≥ 1 | 예 | 항목당 샘플 수 |
-| `bits` / `counts` / `scores` | | 정확히 하나 | 항목별 결과: 비트셋(`k` = 1 필요). 성공 횟수 0..k. 숫자 |
+| `bits` / `counts` / `scores` | | 정확히 하나, 실패 시 제외 | 항목별 결과: 비트셋(`k` = 1 필요); 성공 횟수 0..k; 숫자. 평가가 실패하면 없음 |
 | `mask` | 비트셋 | 아니요 | 실제로 평가된 항목. 없으면 전부 |
 | `seed` | int | 아니요 | 반복 시드(증거 수준 E3에는 서로 다른 시드가 2개 이상 필요) |
-| `mean` | 숫자 | 예 | 평가된 항목의 평균(counts인 경우: 성공 수 / (k · 항목 수)) |
+| `mean` | 숫자 | 예, 실패 시 제외 | 평가된 항목의 평균(counts: 성공 수 / (k · 항목 수)). 평가가 실패하면 없음 |
 | `cost` | `{usd, secs, tok_in, tok_out}` | 아니요 | |
+| `outcome` | `ok` / `error` / `timeout` / `invalid` / `infra` | 아니요 | 평가가 끝난 방식; 없음 = `ok`. 다른 값은 모두 후보가 **점수를 받지 못했음**을 뜻함 |
+| `error` | 클래스 이름 ≤128 | 아니요 | 실패한 평가를 끝낸 오류의 클래스나 종류(`ZeroDivisionError`, `TimeoutError`); 메시지는 절대 아님. `outcome`이 `ok`가 아닐 때만 |
 | `attempt` | int ≥ 1 | 아니요 | 이 평가가 이 항목들에 대한 몇 번째 시도를 기록하는지. 1 = 첫 번째. 없음 = 기록기가 밝히지 않음 |
 | `after` | UUIDv7 | 아니요 | 이 시도가 뒤따르는 시도의 `eval` 레코드의 `id`. `attempt` ≥ 2일 때만 |
 | `feedback` | `{kind, items?, hints?}` | 아니요 | 평가 대상 시스템이 다시 시도하기 전에 이전 시도에 대해 무엇을 보았는지. `attempt` ≥ 2일 때만 |
@@ -234,6 +238,15 @@ hook-errors.log          훅 실패 한 번에 한 줄: 시각, 이벤트, 예�
 `feedback.hints`는 정확히 그 항목들에 대해 인덱스 순서대로, 각 항목에 보여 준 것의 콘텐츠 해시(또는 가명, 그때는
 `pd` = `pseudo`)를 나열합니다. 힌트의 본문은 절대 저장되지 않습니다. 이 필드들은 루프가 보고하는 사실입니다. vRSI는
 여기서 아무것도 도출하지 않으며, 시도는 기록된 결과로만 비교합니다.
+
+**점수 전에 실패.** 평가가 결과 없이 끝난 후보는 `outcome`이 `ok`가 아닌 `eval`로 기록합니다: `error`(오류를 냈거나
+오류로 종료함), `timeout`(시간이 다 됨), `invalid`(점수를 매기기 전에 검사가 거부함. 예를 들어 컴파일되지 않았거나 가드가
+거부함), `infra`(후보가 아니라 기기나 서비스가 실패함). 이런 기록에는 `bits`, `counts`, `scores`, `mask`, `mean`이
+없습니다. 프레임워크가 "결과 없음"을 나타내려고만 쓴 점수(예: 0.0)는 점수로 기록하지 않습니다. `error`는 오류의 클래스나
+종류를 말합니다. 메시지는 개인 데이터나 후보의 내용을 담을 수 있으므로 절대 저장하지 않습니다. 읽는 쪽은 실패한 평가를
+점수가 있는 평가와 따로 둡니다. 셈은 하되(몇 개의 후보가 어떻게 실패했는지) 모든 평균, 비교, 통계에서 뺍니다. 결과를 낸
+평가 안에서 일부 항목이 실패한 것은 평가기가 매긴 그대로 결과에 남습니다. 후보를 전혀 만들지 못한 제안은 평가할
+`artifact`가 없으므로 `eval`이 아니며, `family_size`(§ `decision`)에 셉니다.
 
 #### `stats` — 병합 가능한 쌍 통계, `d_i = cand_i − base_i`
 `base`, `cand`, `split`, `metric`, `index`, `n`, `sum_d`(Σd), `sum_d2`(Σd²), `n10`(기준은 맞고 후보는 틀림),
@@ -321,7 +334,9 @@ hook-errors.log          훅 실패 한 번에 한 줄: 시각, 이벤트, 예�
 | `error` | string ≤128 | `outcome`이 `error`일 때의 예외 클래스 이름. 메시지는 저장하지 않습니다 |
 
 #### `tool_call` — 에이전트 하네스의 도구 호출 한 번
-인자와 결과는 저장하지 않습니다. `args`, `result`, `session`, `call`은 HMAC 가명(§3.3)이며, 하나라도 있으면 `pd`는 `pseudo`입니다. `args`가 같으면 입력이 같다는 뜻입니다.
+인자와 결과는 절대 저장하지 않습니다. `args`, `result`, `session`, `call`, `parent`는 HMAC 가명(§3.3)이므로, 이 중 하나라도 있으면 `pd`는 `pseudo`입니다. `args` 값이 같으면 입력이 같다는 뜻입니다.
+
+**코드에서 한 호출(programmatic tool calling).** 모델은 도구를 호출하는 프로그램을 쓸 수 있습니다. 예를 들어 Claude API의 programmatic tool calling에서는 그런 호출의 각 `tool_use` 블록이 `caller.tool_id`에 코드 실행을 밝힙니다. 결과는 프로그램이 받고, 모델의 컨텍스트에는 프로그램 자신의 출력만 들어갑니다. `via` `code`는 그런 호출을 표시하고 `parent`는 코드 실행 id의 키 해시를 담으므로, 하니스가 그 실행을 id와 함께 기록하면 `parent`는 그 코드 실행 자신의 기록의 `call`과 같습니다. `via`가 없으면 로그는 호출이 어떻게 이루어졌는지 말하지 않습니다.
 
 | 필드 | 타입 | 의미 |
 |---|---|---|
@@ -337,7 +352,22 @@ hook-errors.log          훅 실패 한 번에 한 줄: 시각, 이벤트, 예�
 | `result`, `result_size` | pseudonym, int | 직렬화한 결과의 가명과 바이트 수 |
 | `latency_ms` | number | 하네스가 측정한 소요 시간 |
 | `artifact` | id | 에이전트가 실행하던 후보(알 수 있는 경우) |
+| `via` | enum | `direct`(모델이 호출을 요청함) 또는 `code`(모델이 쓴 프로그램이 호출함; 결과는 그 프로그램으로 갔고 모델의 컨텍스트에는 들어가지 않음) |
+| `parent` | 가명 | 호출을 한 코드 실행의, 하니스 쪽 id의 가명; `via`가 `code`일 때만 |
 | `at` | string (ns) | 하네스가 호출을 보고한 Unix 시각(ns). 레코드가 그보다 늦게 기록된 경우에만(훅 스풀) |
+
+#### `run_end` — 루프가 실행이 어떻게 끝났는지 알림
+`run_end` 기록이 없는 실행은 끝을 알리지 않은 것입니다. 충돌했거나, 강제로 종료됐거나, 아직 실행 중이거나, 프레임워크가 말해 주지 않는 경우입니다. 이 기록은 루프가 실행이 끝났다고 말할 때(`Recorder.end(...)` 또는 프레임워크의 종료 이벤트를 본 어댑터)만 쓰이며, 레코더가 닫혔다는 이유로는 쓰이지 않습니다. 재개되었다가 다시 끝난 실행은 `run_end`를 하나 더 쓰며, 마지막 것이 유효합니다.
+
+| 필드 | 타입 | 의미 |
+|---|---|---|
+| `outcome` | enum | `done`(루프 자체의 중지 규칙), `budget`(루프가 예산이 다 떨어졌다고 말함), `stopped`(밖에서 멈춤), `error` |
+| `error` | string ≤128 | `outcome`이 `error`일 때 예외의 클래스 이름; 메시지는 절대 아님 |
+| `best` | 아티팩트 id | 루프가 마지막에 고른 아티팩트(밝힌 경우) |
+| `used` | 객체 | 실행이 쓴 것, `run.budget`과 같은 단위: `usd`, `tokens`, `evals`, `secs`, `iterations`(하나 이상) |
+| `budget` | 객체 | 루프가 끝에서야 밝히는 예산, 같은 단위; 시작할 때 알려진 예산은 `run.budget`에 넣음 |
+
+vRSI는 예산을 지켰는지 판단하지 않습니다. 개요는 루프가 알린 결과 옆에 쓴 비율을 보여 줍니다.
 
 #### `latent` — 벡터 또는 텐서에 대한 참조
 `hash`(바이트의 SHA-256), `space`(인코더 가중치, 층, 풀링, 정규화, 차원, 토크나이저를 식별하는 해시),
@@ -396,9 +426,9 @@ hook-errors.log          훅 실패 한 번에 한 줄: 시각, 이벤트, 예�
 
 1. `item_index.n == len(items)`. `eval.n`은 참조한 인덱스의 `n`과 같음. 비트셋 길이는 `n`과 일치.
 2. `eval`은 `bits`, `counts`, `scores` 중 정확히 하나를 가짐. `bits`는 `k == 1`을 요구. 모든 횟수는 ≤ `k`.
-3. `stats.n10 + stats.n01 ≤ stats.n`. `base ≠ cand`. `decision.base ≠ decision.artifact`. 산출물은 자기 자신의 부모가 아님.
+3. `eval`은 `bits`, `counts`, `scores` 중 정확히 하나와 `mean`을 가진다. 단 `outcome`이 `ok`가 아니면 그 어느 것도, `mask`도 가지지 않는다. `error`는 그런 결과일 때만. `stats.n10 + stats.n01 ≤ stats.n`; `base ≠ cand`; `decision.base ≠ decision.artifact`; 아티팩트는 자기 자신의 부모가 아니다; `artifact.shown`은 고유한 id를 가지며 `hash`도 부모도 아니고, 그중 하나가 가명이면 `pd`는 `pseudo`.
 4. `pd` 일관성(§6.1). 관찰 모드에서 `run.reuse`는 비어 있음. `ts`와 `tns`는 일치.
-5. `train_log`에는 `metrics` 또는 `nonfinite`가 있어야 하고, 같은 이름이 양쪽에 있을 수 없습니다. `train_end.error`는 `outcome`이 `error`일 때만. `train.params.trainable ≤ total`. `session`, `call`, `args`, `result` 중 하나라도 있는 `tool_call`의 `pd`는 `pseudo`.
+5. `train_log`는 `metrics` 또는 `nonfinite`를 가지며, 같은 이름이 양쪽에 없어야 한다; `train_end.error`는 `outcome`이 `error`일 때만; `train.params.trainable ≤ total`; `run_end.error`는 `outcome`이 `error`일 때만이고, `run_end.best`가 가명이면 `pd`는 `pseudo`; `session`, `call`, `args`, `result`, `parent` 중 하나를 가진 `tool_call`은 `pd`가 `pseudo`이고, `parent`는 `via`가 `code`일 때만 나타난다.
 6. `adapter.observes`와 `adapter.roles`에는 같은 값이 두 번 들어가지 않는다. `roles`는 `observes`에 `model_call`이 있을 때만 허용된다.
 7. `eval.after`와 `eval.feedback`은 `attempt` ≥ 2일 때만 허용된다. `after`는 그 레코드 자신의 `id`가 아니다.
    `feedback.items`의 길이는 `n`이다. `feedback.hints`에는 `feedback.items`가 필요하고, 거기에 설정된 항목마다 하나씩 들어간다.
@@ -476,6 +506,15 @@ hook-errors.log          훅 실패 한 번에 한 줄: 시각, 이벤트, 예�
   헤더 레코드, 전역 `seq`, `x` 확장 맵, `latent`, 제로 트러스트 `mac`/`anchored` 필드.
 * 2026-12-10에 `vrsi/0.1`에 추가됨(모두 선택): `eval.attempt`, `eval.after`, `eval.feedback`. 이 필드가 없는 로그는
   그대로이며 유효합니다. 그 날짜 이전에 만들어진 리더는 이 필드를 쓰는 로그를 거부합니다.
+* 2026-12-30에 `vrsi/0.1`에 추가됨(둘 다 선택): `tool_call.via`와 `tool_call.parent`(코드에서 한 호출, programmatic
+  tool calling). 이것이 없는 로그는 그대로 유효합니다. 이 날짜 이전에 만든 읽기 도구는 이것을 쓰는 로그를 거부합니다.
+* 2026-12-30에 `vrsi/0.1`에 추가됨(선택): `artifact.shown`(제안자에게 부모 말고 보여 준 것). 이것이 없는 로그는
+  그대로 유효합니다. 이 날짜 이전에 만든 읽기 도구는 이것을 쓰는 로그를 거부합니다.
+* 2026-12-31에 `vrsi/0.1`에 추가됨(선택): `eval.outcome`과 `eval.error`(점수 전에 실패한 평가); `outcome`이 `ok`가
+  아니면 결과와 `mean`이 없습니다. 이것이 없는 로그는 그대로 유효합니다. 이 날짜 이전에 만든 읽기 도구는 이것을 쓰는
+  로그를 거부합니다.
+* 2026-12-31에 `vrsi/0.1`에 추가됨(선택): `run.budget`과 기록 유형 `run_end`(실행이 끝난 방식, 최선 아티팩트, 쓴 것).
+  이것이 없는 로그는 그대로 유효합니다. 이 날짜 이전에 만든 읽기 도구는 이것을 쓰는 로그를 거부합니다.
 
 ## 12. 구체적인 예
 

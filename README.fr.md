@@ -14,7 +14,7 @@
 [Vérifier un paquet](docs/fr/verify-package.md) · [Ingénierie](docs/fr/engineering.md) ·
 [Fiche produit](docs/fr/spec-card.md) · [FAQ](docs/fr/faq.md)
 
-> État : **0.1.0a6 (alpha)**. Le format de données `vrsi/0.1` est un brouillon ; les versions mineures n'ajoutent que des champs facultatifs.
+> État : **0.1.0a7 (alpha)**. Le format de données `vrsi/0.1` est un brouillon ; les versions mineures n'ajoutent que des champs facultatifs.
 
 **Sommaire :** [Description](#description) · [Ce que vRSI sait faire et ne sait pas faire](#ce-que-vrsi-sait-faire-et-ne-sait-pas-faire) ·
 [Prérequis](#prérequis) · [Installation](#installation) · [Mode d'emploi](#mode-demploi) ·
@@ -40,7 +40,7 @@ tôt ou tard par se tromper :
 
 ## Ce que vRSI sait faire et ne sait pas faire
 
-Valable pour 0.1.0a6. Le même tableau figure sur la [fiche produit](docs/fr/spec-card.md), section 8.
+Valable pour 0.1.0a7. Le même tableau figure sur la [fiche produit](docs/fr/spec-card.md), section 8.
 
 **Il sait, aujourd'hui**
 
@@ -251,11 +251,12 @@ vous dire exactement quoi exécuter ensuite.
 | `vrsi import-penguin STORE scoreboard.yaml --run R` | importer les évaluations d'un tableau de scores PenguinHarness : le score de chaque exécution par cas, aucune moyenne stockée ; nécessite `vrsi[yaml]` ([guide](docs/fr/adapters.md)) |
 | `vrsi import-openevolve STORE CHECKPOINT --run R [--trace FILE]` | importer les programmes d'un checkpoint OpenEvolve : hachages du code, lignée, un score par programme ; la trace ajoute les programmes que le checkpoint a perdus ([guide](docs/fr/adapters.md)) |
 | `vrsi import-shinka STORE programs.sqlite --run R` | importer les programmes d'une base de données ShinkaEvolve : hachages du code, lignée, score et exactitude par programme ([guide](docs/fr/adapters.md)) |
+| `vrsi watch STORE openevolve\|shinka PATH --run R` | suivre depuis un processus séparé les fichiers d'une recherche OpenEvolve ou ShinkaEvolve en cours et enregistrer ce qui est nouveau ; la recherche n'est pas modifiée ([guide](docs/fr/adapters.md)) |
 | `vrsi import-verl STORE DIR --run R` | importer les fichiers de validation par échantillon d'un entraînement verl (`<step>.jsonl`) : chaque échantillon au fil des pas d'entraînement ([guide](docs/fr/adapters.md)) |
 | `vrsi adapter new NAME [--dir DIR] [--via callback]` | démarre un nouvel adaptateur : une classe d'adaptateur et son test de contrat ([guide](docs/fr/adapter-sdk.md)) |
 | `vrsi adapter list` | liste les adaptateurs enregistrés par les paquets installés |
 | `vrsi template list\|show\|validate\|new\|import\|export\|use` | liste, affiche, copie, importe, exporte et utilise des modèles : un fichier CSV par type de boucle RSI ([guide](docs/fr/templates.md)) |
-| `vrsi skill list\|install\|plugin` | placer les skills vRSI pour assistants de programmation (enregistrer une boucle, écrire un adaptateur) là où Codex, Claude Code, WorkBuddy, opencode, VS Code, Trae, Antigravity ou Gemini CLI les lisent, ou les écrire sous forme de plugin ([guide](docs/fr/coding-tools.md)) |
+| `vrsi skill list\|install\|plugin\|navigator` | écrire `navigator.md`, le fichier unique qui explique à tout assistant de programmation comment utiliser vRSI, ou placer les skills vRSI pour assistants de programmation (enregistrer une boucle, écrire un adaptateur) là où Codex, Claude Code, WorkBuddy, opencode, VS Code, Trae, Antigravity ou Gemini CLI les lisent, ou les écrire sous forme de plugin ([guide](docs/fr/coding-tools.md)) |
 | `vrsi metrics STORE [--out FILE]` | les indicateurs du magasin en un tableau CSV : uniquement des nombres, rien du contenu d'un enregistrement |
 | `vrsi-center serve DIR` · `vrsi-center uplink STORE --center HOST:PORT ...` · `vrsi-center cert NAME` | nœud central pour de nombreux sous-nœuds, l'émetteur sur un sous-nœud, et une clé avec certificat pour le lien entre eux ([guide](docs/fr/center.md)) |
 | `vrsi hook claude-code STORE --settings` | enregistre les appels d'outils de Claude Code via ses hooks ([guide](docs/fr/adapters.md)) |
@@ -338,6 +339,33 @@ vRSI enregistre et rend compte ; il ne décide pas. Ce qui arrive aux données, 
    lecture facultative de ces faits et sont signalés comme interprétation de vRSI.
 
 La règle de décision de la boucle reste dans la boucle : vRSI enregistre la décision qu'elle a prise, il n'en prend jamais.
+
+## Comment vRSI est conçu
+
+vRSI tient des enregistrements que d'autres doivent pouvoir vérifier ; son ingénierie est donc vérifiable elle
+aussi. Chaque exigence du [manuel d'ingénierie](docs/fr/engineering.md) nomme le test ou l'outil qui la fait
+respecter, et un test échoue si une exigence perd son contrôle.
+
+* **Chaque changement est audité.** Un changement ne peut être enregistré que si les tests, le lint, la vérification
+  stricte des types et une analyse de sécurité passent ; il est ensuite relu par quelqu'un d'autre que son auteur. La
+  CI et le hook pre-push refusent tout fichier dont aucun enregistrement de changement ne rend compte
+  ([`audit/`](audit/), `tools/change_audit/`).
+* **Chaque changement met à jour la fiche produit et les notes de version**, ou son enregistrement dit pourquoi il
+  les laisse telles quelles ([spec-card.md](docs/fr/spec-card.md), [CHANGELOG.md](CHANGELOG.md)).
+* **Une seule règle de sortie.** Une commande écrit son résultat sur la sortie standard et ses erreurs sur la sortie
+  d'erreur standard ; tout le reste passe par le `logging` de Python dans un seul format, en texte ou en JSON. Des
+  règles de lint bloquent les appels `print` égarés.
+* **Le format ne peut pas dériver.** La CI régénère le JSON Schema et la suite de conformité de journaux valides et
+  falsifiés, et échoue à la moindre différence.
+* **Testé tel que les utilisateurs l'installent.** Les tests tournent sur la wheel construite, avec Python 3.8 à
+  3.14 sous Linux (x86-64 et ARM64), macOS et Windows, sur Alpine (musl), et les tests JavaScript sur Node 18 à 22.
+* **Le cœur reste petit et local.** Aucune dépendance tierce et aucun code qui contacte une autre machine dans le
+  cœur ; un test de structure fixe quel paquet peut importer quoi.
+* **Versions vérifiables.** Chaque version est accompagnée d'un manifeste signé ; un script qui n'a besoin que de la
+  bibliothèque standard vérifie qu'un paquet est complet, inchangé et vient des mainteneurs
+  ([verify-package.md](docs/fr/verify-package.md)).
+* **Prêt pour les assistants de programmation.** Des skills pour les outils de programmation courants expliquent
+  comment utiliser vRSI et comment écrire un adaptateur ([coding-tools.md](docs/fr/coding-tools.md)).
 
 ## Développement
 

@@ -10,6 +10,25 @@ Framework schreibt, testet und paketiert. Dieselben Skills dienen allen Werkzeug
 dorthin, wo jedes Werkzeug sie liest, und der Assistent wählt den, der zur Anfrage passt. Nichts wird
 heruntergeladen und nichts veröffentlicht: Die Dateien stammen aus dem installierten Paket `vrsi`.
 
+## Ohne Skills: navigator.md
+
+Jeder Assistent kann vRSI auch aus **einer Markdown-Datei** lernen, `navigator.md`, ohne Plugin, ohne
+Skill-Verzeichnis und ohne Framework. Sie enthält, was der Assistent wissen muss: was vRSI tut und was nicht, wo es
+heruntergeladen und wie ein Paket geprüft wird, die Regeln einer Integration, den minimalen Aufzeichnungscode, wie
+das Ergebnis nachgewiesen wird, wohin Fehler, Debug-Ausgaben und Absturzberichte gehen, wie ein Fehler oder ein
+Sicherheitsproblem gemeldet wird und wo die beiden Skills mit den Einzelheiten liegen. Sie ist für die installierte
+Version geschrieben und wird im Paket `vrsi` mitgeliefert:
+
+```bash
+vrsi skill navigator                       # writes ./navigator.md
+vrsi skill navigator --to docs/navigator.md
+```
+
+Dann verweisen Sie den Assistenten darauf, zum Beispiel mit einer Zeile in `AGENTS.md` oder `CLAUDE.md`: „Before
+writing code that uses vRSI, read navigator.md.“ Eine bearbeitete Kopie wird nur mit `--force` ersetzt.
+`navigator.md` wird von denselben Tests geprüft wie die Skills (ihr Beispiel läuft, jeder Befehl und jede Option,
+die sie nennt, existiert, ihre Version ist die des Pakets).
+
 ## 1. Die Skills installieren
 
 ```bash
@@ -109,7 +128,7 @@ Code entfernen.
 
 ## 4. Grenzen
 
-* Die Skills sind nur auf Englisch geschrieben, weil der Assistent sie liest, nicht der Benutzer.
+* Die Skills und `navigator.md` sind nur auf Englisch geschrieben, weil der Assistent sie liest, nicht der Benutzer.
 * Die Desktop-Anwendung von WorkBuddy wurde nicht ausgeführt. Die Verzeichnisse oben sind die von CodeBuddy Code, dem
   Kommandozeilenprogramm, das die Dokumentation von WorkBuddy beschreibt. Liest Ihr WorkBuddy ein anderes Verzeichnis,
   verwenden Sie `--to`.

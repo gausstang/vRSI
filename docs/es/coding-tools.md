@@ -10,6 +10,25 @@ registrar un bucle, qué reglas debe respetar y cómo demostrar el resultado con
 coloca ambas donde las lee cada herramienta, y el asistente elige la que corresponde a la petición. No se descarga
 nada y no se publica nada: los archivos salen del paquete `vrsi` instalado.
 
+## Sin skills: navigator.md
+
+Cualquier asistente también puede aprender vRSI a partir de **un solo archivo Markdown**, `navigator.md`, sin plugin,
+sin directorio de skills y sin framework. Contiene lo que el asistente debe saber: qué hace y qué no hace vRSI, dónde
+descargarlo y cómo comprobar un paquete, las reglas de una integración, el código mínimo de registro, cómo demostrar
+el resultado, adónde van los errores, la salida de depuración y los volcados de fallos, cómo informar de un error o
+de un problema de seguridad, y dónde están las dos skills para los detalles. Está escrito para la versión instalada
+y viene dentro del paquete `vrsi`:
+
+```bash
+vrsi skill navigator                       # writes ./navigator.md
+vrsi skill navigator --to docs/navigator.md
+```
+
+Luego indique al asistente que lo lea, por ejemplo con una línea en `AGENTS.md` o `CLAUDE.md`: "Before writing code
+that uses vRSI, read navigator.md." Una copia editada no se reemplaza salvo con `--force`. `navigator.md` se comprueba
+con las mismas pruebas que las skills (su ejemplo se ejecuta, cada comando y opción que nombra existe, su versión es
+la del paquete).
+
 ## 1. Instalar las skills
 
 ```bash
@@ -106,7 +125,7 @@ note.
 
 ## 4. Límites
 
-* Las skills están escritas solo en inglés, porque las lee el asistente, no el usuario.
+* Las skills y `navigator.md` están escritos solo en inglés, porque los lee el asistente, no el usuario.
 * La aplicación de escritorio de WorkBuddy no se ejecutó. Los directorios de arriba son los de CodeBuddy Code, el
   programa de línea de comandos que describe la documentación de WorkBuddy. Si su WorkBuddy lee otro directorio, use
   `--to`.

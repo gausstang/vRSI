@@ -40,7 +40,7 @@ dafür, dass pip auf einem älteren Interpreter sauber ablehnt, statt erst beim 
 ## 2. Von PyPI (sobald veröffentlicht)
 
 > vRSI ist als Alpha auf PyPI und npm veröffentlicht. pip installiert eine Vorabversion nur auf Wunsch: Ergänzen Sie die
-> Befehle unten um `--pre` oder nennen Sie die Version (`vrsi==0.1.0a6`).
+> Befehle unten um `--pre` oder nennen Sie die Version (`vrsi==0.1.0a7`).
 
 ```bash
 python -m pip install vrsi              # core
@@ -86,7 +86,7 @@ Einmal auf einem verbundenen Rechner bauen, die Dateien kopieren und ohne Index 
 ```bash
 # connected machine
 python -m pip install build
-python -m build                      # -> dist/vrsi-0.1.0a6-py3-none-any.whl and dist/vrsi-0.1.0a6.tar.gz
+python -m build                      # -> dist/vrsi-0.1.0a7-py3-none-any.whl and dist/vrsi-0.1.0a7.tar.gz
 # optional extras for the TARGET platform, e.g. an aarch64 board with Python 3.12:
 python -m pip download "cryptography>=49" -d wheelhouse \
     --only-binary=:all: --platform manylinux_2_28_aarch64 --python-version 3.12

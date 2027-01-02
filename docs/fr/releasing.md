@@ -17,7 +17,7 @@
    documentation en japonais, coréen, espagnol, allemand et français au niveau des pages anglaises (entre deux
    publications, seuls l'anglais et le chinois simplifié sont tenus à jour, voir [engineering.md](engineering.md)) ; les
    blocs de code restent identiques dans toutes les langues. Inscrivez la nouvelle version et la date sur la fiche
-   produit ([spec-card.md](spec-card.md)) et mesurez de nouveau ses chiffres (`python tools/audit/footprint.py`).
+   produit ([spec-card.md](spec-card.md)) et mesurez de nouveau ses chiffres (`python tools/audit/footprint.py`). Mettre la nouvelle version aux deux endroits de `src/vrsi/skill/navigator.md` qui la nomment (un test vérifie les deux).
 4. Construisez et vérifiez :
    ```bash
    python -m build && python -m build --outdir dist packages/vrsi-center && python -m twine check dist/*

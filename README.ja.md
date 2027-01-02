@@ -14,7 +14,7 @@
 [パッケージの検証](docs/ja/verify-package.md) · [エンジニアリング手引き](docs/ja/engineering.md) ·
 [製品カード](docs/ja/spec-card.md) · [FAQ](docs/ja/faq.md)
 
-> 状態: **0.1.0a6（アルファ）**。データ形式 `vrsi/0.1` はドラフトです。マイナーバージョンでは任意フィールドの追加だけを行います。
+> 状態: **0.1.0a7（アルファ）**。データ形式 `vrsi/0.1` はドラフトです。マイナーバージョンでは任意フィールドの追加だけを行います。
 
 **目次:** [概要](#概要) · [vRSI にできること、できないこと](#vrsi-にできることできないこと) · [動作要件](#動作要件) ·
 [インストール](#インストール) · [使い方](#使い方) · [コードの情報](#コードの情報) · [データセットの情報](#データセットの情報) ·
@@ -35,7 +35,7 @@
 
 ## vRSI にできること、できないこと
 
-0.1.0a6 についての記述です。同じ表が[製品カード](docs/ja/spec-card.md)の 8 節にもあります。
+0.1.0a7 についての記述です。同じ表が[製品カード](docs/ja/spec-card.md)の 8 節にもあります。
 
 **現在できること**
 
@@ -237,11 +237,12 @@ OpenEvolve のチェックポイント、ShinkaEvolve のデータベース、ve
 | `vrsi import-penguin STORE scoreboard.yaml --run R` | PenguinHarness のスコアボードの評価を取り込む: ケースごとの各実行のスコア、保存された平均は取り込まない。`vrsi[yaml]` が必要（[ガイド](docs/ja/adapters.md)） |
 | `vrsi import-openevolve STORE CHECKPOINT --run R [--trace FILE]` | OpenEvolve のチェックポイントのプログラムを取り込む: コードのハッシュ、系譜、プログラムごとに 1 つのスコア。トレースでチェックポイントから失われたプログラムを補う（[ガイド](docs/ja/adapters.md)） |
 | `vrsi import-shinka STORE programs.sqlite --run R` | ShinkaEvolve のデータベースのプログラムを取り込む: コードのハッシュ、系譜、プログラムごとのスコアと正しさ（[ガイド](docs/ja/adapters.md)） |
+| `vrsi watch STORE openevolve\|shinka PATH --run R` | 実行中の OpenEvolve または ShinkaEvolve の探索のファイルを別プロセスから追いかけ、新しいものを記録する。探索は変更しない（[ガイド](docs/ja/adapters.md)） |
 | `vrsi import-verl STORE DIR --run R` | verl 学習のサンプルごとの検証ファイル（`<step>.jsonl`）を取り込む: 学習ステップをまたいだ各サンプル（[ガイド](docs/ja/adapters.md)） |
 | `vrsi adapter new NAME [--dir DIR] [--via callback]` | 新しいアダプターを始める：アダプタークラスとその契約テスト（[ガイド](docs/ja/adapter-sdk.md)） |
 | `vrsi adapter list` | インストール済みパッケージが登録したアダプターを一覧表示 |
 | `vrsi template list\|show\|validate\|new\|import\|export\|use` | テンプレートの一覧、表示、コピー、インポート、エクスポート、使用：RSI ループの種類ごとに CSV ファイル 1 つ（[ガイド](docs/ja/templates.md)） |
-| `vrsi skill list\|install\|plugin` | コーディングアシスタント向けの vRSI スキル（ループの記録、アダプターの作成）を、Codex、Claude Code、WorkBuddy、opencode、VS Code、Trae、Antigravity、Gemini CLI が読む場所に置く、またはプラグインとして書き出す（[ガイド](docs/ja/coding-tools.md)） |
+| `vrsi skill list\|install\|plugin\|navigator` | どのコーディングアシスタントにも vRSI の使い方を伝える 1 つのファイル `navigator.md` を書き出す、またはコーディングアシスタント向けの vRSI スキル（ループの記録、アダプターの作成）を、Codex、Claude Code、WorkBuddy、opencode、VS Code、Trae、Antigravity、Gemini CLI が読む場所に置く、またはプラグインとして書き出す（[ガイド](docs/ja/coding-tools.md)） |
 | `vrsi metrics STORE [--out FILE]` | ストアの指標を 1 つの CSV の表として出力：数値のみで、レコードの内容は含まない |
 | `vrsi-center serve DIR` · `vrsi-center uplink STORE --center HOST:PORT ...` · `vrsi-center cert NAME` | 複数のサブノードのための中央ノード、サブノード側の送信プロセス、両者間のリンク用の鍵と証明書（[ガイド](docs/ja/center.md)） |
 | `vrsi hook claude-code STORE --settings` | フック経由で Claude Code のツール呼び出しを記録（[ガイド](docs/ja/adapters.md)） |
@@ -317,6 +318,31 @@ vRSI は記録して報告します。判断はしません。データに起こ
    どの数値もその元になったログの行へたどれます。証拠レベルはこれらの事実の任意の読み方で、vRSI の解釈と明記されます。
 
 ループ自身の決定規則はループの中にとどまります。vRSI はループが下した決定を記録し、自分で決定することはありません。
+
+## vRSI のエンジニアリング
+
+vRSI は他者が検証できなければならない記録を残すので、vRSI 自身のエンジニアリングも検証できるようにしています。
+[エンジニアリング・ハンドブック](docs/ja/engineering.md)の各要求には、それを強制するテストまたはツールが書かれており、
+要求が確認手段を失うとテストが失敗します。
+
+* **すべての変更を監査します。** テスト、lint、厳格な型チェック、セキュリティスキャンが通ったときだけ変更を記録でき、
+  その後は作成者以外の人がレビューします。CI と pre-push フックは、どの変更記録にも説明されていないファイルを拒否します
+  （[`audit/`](audit/)、`tools/change_audit/`）。
+* **すべての変更は製品カードとリリースノートを更新します。** 更新しない場合は、記録にその理由を書きます
+  （[spec-card.md](docs/ja/spec-card.md)、[CHANGELOG.md](CHANGELOG.md)）。
+* **出力の規則は一つ。** コマンドは結果を標準出力に、エラーを標準エラーに出します。それ以外はすべて Python の `logging`
+  を通り、形式は一つ（テキストまたは JSON）です。lint の規則が紛れ込んだ `print` 呼び出しを止めます。
+* **形式がずれることはありません。** CI は JSON Schema と、正しいログと改ざんされたログからなる適合性スイートを作り直し、
+  少しでも違えば失敗します。
+* **利用者がインストールするとおりにテストします。** テストはビルドした wheel に対して、Linux（x86-64 と ARM64）、macOS、
+  Windows の Python 3.8 から 3.14、Alpine（musl）で実行し、JavaScript のテストは Node 18 から 22 で実行します。
+* **コアは小さく、ローカルのままです。** コアにはサードパーティの依存も、他のマシンに接続するコードもありません。
+  どのパッケージが何を import してよいかは構成テストが強制します。
+* **検証できるリリース。** 各リリースには署名済みマニフェストが付きます。標準ライブラリだけで動くスクリプトが、
+  パッケージが完全で、変更されておらず、保守者からのものであることを確認します
+  （[verify-package.md](docs/ja/verify-package.md)）。
+* **コーディングアシスタントに対応。** よく使われるコーディングツール向けのスキルが、vRSI の使い方とアダプターの書き方を
+  伝えます（[coding-tools.md](docs/ja/coding-tools.md)）。
 
 ## 開発
 

@@ -5,7 +5,7 @@ it, how to record a loop, how to check the result, where errors and debug output
 It needs no plugin and no framework. Put it in the project and tell the assistant to read it, for example with one
 line in `AGENTS.md` or `CLAUDE.md`: "Before writing code that uses vRSI, read navigator.md."
 
-Written for vRSI 0.1.0a6. Check the installed version with `vrsi --version`; get the file that matches it with
+Written for vRSI 0.1.0a7. Check the installed version with `vrsi --version`; get the file that matches it with
 `vrsi skill navigator`.
 
 ## 1. What vRSI is
@@ -49,7 +49,7 @@ vrsi demo ./demo-store      # a simulated run to look at, no model or GPU needed
 
 * Python: PyPI packages `vrsi` and `vrsi-center`. Node.js: the npm package `@vrsi/vrsi` (a verifier and reader).
 * Source, releases and documentation: https://github.com/gausstang/vRSI, this version at
-  https://github.com/gausstang/vRSI/tree/v0.1.0a6. Licence Apache-2.0.
+  https://github.com/gausstang/vRSI/tree/v0.1.0a7. Licence Apache-2.0.
 * Every release has a signed manifest on its GitHub release page. The user can check a downloaded or installed
   package with `tools/verify/vrsi_verify.py` from the source (guide: `docs/verify-package.md`); the release key's
   fingerprint is in `SECURITY.md`.

@@ -15,7 +15,7 @@
    これを確認します）。`CHANGELOG.md` の "Unreleased" を、日付を付けて新しいバージョンへ移す。日本語、韓国語、スペイン語、
    ドイツ語、フランス語のドキュメントを英語のページに合わせて最新にする（リリースの間は英語と簡体字中国語だけを最新に
    保ちます。[engineering.md](engineering.md) を参照）。コードブロックはすべての言語で同一のままにする。製品カード
-   （[spec-card.md](spec-card.md)）に新しいバージョンと日付を書き、数値を測り直す（`python tools/audit/footprint.py`）。
+   （[spec-card.md](spec-card.md)）に新しいバージョンと日付を書き、数値を測り直す（`python tools/audit/footprint.py`）。`src/vrsi/skill/navigator.md` でバージョンを示す 2 か所にも新しいバージョンを書く（テストが両方を確認します）。
 4. ビルドして確認する:
    ```bash
    python -m build && python -m build --outdir dist packages/vrsi-center && python -m twine check dist/*

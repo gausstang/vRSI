@@ -198,6 +198,7 @@ contenga una referencia a una carga útil debe (MUST) tener `pd` = `ref`.
 | `reuse` | lista de funciones | no | funciones de reutilización activadas (§7); debe (MUST) estar vacía en modo observe |
 | `metrics` | lista de `{name, lower_is_better, score_type, min?, max?, exact?}` | no | declaraciones de métricas; `score_type` ∈ binary, continuous, levels. `exact: true` declara que la puntuación es determinista y que los ítems de dev son el objetivo completo, no una muestra (por ejemplo, una única instancia de optimización); una ganancia positiva en dev da entonces E2 sin prueba de significación, y E2 es el nivel más alto |
 | `holdout_budget` | entero | no | número de usos medidos del holdout permitidos (§7.3) |
+| `budget` | objeto | no | lo que se dio al bucle al empezar: cualquiera de `usd`, `tokens`, `evals`, `secs`, `iterations` (al menos uno); véase `run_end` |
 | `retention_days` | entero | no | plazo de conservación de las cargas útiles |
 | `seed` | entero | no | semilla de la ejecución |
 | `config` | hash de contenido | no | hash de la configuración de la ejecución |
@@ -228,6 +229,7 @@ El bit *i* de todo resultado que haga referencia a este índice es el elemento `
 | `label` | cadena ≤200 | no | etiqueta legible |
 | `size` | entero | no | tamaño del contenido en bytes |
 | `train` | UUIDv7 | no | id del registro `train` del entrenamiento que produjo este artefacto |
+| `shown` | lista de ids (≤64) | no | otros artefactos registrados que se mostraron al proponente cuando hizo este, **además de sus padres**: inspiraciones, ejemplos tomados de un archivo o de una lista de los mejores candidatos. NO DEBE contener `hash` ni un id de `parents`; los ids son únicos. Ausente = el escritor no lo dice |
 
 #### `eval` — una evaluación de un artefacto sobre un índice de elementos
 | campo | tipo | oblig. | significado |
@@ -238,11 +240,13 @@ El bit *i* de todo resultado que haga referencia a este índice es el elemento `
 | `metric` | nombre | sí | |
 | `n` | entero | sí | igual al `n` del índice |
 | `k` | entero ≥ 1 | sí | muestras por elemento |
-| `bits` / `counts` / `scores` | | exactamente uno | resultados por elemento: bitset (requiere `k` = 1); recuentos de aciertos 0..k; números |
+| `bits` / `counts` / `scores` | | exactamente uno, salvo si falló | resultados por ítem: bitset (requiere `k` = 1); recuentos de aciertos 0..k; números. Ausentes cuando la evaluación falló |
 | `mask` | bitset | no | elementos realmente evaluados; ausente = todos |
 | `seed` | entero | no | semilla de la réplica (el nivel de evidencia E3 necesita ≥2 semillas distintas) |
-| `mean` | número | sí | media sobre los elementos evaluados (recuentos: aciertos / (k · elementos)) |
+| `mean` | número | sí, salvo si falló | media sobre los ítems evaluados (recuentos: aciertos / (k · ítems)). Ausente cuando la evaluación falló |
 | `cost` | `{usd, secs, tok_in, tok_out}` | no | |
+| `outcome` | `ok` / `error` / `timeout` / `invalid` / `infra` | no | cómo terminó la evaluación; ausente = `ok`. Cualquier otro valor significa que el candidato **no obtuvo puntuación** |
+| `error` | nombre de clase ≤128 | no | clase o tipo del error que terminó una evaluación fallida (`ZeroDivisionError`, `TimeoutError`); nunca el mensaje. Solo con un `outcome` distinto de `ok` |
 | `attempt` | int ≥ 1 | no | qué intento sobre estos ítems registra esta evaluación; 1 = el primero. Ausente = el escritor no lo dice |
 | `after` | UUIDv7 | no | `id` del registro `eval` del intento al que sigue este; solo con `attempt` ≥ 2 |
 | `feedback` | `{kind, items?, hints?}` | no | qué se le mostró al sistema evaluado sobre el intento anterior antes de que lo intentara de nuevo; solo con `attempt` ≥ 2 |
@@ -256,6 +260,18 @@ pista), `reference` (la respuesta de referencia), `critique` (una revisión hech
 `feedback.hints` da, exactamente para esos ítems en el orden del índice, el hash de contenido (o el seudónimo, y
 entonces `pd` = `pseudo`) de lo que se mostró a cada uno. El texto de una pista nunca se almacena. Estos campos son
 hechos que el bucle informa; vRSI no deriva nada de ellos y compara los intentos solo por los resultados registrados.
+
+**Fallida antes de una puntuación.** Un candidato cuya evaluación terminó sin resultado se registra como un `eval` con
+un `outcome` distinto de `ok`: `error` (lanzó un error o salió con error), `timeout` (se quedó sin tiempo), `invalid`
+(una comprobación lo rechazó antes de puntuarlo; por ejemplo, no compiló o una guarda lo rechazó) o `infra` (falló la
+máquina o un servicio, no el candidato). Ese registro no tiene `bits`, `counts`, `scores`, `mask` ni `mean`: una
+puntuación que el framework escribió solo para representar «sin resultado» (por ejemplo 0.0) no se registra como
+puntuación. `error` nombra la clase o el tipo del error; el mensaje nunca se guarda, porque puede contener datos
+personales o el contenido del candidato. Los lectores mantienen las evaluaciones fallidas separadas de las
+puntuadas: las cuentan (cuántos candidatos fallaron y cómo) y las dejan fuera de toda media, comparación y
+estadística. Un fallo de ítems sueltos dentro de una evaluación que sí produjo resultados queda en los resultados tal
+como lo puntuó el evaluador. Una propuesta que no produjo ningún candidato no tiene `artifact` que evaluar y no es un
+`eval`; cuenta en `family_size` (§ `decision`).
 
 #### `stats` — estadísticas pareadas combinables, `d_i = cand_i − base_i`
 `base`, `cand`, `split`, `metric`, `index`, `n`, `sum_d` (Σd), `sum_d2` (Σd²), `n10` (la base acierta, el candidato falla),
@@ -347,7 +363,9 @@ Un registro `train` sin registro `train_end` no informó de su fin: falló, fue 
 | `error` | string ≤128 | nombre de la clase de la excepción cuando `outcome` es `error`; nunca el mensaje |
 
 #### `tool_call` — una llamada a herramienta de un harness de agentes
-Los argumentos y los resultados nunca se guardan. `args`, `result`, `session` y `call` son seudónimos HMAC (§3.3), por lo que `pd` es `pseudo` si alguno está presente. Valores `args` iguales significan entradas iguales.
+Los argumentos y los resultados nunca se guardan. `args`, `result`, `session`, `call` y `parent` son seudónimos HMAC (§3.3), así que `pd` es `pseudo` cuando alguno de ellos está presente. Valores iguales de `args` significan entradas iguales.
+
+**Llamadas hechas desde código (programmatic tool calling).** Un modelo puede escribir un programa que llame a herramientas, por ejemplo con el programmatic tool calling de la API de Claude, donde cada bloque `tool_use` de una llamada así nombra la ejecución de código en `caller.tool_id`. El programa recibe los resultados; solo su propia salida entra en el contexto del modelo. `via` `code` marca una llamada así y `parent` contiene el hash con clave del id de la ejecución de código, de modo que `parent` es igual al `call` del propio registro de esa ejecución cuando el harness la registra con su id. Sin `via`, el registro no dice cómo se hizo la llamada.
 
 | campo | tipo | significado |
 |---|---|---|
@@ -363,7 +381,22 @@ Los argumentos y los resultados nunca se guardan. `args`, `result`, `session` y 
 | `result`, `result_size` | pseudonym, int | seudónimo y tamaño en bytes del resultado serializado |
 | `latency_ms` | number | duración medida por el harness |
 | `artifact` | id | candidato que el agente estaba ejecutando, si se conoce |
+| `via` | enum | `direct` (el modelo pidió la llamada) o `code` (un programa que escribió el modelo hizo la llamada; su resultado fue a ese programa, no al contexto del modelo) |
+| `parent` | seudónimo | seudónimo del id, según el harness, de la ejecución de código que hizo la llamada; solo con `via` `code` |
 | `at` | string (ns) | tiempo Unix en ns en que el harness informó de la llamada, cuando el registro se escribió más tarde (spool del hook) |
+
+#### `run_end` — el bucle informó de cómo terminó la ejecución
+Una ejecución sin registro `run_end` no informó de su final: falló, se terminó a la fuerza, sigue en marcha o su framework no lo dice. El registro se escribe solo cuando el bucle dice que la ejecución terminó (`Recorder.end(...)` o un adaptador que ve el evento de fin del framework), nunca porque se cerró un recorder. Una ejecución que se reanuda y vuelve a terminar escribe otro `run_end`; cuenta el último.
+
+| campo | tipo | significado |
+|---|---|---|
+| `outcome` | enum | `done` (la propia regla de parada del bucle), `budget` (el bucle dice que se agotó un presupuesto), `stopped` (detenida desde fuera) o `error` |
+| `error` | string ≤128 | nombre de la clase de la excepción cuando `outcome` es `error`; nunca el mensaje |
+| `best` | id de artefacto | el artefacto que el bucle eligió al final, cuando nombra uno |
+| `used` | objeto | lo que usó la ejecución, en las unidades de `run.budget`: `usd`, `tokens`, `evals`, `secs`, `iterations` (al menos uno) |
+| `budget` | objeto | un presupuesto que el bucle solo nombra al final, mismas unidades; uno conocido al empezar va en `run.budget` |
+
+vRSI no juzga si se respetó un presupuesto: la vista general muestra la parte usada junto al resultado del que informó el bucle.
 
 #### `latent` — referencia a un vector o tensor
 `hash` (SHA-256 de los bytes), `space` (hash que identifica los pesos del codificador, la capa, el pooling, la
@@ -431,9 +464,9 @@ Se escribe cuando una ejecución se configura desde una plantilla ([Plantillas](
 
 1. `item_index.n == len(items)`; `eval.n` es igual al `n` del índice referenciado; las longitudes de los bitsets coinciden con `n`.
 2. `eval` tiene exactamente uno de `bits`, `counts`, `scores`; `bits` requiere `k == 1`; todo recuento ≤ `k`.
-3. `stats.n10 + stats.n01 ≤ stats.n`; `base ≠ cand`; `decision.base ≠ decision.artifact`; un artefacto no es su propio padre.
+3. Un `eval` contiene exactamente uno de `bits`, `counts`, `scores` y un `mean`, salvo que su `outcome` sea distinto de `ok`, en cuyo caso no contiene ninguno de ellos ni `mask`; `error` solo con un resultado así. `stats.n10 + stats.n01 ≤ stats.n`; `base ≠ cand`; `decision.base ≠ decision.artifact`; un artefacto no es su propio padre; `artifact.shown` contiene ids únicos, ni `hash` ni un padre, y `pd` es `pseudo` cuando uno de ellos es un seudónimo.
 4. Coherencia de `pd` (§6.1); `run.reuse` vacío en modo observe; `ts` y `tns` coinciden.
-5. `train_log` tiene `metrics` o `nonfinite`, y ningún nombre en ambos; `train_end.error` solo con `outcome` `error`; `train.params.trainable ≤ total`; un `tool_call` con `session`, `call`, `args` o `result` tiene `pd` `pseudo`.
+5. `train_log` tiene `metrics` o `nonfinite`, y ningún nombre en ambos; `train_end.error` solo con `outcome` `error`; `train.params.trainable ≤ total`; `run_end.error` solo con `outcome` `error`, y `pd` es `pseudo` cuando `run_end.best` es un seudónimo; un `tool_call` con `session`, `call`, `args`, `result` o `parent` tiene `pd` `pseudo`, y `parent` solo aparece con `via` `code`.
 6. `adapter.observes` y `adapter.roles` no contienen ningún valor dos veces; `roles` solo cuando `observes` incluye `model_call`.
 7. `eval.after` y `eval.feedback` solo con `attempt` ≥ 2; `after` no es el `id` del propio registro; `feedback.items`
    tiene longitud `n`; `feedback.hints` necesita `feedback.items` y tiene una entrada por cada ítem marcado en él.
@@ -518,6 +551,18 @@ claves y las cargas útiles nunca se exportan. Exportar un almacén cifrado requ
   confianza cero `mac`/`anchored`.
 * Añadidos a `vrsi/0.1` el 2026-12-10, todos opcionales: `eval.attempt`, `eval.after`, `eval.feedback`. Un registro
   que no los usa queda igual y es válido. Un lector construido antes de esa fecha rechaza un registro que los usa.
+* Añadidos a `vrsi/0.1` el 2026-12-30, ambos opcionales: `tool_call.via` y `tool_call.parent` (llamadas hechas desde
+  código, programmatic tool calling). Un registro sin ellos no cambia y es válido. Un lector construido antes de esa
+  fecha rechaza un registro que los use.
+* Añadido a `vrsi/0.1` el 2026-12-30, opcional: `artifact.shown` (lo que se mostró al proponente además de los
+  padres). Un registro sin él no cambia y es válido. Un lector construido antes de esa fecha rechaza un registro que
+  lo use.
+* Añadidos a `vrsi/0.1` el 2026-12-31, opcionales: `eval.outcome` y `eval.error` (una evaluación que falló antes de
+  una puntuación); con un `outcome` distinto de `ok`, los resultados y `mean` están ausentes. Un registro sin ellos no
+  cambia y es válido. Un lector construido antes de esa fecha rechaza un registro que los use.
+* Añadidos a `vrsi/0.1` el 2026-12-31, opcionales: `run.budget` y el tipo de registro `run_end` (cómo terminó una
+  ejecución, su mejor artefacto y lo que usó). Un registro sin ellos no cambia y es válido. Un lector construido antes
+  de esa fecha rechaza un registro que los use.
 
 ## 12. Ejemplo comentado
 

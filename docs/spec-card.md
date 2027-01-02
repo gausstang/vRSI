@@ -2,7 +2,7 @@
 
 **English** · [简体中文](zh-CN/spec-card.md) · [日本語](ja/spec-card.md) · [한국어](ko/spec-card.md) · [Español](es/spec-card.md) · [Deutsch](de/spec-card.md) · [Français](fr/spec-card.md)
 
-**vRSI 0.1.0a6** (alpha, released 2026-12-23) · card of 2026-12-29 · updated with every change
+**vRSI 0.1.0a7** (alpha, released 2027-01-02) · card of 2027-01-02 · updated with every change
 ([engineering.md](engineering.md), R14) · what changed: [CHANGELOG](../CHANGELOG.md)
 
 "Measured" below means: `python tools/audit/footprint.py` on one cloud machine (4 virtual cores Intel Xeon 2.30 GHz,
@@ -28,7 +28,7 @@
 | Optional | `cryptography` (encryption at rest), `pyarrow` (Parquet export), `pyyaml` (reading a PenguinHarness scoreboard), `vrsi-center` (centre node), Node.js 18 (npm reader) |
 | Processor | no minimum stated; one core is enough for the numbers in section 5 |
 | Memory | about 25 MiB for a recording process (section 4); the dashboard needs more as the store grows |
-| Disk | 1.4 MB installed, plus the store (section 6) |
+| Disk | 1.5 MB installed, plus the store (section 6) |
 | Network, GPU | not needed |
 
 ## 3. Security

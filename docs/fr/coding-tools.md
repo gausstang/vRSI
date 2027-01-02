@@ -10,6 +10,25 @@ framework avec le [SDK d'adaptateurs](adapter-sdk.md). Les mêmes skills servent
 `vrsi skill` place les deux là où chaque outil les lit, et l'assistant choisit celui qui convient à la demande. Rien
 n'est téléchargé et rien n'est publié : les fichiers sortent du paquet `vrsi` installé.
 
+## Sans skills : navigator.md
+
+Tout assistant peut aussi apprendre vRSI à partir d'**un seul fichier Markdown**, `navigator.md`, sans plugin, sans
+répertoire de skills et sans framework. Il contient ce que l'assistant doit savoir : ce que vRSI fait et ne fait pas,
+où le télécharger et comment vérifier un paquet, les règles d'une intégration, le code d'enregistrement minimal,
+comment prouver le résultat, où vont les erreurs, la sortie de débogage et les rapports de plantage, comment signaler
+un bogue ou un problème de sécurité, et où se trouvent les deux skills pour les détails. Il est écrit pour la version
+installée et livré dans le paquet `vrsi` :
+
+```bash
+vrsi skill navigator                       # writes ./navigator.md
+vrsi skill navigator --to docs/navigator.md
+```
+
+Indiquez-le ensuite à l'assistant, par exemple avec une ligne dans `AGENTS.md` ou `CLAUDE.md` : « Before writing code
+that uses vRSI, read navigator.md. » Une copie modifiée n'est remplacée qu'avec `--force`. `navigator.md` est vérifié
+par les mêmes tests que les skills (son exemple s'exécute, chaque commande et option qu'il nomme existe, sa version
+est celle du paquet).
+
 ## 1. Installer les skills
 
 ```bash
@@ -110,7 +129,7 @@ sans que cela se voie.
 
 ## 4. Limites
 
-* Les skills ne sont écrits qu'en anglais, parce que c'est l'assistant qui les lit, pas l'utilisateur.
+* Les skills et `navigator.md` sont écrits en anglais seulement, parce que c'est l'assistant qui les lit, pas l'utilisateur.
 * L'application de bureau de WorkBuddy n'a pas été exécutée. Les répertoires ci-dessus sont ceux de CodeBuddy Code,
   le programme en ligne de commande que décrit la documentation de WorkBuddy. Si votre WorkBuddy lit un autre
   répertoire, utilisez `--to`.

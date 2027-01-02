@@ -71,7 +71,8 @@ Le relecteur vérifie que :
 
 | contrôle | commande | quand |
 |---|---|---|
-| tests | `python -m pytest -q` | à chaque fiche ; CI sur chaque Python et système pris en charge |
+| les quatre ci-dessous, puis l'audit des changements | `python tools/change_audit/change_audit.py gates` | avant une pull request (les mêmes contrôles qu'un enregistrement et que la CI) |
+| tests, avec un seuil de couverture des branches (`fail_under` dans `pyproject.toml`) | `python -m pytest -q --cov` | à chaque enregistrement ; CI sur chaque Python et système pris en charge (couverture dans un job) |
 | lint, avec règles de sécurité | `ruff check src tests scripts tools examples packages` | à chaque fiche ; CI |
 | types | `mypy` | à chaque fiche ; CI |
 | analyse de sécurité | `bandit -q -r src/vrsi packages/vrsi-center/src -ll` | à chaque fiche ; CI, qui lance aussi `pip-audit` |
@@ -113,10 +114,11 @@ conserve pour rendre compte de ses changements ; un contributeur peut utiliser u
 Étapes et clé de version : [releasing.md](releasing.md). Ce que les clients font du résultat :
 [verify-package.md](verify-package.md).
 
-## 7. Lacunes connues (2026-12-08)
+## 7. Lacunes connues (2026-12-29)
 
-* La clé de version existe depuis le 2026-12-10 (empreinte dans [verify-package.md](verify-package.md)), mais aucun paquet n'a
-  encore été signé avec elle. C'est une seule clé sur la machine du responsable du projet ; il n'y a ni second signataire ni procédure pour la remplacer.
+* Il existe une clé de publication (depuis le 2026-12-10, empreinte dans [verify-package.md](verify-package.md)) ;
+  chaque version depuis 0.1.0a1 est signée avec elle. Elle se trouve sur la machine du responsable du projet ; il n'y
+  a pas de second signataire ni de procédure pour la remplacer.
 * Les noms dans les fiches de changement sont saisis, pas signés.
 * `pip-audit` (avis connus sur les dépendances) a besoin du réseau et ne tourne qu'en CI.
 * Deux fonctions sont bien plus complexes que les autres (`_semantic`, `verify_store`) ; R10 y est difficile à
@@ -126,3 +128,6 @@ conserve pour rendre compte de ses changements ; un contributeur peut utiliser u
   contenu des traductions ; les mettre à jour est une étape de la liste de contrôle de publication.
 * La CI hébergée ne tourne à chaque push vers le dépôt public que depuis le 2026-12-10. Avant cette date, les
   contrôles ne s'exécutaient que lorsqu'un changement était enregistré.
+* Les GitHub Actions sont épinglées sur un commit (la version figure dans un commentaire à côté) ; Dependabot propose
+  les mises à jour. Les scripts de robustesse et de performance de `tools/audit/` sont lancés à la main avant une
+  version, pas dans la CI.
