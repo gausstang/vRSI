@@ -5,6 +5,15 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
 
 ## [Unreleased]
 
+## [0.1.0a7] - 2027-01-02
+
+Seventh alpha. Bypass capture goes further: `vrsi watch` follows a running OpenEvolve or ShinkaEvolve search from
+a separate process, and the format records what the proposer was shown (`artifact.shown`), evaluations that failed
+before a score (`eval.outcome`, `eval.error`), tool calls made from code (`tool_call.via`, `tool_call.parent`), and
+the run's budget and how it ended (`run.budget`, `run_end`). All new fields are optional additions to `vrsi/0.1`; a
+log without them is unchanged and valid. Also new: `navigator.md` for coding assistants, one log format for the
+whole package, and one command for every quality check.
+
 ### Added
 - **The run's budget and how it ended: `run.budget` and the record `run_end`** (decision of the project owner,
   2026-12-31). RSI papers compare gains under a fixed budget, and a run that finished could not be told apart
@@ -84,6 +93,15 @@ and the project uses [Semantic Versioning](https://semver.org/). The data format
   format, recording and the dashboard are unchanged.
 
 ### Changed
+- **Release 0.1.0a7** (approved by the project owner, 2027-01-02): version 0.1.0a7 for `vrsi`, `vrsi-center` and
+  npm (`0.1.0-alpha.7`), also in `navigator.md` and `CITATION.cff`; the pages changed since 0.1.0a6 brought up to
+  date in Japanese, Korean, Spanish, German and French (README command rows and section "How vRSI is engineered";
+  `adapters.md` on programmatic tool calling, failed evaluations, `shown`, budgets and `vrsi watch`;
+  `coding-tools.md` on `navigator.md`; `data-format.md` on the new fields and `run_end`; `debugging.md` on the log;
+  `engineering.md`, `releasing.md` and the product card), code blocks identical to English; conformance manifests
+  regenerated; quickstart run again. Footprint measured again: installed `vrsi` 1.51 MB in 120 files (wheel
+  0.51 MB); recording 0.57 ms per candidate on this run of the shared cloud machine, within the spread seen
+  before, so the card keeps its time and memory numbers.
 - `vrsi import-openevolve` and `vrsi import-shinka` run again on the same files into the same run write nothing
   new (they added every measurement a second time). A measurement of a program is written only when the run does
   not yet hold as many measurements of that code and metric as the files give, and a best-program decision only

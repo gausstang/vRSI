@@ -69,7 +69,8 @@ El revisor comprueba que:
 
 | control | comando | cuándo |
 |---|---|---|
-| pruebas | `python -m pytest -q` | en cada registro; CI en cada Python y sistema admitido |
+| las cuatro de abajo y después la auditoría de cambios | `python tools/change_audit/change_audit.py gates` | antes de un pull request (las mismas comprobaciones que un registro y el CI) |
+| pruebas, con un mínimo de cobertura de ramas (`fail_under` en `pyproject.toml`) | `python -m pytest -q --cov` | en cada registro; CI en cada Python y sistema compatibles (la cobertura en un trabajo) |
 | lint, con reglas de seguridad | `ruff check src tests scripts tools examples packages` | en cada registro; CI |
 | tipos | `mypy` | en cada registro; CI |
 | análisis de seguridad | `bandit -q -r src/vrsi packages/vrsi-center/src -ll` | en cada registro; CI, que también ejecuta `pip-audit` |
@@ -111,10 +112,11 @@ cuenta de sus cambios; un colaborador puede usar un alias.
 Pasos y clave de versión: [releasing.md](releasing.md). Qué hacen los clientes con el resultado:
 [verify-package.md](verify-package.md).
 
-## 7. Carencias conocidas (2026-12-08)
+## 7. Carencias conocidas (2026-12-29)
 
-* La clave de versión existe desde el 2026-12-10 (huella en [verify-package.md](verify-package.md)), pero aún no se ha firmado
-  ningún paquete con ella. Es una sola clave en la máquina del responsable del proyecto; no hay segundo firmante ni procedimiento para sustituirla.
+* Hay una clave de publicación (desde el 2026-12-10, huella en [verify-package.md](verify-package.md)); cada versión
+  desde 0.1.0a1 está firmada con ella. Está en la máquina del responsable del proyecto; no hay un segundo firmante ni
+  un procedimiento para reemplazarla.
 * Los nombres de los registros de cambio se escriben a mano, no se firman.
 * `pip-audit` (avisos conocidos en las dependencias) necesita la red y solo se ejecuta en CI.
 * Dos funciones son mucho más complejas que el resto (`_semantic`, `verify_store`); ahí R10 es difícil de revisar.
@@ -123,3 +125,6 @@ Pasos y clave de versión: [releasing.md](releasing.md). Qué hacen los clientes
   las traducciones; ponerlas al día es un paso de la lista de publicación.
 * El CI alojado se ejecuta en cada push al repositorio público solo desde el 2026-12-10. Antes de esa fecha los
   controles se ejecutaban solo al registrar un cambio.
+* Las GitHub Actions están fijadas a un commit (la versión está en un comentario al lado); Dependabot propone
+  actualizaciones. Los scripts de robustez y rendimiento de `tools/audit/` se ejecutan a mano antes de una versión,
+  no en el CI.

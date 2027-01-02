@@ -22,11 +22,36 @@ vrsi verify STORE --json     # machine-readable report
 VRSI_DEBUG=1 vrsi verify STORE          # Windows PowerShell: $env:VRSI_DEBUG=1; vrsi verify STORE
 ```
 
-ライブラリのログは、`vrsi` という名前の標準 `logging` ロガーに出力されます。
+### ログ
+
+コマンドは結果を標準出力に、エラー（`error: ...`）を標準エラーに出します。それ以外、つまり実行中に起きることは
+すべて標準の `logging` モジュールに送られます。サーバーが起動した、ログインが既定のままである、レコードを書けなかった、
+センターが表を拒否した、リンクが切れた、などです。コマンド `vrsi` と `vrsi-center` は、このログを 1 レコード 1 行で
+標準エラーに書きます。
+
+```
+2026-12-27T12:40:01Z WARNING vrsi.core.recorder: failed to record eval (loop continues)
+```
+
+時刻は UTC で、その後にレベル（`DEBUG`、`INFO`、`WARNING`、`ERROR`）、ロガー、メッセージが続きます。各モジュールは
+自分の名前（`vrsi.core.recorder`、`vrsi.dashboard.server`、`vrsi_center.server` など）でログを書くので、ロガー
+`vrsi` と `vrsi_center` がそのすべてを含みます。2 つの変数で変えられます。
+
+| 変数 | 値 | 既定 |
+|---|---|---|
+| `VRSI_LOG_LEVEL` | `DEBUG`、`INFO`、`WARNING`、`ERROR` | `INFO`。`VRSI_DEBUG` が設定されていれば `DEBUG` |
+| `VRSI_LOG_FORMAT` | `text`、または `json`：1 行に 1 オブジェクトで `ts`、`level`、`logger`、`msg`、トレースバック付きの `exc` | `text` |
+
+`DEBUG` では、ダッシュボードとセンターがすべてのリクエスト（メソッド、パス、ステータス。クライアントのアドレスは
+決して含めない）を、センターは閉じた接続それぞれのトレースバックをログに書きます。ログにはペイロード、プロンプト、
+鍵、パスワードは含まれません。
+
+vRSI を import するプログラムは、どのライブラリでも同じように自分でログを設定します。その場合 vRSI はハンドラーを
+追加しません。何も設定しなくても、Python は `WARNING` と `ERROR` を標準エラーに表示します。もっと見るには：
 
 ```python
 import logging
-logging.basicConfig(level=logging.DEBUG)
+logging.basicConfig(level=logging.INFO)
 logging.getLogger("vrsi").setLevel(logging.DEBUG)
 ```
 
@@ -157,7 +182,7 @@ vrsi crash-report delete NAME           # or --all
   所有者だけが読めます。何も送信されません。issue に何を添付するかはあなたが決めます。新しい 20 件だけを残し、
   古いものは削除します。
 - **含まれるもの：** vRSI、データ形式、Python のバージョン、OS とプロセッサー、コマンドの語とオプション、設定されて
-  いる `VRSI_*` 変数の名前（値は `VRSI_LANG`、`VRSI_ZERO_TRUST`、`VRSI_DEBUG`、`VRSI_CRASH_DUMP` のみ）、そしてエラーと
+  いる `VRSI_*` 変数の名前（値は `VRSI_LANG`、`VRSI_ZERO_TRUST`、`VRSI_DEBUG`、`VRSI_CRASH_DUMP`、`VRSI_LOG_LEVEL`、`VRSI_LOG_FORMAT` のみ）、そしてエラーと
   その原因、トレースバック（ファイル、行、関数。コード行は vRSI と Python 自身のファイルだけ）。
 - **含まれないもの：** ログのレコード、ペイロード、プロンプト、鍵、パスフレーズ、パスワード。ホスト名、ユーザー名、
   すべての絶対パス（ホーム、作業ディレクトリ、ストア、コマンドに渡したファイル）は `<host>`、`<user>`、`<path>` に、

@@ -9,6 +9,22 @@
 모든 도구가 같은 스킬을 씁니다. `vrsi skill`은 둘 다 각 도구가 읽는 위치에 두고, 어시스턴트가 요청에 맞는 쪽을 고릅니다.
 아무것도 내려받지 않고 아무것도 게시하지 않습니다. 파일은 설치된 `vrsi` 패키지에서 나옵니다.
 
+## 스킬 없이: navigator.md
+
+어떤 어시스턴트든 플러그인, 스킬 디렉터리, 프레임워크 없이 **Markdown 파일 하나**, `navigator.md`로 vRSI를 배울 수
+있습니다. 여기에는 어시스턴트가 알아야 할 것이 들어 있습니다: vRSI가 하는 일과 하지 않는 일, 어디서 내려받고 패키지를
+어떻게 확인하는지, 통합 규칙, 최소 기록 코드, 결과를 증명하는 법, 오류·디버그 출력·크래시 덤프가 가는 곳, 버그나 보안
+문제를 알리는 법, 자세한 내용을 담은 두 스킬의 위치. 설치된 버전에 맞춰 쓰였고 `vrsi` 패키지 안에 들어 있습니다:
+
+```bash
+vrsi skill navigator                       # writes ./navigator.md
+vrsi skill navigator --to docs/navigator.md
+```
+
+그런 다음 어시스턴트가 그것을 읽게 하세요. 예를 들어 `AGENTS.md`나 `CLAUDE.md`에 한 줄: "Before writing code that uses
+vRSI, read navigator.md." 편집한 사본은 `--force`를 주지 않으면 바꾸지 않습니다. `navigator.md`는 스킬과 같은 테스트로
+확인합니다(예제가 실행되고, 언급한 모든 명령과 옵션이 존재하고, 버전이 패키지의 버전임).
+
 ## 1. 스킬 설치
 
 ```bash
@@ -98,7 +114,7 @@ opencode, VS Code, Trae, Antigravity는 스킬을 위해 플러그인이 필요�
 
 ## 4. 한계
 
-* 스킬은 영어로만 쓰여 있습니다. 읽는 쪽이 사용자가 아니라 어시스턴트이기 때문입니다.
+* 스킬과 `navigator.md`는 영어로만 쓰여 있습니다. 읽는 쪽이 사용자가 아니라 어시스턴트이기 때문입니다.
 * WorkBuddy 데스크톱 애플리케이션은 실행하지 않았습니다. 위의 디렉터리는 WorkBuddy 문서가 설명하는 명령줄 프로그램
   CodeBuddy Code의 것입니다. 사용 중인 WorkBuddy가 다른 디렉터리를 읽는다면 `--to`를 쓰세요.
 * VS Code, Trae, Antigravity는 실행하지 않았습니다. 디렉터리는 각 도구의 문서에서 가져왔습니다. 중국 밖 Trae의 사용자

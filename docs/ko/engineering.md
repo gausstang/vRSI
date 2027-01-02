@@ -65,7 +65,8 @@ vRSI 는 위에서 아래로 내려가는 방식으로 개발합니다. 아래�
 
 | 관문 | 명령 | 실행 시점 |
 |---|---|---|
-| 테스트 | `python -m pytest -q` | 기록할 때마다. CI 는 지원하는 모든 Python 과 시스템에서 |
+| 아래 네 가지, 그다음 변경 감사 | `python tools/change_audit/change_audit.py gates` | 풀 리퀘스트 전 (기록과 CI와 같은 확인) |
+| 테스트, 분기 커버리지 하한 포함 (`pyproject.toml`의 `fail_under`) | `python -m pytest -q --cov` | 기록할 때마다; CI는 지원하는 모든 Python과 시스템에서 (커버리지는 한 작업에서) |
 | lint (보안 규칙 포함) | `ruff check src tests scripts tools examples packages` | 기록할 때마다. CI |
 | 타입 | `mypy` | 기록할 때마다. CI |
 | 보안 검사 | `bandit -q -r src/vrsi packages/vrsi-center/src -ll` | 기록할 때마다. CI (CI 는 `pip-audit` 도 실행) |
@@ -99,11 +100,14 @@ audit/changes/ID.json   변경마다 기록 하나
 
 절차와 릴리스 키: [releasing.md](releasing.md). 고객이 결과물로 하는 일: [verify-package.md](verify-package.md).
 
-## 7. 알려진 부족한 점 (2026-12-08)
+## 7. 알려진 부족한 점 (2026-12-29)
 
-* 릴리스 키는 2026-12-10부터 있습니다 (지문은 [verify-package.md](verify-package.md)). 다만 그 키로 서명한 패키지는 아직 없습니다. 키는 프로젝트 책임자의 컴퓨터에 있는 하나뿐이며, 두 번째 서명자도 키를 교체하는 절차도 없습니다.
+* 릴리스 키는 하나입니다 (2026-12-10부터, 지문은 [verify-package.md](verify-package.md)). 0.1.0a1 이후 모든 릴리스가
+  이 키로 서명되었습니다. 키는 프로젝트 책임자의 기기에 있으며, 두 번째 서명자도 키를 교체하는 절차도 없습니다.
 * 변경 기록의 이름은 입력한 것이며 서명되지 않았습니다.
 * `pip-audit` (의존성의 알려진 권고) 은 네트워크가 필요해서 CI 에서만 실행합니다.
 * 두 함수가 나머지보다 훨씬 복잡합니다 (`_semantic`, `verify_store`). 거기서는 R10 을 검토하기 어렵습니다.
 * 릴리스와 릴리스 사이에는 일본어, 한국어, 스페인어, 독일어, 프랑스어 문서가 영어와 중국어 페이지보다 뒤처질 수 있습니다 (프로젝트 책임자의 결정, 2026-12-08). 번역의 내용을 비교하는 검사는 없습니다. 최신으로 맞추는 일은 릴리스 체크리스트의 한 단계입니다.
 * 호스팅된 CI 는 2026-12-10 부터 공개 저장소에 푸시할 때마다 실행됩니다. 그 전에는 품질 관문이 변경을 기록할 때만 실행되었습니다.
+* GitHub Actions는 커밋에 고정되어 있습니다 (버전은 옆의 주석에 있음). 업데이트는 Dependabot이 제안합니다.
+  `tools/audit/`의 견고성·성능 스크립트는 CI가 아니라 릴리스 전에 손으로 실행합니다.

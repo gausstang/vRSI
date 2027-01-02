@@ -5,7 +5,7 @@
       "command": "python -m pytest -q -p no:cacheprovider --cov",
       "exit": 0,
       "name": "tests",
-      "summary": "891 passed, 7 skipped in 70.39s (0:01:10)"
+      "summary": "964 passed, 8 skipped in 82.04s (0:01:22)"
     },
     {
       "command": "python -m ruff check src tests scripts tools examples packages",
@@ -17,7 +17,7 @@
       "command": "python -m mypy",
       "exit": 0,
       "name": "types",
-      "summary": "Success: no issues found in 83 source files"
+      "summary": "Success: no issues found in 85 source files"
     },
     {
       "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
@@ -26,12 +26,12 @@
       "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:101"
     }
   ],
-  "commit": "263c5c9d2c6dae6a1c69d1e395e5a82853accaf32d69c39a79b8111ffd2f241d",
+  "commit": "1e09cd96e9e99185202918d34d0e4507b226686dfd3f927825a8168279176547",
   "companions": {
     "release_notes": "updated",
     "spec_card": "unchanged: Engineering checks only; no change to what the package does, needs or costs"
   },
-  "created": "2026-12-29T05:51:38Z",
+  "created": "2027-01-02T13:38:02Z",
   "files": {
     ".github/workflows/ci.yml": {
       "after": "8a14f49f081c540a0cfc20314d871475926c8b0111bf546e9b27f49314c9a68e",
@@ -42,8 +42,8 @@
       "before": "5bdbbb203c81403635946a446048b6ebda5ef3cc293c2cdbe54fef2fd99738e5"
     },
     "CHANGELOG.md": {
-      "after": "fcc3f7fe9da41a909b3f8922e6ac22f5478e107412161fe94348bb1460330f58",
-      "before": "952bced4371aec6e2513db96bd59a41c61a9da9626055215e5526e4d5b891c26"
+      "after": "7a20161774ea7c21f44a6e545378dd21fd80e82ae4264c6ade01509aac685673",
+      "before": "15aad6b96d90713ebda162cd48cf76149c5a73c1ffd73f4bbee2577b81caa94e"
     },
     "CONTRIBUTING.md": {
       "after": "c1f534c78a9adc8d5b4327b183e148853da91be4004862403e776ddc77610e84",
@@ -79,11 +79,11 @@
   ],
   "id": "20261229-engineering-gaps",
   "kind": "change",
-  "reason": "Harness check of 2026-12-27 found: no coverage floor, Actions pinned by movable tag, no single local command for all gates, stale known-gaps text in docs/engineering.md. The project owner approved fixing these on 2026-12-29 (\"approved all\").",
+  "reason": "Harness check of 2026-12-27 found: no coverage floor, Actions pinned by movable tag, no single local command for all gates, stale known-gaps text in docs/engineering.md. The project owner approved fixing these on 2026-12-29 (\"approved all\"). Re-recorded on 2027-01-02 on top of main after PR 10 was merged behind later changes (the record of 2026-12-29 was made on an older main); the change itself is the one approved.",
   "review": {
-    "date": "2026-12-29T06:00:25Z",
-    "notes": "Approved on the decision card in the project thread, 2026-12-29.",
-    "record_sha256": "fea79ca77cd30ed486a197749a531371160f033c2d542a7bf7342c483309b1e5",
+    "date": "2027-01-02T13:41:51Z",
+    "notes": "Approved on the decision card in the project thread, 2026-12-29; re-recorded on top of main after PR 10 was merged, approved again on the decision card in the project thread, 2027-01-02.",
+    "record_sha256": "096d660850f29fef6f990aece57658ae507cb56d954fbcbbe3f5fee20141f097",
     "reviewer": "project owner",
     "verdict": "approved"
   },

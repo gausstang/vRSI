@@ -109,9 +109,30 @@ rec.tool_call("search", harness="my-agent", outcome="ok", session=sid, call=cid,
 
 `args`와 `result`는 스토어의 키로 해시하고 크기를 잰 뒤 버립니다. 정규 JSON 형식으로 만들 수 없는 데이터는 해시와 크기를 기록하지 않습니다.
 
+**코드에서 하는 도구 호출(programmatic tool calling).** 모델이 여러분의 도구를 호출하는 프로그램을 쓰더라도(예:
+Claude API의 programmatic tool calling) 각 호출은 실행을 위해 여러분의 코드로 돌아옵니다. 실행하는 곳에서, API가
+알려 주는 호출자와 함께 기록하세요:
+
+```python
+for block in response.content:
+    if block.type == "server_tool_use":          # e.g. code_execution: the code run, its code as a keyed hash
+        rec.tool_call(block.name, harness="my-agent", call=block.id, args=block.input, via="direct")
+    elif block.type == "tool_use":
+        output = run_tool(block.name, block.input)
+        from_code = block.caller.type != "direct"
+        rec.tool_call(block.name, harness="my-agent", call=block.id, args=block.input, result=output,
+                      via="code" if from_code else "direct",
+                      parent=block.caller.tool_id if from_code else None)
+```
+
+그러면 한 번의 코드 실행에서 나온 호출들은 같은 `parent`를 가지며, 이는 그 코드 실행 기록의 `call`과 같습니다.
+대시보드는 이를 도구별로 "코드에서" 열에 셉니다. 그 결과는 프로그램으로 갔고 모델의 컨텍스트에는 들어가지 않았습니다.
+데코레이터 `@rec.tool`은 호출이 어떻게 이루어졌는지 알 수 없으므로 `via`를 생략합니다.
+
 ### 2.3 제한
 
 * 바로 쓸 수 있는 훅 어댑터는 Claude Code뿐입니다. 다른 하네스는 자체 훅이나 플러그인에서 `rec.tool_call`을 호출하세요.
+* Claude Code 훅은 Claude Code가 실행하는 모든 도구 호출을 봅니다. Claude가 Bash로 실행한 스크립트가 스스로 프로그램이나 서비스를 호출하면, 훅은 `Bash` 호출 하나를 기록합니다. 스크립트가 그 안에서 한 일은 로그에 없습니다.
 * 스토어에는 한 번에 하나의 기록자만 있을 수 있습니다. 훅에는 전용 스토어를 지정하고, 실행 중인 루프가 기록하는 스토어를 지정하지 마세요. 기록 시 스토어가 사용 중이면 스풀은 다음 번까지 남습니다.
 * 도구 이름은 그대로 저장됩니다. 직접 정의하는 도구 이름에 개인 데이터를 넣지 마세요.
 
@@ -190,7 +211,9 @@ with GepaAdapter("./vrsi-store", run="gepa-1") as adapter:      # kind="prompt" 
 * 제안마다: 같은 미니배치에서 부모와 제안의 점수를 항목별로(분할 `search`), 그리고 GEPA의 결정과 GEPA가 댄 이유. 예를 들어 "New subsample score 1.0 not better than old score 3.0"이나 "Passed acceptance ... but was not selected by the selection strategy"입니다.
 * GEPA의 풀에 추가된 후보마다: 평가된 각 검증 항목에서의 점수(분할 `dev`).
 * 병합마다: 병합된 후보와 두 부모, 그리고 추가되었는지 여부.
-* 끝에: GEPA가 최선으로 돌려준 후보를 시드와 비교하고, 검증 점수가 있는 다른 모든 후보를 그 선택의 패밀리로 기록합니다.
+* 끝에서: GEPA가 최선으로 반환한 후보를 시드와 비교하고, 검증 점수가 있는 다른 모든 후보를 그 선택의 패밀리로 기록합니다. 그리고 `run_end` 기록을 씁니다: 결과 `done`, 그 후보, GEPA가 쓴 지표 호출 수와 반복 수. 오류로 탐색이 끝나면(GEPA의 오류 이벤트가 계속하지 않는다고 알리면) `run_end`는 예외의 클래스 이름과 함께 `error`가 됩니다.
+
+GEPA의 이벤트에는 예산(`max_metric_calls`와 그 밖의 중지 조건)이 없습니다. 기록하려면 어댑터에 넘기세요: `GepaAdapter(store, run=..., budget={"evals": 500})`. 그러면 개요에 실행이 그 예산의 얼마를 썼는지 표시됩니다.
 
 GEPA의 W&B와 MLflow 추적도 이 숫자들을 보여 주지만, 여기서는 각 숫자가 누구나 다시 계산할 수 있는 해시 체인 로그의 한 줄입니다: `vrsi verify`, `vrsi compare`, `vrsi items STORE --metric score`.
 
@@ -249,7 +272,10 @@ vrsi import-shinka     STORE results/programs.sqlite        --run NAME
 
 * 프로그램마다 종류 `code`인 `artifact` 하나. **id는 프로그램 코드의 SHA-256입니다**. 코드는 두 프레임워크 모두 저장합니다. 코드가 같은 두 프로그램은 아티팩트 하나입니다. 부모는 프레임워크가 적어 둔 것입니다.
 * 프로그램과 지표마다 `eval` 하나. 프레임워크가 저장한 숫자를 항목이 하나인 항목 색인에 기록합니다. **이 프레임워크들은 프로그램마다 숫자 하나를 보관할 뿐 테스트 케이스별 결과를 보관하지 않으므로**, 두 프로그램의 비교는 양쪽 측정 하나씩에 근거합니다(`n` = 1). vRSI는 잡음 추정을 더하지 않습니다.
+* **점수가 나오기 전에 평가가 실패한** 프로그램은 주 지표의 `eval` 하나를 그 `outcome`(`error` 또는 `timeout`; 파일에 있으면 오류 종류도)과 함께, 숫자 없이 받습니다. 따라서 실패로 세어지고 결코 점수 0으로 세어지지 않습니다.
 * 프레임워크가 최선으로 추적하는 프로그램(`best_program_id`)에 대해, 파일에 있는 그 가장 오래된 조상과 비교한 `decision` 하나.
+
+두 프레임워크 모두 예산(반복 수, 세대 수, API 비용 한도)이나 실행이 어떻게 끝났는지를 이 파일들에 쓰지 않으므로, 이들에 대해서는 `run.budget`도 `run_end`도 기록하지 않습니다.
 
 ### 7.1 OpenEvolve
 
@@ -259,15 +285,38 @@ vrsi import-shinka     STORE results/programs.sqlite        --run NAME
 
 지표 하나를 가져오며, `--metric`으로 다른 것을 지정하지 않으면 `combined_score`입니다. OpenEvolve는 `combined_score`로 순위를 매기며 클수록 좋습니다. 다른 지표는 어느 방향이 좋은지 파일에 없으므로, 해당하면 `--lower-is-better`로 지정하세요.
 
+OpenEvolve는 평가에서 예외가 난 프로그램에 `{"error": 0.0}`을 저장하고, 시간이 다 되었으면 `"timeout": true`를 붙입니다. 이런 프로그램은 실패(`outcome` `error` 또는 `timeout`)로 기록됩니다. 평가기 아티팩트가 켜져 있으면 프로그램의 `artifacts_json`에 있는 `error_type`이 오류 종류(예외의 클래스 이름, 또는 `crash`, `memory_limit` ...)를 알려 줍니다. 오류 메시지는 읽지 않습니다.
+
 ### 7.2 ShinkaEvolve
 
 `programs.sqlite`는 맞든 틀리든 실행의 모든 프로그램을 보관합니다. 프로그램마다 지표 두 개를 저장된 그대로 가져옵니다: `combined_score`와 `correct`(프로그램이 작업의 검증을 통과했는지). ShinkaEvolve가 다른 섬을 위해 만드는 첫 프로그램의 사본은 같은 코드이고 다시 평가되지 않았으므로, 아티팩트도 측정값도 더하지 않습니다. 데이터베이스는 읽기 전용으로 엽니다.
 
-### 7.3 제한
+ShinkaEvolve는 부모 옆에 어떤 프로그램을 프롬프트에 넣었는지도 씁니다(`archive_inspiration_ids`, `top_k_inspiration_ids`). 이들은 아티팩트의 `shown` 목록, 즉 모델이 그 프로그램을 쓸 때 부모 말고 보여 준 것이 됩니다. 이미 기록된 프로그램만 나열하며, 그 프로그램 자신이나 부모는 나열하지 않습니다. 같은 코드의 두 프로그램은 아티팩트 하나이므로 한 번만 나열합니다.
+
+평가가 실패한 프로그램은 `combined_score` 0.0, `correct` false로 저장됩니다. 최근 버전은 프로그램 메타데이터(`evaluation_failed`)에 이를 표시하므로, 그런 프로그램은 이 두 숫자 대신 실패(`outcome` `error`)로 기록됩니다. 프로그램을 전혀 만들지 못한 제안(ShinkaEvolve의 `attempt_log`)은 기록할 후보가 없으므로 읽지 않습니다.
+
+### 7.3 실행 중인 탐색 따라가기: `vrsi watch`
+
+`vrsi watch`는 같은 파일을 **탐색이 실행되는 동안** 옆에서 도는 자신의 프로세스에서 읽고, 프레임워크가 쓴 지 몇 초 뒤에 새로운 것을 기록합니다:
+
+```bash
+vrsi watch STORE openevolve out                     --run NAME [--interval 5] [--metric combined_score] [--lower-is-better]
+vrsi watch STORE shinka     results/programs.sqlite --run NAME [--interval 5]
+```
+
+* **탐색은 바뀌지 않습니다.** 아무것도 import하지 않고, 설정에 아무것도 더하지 않고, 그 디렉터리에 아무것도 쓰지 않습니다. 워처는 `--interval`초(기본 5)마다 파일을 읽고, 데이터베이스는 읽기 전용으로 엽니다. Ctrl+C(또는 SIGTERM)로 멈추면 두 번의 읽기 사이에서 멈추고 저장소를 깔끔하게 닫습니다. `--once`는 한 번 읽고 멈춥니다.
+* **프레임워크가 나중에 지우는 상태도 봅니다.** OpenEvolve에서는 `checkpoints/checkpoint_<N>`이 나타날 때마다 오래된 것부터, 그 `metadata.json`이 완성되면 읽습니다(OpenEvolve는 이 파일을 마지막에 씁니다). 그래서 나중 체크포인트에 더는 없는 프로그램도 코드와 계보상의 위치와 함께 기록됩니다. 실행 후 마지막 체크포인트만 읽으면 잃어버립니다. `evolution_trace.jsonl`이 있으면 그것도 읽습니다. 장난감 작업에서 OpenEvolve 0.4.1을 실행했을 때(30회 반복, 3회마다 체크포인트, 개체군 한도 6, 트레이스 끔) 워처는 31개 프로그램 중 27개와 최선 프로그램의 변화 7번을 기록했습니다. 마지막 체크포인트에는 프로그램 6개뿐입니다.
+* **최선 프로그램이 바뀔 때마다 하나의 결정입니다.** 관찰된 시각과 함께, 프레임워크가 최선으로 추적하는 프로그램이 바뀔 때마다 기록된 가장 오래된 조상에 대한 `decision`을 하나 씁니다(게이트 `<framework>-best-program`).
+* **기록에는 `obs`**(실행이 계속되는 동안 얻음) 표시를 하며 `imp`가 아닙니다. `adapter` 기록은 파일을 통해 왔음(`via` = `files`)을 알려 줍니다.
+* **상태 파일을 두지 않습니다.** 무엇이 기록되었는지는 로그가 말해 줍니다. 그 실행에 그 코드와 지표의 측정이 파일이 주는 수만큼 아직 없을 때만 측정을 씁니다. 멈춘 워처는 같은 명령으로 다시 시작할 수 있고 새로운 것만 씁니다. 같은 파일에 `vrsi import-openevolve`와 `vrsi import-shinka`를 다시 실행해도 마찬가지입니다.
+* 실행 중에 워처는 다른 `Recorder`처럼 저장소의 쓰기 잠금을 잡습니다. 전용 저장소(적어도 전용 실행)를 주세요. 대시보드와 다른 읽기 도구는 동시에 동작합니다.
+
+### 7.4 제한
 
 * OpenEvolve 0.4.1과 ShinkaEvolve 0.0.8(PyPI `shinka-evolve`)로 실행했습니다: 각각 장난감 작업에서 실제 탐색 한 번, `openevolve-run`으로 12번 반복, `ShinkaEvolveRunner`로 10세대. 언어 모델 대신 모든 요청에 정해진 수정으로 답하는 로컬 대역을 썼습니다. 그 실행들이 쓴 체크포인트, 트레이스, 데이터베이스가 테스트 데이터입니다(`tests/adapters/data`). **실제 언어 모델이나 실제 작업으로 한 탐색의 출력으로는 아직 실행하지 않았습니다.** ShinkaEvolve에서는 임베딩, 메타 추천, 프롬프트 진화를 껐습니다.
-* 가져오기는 사후에 만든 기록입니다. 해시 체인은 가져온 시점부터 가져온 내용을 보호하지만, 파일이 그 전에 편집되었는지는 보여 줄 수 없습니다.
-* 같은 파일을 다시 가져오면 그 측정값이 두 번 더해집니다. 체크포인트나 데이터베이스는 새 실행에 한 번만 가져오세요.
+* 가져오기는 사후에 만든 기록입니다. 해시 체인은 가져온 시점부터 가져온 내용을 보호하지만, 파일이 그 전에 편집되었는지는 보여 줄 수 없습니다. `vrsi watch`는 이 틈을 한 간격으로 줄이지만 없애지는 못합니다.
+* 같은 파일을 다시 가져오거나 다시 지켜봐도 새로 쓰는 것은 없습니다. 읽은 뒤에 프레임워크가 제자리에서 바꾼 파일(나중에 갱신된 프로그램 행)은 다시 읽지 않습니다. 처음 기록한 것이 남습니다.
+* `vrsi watch`는 위 장난감 작업에서 실행 중인 OpenEvolve 0.4.1 탐색 옆에서 실행했습니다. ShinkaEvolve는 실제 실행의 데이터베이스 사본에 행을 더하는 테스트에서만 지켜봤고, 실행 중인 `ShinkaEvolveRunner` 옆에서는 아직입니다.
 * 프로그램별 결정은 쓰지 않습니다. 두 프레임워크 모두 개별 프로그램을 수락하거나 거부하지 않고, 평가한 프로그램을 모두 집단에 더하기 때문입니다. 기록하는 유일한 결정은 프레임워크의 최선 프로그램 선택입니다.
 * 가져오지 않는 것: 프롬프트, 모델 응답, 변경 설명과 diff, 평가기의 산출물과 텍스트 피드백, 임베딩, 섬, 아카이브와 특징 격자, 모델 이름, 토큰 사용량, 비용, 시간. ShinkaEvolve에서는 작업이 자유롭게 정의하는 맵인 공개 지표와 비공개 지표도. OpenEvolve에서는 고른 지표 말고 모든 지표.
 * OpenEvolve의 트레이스는 압축하지 않은 JSONL로 읽습니다. JSON, HDF5, 압축 형식과 실패한 반복의 파일은 읽지 않습니다.

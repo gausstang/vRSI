@@ -14,7 +14,7 @@
 [패키지 검증](docs/ko/verify-package.md) · [엔지니어링 안내서](docs/ko/engineering.md) ·
 [제품 카드](docs/ko/spec-card.md) · [FAQ](docs/ko/faq.md)
 
-> 상태: **0.1.0a6(알파)**. 데이터 형식 `vrsi/0.1`은 초안입니다. 마이너 버전은 선택 필드만 추가합니다.
+> 상태: **0.1.0a7(알파)**. 데이터 형식 `vrsi/0.1`은 초안입니다. 마이너 버전은 선택 필드만 추가합니다.
 
 **목차:** [개요](#개요) · [vRSI가 할 수 있는 것과 할 수 없는 것](#vrsi가-할-수-있는-것과-할-수-없는-것) · [요구 사항](#요구-사항) ·
 [설치](#설치) · [사용 방법](#사용-방법) · [코드 정보](#코드-정보) · [데이터셋 정보](#데이터셋-정보) · [방법론](#방법론) ·
@@ -34,7 +34,7 @@
 
 ## vRSI가 할 수 있는 것과 할 수 없는 것
 
-0.1.0a6 기준입니다. 같은 표가 [제품 카드](docs/ko/spec-card.md) 8절에도 있습니다.
+0.1.0a7 기준입니다. 같은 표가 [제품 카드](docs/ko/spec-card.md) 8절에도 있습니다.
 
 **지금 할 수 있는 것**
 
@@ -236,11 +236,12 @@ ShinkaEvolve 데이터베이스, verl 검증 파일은 [CLI](#cli) 표의 `vrsi 
 | `vrsi import-penguin STORE scoreboard.yaml --run R` | PenguinHarness 스코어보드의 평가 가져오기: 케이스별 각 실행의 점수, 저장된 평균은 가져오지 않음; `vrsi[yaml]` 필요([안내](docs/ko/adapters.md)) |
 | `vrsi import-openevolve STORE CHECKPOINT --run R [--trace FILE]` | OpenEvolve 체크포인트의 프로그램 가져오기: 코드 해시, 계보, 프로그램마다 점수 하나; 트레이스로 체크포인트에서 사라진 프로그램을 보충([안내](docs/ko/adapters.md)) |
 | `vrsi import-shinka STORE programs.sqlite --run R` | ShinkaEvolve 데이터베이스의 프로그램 가져오기: 코드 해시, 계보, 프로그램별 점수와 정확성([안내](docs/ko/adapters.md)) |
+| `vrsi watch STORE openevolve\|shinka PATH --run R` | 실행 중인 OpenEvolve 또는 ShinkaEvolve 탐색의 파일을 별도 프로세스에서 따라가며 새로운 것을 기록; 탐색은 바꾸지 않음([가이드](docs/ko/adapters.md)) |
 | `vrsi import-verl STORE DIR --run R` | verl 학습의 샘플별 검증 파일(`<step>.jsonl`) 가져오기: 학습 단계에 걸친 각 샘플([안내](docs/ko/adapters.md)) |
 | `vrsi adapter new NAME [--dir DIR] [--via callback]` | 새 어댑터 시작: 어댑터 클래스와 계약 테스트([가이드](docs/ko/adapter-sdk.md)) |
 | `vrsi adapter list` | 설치된 패키지가 등록한 어댑터 목록 |
 | `vrsi template list\|show\|validate\|new\|import\|export\|use` | 템플릿 목록, 보기, 복사, 가져오기, 내보내기, 사용: RSI 루프 종류마다 CSV 파일 하나([가이드](docs/ko/templates.md)) |
-| `vrsi skill list\|install\|plugin` | 코딩 어시스턴트용 vRSI 스킬(루프 기록, 어댑터 작성)을 Codex, Claude Code, WorkBuddy, opencode, VS Code, Trae, Antigravity, Gemini CLI가 읽는 위치에 두거나 플러그인으로 내보내기([가이드](docs/ko/coding-tools.md)) |
+| `vrsi skill list\|install\|plugin\|navigator` | 어떤 코딩 어시스턴트에게든 vRSI 사용법을 알려 주는 파일 하나인 `navigator.md`를 쓰거나, 코딩 어시스턴트용 vRSI 스킬(루프 기록, 어댑터 작성)을 Codex, Claude Code, WorkBuddy, opencode, VS Code, Trae, Antigravity, Gemini CLI가 읽는 곳에 두거나, 플러그인으로 쓰기([가이드](docs/ko/coding-tools.md)) |
 | `vrsi metrics STORE [--out FILE]` | 스토어의 지표를 CSV 표 하나로 출력: 숫자만, 레코드 내용 없음 |
 | `vrsi-center serve DIR` · `vrsi-center uplink STORE --center HOST:PORT ...` · `vrsi-center cert NAME` | 여러 하위 노드를 위한 중앙 노드, 하위 노드의 전송 프로세스, 둘 사이 링크용 키와 인증서([가이드](docs/ko/center.md)) |
 | `vrsi hook claude-code STORE --settings` | 훅으로 Claude Code의 도구 호출 기록([안내](docs/ko/adapters.md)) |
@@ -313,6 +314,30 @@ vRSI는 기록하고 보고할 뿐 결정하지 않습니다. 데이터에 일�
    나온 로그 줄로 이어집니다. 증거 수준은 이 사실들을 선택적으로 읽는 방식이며 vRSI의 해석이라고 표시됩니다.
 
 루프 자체의 결정 규칙은 루프 안에 남습니다. vRSI는 루프가 내린 결정을 기록할 뿐, 스스로 결정하지 않습니다.
+
+## vRSI의 엔지니어링
+
+vRSI는 다른 사람이 검증할 수 있어야 하는 기록을 남기므로, vRSI 자신의 엔지니어링도 검증할 수 있게 합니다.
+[엔지니어링 핸드북](docs/ko/engineering.md)의 각 요구 사항은 그것을 강제하는 테스트나 도구를 명시하며, 요구 사항이
+확인 수단을 잃으면 테스트가 실패합니다.
+
+* **모든 변경을 감사합니다.** 테스트, lint, 엄격한 타입 검사, 보안 검사를 통과해야만 변경을 기록할 수 있고, 그다음
+  작성자가 아닌 사람이 리뷰합니다. CI와 pre-push 훅은 어떤 변경 기록으로도 설명되지 않는 파일을 거부합니다
+  ([`audit/`](audit/), `tools/change_audit/`).
+* **모든 변경은 제품 카드와 릴리스 노트를 갱신합니다.** 갱신하지 않으면 기록에 그 이유를 적습니다
+  ([spec-card.md](docs/ko/spec-card.md), [CHANGELOG.md](CHANGELOG.md)).
+* **출력 규칙은 하나.** 명령은 결과를 표준 출력에, 오류를 표준 오류에 씁니다. 그 밖의 모든 것은 Python `logging`을
+  거쳐 한 가지 형식(텍스트 또는 JSON)으로 나갑니다. lint 규칙이 흩어진 `print` 호출을 막습니다.
+* **형식은 어긋나지 않습니다.** CI가 JSON Schema와, 올바른 로그와 변조된 로그로 이루어진 적합성 스위트를 다시 만들고
+  조금이라도 다르면 실패합니다.
+* **사용자가 설치하는 그대로 테스트합니다.** 테스트는 빌드한 wheel을 대상으로 Linux(x86-64와 ARM64), macOS,
+  Windows의 Python 3.8부터 3.14, Alpine(musl)에서 실행하고, JavaScript 테스트는 Node 18부터 22에서 실행합니다.
+* **코어는 작고 로컬에 머뭅니다.** 코어에는 서드파티 의존성도, 다른 기기에 접속하는 코드도 없습니다. 어떤 패키지가
+  무엇을 import해도 되는지는 구조 테스트가 강제합니다.
+* **검증 가능한 릴리스.** 각 릴리스에는 서명된 매니페스트가 붙습니다. 표준 라이브러리만 쓰는 스크립트 하나가 패키지가
+  완전하고, 바뀌지 않았고, 유지 관리자에게서 왔는지 확인합니다([verify-package.md](docs/ko/verify-package.md)).
+* **코딩 어시스턴트 대응.** 흔히 쓰는 코딩 도구용 스킬이 vRSI 사용법과 어댑터 작성법을 알려 줍니다
+  ([coding-tools.md](docs/ko/coding-tools.md)).
 
 ## 개발
 

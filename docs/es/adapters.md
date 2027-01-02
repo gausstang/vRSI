@@ -109,9 +109,30 @@ rec.tool_call("search", harness="my-agent", outcome="ok", session=sid, call=cid,
 
 `args` y `result` se convierten en hash con la clave del almacén, se miden y se descartan. Los datos sin forma JSON canónica no dejan ni hash ni tamaño.
 
+**Llamadas a herramientas desde código (programmatic tool calling).** Cuando el modelo escribe un programa que llama a
+sus herramientas (por ejemplo, el programmatic tool calling de la API de Claude), cada llamada vuelve igualmente a su
+código para ejecutarse. Regístrela donde la ejecuta, con el llamador que indica la API:
+
+```python
+for block in response.content:
+    if block.type == "server_tool_use":          # e.g. code_execution: the code run, its code as a keyed hash
+        rec.tool_call(block.name, harness="my-agent", call=block.id, args=block.input, via="direct")
+    elif block.type == "tool_use":
+        output = run_tool(block.name, block.input)
+        from_code = block.caller.type != "direct"
+        rec.tool_call(block.name, harness="my-agent", call=block.id, args=block.input, result=output,
+                      via="code" if from_code else "direct",
+                      parent=block.caller.tool_id if from_code else None)
+```
+
+Las llamadas de una misma ejecución de código comparten entonces `parent`, que es igual al `call` del registro de esa
+ejecución de código. El panel las cuenta por herramienta en la columna «Desde código»: sus resultados fueron al
+programa, no al contexto del modelo. El decorador `@rec.tool` no puede saber cómo se hizo una llamada y omite `via`.
+
 ### 2.3 Límites
 
 * Solo Claude Code tiene un adaptador de hook listo para usar. Otros harness llaman a `rec.tool_call` desde su propio hook o plugin.
+* El hook de Claude Code ve cada llamada a herramienta que ejecuta Claude Code. Cuando un script que Claude ejecuta con Bash llama por sí mismo a programas o servicios, el hook registra una llamada `Bash`; lo que el script hizo dentro no está en el registro.
 * Un almacén tiene un solo escritor a la vez. Apunte el hook a su propio almacén, no a uno en el que escribe un bucle en ejecución; una escritura que encuentra el almacén ocupado deja el spool para la siguiente.
 * Los nombres de herramienta se guardan tal cual. No ponga datos personales en los nombres de herramienta que defina.
 
@@ -190,7 +211,9 @@ Solo escucha: nada de lo que hace llega a la búsqueda, y GEPA misma captura lo 
 * Por propuesta: las puntuaciones del padre y de la propuesta sobre el mismo minilote, elemento por elemento (partición `search`), y la decisión de GEPA con el motivo que dio GEPA, por ejemplo «New subsample score 1.0 not better than old score 3.0» o «Passed acceptance ... but was not selected by the selection strategy».
 * Por candidato añadido al conjunto de GEPA: su puntuación en cada elemento de validación en que se evaluó (partición `dev`).
 * Por fusión: el candidato fusionado con ambos padres, y si se añadió.
-* Al final: el candidato que GEPA devuelve como mejor frente a la semilla, con todos los demás candidatos puntuados en validación como la familia de esa selección.
+* Al final: el candidato que GEPA devuelve como mejor frente a la semilla, con todos los demás candidatos puntuados en validación como familia de esa selección, y un registro `run_end`: resultado `done`, ese candidato, y las llamadas a la métrica y las iteraciones que usó GEPA. Cuando un error termina la búsqueda (el evento de error de GEPA dice que no continuará), `run_end` dice `error` con el nombre de la clase de la excepción.
+
+Los eventos de GEPA no incluyen su presupuesto (`max_metric_calls` y las demás condiciones de parada). Para registrarlo, páselo con el adaptador: `GepaAdapter(store, run=..., budget={"evals": 500})`. La vista general muestra entonces qué parte de él usó la ejecución.
 
 El seguimiento de GEPA con W&B y MLflow muestra estos números; aquí cada uno es una línea de un registro encadenado por hashes que cualquiera puede recalcular: `vrsi verify`, `vrsi compare`, `vrsi items STORE --metric score`.
 
@@ -249,7 +272,10 @@ Lo que se escribe, todo marcado como importado:
 
 * Un `artifact` de tipo `code` por programa. **El id es el SHA-256 del código del programa**, que ambos frameworks guardan. Dos programas con el mismo código son un solo artefacto. El padre es el que anotó el framework.
 * Un `eval` por programa y métrica: el número que guardó el framework, sobre un índice de elementos con un elemento. **Estos frameworks guardan un número por programa, no un resultado por caso de prueba**, así que una comparación de dos programas se basa en una medición por lado (`n` = 1). vRSI no añade ninguna estimación del ruido.
+* Un programa cuya evaluación **falló antes de obtener una puntuación** recibe un `eval` de la métrica principal con su `outcome` (`error` o `timeout`; el tipo de error donde los archivos lo nombran) y sin número, de modo que se cuenta como fallido y nunca como una puntuación de 0.
 * Una `decision` para el programa que el framework sigue como su mejor (`best_program_id`), frente al antepasado más antiguo de él que contienen los archivos.
+
+Ninguno de los dos frameworks escribe en estos archivos su presupuesto (iteraciones, generaciones, límite de coste de la API) ni cómo terminó la ejecución, así que para ellos no se registra ni `run.budget` ni `run_end`.
 
 ### 7.1 OpenEvolve
 
@@ -259,15 +285,38 @@ Si la ejecución tenía `evolution_trace.enabled: true`, pase su `evolution_trac
 
 Se importa una métrica, `combined_score`, salvo que nombre otra con `--metric`. OpenEvolve ordena por `combined_score` y un valor mayor es mejor; para otra métrica los archivos no dicen qué dirección es mejor, así que indíquelo con `--lower-is-better` cuando corresponda.
 
+OpenEvolve guarda `{"error": 0.0}` para un programa cuya evaluación lanzó una excepción, con `"timeout": true` cuando se quedó sin tiempo. Ese programa se registra como fallido (`outcome` `error` o `timeout`). Donde los artefactos del evaluador están activados, `error_type` en el `artifacts_json` del programa da el tipo de error (el nombre de la clase de una excepción, o `crash`, `memory_limit` ...); el mensaje de error no se lee.
+
 ### 7.2 ShinkaEvolve
 
 `programs.sqlite` guarda todos los programas de la ejecución, correctos o no. Por programa se importan dos métricas tal como están guardadas: `combined_score` y `correct` (si el programa superó la validación de la tarea). La copia del primer programa que ShinkaEvolve hace para otra isla es el mismo código y no se evaluó de nuevo; no añade artefacto ni medición. La base de datos se abre en solo lectura.
 
-### 7.3 Límites
+ShinkaEvolve también escribe qué programas puso en el prompt junto al padre (`archive_inspiration_ids`, `top_k_inspiration_ids`). Se convierten en la lista `shown` del artefacto: lo que se mostró al modelo, además del padre, cuando escribió el programa. Solo se enumeran programas ya registrados, nunca el propio programa ni su padre; cuando dos programas tienen el mismo código, son un solo artefacto y se enumeran una vez.
+
+Un programa cuya evaluación falló se guarda con `combined_score` 0.0 y `correct` false. Las versiones recientes lo marcan en los metadatos del programa (`evaluation_failed`); ese programa se registra como fallido (`outcome` `error`) en lugar de con esos dos números. Una propuesta que no produjo ningún programa (el `attempt_log` de ShinkaEvolve) no tiene candidato que registrar y no se lee.
+
+### 7.3 Seguir una búsqueda en marcha: `vrsi watch`
+
+`vrsi watch` lee los mismos archivos **mientras la búsqueda se ejecuta**, desde un proceso propio a su lado, y registra lo nuevo unos segundos después de que el framework lo escriba:
+
+```bash
+vrsi watch STORE openevolve out                     --run NAME [--interval 5] [--metric combined_score] [--lower-is-better]
+vrsi watch STORE shinka     results/programs.sqlite --run NAME [--interval 5]
+```
+
+* **La búsqueda no se modifica.** No se importa nada en ella, no se añade nada a su configuración y no se escribe nada en su directorio. El observador lee los archivos cada `--interval` segundos (5 por defecto); la base de datos se abre en solo lectura. Deténgalo con Ctrl+C (o SIGTERM): se detiene entre dos lecturas y cierra el almacén limpiamente. `--once` lee una vez y se detiene.
+* **Ve estados que el framework elimina después.** En OpenEvolve lee cada `checkpoints/checkpoint_<N>` según aparece, el más antiguo primero, en cuanto su `metadata.json` está completo (OpenEvolve escribe ese archivo el último). Un programa que un checkpoint posterior ya no contiene se registra igualmente, con su código y su lugar en el linaje; leer solo el último checkpoint tras la ejecución lo pierde. También se lee `evolution_trace.jsonl` cuando existe. En una ejecución de OpenEvolve 0.4.1 con la tarea de juguete (30 iteraciones, un checkpoint cada 3, límite de población 6, traza desactivada) el observador registró 27 de los 31 programas y 7 cambios del mejor programa; el último checkpoint solo contiene 6 programas.
+* **Cada cambio del mejor programa es una decisión**, con el momento en que se vio: una `decision` cada vez que cambia el programa que el framework sigue como mejor, frente a su ancestro registrado más antiguo (puerta `<framework>-best-program`).
+* **Los registros se marcan como `obs`** (tomados mientras la ejecución continuaba), no `imp`; el registro `adapter` dice que llegaron a través de archivos (`via` = `files`).
+* **No guarda ningún archivo de estado.** El registro dice lo que está registrado: una medición solo se escribe cuando la ejecución aún no tiene tantas mediciones de ese código y esa métrica como dan los archivos. Un observador detenido puede iniciarse de nuevo con el mismo comando y solo escribe lo nuevo; lo mismo vale para `vrsi import-openevolve` y `vrsi import-shinka` ejecutados otra vez sobre los mismos archivos.
+* Mientras se ejecuta, el observador tiene el bloqueo de escritura del almacén, como cualquier `Recorder`; dele un almacén propio (o al menos una ejecución propia). El panel y otros lectores funcionan al mismo tiempo.
+
+### 7.4 Límites
 
 * Ejecutado con OpenEvolve 0.4.1 y ShinkaEvolve 0.0.8 (PyPI `shinka-evolve`): una búsqueda real con cada uno sobre una tarea de juguete, 12 iteraciones con `openevolve-run` y 10 generaciones con `ShinkaEvolveRunner`, con un sustituto local del modelo de lenguaje que responde a cada petición con una edición fija. El checkpoint, la traza y la base de datos que escribieron esas ejecuciones son los datos de prueba (`tests/adapters/data`). **Todavía no se ha ejecutado sobre la salida de una búsqueda con un modelo de lenguaje real o una tarea real.** En ShinkaEvolve estaban desactivados los embeddings, las metarrecomendaciones y la evolución de prompts.
-* La importación es un registro hecho a posteriori. La cadena de hashes protege lo importado desde el momento de la importación; no puede mostrar si los archivos se editaron antes.
-* Importar de nuevo los mismos archivos añade sus mediciones una segunda vez. Importe un checkpoint o una base de datos una sola vez, en una ejecución nueva.
+* La importación es un registro hecho a posteriori. La cadena de hashes protege lo importado desde el momento de la importación; no puede mostrar si los archivos se editaron antes. `vrsi watch` reduce ese hueco a un intervalo; no lo cierra.
+* Importar u observar de nuevo los mismos archivos no escribe nada nuevo. Un archivo que el framework cambia en el sitio después de leerlo (una fila de programa actualizada más tarde) no se vuelve a leer: se mantiene lo registrado primero.
+* `vrsi watch` se ejecutó junto a una búsqueda de OpenEvolve 0.4.1 en marcha con la tarea de juguete de arriba. ShinkaEvolve solo se observó en pruebas que añaden filas a una copia de la base de datos de la ejecución real, no junto a un `ShinkaEvolveRunner` en marcha.
 * No se escribe ninguna decisión por programa: ninguno de los dos frameworks acepta o rechaza un programa concreto, añade cada programa evaluado a su población. La única decisión registrada es la elección del mejor programa por parte del framework.
 * No se importan: prompts, respuestas del modelo, descripciones y diffs de los cambios, artefactos y comentarios de texto del evaluador, embeddings, islas, archivos y rejillas de características, nombres de modelos, uso de tokens, coste ni tiempos. En ShinkaEvolve tampoco las métricas públicas y privadas, que son mapas libres que define la tarea. En OpenEvolve, ninguna métrica salvo la elegida.
 * La traza de OpenEvolve se lee como JSONL sin comprimir; no se leen sus formas JSON, HDF5 y comprimida ni su archivo de iteraciones fallidas.

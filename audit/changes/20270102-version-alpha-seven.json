@@ -1,0 +1,384 @@
+{
+  "author": "maintainer",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider --cov",
+      "exit": 0,
+      "name": "tests",
+      "summary": "964 passed, 8 skipped in 82.01s (0:01:22)"
+    },
+    {
+      "command": "python -m ruff check src tests scripts tools examples packages",
+      "exit": 0,
+      "name": "lint",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "python -m mypy",
+      "exit": 0,
+      "name": "types",
+      "summary": "Success: no issues found in 85 source files"
+    },
+    {
+      "command": "python -m bandit -q -r src/vrsi packages/vrsi-center/src -ll",
+      "exit": 0,
+      "name": "security",
+      "summary": "[tester]\tWARNING\tnosec encountered (B104), but no failed test on file packages/vrsi-center/src/vrsi_center/cli.py:101"
+    }
+  ],
+  "commit": "35368581ad69777542edb5adeb8c9b0ad5593ff98bcc87c4ed08c0168c52eba1",
+  "companions": {
+    "release_notes": "updated",
+    "spec_card": "updated"
+  },
+  "created": "2027-01-02T13:40:17Z",
+  "files": {
+    "CHANGELOG.md": {
+      "after": "4b9a42c5e70105c941d9933234c1579b23f4d7f28da06714fe610855533edb80",
+      "before": "7a20161774ea7c21f44a6e545378dd21fd80e82ae4264c6ade01509aac685673"
+    },
+    "CITATION.cff": {
+      "after": "d59da90a13a2772516a2323d3038a51a23b576b9a1c6f1700868f36c06e38531",
+      "before": "8698ea657c2b269d8eb098041335f9b57273c04e32b4a69bf3030414cd4a82e4"
+    },
+    "README.de.md": {
+      "after": "17f729273ce6485fc370c449f31145d30c0637c3bd53724c23f2320dbf8d3df9",
+      "before": "473f45bc842f49d51e60118c526a33b812e6467529d4db6cff626f63f5d8f119"
+    },
+    "README.es.md": {
+      "after": "bb99c538563122b58e5233f2962d0416215639292404e99d0dce5ee2cd490faa",
+      "before": "6e840433be18e7ba635a87f7c61f3f329139f3bcbbb580a198657dc2a808cffb"
+    },
+    "README.fr.md": {
+      "after": "25469b0cf2d6d3dac20c86619ea1b2add514d7fb3840cf9344c12c9d961d7219",
+      "before": "f4a5bdd66fe9426e2ca61a4b768dc17903d7711507d1193fdbb4f4d1f7643407"
+    },
+    "README.ja.md": {
+      "after": "96ea6d9f5bd4a75a11e9dae93349a00e497466ccea3e7a5ad9a1aea6a7b21735",
+      "before": "172cf03b6a56dc93dc203a27e12dc254b1de44108835854c2f08e2ceb7848644"
+    },
+    "README.ko.md": {
+      "after": "a2a292aae33f759204ed70c422909813ba10624d7ddda5a17bf2186cd5e2ba89",
+      "before": "122186c18c77997bddc81ba92bcf61a25028cd581d64a31b887e36a485402d0f"
+    },
+    "README.md": {
+      "after": "f85789eaf4e8b0353b691111ee1d5ccf260c70ba144d6f3479469eb6bf712a40",
+      "before": "08d36183c8f2e2a08081908e2c46b02ad842c98160f7327ffac68c7d2c840e5c"
+    },
+    "README.zh-CN.md": {
+      "after": "bcced965dbf6a9a25cbfc663233d15e8f9b8f9420d0763c6be7760c3c2374bdb",
+      "before": "f1bf949d8491eeb37a5243ef86c2b4328207f58e3d809fc4013e33ec661f2c09"
+    },
+    "conformance/invalid/deleted-line/vrsi.json": {
+      "after": "08748ed063324d196e66ebf1f66aef9356c1293d0c41589d07630d702f11afe5",
+      "before": "5bb48a87aa9e84b443d9d0ce06449af95d9c1d164d6103bb94252f7ae3621fe5"
+    },
+    "conformance/invalid/edited-field/vrsi.json": {
+      "after": "08748ed063324d196e66ebf1f66aef9356c1293d0c41589d07630d702f11afe5",
+      "before": "5bb48a87aa9e84b443d9d0ce06449af95d9c1d164d6103bb94252f7ae3621fe5"
+    },
+    "conformance/invalid/non-canonical/vrsi.json": {
+      "after": "08748ed063324d196e66ebf1f66aef9356c1293d0c41589d07630d702f11afe5",
+      "before": "5bb48a87aa9e84b443d9d0ce06449af95d9c1d164d6103bb94252f7ae3621fe5"
+    },
+    "conformance/invalid/swapped-lines/vrsi.json": {
+      "after": "08748ed063324d196e66ebf1f66aef9356c1293d0c41589d07630d702f11afe5",
+      "before": "5bb48a87aa9e84b443d9d0ce06449af95d9c1d164d6103bb94252f7ae3621fe5"
+    },
+    "conformance/invalid/torn-tail/vrsi.json": {
+      "after": "08748ed063324d196e66ebf1f66aef9356c1293d0c41589d07630d702f11afe5",
+      "before": "5bb48a87aa9e84b443d9d0ce06449af95d9c1d164d6103bb94252f7ae3621fe5"
+    },
+    "conformance/invalid/truncated-checkpoint/vrsi.json": {
+      "after": "08748ed063324d196e66ebf1f66aef9356c1293d0c41589d07630d702f11afe5",
+      "before": "5bb48a87aa9e84b443d9d0ce06449af95d9c1d164d6103bb94252f7ae3621fe5"
+    },
+    "conformance/valid/basic/vrsi.json": {
+      "after": "08748ed063324d196e66ebf1f66aef9356c1293d0c41589d07630d702f11afe5",
+      "before": "5bb48a87aa9e84b443d9d0ce06449af95d9c1d164d6103bb94252f7ae3621fe5"
+    },
+    "docs/de/adapters.md": {
+      "after": "f4a87eeef76566fda60683dd1fb379e356131c956e4fa07379db56101d47c503",
+      "before": "169e456ca7234d6af34ce8cad37ae2fe63c377418d99a452d410f018eea92ab6"
+    },
+    "docs/de/coding-tools.md": {
+      "after": "e7560e441fc7c18bc3bfde2f91f0f4999a5c42653b4af72fc57bb95f47cbecec",
+      "before": "a855b44c6daaa30f3d97dddae5260f4e95ffd81a20b5ce9173ff35829fa76671"
+    },
+    "docs/de/data-format.md": {
+      "after": "5e2f44d853a9824cec193c210c865be3fd59d3f27ba0eb4ff661f64857860246",
+      "before": "0439de4f60a6f778e9fbd36881a5f806bfbe15b177fa63bca18bbf5fbf1feaf8"
+    },
+    "docs/de/debugging.md": {
+      "after": "74bc589a67644b40c4b4e9cae839b668686263aa8aea963b33399ee1c6f6e04d",
+      "before": "9492b652b81e4918f08e0fd27c3a3239837947735d55e594d388d4c1cce091af"
+    },
+    "docs/de/engineering.md": {
+      "after": "2f8dec3dc0079184618b65153d2ccd04ff6578af11bd1ea2b29690c447639520",
+      "before": "1979b62d8c26a4adb8ee0eee6914b944bbc22af304e30ad48714a385c29b374c"
+    },
+    "docs/de/installation.md": {
+      "after": "ab830c15d73e12ba5f87135366d83e4f7d8653bbb62ee66370036c547b7881b0",
+      "before": "ed1845bf703c6e6bca81ee4fb0503e8dbd22e742fd88c2b613fe686bf96afaec"
+    },
+    "docs/de/quickstart.md": {
+      "after": "749b7118be9591ac10ab9d2f684ae9efbf2cfe678555f2ffcba93bd641ce6742",
+      "before": "781d19e5bb63a3be6a790efdf7e7a477b986f6dc6f4d4f188a100d1d50372fe3"
+    },
+    "docs/de/releasing.md": {
+      "after": "ffc55093d4fba82ad078a38f78d7e21780464b1474387ae1c93d4bf881900ad6",
+      "before": "a90acccdab5cd9aa5997ab5bf69d3986f56d14f4fe43a478c33966b2f4fc8143"
+    },
+    "docs/de/spec-card.md": {
+      "after": "18433537f469e972f662d5061c47eddf9973b7f3f0fc3e4a8eb8137706e78bf6",
+      "before": "2e21b7af39e82f5c68a55b8072eae3620024721947923c754c1477b938f01d7f"
+    },
+    "docs/de/verify-package.md": {
+      "after": "f04c2cf957d00d5f103d5d11652562dab82254b3d1cb690cba3a05797bacbbe7",
+      "before": "e21e56c6efb626a51c024f96996725c726be8aff6ca606224f9d93c0c419afaf"
+    },
+    "docs/es/adapters.md": {
+      "after": "cab0c0854b0d9c701d0c9887ec1f4809368d2f3e6a33ff96e4815add6786c748",
+      "before": "17fb5be3e0d2f70c482e9103821a241cc9275c8aa5470ee2689ed6f8c66b01d9"
+    },
+    "docs/es/coding-tools.md": {
+      "after": "86c4d562e497e78380fc6b30e51905fb986a188ec75a17cbcb92c82648e72b58",
+      "before": "48d1b2dc8bf203a0e302031c098480851dc2c10a6b4ce1aa83e52f2ec98d5aaa"
+    },
+    "docs/es/data-format.md": {
+      "after": "96106a24b2446e537d3856915fa6c236e9d5264fa775d476f68f88a5be84f7e7",
+      "before": "f635b170010ec69feb06a381367ccc643fa0f0fbdd064a3bb4814f41270b2030"
+    },
+    "docs/es/debugging.md": {
+      "after": "ac5263f01083b431759ef755ddeed9f10fa1b254f2c65b80d87f089b5f27bfc3",
+      "before": "64fa78e62d64aba3d458d22f14fec5e6a3d23e0d70f51692d51591f4652eaabb"
+    },
+    "docs/es/engineering.md": {
+      "after": "1bde68dd994503ea29abf58b1bb12b6442263e822adcb99bfd46d8090fc6e892",
+      "before": "250e241d26849c5a6cd3af8eb1ca4873fce8c443456a52cb3e3e85a3ac16aaae"
+    },
+    "docs/es/installation.md": {
+      "after": "13caeb9f7dca04abec696b42afed680d30d81cb3c34a9048b6fe71205db9b266",
+      "before": "d6b7293ab8a32c930bbac89564966eefb029d6233e195777113a60dc9c910b34"
+    },
+    "docs/es/quickstart.md": {
+      "after": "1a1ecd82a1b9e63cd938aab27acfc4ff13ba7f86cb76da87e794ea987cd8e891",
+      "before": "88d9fbf234ad88637e131495a002cdda3f28a71e6b867320af41d923d32f5de7"
+    },
+    "docs/es/releasing.md": {
+      "after": "f70e053ea8ac1267815164f3a6a395927ce72bbd84f124327cf0ea13139be4e2",
+      "before": "4bbf7fb75c1e7c88a84edb67ca1df60f4fe9218c67bf28d8f4228f4e6cc26f45"
+    },
+    "docs/es/spec-card.md": {
+      "after": "9c2063865c9cf8ff8bc7df2992c1efe7a1183f4722463b36e027e838111ea090",
+      "before": "7ca26a94493d9e425b72a775ced6090c237c8634be3f38c08d0c3a71bdcd0c95"
+    },
+    "docs/es/verify-package.md": {
+      "after": "848c88e38148eeba68aa8172c4bbfeb2dabc2716ca89bbb1a1fefade93fa8f67",
+      "before": "36f37cc76f5d93c56ad5b7dd9b1ae06aa2ac098ae8a59275d6818bd612656957"
+    },
+    "docs/fr/adapters.md": {
+      "after": "7f2161ce3d05b6d9994b541836738274559e6bebf4a67442de44b0a86a95a50d",
+      "before": "9715cd2962c4e2f2d4f9a4df716efeee2be4f5eccb151c477c3e0d195125a2a5"
+    },
+    "docs/fr/coding-tools.md": {
+      "after": "e87e6e58c64c865a692f9b4ebd020825ee7b52658c35225e8c391b125268d519",
+      "before": "1a61adf93538843a709bfc2220196f47478d6ba6dea96be4f9a412f632697eac"
+    },
+    "docs/fr/data-format.md": {
+      "after": "c0a5d7a137d8dec80692adec6a9f7b279793f85283f5760112e37e8216c0dde1",
+      "before": "2dceedb085d48f4610930d662d975ecf68d62c048e37b854d919f663d596acb9"
+    },
+    "docs/fr/debugging.md": {
+      "after": "adf5a2c8ec160125e96f7cbca0d91eb8bbcdea17c8962d28ccfe6e423f1e78d6",
+      "before": "2e9d99e714e233ced3f63a52387f32cd998a54e6a02affc93d20318cd7b351d0"
+    },
+    "docs/fr/engineering.md": {
+      "after": "cd7619c32811e21fca33991efa286dacbb8723d0f0bc97dcba78c3df21f86058",
+      "before": "686b30f5ce3f331391db0a6f6782ac48a7d9d887dc5ee35e861e182df2cc6d58"
+    },
+    "docs/fr/installation.md": {
+      "after": "64b6ccd020cd0a9ef19a4a39bef1966125f90d56c3a77ac2aca24877ac11eab0",
+      "before": "1a0070b00358ff3059dac42abbfc2658ac2bb3a37a259e6de3276c78d1a0d767"
+    },
+    "docs/fr/quickstart.md": {
+      "after": "3f58e72350852b15f8f2dece1c3dfc2d9a7d0778bcc4dd52da91ff3eb97e472c",
+      "before": "24b7c6d0269d12d9b0d5ac02456f198f9d769c7577ece5f1da3330411867ffe1"
+    },
+    "docs/fr/releasing.md": {
+      "after": "3fa5bfb204ecc0df1c7114a401a2ffed45daba82b258d92cad8e4c5a48c7d9dc",
+      "before": "775d101012eedd11dfc25a73064fce6fe06c18d02447554aad0b080ba725df14"
+    },
+    "docs/fr/spec-card.md": {
+      "after": "74a3fa36a4eb75bd3fc18255f0c68ba163afef78e15563dbb6030aa928b95ade",
+      "before": "9c86856f86efb425dbfaac89a99e8c3417e78ef1a7f79896f6c23d21e326c751"
+    },
+    "docs/fr/verify-package.md": {
+      "after": "400cfb6f6d5581cb51d797bbcdc0075e9cc4a461ec0bed6dff0473f5d13e3e90",
+      "before": "e82d7872736675698610b3b011f30b9f60cace344a7a1d1125dfe11a10786860"
+    },
+    "docs/installation.md": {
+      "after": "e2f7ccc24ce38ac1f1df750bd617656c688111cb5537812391922b6a1faa3f3b",
+      "before": "f687c590a605fa12d878e484595b31676ea6396ebf4504a6c61ebf0f55c9b437"
+    },
+    "docs/ja/adapters.md": {
+      "after": "cfdb438f07ec89d56a5c92e230bdfe8fcecb5e6655c976a4669f1a6742394f1b",
+      "before": "f5a43ff1e3d133df8d304fe9cba2d5744aa19b5d90a35c5aa04971afc473b444"
+    },
+    "docs/ja/coding-tools.md": {
+      "after": "991d33946fcc31da1e5f20246e8ec53c0e0abd02995ed1fe2d278414c1380885",
+      "before": "decf299a251188d2491e5d735cae8b8dbe4dbc0d54408f302c65d8ecbaae0915"
+    },
+    "docs/ja/data-format.md": {
+      "after": "de3de75640e95d20284370f270c8a27b5e3640d55e1974d2dd34c5ffb053c223",
+      "before": "09804b81650108156aeaec4263a6129a82eedc940554266cd1d3c8e69ced6bd9"
+    },
+    "docs/ja/debugging.md": {
+      "after": "6ae256251ea473b61d05b702d4fa70a1178e2f9bbf60a03a34e8d30e9980ed88",
+      "before": "cc81f0ce959e7be56aab8c4754277397681efbc27da461d9429f9130ec4eeed5"
+    },
+    "docs/ja/engineering.md": {
+      "after": "f6489b1691a3a6cb1973076f60a5334fa29319e489b4c310696a507ccef0e802",
+      "before": "4e20e189cb38b4b7bb91691838b83b2252f3daaad6bff4676b2e586be3c787b1"
+    },
+    "docs/ja/installation.md": {
+      "after": "1b1a55548c416c7e856abc24da702831a82617333702e14aef37dce51977bf5d",
+      "before": "97414427d2374fa5f96857b9344d47f7d6cba9be078d3e427f78f2d9596a4b88"
+    },
+    "docs/ja/quickstart.md": {
+      "after": "9260b1b2c1aca076e5aaf3a0cef091d2e81393e689f5fa8fc403bcf1c45b14f1",
+      "before": "2b4a2b43132181910c1a33bacaaf4022b883b05c3d7a83aa9b8487fddb7208a8"
+    },
+    "docs/ja/releasing.md": {
+      "after": "9603d8eb28afece56084847da272be45ed752676e921f8dfc59a50e97af2ac7e",
+      "before": "61a2b65e559bfffc8019016389472c65429d1a025accbc20ff13fdaf25e5a114"
+    },
+    "docs/ja/spec-card.md": {
+      "after": "d1ea69d326e40f4fec4b02218969c8fc80e6e69fd8d75a1b9808bfe3d9c293bf",
+      "before": "d44da71fc1f27ca93da226f5d2ff51ec41b0d442c729457998634e1838584541"
+    },
+    "docs/ja/verify-package.md": {
+      "after": "aa3f32e4f9b3e2fcff6b40e9e2c5527dbfeeb06d2c6c11ded92469930ba5f7d5",
+      "before": "c77bed2288ed2d9761c0e7a1b57e9e9979093f800333306c047c845683096d4a"
+    },
+    "docs/ko/adapters.md": {
+      "after": "15130adf04ce11d4bb343f466e4fa376f1faa8111e7f7884b98342fbc6263847",
+      "before": "0ce828aaaecc3471b1f0021db536b7d8cb1b940c9b02474d41c304c2abddcc2c"
+    },
+    "docs/ko/coding-tools.md": {
+      "after": "edb9c2036546d2ce84fcef056e7d9fe1848720ce9531290f6b6347ac3aff2aba",
+      "before": "4917f59f81d216762b439def31bff9415ce3e63603b27671239c4d921b864df1"
+    },
+    "docs/ko/data-format.md": {
+      "after": "807f05b5745a80877935c71cca23aee401fe31afad9ea66541da7e6fae7bbc3e",
+      "before": "457c5c7a44fbdfac3c3e09b6c1c0dd7c7a7818d074d7dc30b0de50f00f2eea2c"
+    },
+    "docs/ko/debugging.md": {
+      "after": "dc065a895cb63a3dea5b8c716f30f15d5c1872e3a1e0fe6871dca18000fe14e2",
+      "before": "62323131144042a80aacf95eb280cf27ceb73a92f7f66a0e286090629655dfc3"
+    },
+    "docs/ko/engineering.md": {
+      "after": "62380161f022a555fb7db4b990d702b5e6931af260e70825043c16da58708c5a",
+      "before": "d78716f208e79e70c5225813bb52dae59283dc539f7af177f929c264f13cc984"
+    },
+    "docs/ko/installation.md": {
+      "after": "de6b2f48ea14daa06e16b9707e62eaaf19d4ff77ea59e65ce31565b310210a84",
+      "before": "06c00c698b5c6a7f156ac424c5430593571764e722313fe97b24fa26092cc8d0"
+    },
+    "docs/ko/quickstart.md": {
+      "after": "1c54327e55e5afba6aee84c2d1921bdd122172f85af77649672cae8694134432",
+      "before": "9767a4c0946686b14422c9267ea3b6215d102d58d61d3136bca426a15576727f"
+    },
+    "docs/ko/releasing.md": {
+      "after": "fc972662341de84e8304d2e9a4807fdd23ed13774433f3522bb51e7c027d8a38",
+      "before": "a46f623391500f80c07ad58497cb610d0ebbbac5e0beda35691666b1da8cf7f3"
+    },
+    "docs/ko/spec-card.md": {
+      "after": "c81efc3da0b540f3149336eb8f699e27297121e09c7863f8c1341e7c433fa85e",
+      "before": "e2286e408c9a64f086c1e18114b0b6f571446fd04f48e984848ca10515c8db20"
+    },
+    "docs/ko/verify-package.md": {
+      "after": "e8aed5b908a33d464a997364132271a975fed2b278e2e0356034f7c1dde8adfc",
+      "before": "4e1b99cc8d36bc0266ca22ff6d6cc26cc83a4e156a535064da2a3656cb1d281c"
+    },
+    "docs/quickstart.md": {
+      "after": "e8d5433404d8c1781ef12d1251256cd822f889bbbc5307c12de7125010c4c04c",
+      "before": "edb06ac9969a3bbf0a1866d853144836fdbd088ec4b2e0cc2f459a8825679a82"
+    },
+    "docs/spec-card.md": {
+      "after": "16cbfed2b83c1338d5a48e087b0d59dcadef867895b0fc7e6ce54aff2fcec117",
+      "before": "cb879cf33bfdc85d5e42446b35a86004bc3697a023d701603952814192d55180"
+    },
+    "docs/verify-package.md": {
+      "after": "ffb9c4902060268e87385ba8a89396f091ddcd62fd479fcb53c492e0fcfbdfa8",
+      "before": "97eb2eb2940c838f7b74649c7f9d44382e49346628f1ef309350e7095b084127"
+    },
+    "docs/zh-CN/installation.md": {
+      "after": "ef376c53976ace6fa8a5f4b5e3b68b214d984c0014589a87e9c1ae3f8416025a",
+      "before": "a0f9404887fd774531941191df2d9cb59e3a317678e08dd93016ec6f9796d0c7"
+    },
+    "docs/zh-CN/quickstart.md": {
+      "after": "3ca511928d04f2fca6bbd97b04848a2ff80bda48ae24b343af1c9e00515c994e",
+      "before": "2ad5c412ab014c41337b079d98fcda7dd30b328433fe77c337db7294193cbc62"
+    },
+    "docs/zh-CN/spec-card.md": {
+      "after": "e8beebc7eae6fe830cce3c1d1ad84bc3ff115944dc0b26c2bdae9802688bee44",
+      "before": "2eacf6d3b2466fdfa198e4380f6bc4c3abdb4c859586c1e1d7ec221aa14f2242"
+    },
+    "docs/zh-CN/verify-package.md": {
+      "after": "4663bb183cb3767d73aecef1e0ac08be1d670a0ca058594958134552725545a7",
+      "before": "cae61a7f2c66ab8ec70846ed35c5c89d833d28991f5ca75375ca6ce780213bf5"
+    },
+    "examples/live_selftrain/README.md": {
+      "after": "fdc328a8f76736e0833e26f0cc4968ba24035a7025d1123211a789a8db47065a",
+      "before": "71009d124884356df064a786974c59df37a07b40e81c52fdc0a89c7b33fcf311"
+    },
+    "examples/live_selftrain/README.zh-CN.md": {
+      "after": "d630350f0c00f3433b4b0c50dbba6b8fe772cec0ab4125e372af1276a39e314f",
+      "before": "340c2eb7a94062bf60767a512dd3c840ce82117b74e9dbac64686c82782d14aa"
+    },
+    "npm/package.json": {
+      "after": "509a1bab0019fe2c6dfd68977c38272d5e588f2f67520c19125d59e7b01ef986",
+      "before": "5279918108fc9fd904c7a5eb0d8d43d63c10391197709d8fa7b86aa340b5c78a"
+    },
+    "packages/vrsi-center/pyproject.toml": {
+      "after": "3687fe9b2deac6c67facecf62d7948bd2055a3ec4efa87f98b36268df1537b01",
+      "before": "ce19669b70d92b4a5a591dadc6e42eaf04fd2f9699dab679a23e454ffcf5c0d6"
+    },
+    "packages/vrsi-center/src/vrsi_center/_version.py": {
+      "after": "9cff29fda9ebc9140d4ca3c27852cd3784b24a131858d92af557392bd17ed04b",
+      "before": "314055d582e0fc7bbb91309fce5f752a0f1e42ef7cae3388d9b1eee5e2eff6d7"
+    },
+    "src/vrsi/_version.py": {
+      "after": "9cff29fda9ebc9140d4ca3c27852cd3784b24a131858d92af557392bd17ed04b",
+      "before": "314055d582e0fc7bbb91309fce5f752a0f1e42ef7cae3388d9b1eee5e2eff6d7"
+    },
+    "src/vrsi/skill/navigator.md": {
+      "after": "0fee8d51af2d7379e25880ccbc10d4b034a8a2a70e562fb1151491743e739dfa",
+      "before": "ffbf98f6a4e2569bd81e4393d5eed6d70c1c891f726eb1fdb55bd5f08fdc4220"
+    }
+  },
+  "format": "vrsi-change-audit/1",
+  "high_risk": [
+    "conformance/invalid/deleted-line/vrsi.json",
+    "conformance/invalid/edited-field/vrsi.json",
+    "conformance/invalid/non-canonical/vrsi.json",
+    "conformance/invalid/swapped-lines/vrsi.json",
+    "conformance/invalid/torn-tail/vrsi.json",
+    "conformance/invalid/truncated-checkpoint/vrsi.json",
+    "conformance/valid/basic/vrsi.json",
+    "npm/package.json",
+    "packages/vrsi-center/src/vrsi_center/_version.py"
+  ],
+  "id": "20270102-version-alpha-seven",
+  "kind": "release",
+  "reason": "Release of 0.1.0a7 asked for by the project owner on 2027-01-02 ('we can release', and 'Yes' to including PR 10 and PR 15): version 0.1.0a7 for vrsi, vrsi-center and npm (0.1.0-alpha.7), navigator.md and CITATION.cff; CHANGELOG dated; conformance manifests regenerated; quickstart re-run; installed size re-measured; the pages changed since 0.1.0a6 (README rows and engineering section, adapters, coding-tools, data-format, debugging, engineering, releasing, product card) brought up to date in ja, ko, es, de, fr.",
+  "review": {
+    "date": "2027-01-02T13:41:51Z",
+    "notes": "Approved on the decision card in the project thread, 2027-01-02.",
+    "record_sha256": "70e031bac41ded6a0666c85116a0fd397a44b5439d011bb538c6256c155affb2",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
+  "title": "Version 0.1.0a7: bypass capture (vrsi watch, shown, failed evaluations, tool calls from code, budget and run end) and docs in seven languages"
+}

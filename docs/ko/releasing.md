@@ -15,7 +15,7 @@
    `CHANGELOG.md`의 "Unreleased"를 날짜와 함께 새 버전으로 옮깁니다. 일본어, 한국어, 스페인어, 독일어, 프랑스어 문서를
    영어 페이지에 맞춰 최신으로 만듭니다(릴리스 사이에는 영어와 중국어 간체만 최신으로 유지합니다.
    [engineering.md](engineering.md) 참조). 코드 블록은 모든 언어에서 동일하게 둡니다. 제품 카드([spec-card.md](spec-card.md))에
-   새 버전과 날짜를 적고 수치를 다시 측정합니다(`python tools/audit/footprint.py`).
+   새 버전과 날짜를 적고 수치를 다시 측정합니다(`python tools/audit/footprint.py`). `src/vrsi/skill/navigator.md`에서 버전을 적은 두 곳에도 새 버전을 적습니다(테스트가 둘 다 확인합니다).
 4. 빌드하고 점검합니다:
    ```bash
    python -m build && python -m build --outdir dist packages/vrsi-center && python -m twine check dist/*

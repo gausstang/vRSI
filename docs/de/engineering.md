@@ -69,7 +69,8 @@ Der Reviewer prüft:
 
 | Prüfung | Befehl | läuft |
 |---|---|---|
-| Tests | `python -m pytest -q` | bei jedem Protokoll; CI auf jedem unterstützten Python und System |
+| alle vier unten, danach das Änderungsaudit | `python tools/change_audit/change_audit.py gates` | vor einem Pull Request (dieselben Prüfungen wie bei einem Protokoll und in CI) |
+| Tests, mit einer Untergrenze für die Zweigabdeckung (`fail_under` in `pyproject.toml`) | `python -m pytest -q --cov` | bei jedem Protokoll; CI auf jedem unterstützten Python und System (Abdeckung in einem Job) |
 | Lint, mit Sicherheitsregeln | `ruff check src tests scripts tools examples packages` | bei jedem Protokoll; CI |
 | Typen | `mypy` | bei jedem Protokoll; CI |
 | Sicherheitsprüfung | `bandit -q -r src/vrsi packages/vrsi-center/src -ll` | bei jedem Protokoll; CI, die auch `pip-audit` ausführt |
@@ -111,10 +112,11 @@ aufbewahrt, um über seine Änderungen Rechenschaft zu geben; wer beiträgt, dar
 Schritte und Release-Schlüssel: [releasing.md](releasing.md). Was Kunden mit dem Ergebnis tun:
 [verify-package.md](verify-package.md).
 
-## 7. Bekannte Lücken (2026-12-08)
+## 7. Bekannte Lücken (2026-12-29)
 
-* Den Release-Schlüssel gibt es seit dem 2026-12-10 (Fingerabdruck in [verify-package.md](verify-package.md)), aber es wurde noch
-  kein Paket damit signiert. Es ist ein einziger Schlüssel auf dem Rechner des Projektverantwortlichen; es gibt keinen zweiten Unterzeichner und kein Verfahren, ihn zu ersetzen.
+* Es gibt einen Release-Schlüssel (seit dem 2026-12-10, Fingerabdruck in [verify-package.md](verify-package.md)); jedes
+  Release seit 0.1.0a1 ist damit signiert. Er liegt auf dem Rechner des Projektverantwortlichen; es gibt keinen
+  zweiten Unterzeichner und kein Verfahren, ihn zu ersetzen.
 * Namen in Änderungsprotokollen sind getippt, nicht signiert.
 * `pip-audit` (bekannte Sicherheitsmeldungen zu Abhängigkeiten) braucht das Netz und läuft nur in CI.
 * Zwei Funktionen sind weit komplexer als der Rest (`_semantic`, `verify_store`); dort ist R10 schwer zu reviewen.
@@ -124,3 +126,6 @@ Schritte und Release-Schlüssel: [releasing.md](releasing.md). Was Kunden mit de
   Release-Checkliste.
 * Die gehostete CI läuft erst seit dem 2026-12-10 bei jedem Push in das öffentliche Repository. Davor liefen die
   Prüfungen nur, wenn eine Änderung protokolliert wurde.
+* GitHub Actions sind auf einen Commit festgelegt (die Version steht in einem Kommentar daneben); Dependabot schlägt
+  Aktualisierungen vor. Die Robustheits- und Leistungsskripte in `tools/audit/` laufen vor einem Release von Hand,
+  nicht in CI.

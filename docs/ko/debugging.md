@@ -22,11 +22,34 @@ vrsi verify STORE --json     # machine-readable report
 VRSI_DEBUG=1 vrsi verify STORE          # Windows PowerShell: $env:VRSI_DEBUG=1; vrsi verify STORE
 ```
 
-라이브러리 로그는 `vrsi`라는 이름의 표준 `logging` 로거로 나갑니다.
+### 로그
+
+명령은 결과를 표준 출력에, 오류(`error: ...`)를 표준 오류에 씁니다. 그 밖의 모든 것, 즉 실행 중에 일어나는 일은
+표준 `logging` 모듈로 갑니다: 서버가 시작됨, 로그인이 기본값 그대로임, 기록을 쓰지 못함, 센터가 표를 거부함, 링크가
+끊김 등입니다. 명령 `vrsi`와 `vrsi-center`는 이 로그를 기록 하나에 한 줄씩 표준 오류에 씁니다:
+
+```
+2026-12-27T12:40:01Z WARNING vrsi.core.recorder: failed to record eval (loop continues)
+```
+
+시각은 UTC이고, 그 뒤에 수준(`DEBUG`, `INFO`, `WARNING`, `ERROR`), 로거, 메시지가 옵니다. 모든 모듈은 자기 이름
+(`vrsi.core.recorder`, `vrsi.dashboard.server`, `vrsi_center.server`, ...)으로 로그를 남기므로 로거 `vrsi`와
+`vrsi_center`가 모두를 담습니다. 두 변수로 바꿀 수 있습니다:
+
+| 변수 | 값 | 기본값 |
+|---|---|---|
+| `VRSI_LOG_LEVEL` | `DEBUG`, `INFO`, `WARNING`, `ERROR` | `INFO`; `VRSI_DEBUG`가 설정되면 `DEBUG` |
+| `VRSI_LOG_FORMAT` | `text`, 또는 `json`: 한 줄에 객체 하나, `ts`, `level`, `logger`, `msg`, 트레이스백이 든 `exc` | `text` |
+
+`DEBUG`에서는 대시보드와 센터가 모든 요청(메서드, 경로, 상태; 클라이언트 주소는 절대 아님)을, 센터는 자신이 닫은
+연결마다 트레이스백을 로그에 남깁니다. 로그에는 페이로드, 프롬프트, 키, 비밀번호가 들어가지 않습니다.
+
+vRSI를 import하는 프로그램은 다른 라이브러리와 마찬가지로 로깅을 직접 설정합니다. 이때 vRSI는 핸들러를 추가하지
+않습니다. 아무 설정이 없어도 Python은 `WARNING`과 `ERROR`를 표준 오류에 보여 줍니다. 더 보려면:
 
 ```python
 import logging
-logging.basicConfig(level=logging.DEBUG)
+logging.basicConfig(level=logging.INFO)
 logging.getLogger("vrsi").setLevel(logging.DEBUG)
 ```
 
@@ -157,7 +180,7 @@ vrsi crash-report delete NAME           # or --all
   수 있습니다. 아무것도 전송되지 않으며, 이슈에 무엇을 첨부할지는 여러분이 정합니다. 최신 20개만 남기고 오래된
   것은 지웁니다.
 - **담기는 것:** vRSI, 데이터 형식, Python의 버전, 운영체제와 프로세서, 명령어와 옵션, 설정된 `VRSI_*` 변수의 이름
-  (값은 `VRSI_LANG`, `VRSI_ZERO_TRUST`, `VRSI_DEBUG`, `VRSI_CRASH_DUMP`만), 그리고 오류와 그 원인, 트레이스백(파일,
+  (값은 `VRSI_LANG`, `VRSI_ZERO_TRUST`, `VRSI_DEBUG`, `VRSI_CRASH_DUMP`, `VRSI_LOG_LEVEL`, `VRSI_LOG_FORMAT`만), 그리고 오류와 그 원인, 트레이스백(파일,
   줄, 함수. 코드 줄은 vRSI와 Python 자체 파일만).
 - **담기지 않는 것:** 로그 레코드, 페이로드, 프롬프트, 키, 패스프레이즈, 비밀번호. 호스트 이름, 사용자 이름, 모든
   절대 경로(홈, 작업 디렉터리, 스토어, 명령에 넘긴 파일)는 `<host>`, `<user>`, `<path>`로, vRSI와 Python 자체

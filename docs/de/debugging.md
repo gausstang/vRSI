@@ -23,11 +23,38 @@ So erhalten Sie einen vollständigen Python-Traceback statt einer einzeiligen `e
 VRSI_DEBUG=1 vrsi verify STORE          # Windows PowerShell: $env:VRSI_DEBUG=1; vrsi verify STORE
 ```
 
-Die Bibliothek protokolliert über den Standard-Logger von `logging` mit dem Namen `vrsi`:
+### Das Log
+
+Ein Befehl gibt sein Ergebnis auf der Standardausgabe und seine Fehler (`error: ...`) auf der Standardfehlerausgabe
+aus. Alles andere, was während des Laufs geschieht, geht an das Standardmodul `logging`: ein gestarteter Server,
+eine Anmeldung, die noch auf dem Standard steht, ein Eintrag, der nicht geschrieben werden konnte, eine Tabelle, die
+das Zentrum abwies, eine abgebrochene Verbindung. Die Befehle `vrsi` und `vrsi-center` schreiben dieses Log auf die
+Standardfehlerausgabe, eine Zeile pro Eintrag:
+
+```
+2026-12-27T12:40:01Z WARNING vrsi.core.recorder: failed to record eval (loop continues)
+```
+
+Die Zeit ist UTC; dann folgen die Stufe (`DEBUG`, `INFO`, `WARNING`, `ERROR`), der Logger und die Meldung. Jedes
+Modul protokolliert unter seinem eigenen Namen (`vrsi.core.recorder`, `vrsi.dashboard.server`,
+`vrsi_center.server`, ...), sodass die Logger `vrsi` und `vrsi_center` alle enthalten. Zwei Variablen ändern es:
+
+| Variable | Werte | Standard |
+|---|---|---|
+| `VRSI_LOG_LEVEL` | `DEBUG`, `INFO`, `WARNING`, `ERROR` | `INFO`; `DEBUG`, wenn `VRSI_DEBUG` gesetzt ist |
+| `VRSI_LOG_FORMAT` | `text`, oder `json`: ein Objekt pro Zeile mit `ts`, `level`, `logger`, `msg` und `exc` mit einem Traceback | `text` |
+
+Auf `DEBUG` protokollieren das Dashboard und das Zentrum jede Anfrage (Methode, Pfad, Status; nie die Adresse des
+Clients) und das Zentrum den Traceback jeder Verbindung, die es geschlossen hat. Das Log enthält keine Nutzdaten,
+Prompts, Schlüssel oder Passwörter.
+
+Ein Programm, das vRSI importiert, konfiguriert das Logging selbst, wie bei jeder Bibliothek; vRSI fügt dann keinen
+Handler hinzu. Ganz ohne Konfiguration zeigt Python trotzdem `WARNING` und `ERROR` auf der Standardfehlerausgabe. Um
+mehr zu sehen:
 
 ```python
 import logging
-logging.basicConfig(level=logging.DEBUG)
+logging.basicConfig(level=logging.INFO)
 logging.getLogger("vrsi").setLevel(logging.DEBUG)
 ```
 
@@ -174,7 +201,7 @@ vrsi crash-report delete NAME           # or --all
   bleiben erhalten, ältere werden gelöscht.
 - **Was er enthält:** die Versionen von vRSI, Datenformat und Python, Betriebssystem und Prozessor, die Befehlswörter
   und Optionen, die Namen der gesetzten `VRSI_*`-Variablen (Werte nur für `VRSI_LANG`, `VRSI_ZERO_TRUST`,
-  `VRSI_DEBUG`, `VRSI_CRASH_DUMP`) und den Fehler mit seinen Ursachen und dem Traceback (Datei, Zeile, Funktion; die
+  `VRSI_DEBUG`, `VRSI_CRASH_DUMP`, `VRSI_LOG_LEVEL`, `VRSI_LOG_FORMAT`) und den Fehler mit seinen Ursachen und dem Traceback (Datei, Zeile, Funktion; die
   Codezeile nur für Dateien von vRSI und Python selbst).
 - **Was er nicht enthält:** Protokolldatensätze, Payloads, Prompts, Schlüssel, Passphrasen oder Passwörter.
   Hostname, Benutzername und jeder absolute Pfad (Home, Arbeitsverzeichnis, Stores, dem Befehl übergebene Dateien)

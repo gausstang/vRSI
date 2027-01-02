@@ -23,11 +23,38 @@ Pour obtenir une trace Python complète au lieu d'un message `error:` d'une lign
 VRSI_DEBUG=1 vrsi verify STORE          # Windows PowerShell: $env:VRSI_DEBUG=1; vrsi verify STORE
 ```
 
-La journalisation de la bibliothèque passe par le logger standard de `logging` nommé `vrsi` :
+### Le journal
+
+Une commande écrit son résultat sur la sortie standard et ses erreurs (`error: ...`) sur la sortie d'erreur standard.
+Tout le reste, ce qui se passe pendant qu'elle tourne, va au module standard `logging` : un serveur qui a démarré, une
+connexion restée sur la valeur par défaut, un enregistrement qui n'a pas pu être écrit, une table que le centre a
+refusée, un lien qui s'est rompu. Les commandes `vrsi` et `vrsi-center` écrivent ce journal sur la sortie d'erreur
+standard, une ligne par entrée :
+
+```
+2026-12-27T12:40:01Z WARNING vrsi.core.recorder: failed to record eval (loop continues)
+```
+
+L'heure est en UTC ; viennent ensuite le niveau (`DEBUG`, `INFO`, `WARNING`, `ERROR`), le logger et le message.
+Chaque module journalise sous son propre nom (`vrsi.core.recorder`, `vrsi.dashboard.server`, `vrsi_center.server`,
+...), si bien que les loggers `vrsi` et `vrsi_center` les contiennent tous. Deux variables le modifient :
+
+| variable | valeurs | par défaut |
+|---|---|---|
+| `VRSI_LOG_LEVEL` | `DEBUG`, `INFO`, `WARNING`, `ERROR` | `INFO` ; `DEBUG` quand `VRSI_DEBUG` est définie |
+| `VRSI_LOG_FORMAT` | `text`, ou `json` : un objet par ligne avec `ts`, `level`, `logger`, `msg`, et `exc` avec une trace d'appels | `text` |
+
+Au niveau `DEBUG`, le tableau de bord et le centre journalisent chaque requête (méthode, chemin, statut ; jamais
+l'adresse du client), et le centre la trace d'appels de chaque connexion qu'il a fermée. Le journal ne contient ni
+charges utiles, ni prompts, ni clés, ni mots de passe.
+
+Un programme qui importe vRSI configure lui-même la journalisation, comme pour toute bibliothèque ; vRSI n'ajoute
+alors aucun handler. Sans aucune configuration, Python affiche quand même `WARNING` et `ERROR` sur la sortie d'erreur
+standard. Pour en voir plus :
 
 ```python
 import logging
-logging.basicConfig(level=logging.DEBUG)
+logging.basicConfig(level=logging.INFO)
 logging.getLogger("vrsi").setLevel(logging.DEBUG)
 ```
 
@@ -173,7 +200,7 @@ vrsi crash-report delete NAME           # or --all
   récents sont gardés, les plus anciens supprimés.
 - **Ce qu'il contient :** les versions de vRSI, du format de données et de Python, le système d'exploitation et le
   processeur, les mots et options de la commande, les noms des variables `VRSI_*` définies (valeurs seulement pour
-  `VRSI_LANG`, `VRSI_ZERO_TRUST`, `VRSI_DEBUG`, `VRSI_CRASH_DUMP`) et l'erreur avec ses causes et son traceback
+  `VRSI_LANG`, `VRSI_ZERO_TRUST`, `VRSI_DEBUG`, `VRSI_CRASH_DUMP`, `VRSI_LOG_LEVEL`, `VRSI_LOG_FORMAT`) et l'erreur avec ses causes et son traceback
   (fichier, ligne, fonction ; la ligne de code seulement pour les fichiers propres à vRSI et à Python).
 - **Ce qu'il ne contient pas :** enregistrements du journal, payloads, prompts, clés, phrases secrètes ou mots de
   passe. Le nom de la machine, le nom d'utilisateur et chaque chemin absolu (dossier personnel, répertoire de travail,

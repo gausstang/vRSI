@@ -2,7 +2,7 @@
 
 [English](../spec-card.md) · **简体中文** · [日本語](../ja/spec-card.md) · [한국어](../ko/spec-card.md) · [Español](../es/spec-card.md) · [Deutsch](../de/spec-card.md) · [Français](../fr/spec-card.md)
 
-**vRSI 0.1.0a6**（alpha 版，2026-12-23 发布）· 本卡日期 2026-12-29 · 每次变更都要更新本卡
+**vRSI 0.1.0a7**（alpha 版，2027-01-02 发布）· 本卡日期 2027-01-02 · 每次变更都要更新本卡
 （[engineering.md](engineering.md)，R14）· 改了什么：[CHANGELOG](../../CHANGELOG.md)
 
 下文的“实测”指：在一台云主机上运行 `python tools/audit/footprint.py`（4 个虚拟核 Intel Xeon 2.30 GHz，16 GB，
@@ -28,7 +28,7 @@ Ubuntu 24.04，Python 3.13.18，本地磁盘）。换一台机器数字会不同
 | 可选 | `cryptography`（落盘加密）、`pyarrow`（Parquet 导出）、`pyyaml`（读取 PenguinHarness 记分板）、`vrsi-center`（中心节点）、Node.js 18（npm 读取器） |
 | 处理器 | 没有规定最低要求；第 5 节的数字只用了一个核 |
 | 内存 | 一个记录进程约 25 MiB（第 4 节）；存储越大，面板需要的内存越多 |
-| 磁盘 | 安装后 1.4 MB，另加存储本身（第 6 节） |
+| 磁盘 | 安装后 1.5 MB，另加存储本身（第 6 节） |
 | 网络、GPU | 不需要 |
 
 ## 3. 安全性

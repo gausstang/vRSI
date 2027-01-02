@@ -18,7 +18,7 @@
    Spanisch, Deutsch und Französisch auf den Stand der englischen Seiten bringen (zwischen zwei Veröffentlichungen werden
    nur Englisch und vereinfachtes Chinesisch aktuell gehalten, siehe [engineering.md](engineering.md)); Codeblöcke
    bleiben in allen Sprachen gleich. Die neue Version und das Datum auf die Produktkarte ([spec-card.md](spec-card.md))
-   setzen und ihre Zahlen neu messen (`python tools/audit/footprint.py`).
+   setzen und ihre Zahlen neu messen (`python tools/audit/footprint.py`). Die neue Version an den zwei Stellen von `src/vrsi/skill/navigator.md` eintragen, die sie nennen (ein Test prüft beide).
 4. Bauen und prüfen:
    ```bash
    python -m build && python -m build --outdir dist packages/vrsi-center && python -m twine check dist/*
