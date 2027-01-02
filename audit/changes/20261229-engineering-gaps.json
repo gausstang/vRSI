@@ -80,6 +80,12 @@
   "id": "20261229-engineering-gaps",
   "kind": "change",
   "reason": "Harness check of 2026-12-27 found: no coverage floor, Actions pinned by movable tag, no single local command for all gates, stale known-gaps text in docs/engineering.md. The project owner approved fixing these on 2026-12-29 (\"approved all\"). Re-recorded on 2027-01-02 on top of main after PR 10 was merged behind later changes (the record of 2026-12-29 was made on an older main); the change itself is the one approved.",
-  "review": null,
+  "review": {
+    "date": "2027-01-02T13:41:51Z",
+    "notes": "Approved on the decision card in the project thread, 2026-12-29; re-recorded on top of main after PR 10 was merged, approved again on the decision card in the project thread, 2027-01-02.",
+    "record_sha256": "096d660850f29fef6f990aece57658ae507cb56d954fbcbbe3f5fee20141f097",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "One gates command, branch-coverage floor, GitHub Actions pinned to commits"
 }

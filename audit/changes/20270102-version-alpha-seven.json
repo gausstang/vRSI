@@ -373,6 +373,12 @@
   "id": "20270102-version-alpha-seven",
   "kind": "release",
   "reason": "Release of 0.1.0a7 asked for by the project owner on 2027-01-02 ('we can release', and 'Yes' to including PR 10 and PR 15): version 0.1.0a7 for vrsi, vrsi-center and npm (0.1.0-alpha.7), navigator.md and CITATION.cff; CHANGELOG dated; conformance manifests regenerated; quickstart re-run; installed size re-measured; the pages changed since 0.1.0a6 (README rows and engineering section, adapters, coding-tools, data-format, debugging, engineering, releasing, product card) brought up to date in ja, ko, es, de, fr.",
-  "review": null,
+  "review": {
+    "date": "2027-01-02T13:41:51Z",
+    "notes": "Approved on the decision card in the project thread, 2027-01-02.",
+    "record_sha256": "70e031bac41ded6a0666c85116a0fd397a44b5439d011bb538c6256c155affb2",
+    "reviewer": "project owner",
+    "verdict": "approved"
+  },
   "title": "Version 0.1.0a7: bypass capture (vrsi watch, shown, failed evaluations, tool calls from code, budget and run end) and docs in seven languages"
 }
